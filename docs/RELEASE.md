@@ -53,12 +53,54 @@ Host requirements, and how the OCI set-up ([ADR 012](adr/012-oci-compute-docker-
 
 ### The OCI VM (first time)
 
-1. In the OCI console, region Singapore: create a Compute instance (Ubuntu, an Ampere A1 shape if Always Free is wanted), with your SSH key and a public IP.
-2. Open ports 80 and 443: in the subnet's security list (or a network security group) add ingress rules for TCP 80 and 443 from `0.0.0.0/0`, and on the VM allow them in its firewall too (Oracle's Ubuntu images ship with iptables rules that block them).
-3. On the VM, install Docker Engine with the Compose plugin, and add your user to the `docker` group.
-4. Clone the repository on the VM. In `deploy/oci`, copy `env.example` to `.env` and `env.web.example` to `.env.web`, fill them in, and run `chmod 600 .env.web`. `SITE_ADDRESS` is the public IP as an sslip.io name, for example `152-67-1-2.sslip.io`.
-5. In Google Cloud, add `https://<SITE_ADDRESS>/signin-google` to the OAuth client's redirect URIs, and set `Email__SiteAddress` to `https://<SITE_ADDRESS>`.
-6. The test site's Supabase project needs the `profile-pictures` and `service-documents` buckets ([SETUP](SETUP.md#local-development)).
+The owner does these steps, in the OCI console and then over SSH. Details added on 2026-11-27, from what the owner met while creating the VM, and on 2026-11-28 for Docker.
+
+1. **Create the instance.** In the OCI console, in the home region Singapore, go to Compute → Instances → Create instance:
+   - **Image:** Canonical Ubuntu 24.04, the aarch64 build. Not 20.04, which is past standard support, and not Oracle Linux: the commands below are Ubuntu's.
+   - **Shape:** series Ampere, `VM.Standard.A1.Flex`, with 2 OCPUs and 12 GB. That is the whole Always Free Ampere allowance: Oracle's [Always Free page](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) gave "2 OCPUs and 12 GB of memory" on 2026-11-27. Forum posts say it was 4 and 24 until August 2026, so older guides overstate it. Anything above it isn't free. `VM.Standard.E2.1.Micro` (1 GB) is too small to build the image. Check that the shape shows "Always Free-eligible" and that the estimated cost is $0.
+   - **Networking:** a public subnet, with "Automatically assign public IPv4 address" on. Seen 2026-11-27: with the form's "Create new virtual cloud network", the switch stayed greyed out. In that case, create the network first (Networking → Virtual cloud networks → Start VCN Wizard → "Create VCN with Internet Connectivity") and select it, or add the address after creation (below).
+   - **SSH key:** your public key. If Oracle generates the pair, download the private key at once; it can't be downloaded later.
+   - **Boot volume:** the default, about 50 GB, is enough. A boot volume can be grown later but never shrunk. Always Free covers 200 GB of block storage in all.
+
+   **"Out of host capacity"** (seen 2026-11-27) means Oracle has no free Ampere host in Singapore at that moment. Singapore has one availability domain, and Always Free resources must be in the home region, so the only answer is to retry. Nothing is created or charged.
+   - Retry at other times of day. To avoid refilling the form, click **Save as stack**, then retry with Resource Manager → Stacks → the stack → **Apply**. A failed Apply keeps the network it made, so the next one only retries the VM.
+   - A smaller shape (1 OCPU, 6 GB) fits more often. Resize it later with Stop → Edit → Shape → Start.
+   - Once a stack has made the VM, don't **Apply** it again: that would undo console changes such as a resize. Never **Destroy** it: that deletes the VM.
+
+   A stack saved while the public-IP switch was off makes the VM without a public address (its plan shows `assign_public_ip = "false"`). Add one afterwards: the instance → Attached VNICs → the VNIC → IPv4 Addresses → ⋮ → Edit → Ephemeral public IP.
+
+   **Idle reclamation.** Oracle may reclaim an Always Free instance that is idle for 7 days: CPU (95th percentile), network and, on Ampere, memory all under 20%. A quiet test site meets that. On 2026-11-27 Oracle's page didn't say whether Pay As You Go accounts are exempt. Upgrading is reported to help but isn't confirmed, and the choice is the owner's. Either way, add a budget alert (Billing → Budgets, about $1), so any charge sends an email.
+2. **Open ports 80 and 443 in OCI.** In the VCN's Default Security List (or a network security group), add ingress rules from `0.0.0.0/0` for TCP 80 and TCP 443. UDP 443 is optional (HTTP/3). SSH (22) is allowed already.
+3. **Open the same ports on the VM, before installing Docker.** Oracle's Ubuntu images ship with `iptables` rules that reject them. SSH in as `ubuntu`, find the `REJECT` line, and insert the rules above it (usually line 6):
+
+   ```bash
+   sudo iptables -L INPUT --line-numbers
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+   sudo netfilter-persistent save
+   ```
+
+   Save before Docker is installed. Docker adds its own rules when it starts, so saving afterwards stores them too, and they come back doubled at boot. Don't enable `ufw`, and don't flush the rules (`iptables -F`): the image relies on its preset rules, and SSH access can be lost. `ufw` wouldn't cover Docker's published ports anyway.
+4. **Install Docker Engine with the Compose plugin**, and add your user to the `docker` group. Docker's script works on Arm:
+
+   ```bash
+   curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
+   sudo usermod -aG docker $USER    # then log out and SSH in again
+   ```
+
+   Membership of `docker` is equivalent to root, so keep it to the owner. The command is `docker compose` (the plugin), not `docker-compose`.
+5. **Limit Docker's logs before the first start.** By default, container logs grow without limit and fill the disk. The setting applies only to containers created after it:
+
+   ```bash
+   echo '{ "log-driver": "local", "log-opts": { "max-size": "10m", "max-file": "5" } }' | sudo tee /etc/docker/daemon.json
+   sudo systemctl restart docker
+   ```
+
+   That keeps about 50 MB per container. How long logs are kept is still open (PRD D14).
+6. **Clone the repository** on the VM, and check out the revision to release. The GitHub repository is public (checked 2026-11-27), so cloning needs no credentials, and anyone can read what is committed. The secrets live only in the two ignored files of the next step.
+7. **Fill in the settings.** In `deploy/oci`, copy `env.example` to `.env` and `env.web.example` to `.env.web`, fill them in, and run `chmod 600 .env.web`. `SITE_ADDRESS` is the public IP as an sslip.io name, for example `152-67-1-2.sslip.io`.
+8. In Google Cloud, add `https://<SITE_ADDRESS>/signin-google` to the OAuth client's redirect URIs, and set `Email__SiteAddress` to `https://<SITE_ADDRESS>`. While the consent screen is in Testing mode, only the Google accounts listed as test users can sign in, so add each tester.
+9. The test site's Supabase project ([separate from development](#identity-and-environments)) needs the `profile-pictures` and `service-documents` buckets ([SETUP](SETUP.md#local-development)). Its connection string in `.env.web` uses the session pooler, in Npgsql keyword format, as in development.
 
 ### Each release, on the VM
 
@@ -84,6 +126,23 @@ Sequence:
 Schema changes follow a two-step rule. First add the new shape while the old one keeps working. Remove the old one in a later release. This keeps a rollback to the previous build from breaking on newly written data.
 
 Before any public launch, PRD D10 (privacy review, including a lawyer's review of the [legal drafts](legal/drafting-notes.md)) must be completed. D09 and D19 were decided on 2026-11-21: there are no licence checks, and search indexing is switched on for the public site by setting `Seo:AllowIndexing` to true (the test site leaves it off).
+
+### Docker on the VM
+
+Rules for running the [Compose set-up](../deploy/oci/compose.yaml) on the VM, written 2026-11-28:
+
+- **Never publish port 8080.** The image trusts forwarded headers from any sender (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`). That is safe only because Compose keeps 8080 internal (`expose`), so only Caddy reaches it. If it were published, anyone could pose as HTTPS and fake their address.
+- **Keep the volumes.** `dpkeys` holds the data-protection keys, and losing it signs everyone out. `caddy_data` holds the certificate. Losing it forces a new one, and Let's Encrypt limits how many it issues for the same name each week. Never run `docker compose down -v`, `docker volume prune` or `docker system prune --volumes`.
+- **Keep secrets off screen.** `docker compose config` and `docker inspect taxbuddy-web-1` print the values from `.env.web`, the database password included. Don't paste their output into chats, issues or evidence.
+- **Build on the VM.** An image is built for the processor of the machine that builds it. An image built on an amd64 PC fails on the Arm VM with "exec format error".
+- **Order each release:** the `migrate` run first, then `up -d --build` ([above](#each-release-on-the-vm)).
+- **Reboots:** `restart: unless-stopped` brings both containers back after a reboot. The exception is a container stopped by hand with `docker compose stop`.
+- **Disk:** each release adds an image tagged with its commit, plus build cache. Check with `docker system df`. `docker image ls taxbuddy-web` lists earlier releases, and `docker image prune -a` removes every image no container uses. Rolling back rebuilds from git, so old images aren't needed. `docker builder prune` clears the build cache.
+- **Updates:**
+  - Docker itself updates with `sudo apt upgrade`.
+  - Caddy updates with `docker compose pull caddy`, then `docker compose up -d`.
+  - .NET patches mean moving the image tags in the [Dockerfile](../Dockerfile) (`sdk:11.0.100`, `aspnet:11.0.0`) together with `global.json` ([SETUP](SETUP.md#sdk-selection)).
+- **Everyday commands**, run from `deploy/oci`: `docker compose ps` (what is running), `docker compose logs -f web` (the app's log), and `curl -s https://<SITE_ADDRESS>/health` (the live commit).
 
 ## Recovery and support
 
