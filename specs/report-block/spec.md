@@ -42,6 +42,7 @@ A signed-in user reports a profile, a review or a conversation to the site owner
 | RB07 / R15, R10 | The blocked side had text typed; later Unblock | The text stays in the tab; after Unblock the composer comes back with it on both sides | Browser |
 | RB08 / BR19 | The accountant blocked a client who reviewed them | "You can't review {first}" with no form; the existing review stays visible and can be deleted; a block set by the client changes nothing about their reviewing | Rule tests, Web.Tests, browser |
 | RB09 / DESIGN | Phone and desktop, light and dark | The prototype's reason chips, report rows, thread tools, dialog sheet and notes | Browser |
+| RB10 / BR18, [PRD D31](../../docs/PRD.md#open-decisions) (2026-12-03) | A signed-in user sends the same report twice (a double click): the same reason and text | One report. Both posts go back with "Thanks. Your report was sent to the Tax Buddy team." Before, the second got an empty HTTP 400, because the page no longer drew the form. A different reason or text for the same item, sent from an older copy of the page, still gets "You've already reported this" (RB04), and the first report is kept ([evidence](../../docs/delivery/evidence/2026-12-03-d31-repeated-posts.md)) | Rule test (`ReportServiceTests`), Web tests (`RepeatedPostTests`) |
 
 ## Deviations from the prototype
 

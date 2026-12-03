@@ -141,6 +141,27 @@ public sealed class ServiceDocumentsTests(EmptyAppFixture app) : IClassFixture<E
     }
 
     [DatabaseFact]
+    public async Task Removing_a_document_twice_removes_it_once_and_is_not_an_error()
+    {
+        // PRD D31: the second post arrives after the document is gone, when the page no longer draws its confirm step.
+        var (_, client, service) = await AcceptedAsync("Bookkeeping");
+        await client.Client.PostAsync(WorkEndpoints.FilesPath(service), await UploadFormAsync(client, service, SamplePdf, "ledger.pdf"));
+        var file = await SingleFileAsync(service);
+        var address = $"/work/{service}?remove={file.Id}";
+        var fields = HiddenFields(await client.Client.GetHtmlAsync(address), "Remove ledger.pdf?");
+
+        var first = await client.Client.PostAsync(address, new FormUrlEncodedContent(fields));
+        var second = await client.Client.PostAsync(address, new FormUrlEncodedContent(fields));
+
+        Assert.Equal($"/work/{service}?done=removed", Target(first));
+        var answered = Target(second)?.Split('#')[0];
+        Assert.True(answered == $"/work/{service}?done=removed" || answered == $"/work/{service}", // the line, or the list as it is
+            $"HTTP {(int)second.StatusCode}, to {answered ?? "nowhere"}");
+        await using var db = app.Schema.CreateContext();
+        Assert.Equal(1, await db.ServiceUpdates.CountAsync(u => u.EngagementId == service && u.Text == "Removed ledger.pdf from this service."));
+    }
+
+    [DatabaseFact]
     public async Task Nobody_else_downloads_or_adds_documents_and_requests_take_none()
     {
         var (accountant, client, service) = await AcceptedAsync("Business registration");

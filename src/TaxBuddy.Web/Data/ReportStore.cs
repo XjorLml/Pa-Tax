@@ -73,6 +73,11 @@ public sealed class ReportStore(IDbContextFactory<TaxBuddyDbContext> contextFact
         Run(db => db.Reports.AnyAsync(r => r.ReporterAccountId == reporterAccountId && r.Kind == kind && r.TargetId == targetId, cancellationToken),
             cancellationToken);
 
+    public Task<Report?> FindByReporterAsync(Guid reporterAccountId, ReportKind kind, Guid targetId, CancellationToken cancellationToken) =>
+        Run(db => db.Reports.AsNoTracking()
+                .FirstOrDefaultAsync(r => r.ReporterAccountId == reporterAccountId && r.Kind == kind && r.TargetId == targetId, cancellationToken),
+            cancellationToken);
+
     public Task<int> CountSinceAsync(Guid reporterAccountId, DateTimeOffset since, CancellationToken cancellationToken) =>
         Run(db => db.Reports.CountAsync(r => r.ReporterAccountId == reporterAccountId && r.CreatedAt > since, cancellationToken), cancellationToken);
 

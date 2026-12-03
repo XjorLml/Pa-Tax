@@ -120,7 +120,7 @@ The server database is the only store of record.
 
 | Contract / requirement | Definition |
 |---|---|
-| Identity and mutation | Users, profiles and conversations get server-generated GUIDs. A message gets its GUID when the composer is shown, so a repeated submit stores one message (BR04). Profile updates carry a row version; a stale save gets a conflict state, not a silent overwrite |
+| Identity and mutation | Users, profiles and conversations get server-generated GUIDs. A message gets its GUID when the composer is shown, so a repeated submit stores one message (BR04). Profile updates carry a row version; a stale save gets a conflict state, not a silent overwrite. Since 2026-12-03 a stale save whose content is already exactly what is stored is answered as saved: it is the same form sent twice, and changes nothing ([PRD D31](PRD.md#open-decisions), [F05 PE10](../specs/profile-editing/spec.md#acceptance-scenarios)) |
 | Dates, instants, money | Instants are stored as UTC and converted to Asia/Manila in one display helper (BR07). Experience months, if D04 adds them, are `YYYY-MM` values without a zone. No money fields in release 1 |
 | Queries | The directory pages through a stable order with a unique ID tie-breaker (BR02): name A–Z, then ID, by default; "highest rated" orders by the computed average, review count, name, then ID, with unreviewed accountants last (D05, provisional). Messages are ordered by server receive time, then message ID |
 | Storage and ownership | Supabase's managed PostgreSQL ([ADR 007](adr/007-supabase-brevo-container-host.md)), through EF Core with the Npgsql provider. Interactive pages take a new context from a factory for each operation, because a context is not thread safe and a circuit lives much longer than a request. Profile pictures (F06): a private Supabase Storage bucket `profile-pictures`, one object per upload (`users/{account}/{random}.jpg`), with the current object's name in `users.picture_object`. In the browser: the session cookie, the theme cookie `taxbuddy-theme` (`light` or `dark`, absent for System; one year, HttpOnly, SameSite=Lax; no personal data; F02 BD09, 2026-11-16), and unsent chat text in the tab's session storage (Proposed) |
@@ -231,6 +231,7 @@ Proposed same-site routes: `/workspace` (role-aware private list), `/clients/{cl
     - A change that loses a race (the service's version check) is tried once more against the saved service (`WorkService`).
     - An upload's stored key (`service_files.operation_id`) is made from the form's key, the chosen task and a SHA-256 of the file (`ServiceDocuments.UploadKey`), so another file or task sent from an older copy of the page is a new document. It used to be the form's key alone, so such an upload said "Document attached." and stored nothing (read from the code).
     - Before these fixes, the second post of a double-clicked Accept or Decline got an empty HTTP 400, observed in a test. A double-clicked checklist save got "Someone saved this checklist since you opened it", read from the code. Neither stored anything twice.
+  - **Two more forms, 2026-12-03 ([evidence](delivery/evidence/2026-12-03-d31-repeated-posts.md)):** "Add service" on a client's page (once the last service on offer is added) and "Remove document" (once the document is gone) also stopped drawing their form after the first post, so the repeat got an empty HTTP 400. Neither stored anything twice. While handling a post, each page now draws that form empty and hidden. The repeated add goes to the service with "existing" (CS24). The repeated removal goes to the documents as they are (CS25).
 
 **As built, F03 stage 2, documents (2026-11-23):** R23 with D26/D28 as decided; [evidence](delivery/evidence/2026-11-23-f03-stage2-f15.md).
 - **Migration `AddServiceDocuments`:** `service_files` (service, optional task, uploader, one-time form key, opaque object name, safe display name, content type, length, time). Deleted with the service; a task link is cleared if the task goes; the uploader link refuses deletion (account rows stay). Unique: object name, and uploader plus form key. A check keeps the length between 1 byte and 10 MB.
@@ -400,6 +401,10 @@ The profile and client pair is unique (BR09). Reviews are deleted with the profi
 
 **Rules:**
 - **The report service:** checks the reporter on every request. It logs only "Report received" with the kind (event 1301), never names, IDs, reasons or text.
+- **Repeats (2026-12-03, [PRD D31](PRD.md#open-decisions), [F10 RB10](../specs/report-block/spec.md#acceptance-scenarios)):**
+  - A report of an item this reporter already reported, with the same reason and details, is the same form sent again. Nothing is stored, nothing is logged, and the reporter is thanked as for the first post (`IReportStore.FindByReporterAsync`). The same holds when two posts race on the unique index.
+  - Another reason or text is still refused as already reported (RB04).
+  - The page draws the form only while a report is allowed. So, while handling a post in the "already reported" state, it draws the form empty and hidden, and the repeat reaches its handler. Before this, the repeat got an empty HTTP 400.
 - **Blocking:** happens in the chat panel through `ChatService.SetBlockAsync`, which tells both panels through the notifier.
 - **Row lock:** storing a message and storing a block both lock the conversation row (`SELECT … FOR UPDATE`), so no message is stored after a block. A send refused that way returns `Blocked`, and the draft stays in the tab.
 - **Reviews:** `ReviewService` returns `Blocked` for a client whom the accountant has blocked (BR19).
@@ -429,6 +434,8 @@ The profile and client pair is unique (BR09). Reviews are deleted with the profi
 - the person is signed out, and their other sessions end at the next security check.
 
 **Sessions:** `SecurityStampValidatorOptions.ValidationInterval` is 1 minute (`AccountSetup.SecurityCheckInterval`).
+
+**Repeats (2026-12-03, [PRD D31](PRD.md#open-decisions), [F12 AD12](../specs/account-deletion/spec.md#acceptance-scenarios)):** a deletion posted from a session whose account is already deleted is signed out and answered as deleted. So the second post of a double click, which still carries the session, also shows "Your account was deleted"; before, it was sent to sign in. A session whose account row doesn't exist is still answered as not signed in.
 
 **Chat:** `ThreadView.PeerDeleted` (from `users.deleted_at`) shows the deleted note instead of the composer, and hides Block.
 

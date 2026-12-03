@@ -92,7 +92,13 @@ public sealed class ReportServiceTests(SchemaFixture fixture) : IClassFixture<Sc
         Assert.Equal(profile, stored.ProfileId);
 
         Assert.Equal(ReportAccess.AlreadyReported, (await Reports().OpenAsync(client, ReportKind.Profile, profile.Value))!.Access);
-        Assert.Equal(ReportOutcome.AlreadyReported, (await Reports().SendAsync(client, ReportKind.Profile, profile.Value, Abusive)).Outcome);
+
+        // PRD D31 (RB10): the same report again is the form sent twice, thanked as the first; another one is refused (RB04).
+        var repeated = await Reports().SendAsync(client, ReportKind.Profile, profile.Value, Abusive);
+        Assert.Equal((ReportOutcome.Sent, sent.ReturnPath), (repeated.Outcome, repeated.ReturnPath));
+        Assert.Equal(ReportOutcome.AlreadyReported,
+            (await Reports().SendAsync(client, ReportKind.Profile, profile.Value, new ReportForm { Reason = "SpamOrScam" })).Outcome);
+        Assert.Equal(1, await db.Reports.CountAsync(r => r.ReporterAccountId == client.AccountId));
     }
 
     [DatabaseFact]

@@ -63,6 +63,13 @@ public sealed class ProfileEditorService(IProfileStore store)
             }
 
             var latest = await store.FindByOwnerAsync(ownerAccountId, cancellationToken);
+            if (latest is not null && Holds(latest, validated))
+            {
+                // PRD D31: the same form sent twice (a double click) arrives with the version its first post replaced.
+                // The profile already holds exactly what was sent, so there is nothing to change: it is saved.
+                return new ProfileSaveResult.Saved(StatusOf(latest));
+            }
+
             return new ProfileSaveResult.Conflict(latest?.Version ?? 0);
         }
         catch (DataUnavailableException)
@@ -73,4 +80,25 @@ public sealed class ProfileEditorService(IProfileStore store)
 
     public static ListingStatus StatusOf(AccountantProfile profile) =>
         new(profile.Id, profile.IsListed, ListingRules.MissingForListing(profile));
+
+    /// <summary>
+    /// Whether the stored profile already holds exactly <paramref name="sent"/>: a stale save that changes nothing (D31).
+    /// Any difference is another tab's edit, refused as a conflict (PE05). Services and highlights are compared in their
+    /// saved order; experience without order, as no order is stored for it.
+    /// </summary>
+    public static bool Holds(AccountantProfile stored, ValidatedProfile sent) =>
+        stored.DisplayName == sent.DisplayName
+        && stored.Title == sent.Title
+        && stored.City == sent.City
+        && stored.Summary == sent.Summary
+        && stored.Email == sent.Email
+        && stored.Phone == sent.Phone
+        && stored.Website == sent.Website
+        && stored.ConsentToShowContact == sent.ConsentToShowContact
+        && stored.Services.OrderBy(s => s.Position).Select(s => (s.Name, s.Description)).SequenceEqual(sent.Services)
+        && Sorted(stored.Experience.Select(e => $"{e.Role}\n{e.Organization}\n{e.Start}\n{e.End}"))
+            .SequenceEqual(Sorted(sent.Experience.Select(e => $"{e.Role}\n{e.Organization}\n{e.Start}\n{e.End}")))
+        && stored.Highlights.OrderBy(h => h.Position).Select(h => (h.Title, h.ClientType, h.Work, h.Result)).SequenceEqual(sent.Highlights);
+
+    private static IEnumerable<string> Sorted(IEnumerable<string> rows) => rows.Order(StringComparer.Ordinal);
 }

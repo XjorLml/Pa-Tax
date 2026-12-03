@@ -71,6 +71,9 @@ public interface IReportStore
 
     Task<bool> ExistsAsync(Guid reporterAccountId, ReportKind kind, Guid targetId, CancellationToken cancellationToken);
 
+    /// <summary>This reporter's report of the item, or null when they haven't reported it.</summary>
+    Task<Report?> FindByReporterAsync(Guid reporterAccountId, ReportKind kind, Guid targetId, CancellationToken cancellationToken);
+
     Task<int> CountSinceAsync(Guid reporterAccountId, DateTimeOffset since, CancellationToken cancellationToken);
 
     /// <summary>Stores the report. False when this reporter already reported the item (the unique index decides).</summary>

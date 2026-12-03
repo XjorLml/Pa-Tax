@@ -61,7 +61,7 @@ After a [comparison](../../docs/delivery/evidence/2026-11-24-prototype-site-comp
 
 ## Repeated posts (2026-11-25)
 
-[PRD D31](../../docs/PRD.md#open-decisions), decided 2026-11-25: on a static form, a repeated post changes nothing. "Add task" and the shared note had no guard, so the user said "fix the two forms first" (CS18–CS20). The other three forms stored nothing twice, but a repeat showed the wrong result, so the user then said "fix the other three too" (CS21–CS23). Contract: [SDD](../../docs/SDD.md#private-service-workspaces).
+[PRD D31](../../docs/PRD.md#open-decisions), decided 2026-11-25: on a static form, a repeated post changes nothing. "Add task" and the shared note had no guard, so the user said "fix the two forms first" (CS18–CS20). The other three forms stored nothing twice, but a repeat showed the wrong result, so the user then said "fix the other three too" (CS21–CS23). On 2026-12-03 the user said "finish the repeated post tests": two more forms stored nothing twice but answered a repeat with an empty HTTP 400, and were fixed the same way (CS24, CS25; [evidence](../../docs/delivery/evidence/2026-12-03-d31-repeated-posts.md)). Contract: [SDD](../../docs/SDD.md#private-service-workspaces).
 
 | ID / requirement | Given / when | Observable result in the application | Verification |
 |---|---|---|---|
@@ -71,6 +71,8 @@ After a [comparison](../../docs/delivery/evidence/2026-11-24-prototype-site-comp
 | CS21 / BR18, D31 | The accountant sends Accept or Decline twice, one after the other, or Accept twice at the same moment | Accepted or declined once: one starting checklist and one history line. Every post shows "Request accepted." or "Request declined."; the second used to get an empty HTTP 400, because the page no longer drew the form. A Decline sent after Accept from the same old page shows the service as it is | Web tests |
 | CS22 / BR18, D31 | The accountant sends the same checklist save twice, one after the other or at the same moment | Every post shows "Checklist progress saved.", and the history has one line. A different choice saved from an older version still gets "Someone saved this checklist since you opened it" | Web tests |
 | CS23 / BR18, D31 | The upload form from an older copy of the page is sent with another file, or with the same file for another task | A new document each time. The same file and task again stays one document; before, another file got "Document attached." and nothing was stored | Web test |
+| CS24 / BR18, D31 (2026-12-03) | On a client's page, the accountant sends "Add service" twice for the last service they offer that the client doesn't have | One service. The first post opens it with "Service added.", the second with "This service already has a workspace." Before, the second got an empty HTTP 400, because the page no longer drew the form | Web test (`RepeatedPostTests`) |
+| CS25 / BR18, D31 (2026-12-03) | The uploader sends "Remove document" twice | Removed once, with one history line. The first post shows "Document removed.", the second the documents as they are. Before, the second got an empty HTTP 400, because the page no longer drew the confirm step | Web test (`ServiceDocumentsTests`) |
 
 ## Decisions and evidence limits
 

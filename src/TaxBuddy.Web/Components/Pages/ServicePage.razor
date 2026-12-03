@@ -227,6 +227,15 @@
                             }
                         </ul>
                     }
+                    @if (RemoveId is { } removing && HttpMethods.IsPost(HttpContext?.Request.Method ?? "")
+                         && !view.Files.Any(f => f.ViewerUploaded && f.Id == removing))
+                    {
+                        @* PRD D31: Blazor hands a post only to a form the page draws, and answered a repeat with an empty 400.
+                           The second post of a double-clicked Remove arrives after the document is gone, when the confirm step
+                           isn't drawn; while a post is handled the form is drawn empty and hidden, and the repeat goes back to
+                           the documents as they are. *@
+                        <form method="post" @formname="remove-file" @onsubmit="RemoveFileAsync" hidden></form>
+                    }
                     @if (!view.CanAttach)
                     {
                         <p class="muted small">Documents can be added after acceptance.</p>

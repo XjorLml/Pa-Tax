@@ -176,6 +176,7 @@ public sealed class AccountService(
     /// service work stays with the other person.</item>
     /// <item>The account row stays, nameless, without email, picture or sign-in links, marked with the deletion time, because
     /// the other person's chats point at it. A new security stamp ends its other sessions at the next check.</item>
+    /// <item>A session of an account already deleted is signed out and told it was deleted, as the first post was (PRD D31).</item>
     /// </list>
     /// </summary>
     public async Task<DeletionOutcome> DeleteAccountAsync(CancellationToken cancellationToken = default)
@@ -192,11 +193,13 @@ public sealed class AccountService(
         {
             await using var db = await contexts.CreateDbContextAsync(cancellationToken);
             await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-            var user = await db.Users.FirstOrDefaultAsync(u => u.Id == id && u.DeletedAt == null, cancellationToken);
-            if (user is null)
+            var user = await db.Users.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+            if (user is null || user.DeletedAt is not null)
             {
+                // A session of an account that is already deleted: most often the same form sent twice (a double click,
+                // PRD D31), whose second post still carries the session. The deletion happened, so it is answered as done.
                 await signIn.SignOutAsync();
-                return DeletionOutcome.NotSignedIn;
+                return user is null ? DeletionOutcome.NotSignedIn : DeletionOutcome.Deleted;
             }
 
             var now = clock.UtcNow;

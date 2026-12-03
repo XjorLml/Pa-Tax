@@ -65,6 +65,13 @@
                 </form>
             </section>
         }
+        else if (HttpMethods.IsPost(HttpContext?.Request.Method ?? ""))
+        {
+            @* PRD D31: Blazor hands a post only to a form the page draws, and answered a repeat with an empty 400. When the
+               first post added the last service left to offer, the second finds no form; while a post is handled the form is
+               drawn empty and hidden, and the repeat goes to the service it opened, as "existing". *@
+            <form method="post" @formname="add-service" @onsubmit="AddAsync" hidden></form>
+        }
     }
 </WorkFrame>
 

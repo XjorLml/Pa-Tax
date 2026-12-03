@@ -40,6 +40,13 @@ else if (view is not null)
                 <StateMessage IconName="check" HeadingLevel="1" Title="You've already reported this" Text="The Tax Buddy team has your report.">
                     <a class="btn" href="@BackPath">Back</a>
                 </StateMessage>
+                @if (HttpMethods.IsPost(HttpContext?.Request.Method ?? ""))
+                {
+                    @* PRD D31: Blazor hands a post only to a form the page draws, and answered a repeat with an empty 400. The
+                       second post of a double click arrives after the first was stored, so while a post is handled the form
+                       is drawn empty and hidden; the service thanks a repeat as it did the first post. *@
+                    <form method="post" @formname="report" @onsubmit="HandleAsync" hidden></form>
+                }
                 break;
             default:
                 <div class="panel">
@@ -167,7 +174,7 @@ else if (view is not null)
 
     private async Task HandleAsync()
     {
-        if (view is null || Form is null || access != ReportAccess.Allowed)
+        if (view is null || Form is null || access is not (ReportAccess.Allowed or ReportAccess.AlreadyReported))
         {
             return;
         }
