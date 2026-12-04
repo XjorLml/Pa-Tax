@@ -22,4 +22,4 @@ uv run --no-project python tools/check_docs.py --ready
 
 ## Contributing and deployment
 
-Use [development standards](docs/DEVELOPMENT.md) and the [test plan](docs/delivery/TEST-PLAN.md). The deployment procedure belongs in [RELEASE](docs/RELEASE.md). License: not decided yet ([PRD D16](docs/PRD.md#open-decisions)). Asset licenses must be recorded separately where required.
+Use [development standards](docs/DEVELOPMENT.md) and the [test plan](docs/delivery/TEST-PLAN.md). The deployment procedure belongs in [RELEASE](docs/RELEASE.md). License: none; all rights reserved ([PRD D16](docs/PRD.md#open-decisions), decided 2026-12-04). Third-party notices, such as the Quicksand font's SIL Open Font License, stay with their files. Asset licenses must be recorded separately where required.

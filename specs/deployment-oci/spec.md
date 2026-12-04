@@ -21,8 +21,8 @@ In scope:
 
 Not in scope:
 - rate limits on sign-in and directory search (SDD; a separate change);
-- how the test site is limited to invited testers (D20);
-- backups of the VM's volumes (D11);
+- how the test site is limited to invited testers (D20; decided 2026-12-04: Google's Testing mode with listed test users, set up in the release steps);
+- backups of the VM's volumes (D11; decided 2026-12-04: a `pg_dump` stored off the VM and a copy of the keys volume, before a public launch);
 - Tax Buddy's own domain (D01). The test site uses a subdomain of the owner's domain (ADR 013).
 
 ## Acceptance scenarios
