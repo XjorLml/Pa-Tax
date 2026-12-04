@@ -184,10 +184,10 @@ const CLIENT_PAGES = [
      (opt=pager-current) is Previous, "Page 2 of 4" and Next. The States
      set a smaller page size so the prototype's 8 accountants make more pages. */
   { key: 'pager', name: 'Directory pages', statesLabel: 'Pages', route: { desktop: '#/directory', phone: '#/directory' },
-    states: [['many', 'Eight pages, on page 4', 'client', '&pagesize=1&dirpage=4'], ['two', 'Two pages (6 a page)', 'client', '']],
+    states: [['many', 'Eight pages, on page 4', 'client', '&pagesize=1&dirpage=4'], ['two', 'Two pages (4 a page)', 'client', '&pagesize=4']],
     notes: [
       ['Why A', 'In the design before it, Next moved: page 1 has no Previous, so Next sat elsewhere on page 2, and someone pressing it again had to aim again. "Page 2 of 4" said where you are but not which accountants you\'re seeing, and you couldn\'t jump to a page.'],
-      ['Scope', 'A layout change for DESIGN; R01, R02 and BR02 are unchanged. The addresses stay ?page=n, so Back and shared links keep working. Built on the site on 2026-12-04 (Pager.razor). The page size is still open (PRD D05; 6 for now).'],
+      ['Scope', 'A layout change for DESIGN; R01, R02 and BR02 are unchanged. The addresses stay ?page=n, so Back and shared links keep working. Built on the site on 2026-12-04 (Pager.razor). The page size is 12 (PRD D05, decided 2026-12-04), which holds the prototype's 8 accountants on one page, so the States set a smaller one.'],
       ['Not suggested here', 'B, the range and two arrows, which can\'t jump to a page; C, "Show more", which would change what ?page= means and make long pages. Both were suggestions in chat only.']],
     options: {
       current: { chosen: true, name: 'Current: Numbered pages (chosen 2026-12-04)', idea: 'Page numbers between Previous and Next, the current page as a pill, and which accountants you\'re seeing under them.',

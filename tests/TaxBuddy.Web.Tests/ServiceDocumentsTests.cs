@@ -294,6 +294,36 @@ public sealed class ServiceDocumentsTests(EmptyAppFixture app) : IClassFixture<E
     }
 
     [DatabaseFact]
+    public async Task When_both_people_have_deleted_their_accounts_the_service_goes()
+    {
+        // PRD D27 (decided 2026-12-04): service work stays while either person's account exists, and goes with the second
+        // deletion, as a conversation does, with its tasks, history and documents. The accountant deletes second, with a
+        // document of their own still in the service.
+        var (accountant, client, service) = await AcceptedAsync("Audit");
+        await accountant.Client.PostAsync(WorkEndpoints.FilesPath(service), await UploadFormAsync(accountant, service, SamplePdf, "working-papers.pdf"));
+        var file = await SingleFileAsync(service);
+
+        await DeleteAccountAsync(client);
+        await using (var db = app.Schema.CreateContext())
+        {
+            Assert.True(await db.ServiceEngagements.AnyAsync(e => e.Id == service));
+            Assert.True(await db.ServiceTasks.AnyAsync(t => t.EngagementId == service));
+            Assert.True(await db.ServiceFiles.AnyAsync(f => f.EngagementId == service));
+        }
+
+        await DeleteAccountAsync(accountant);
+        await using (var db = app.Schema.CreateContext())
+        {
+            Assert.False(await db.ServiceEngagements.AnyAsync(e => e.Id == service));
+            Assert.False(await db.ServiceTasks.AnyAsync(t => t.EngagementId == service));
+            Assert.False(await db.ServiceUpdates.AnyAsync(u => u.EngagementId == service));
+            Assert.False(await db.ServiceFiles.AnyAsync(f => f.EngagementId == service));
+        }
+
+        Assert.False(app.Factory.Documents.Objects.ContainsKey(file.ObjectName));
+    }
+
+    [DatabaseFact]
     public async Task Without_document_storage_the_page_says_uploads_are_not_set_up()
     {
         await using var factory = new TaxBuddyAppFactory(app.Schema.ConnectionString, withDocumentStorage: false);
@@ -307,6 +337,12 @@ public sealed class ServiceDocumentsTests(EmptyAppFixture app) : IClassFixture<E
     }
 
     private sealed record Person(HttpClient Client, Guid Id, string Session);
+
+    private static async Task DeleteAccountAsync(Person person)
+    {
+        var confirm = await person.Client.GetHtmlAsync("/account/delete?step=confirm");
+        Assert.Equal("/account/delete?done=1", Target(await person.Client.PostAsync("/account/delete?step=confirm", new FormUrlEncodedContent(HiddenFields(confirm, "Are you sure?")))));
+    }
 
     private async Task<Person> RegisterAsync(AccountRole role, string name)
     {

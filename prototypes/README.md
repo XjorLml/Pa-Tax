@@ -172,7 +172,7 @@ On 2026-12-04 the user asked: "suggest another design for the pagination". The a
 - **Under the cards:** Previous, the page numbers and Next, with "Accountants 7–12 of 23" below. The current page is a pill in the cards' tag colour with a ring.
 - **Previous and Next keep their places:** they sit at the row's edges, with the numbers centred between them, so they don't move however many numbers a page shows. On the first and last page they're dimmed and not links.
 - **Many pages:** a wide screen shows every number up to 7 pages, else the first, the current with one each side, and the last, with "…" between. A phone shows arrows and, past 3 pages, the first, the current and the last (`1 … 4 … 8`), which fits 320 px with 44 px targets.
-- **To see many pages:** the prototype has 8 accountants, 6 to a page. Add `pagesize=1` (1 to 5) and `dirpage=4` to the address, for example `index.html?pagesize=1&dirpage=4#/directory`.
+- **To see many pages:** the prototype has 8 accountants and shows 12 to a page (PRD D05, decided 2026-12-04), so they fit on one page and the pager doesn't show. Add `pagesize=1` (1 to 5) and `dirpage=4` to the address, for example `index.html?pagesize=1&dirpage=4#/directory`; `pagesize=4` gives two pages.
 
 **Flow → Client → 7 Directory pages** in [options.html](options.html) keeps both designs, with the States "Eight pages, on page 4" and "Two pages":
 
@@ -264,7 +264,7 @@ The prototype shows one option for each of these PRD [open decisions](../docs/PR
 | D03 | One role per account, chosen at first sign-in |
 | D04 | Adopted for now (2026-11-12). Profile fields: title, city, career summary, experience (role, company, start and end month), services from a fixed list with a short description, email, phone, website. To be listed, a profile needs a name, title, summary, email, at least one service, and consent to show contact details |
 | D04 | Adopted for now (2026-11-12). Cards and profiles show years of experience, counted from the earliest start month the accountant enters |
-| D05 | Adopted for now (2026-11-12). Text search on name, title, city and service; one service filter (a menu on phones, buttons on wide screens); A–Z order by default, with a "Highest rated" option. Pages of 6; page size is still open |
+| D05 | Decided 2026-12-04 (adopted for now on 2026-11-12). Text search on name, title, city and service; one service filter (a menu on phones, buttons on wide screens); A–Z order by default, with a "Highest rated" option. Pages of 12; until 2026-12-04 they were 6, a working value |
 | D06 | One ongoing chat per client–accountant pair; 2,000-character messages |
 | D21 | A review shows the client's first name and last initial |
 | D23 | Up to six portfolio highlights, each with a title, type of client, the work and the result |

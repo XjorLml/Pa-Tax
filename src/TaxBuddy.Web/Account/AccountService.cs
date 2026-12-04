@@ -172,8 +172,9 @@ public sealed class AccountService(
     /// <item>A client's reviews go; ratings are computed, so they recalculate.</item>
     /// <item>Each conversation stays with the other person, closed by this side's block. One whose other person was already
     /// deleted goes, with its messages.</item>
-    /// <item>Service documents the account uploaded go (D27, partly), each service noting it in its history; the rest of the
-    /// service work stays with the other person.</item>
+    /// <item>Service documents the account uploaded go (D27), each service noting it in its history; the rest of the
+    /// service work stays with the other person. A service whose other person was already deleted goes, with its tasks,
+    /// history and documents (D27, decided 2026-12-04), as a conversation does.</item>
     /// <item>The account row stays, nameless, without email, picture or sign-in links, marked with the deletion time, because
     /// the other person's chats point at it. A new security stamp ends its other sessions at the next check.</item>
     /// <item>A session of an account already deleted is signed out and told it was deleted, as the first post was (PRD D31).</item>
@@ -207,14 +208,26 @@ public sealed class AccountService(
 
             await db.AccountantProfiles.Where(p => p.OwnerAccountId == id).ExecuteDeleteAsync(cancellationToken);
             await db.Reviews.Where(r => r.ClientAccountId == id).ExecuteDeleteAsync(cancellationToken);
-            // F03: the private saved list goes; shared service work stays with the other person, like chats (D27 open for the rest).
+            // F03: the private saved list goes; shared service work stays with the other person, like chats (D27).
             await db.SavedAccountants.Where(s => s.ClientAccountId == id).ExecuteDeleteAsync(cancellationToken);
 
-            // F03 stage 2 (D27, partly): the documents this account uploaded go; their bytes go after the commit.
-            var uploaded = await db.ServiceFiles.Where(f => f.UploaderAccountId == id)
+            // D27 (decided 2026-12-04): a service whose other person was already deleted has nobody left to read it, so it
+            // goes, as such a conversation does below. Its tasks, history and documents go with it (cascade).
+            var services = await db.ServiceEngagements
+                .Where(e => e.ClientAccountId == id || e.AccountantAccountId == id)
+                .Select(e => new { e.Id, Other = e.ClientAccountId == id ? e.AccountantAccountId : e.ClientAccountId })
+                .ToListAsync(cancellationToken);
+            var others = services.Select(s => s.Other).Distinct().ToList();
+            var deletedOthers = await db.Users.Where(u => others.Contains(u.Id) && u.DeletedAt != null)
+                .Select(u => u.Id).ToListAsync(cancellationToken);
+            var orphaned = services.Where(s => deletedOthers.Contains(s.Other)).Select(s => s.Id).ToList();
+
+            // F03 stage 2 (D27): the documents this account uploaded go, and any left in an orphaned service; their bytes
+            // go after the commit. Only a service that stays notes the removal in its history.
+            var uploaded = await db.ServiceFiles.Where(f => f.UploaderAccountId == id || orphaned.Contains(f.EngagementId))
                 .Select(f => new { f.EngagementId, f.ObjectName }).ToListAsync(cancellationToken);
             documentObjects = uploaded.Select(f => f.ObjectName).ToList();
-            foreach (var group in uploaded.GroupBy(f => f.EngagementId))
+            foreach (var group in uploaded.Where(f => !orphaned.Contains(f.EngagementId)).GroupBy(f => f.EngagementId))
             {
                 var count = group.Count();
                 db.ServiceUpdates.Add(new ServiceUpdate(Guid.NewGuid(), group.Key, id,
@@ -222,6 +235,7 @@ public sealed class AccountService(
             }
 
             await db.ServiceFiles.Where(f => f.UploaderAccountId == id).ExecuteDeleteAsync(cancellationToken);
+            await db.ServiceEngagements.Where(e => orphaned.Contains(e.Id)).ExecuteDeleteAsync(cancellationToken);
 
             var conversations = await db.Conversations
                 .Where(c => c.ClientAccountId == id || c.AccountantAccountId == id)

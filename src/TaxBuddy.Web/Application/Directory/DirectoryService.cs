@@ -9,9 +9,10 @@ namespace TaxBuddy.Web.Application.Directory;
 public sealed class DirectoryService(IDirectoryStore store, IClock clock)
 {
     /// <summary>
-    /// Working page size. PRD D05 leaves the page size open; 6 matches the reviewed prototype. Change it here only.
+    /// Accountants a page: 12, PRD D05 (decided 2026-12-04; 6 before, a working value), so the two-column grid shows six
+    /// rows. The prototype's <c>PAGE</c> matches. Change it here only.
     /// </summary>
-    public const int PageSize = 6;
+    public const int PageSize = 12;
 
     /// <exception cref="DataUnavailableException">The database could not be read.</exception>
     public async Task<DirectoryResult> SearchAsync(DirectoryQuery query, CancellationToken cancellationToken = default)

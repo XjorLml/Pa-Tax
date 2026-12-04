@@ -15,11 +15,13 @@ Scope and scenarios: [spec](spec.md). Sequence: [plan](plan.md).
 - [x] The delete page and the Account menu item.
 - [x] Legal text: deletion on the site, version `2026-11-23`.
 - [x] SDD, DESIGN, PRD, RELEASE, TEST-PLAN and STATUS.
+- [x] D27 (2026-12-04): a service goes once both people's accounts are gone (AD13).
 
 ## Automated and build verification
 
 - [x] AD01–AD11 pass, with the whole suite ([evidence](../../docs/delivery/evidence/2026-11-23-f12-f13.md)).
 - [x] Release build with 0 warnings; documentation and prototype checkers pass.
+- [x] AD13 passes, with the whole suite ([evidence](../../docs/delivery/evidence/2026-12-04-d05-d27-follow-ups.md)).
 
 ## Browser verification
 

@@ -66,7 +66,7 @@ Significant rationale: [ADR 005](../../docs/adr/005-web-platform-blazor.md), [AD
 As built, beyond the plan above:
 - Tailwind CSS 4.3.3 builds the styles from DESIGN's tokens.
 - EF Core 10 is used with the Npgsql 10 provider (SETUP explains why).
-- Page size is 6, a working value.
+- Page size is 12 since 2026-12-04 (PRD D05); before, 6 as a working value.
 - Two service values in the address redirect to the one-value address.
 - An architecture test checks the folder rules.
 - The not-found page renders "This profile is no longer available" for profile addresses, because this Blazor version sends no body with a page-set 404.

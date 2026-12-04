@@ -74,8 +74,8 @@ The PRD can be approved with decisions still open, as long as each one names wha
 
 Follow-ups that need more than documentation:
 
-- D05: the page size of 12 in the prototype, then the site and its tests (STATUS G5).
-- D27: the site deletes a conversation once both people's accounts are gone (`AccountService`), but not a service (STATUS G14).
+- D05: the page size of 12 in the prototype, then the site and its tests (STATUS G5). Done the same day ([evidence](2026-12-04-d05-d27-follow-ups.md)).
+- D27: the site deletes a conversation once both people's accounts are gone (`AccountService`), but not a service (STATUS G14). Done the same day ([evidence](2026-12-04-d05-d27-follow-ups.md)).
 - D10: the privacy policy's one new version, with Cloudflare and D27's deletion. It waits for the owner's reading (STATUS G13).
 
 ## Restoration and limits

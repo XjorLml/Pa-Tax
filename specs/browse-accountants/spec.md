@@ -46,7 +46,7 @@ Product rules are not copied here; the PRD IDs above govern.
   - a Supabase project for development and tests ([ADR 007](../../docs/adr/007-supabase-brevo-container-host.md)).
 - **Decisions, provisional since 2026-11-12:** the user instructed adopting the prototype's proposals for D04 (profile fields) and D05 (search, filter and order) for now ([PRD](../../docs/PRD.md#open-decisions)).
   - F01 builds the name A–Z order only. "Highest rated" arrives with ratings (R13).
-  - Page size is still open. The implementation uses 6, matching the prototype, as a working value.
+  - Page size: 6, matching the prototype, as a working value until 2026-12-04. Then 12, decided with the PRD approval (D05), in the prototype and the site ([evidence](../../docs/delivery/evidence/2026-12-04-d05-d27-follow-ups.md)).
   - If the fields change later, expect a migration.
 - **Conflict C03:** resolved 2026-11-12. The directory follows the static contract, and the prototype was changed to match ([docs index](../../docs/README.md#history-and-unresolved-conflicts)).
 - **Not blocking:** sign-in, hosting, email, and search-engine indexing (public pages ask not to be indexed until D19 is decided).

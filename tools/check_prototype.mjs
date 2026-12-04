@@ -99,18 +99,20 @@ try {
   await js(`document.querySelector('.page').scrollTop=500`);
   await screenshot('directory-cards-desktop-light');
   await js(`document.querySelector('.page').scrollTop=0`);
-  await check('Six initial cards', `document.querySelectorAll('.results .card').length===6`);
+  await check('All 8 cards on one page (12 a page, PRD D05), with no pager', `document.querySelectorAll('.results .card').length===8 && !document.querySelector('nav.pager')`);
   // C03 (resolved 2026-11-12): the directory behaves like the planned static page with a plain GET form.
   const address = `document.querySelector('[data-address]').textContent`;
   await check('C03 directory is a submitted search form', `!!document.querySelector('form[data-dir-form][role="search"] button[type="submit"][data-action="dir-submit"]') && !document.querySelector('[data-action="more"], .sortctl select')`);
+  await open('theme=light&notes=0&pagesize=4'); // 12 a page (PRD D05) holds all 8, so 4 a page shows the page links
   const firstPage = await js(`[...document.querySelectorAll('.results .card')].map(c=>c.dataset.fkey)`);
   await click('[data-action="page"][data-val="2"]');
-  await check('Page link shows the remaining cards', `document.querySelectorAll('.results .card').length===2 && ${address}.endsWith('/?page=2')`);
+  await check('Page link shows the remaining cards', `document.querySelectorAll('.results .card').length===4 && ${address}.endsWith('/?page=2')`);
   await check('Pages never repeat or skip an accountant', `(() => { const all=${JSON.stringify(firstPage)}.concat([...document.querySelectorAll('.results .card')].map(c=>c.dataset.fkey)); return all.length===8 && new Set(all).size===8; })()`);
   await js(`document.querySelector('.page').scrollTop=1e5`); await screenshot('directory-page2-desktop-light'); await js(`document.querySelector('.page').scrollTop=0`);
   await click('[data-action="page"][data-val="1"]');
+  await open('theme=light&notes=0');
   await set('#q', 'zzzz-no-match', 'input');
-  await check('C03 typing alone does not filter', `document.querySelectorAll('.results .card').length===6 && !${textHas('No matches')}`);
+  await check('C03 typing alone does not filter', `document.querySelectorAll('.results .card').length===8 && !${textHas('No matches')}`);
   await click('[data-action="dir-submit"]');
   await until(() => js(textHas('No matches')));
   await check('Submitted search is in the address', `${address}.includes('?q=zzzz-no-match')`);
@@ -191,7 +193,7 @@ try {
   await check('Picture design returns to the current design E', `document.querySelector('#sel-picture').value==='e' && !!document.querySelector('#pic-direct') && !document.querySelector('#picture')`);
 
   await open('device=desktop&role=client&theme=light&notes=0');
-  await check('C03 directory cards carry no per-user tag', `document.querySelectorAll('.results .card').length===6 && !document.querySelector('.results .tag.strong') && !document.querySelector('.results').textContent.includes('Chatting')`);
+  await check('C03 directory cards carry no per-user tag', `document.querySelectorAll('.results .card').length===8 && !document.querySelector('.results .tag.strong') && !document.querySelector('.results').textContent.includes('Chatting')`);
   await open('device=desktop&role=client&theme=light&notes=0', '#/review/a1');
   await click('[data-action="save-review"]');
   await check('Review requires stars', textHas('Choose a rating'));
@@ -256,16 +258,16 @@ try {
     return /^Back\\|name\\|View profile\\|safety\\|Switch to/.test(order) && bar.querySelectorAll('.thread-safety .icon-btn').length === 2 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 40; })()`);
 
   // Directory pages, 2026-12-04 (F02 BD18): numbered pages, the default. Previous and Next keep their places; at the ends
-  // they're dimmed and not links. pagesize=1 makes the 8 accountants 8 pages. opt=pager-current is the design before it.
+  // they're dimmed and not links. 12 a page (PRD D05) holds the 8 accountants on one page, so pagesize=4 makes two pages and pagesize=1 eight. opt=pager-current is the design before it.
   const pagerShown = `[...document.querySelectorAll('nav.pager .pager-list > li')].filter(e => e.getClientRects().length).map(e => e.textContent).join(' ')`;
   const stepLefts = `[...document.querySelectorAll('nav.pager .pager-step')].map(e => Math.round(e.getBoundingClientRect().left))`;
-  await open('role=client&device=desktop&theme=light&notes=0', '#/directory');
+  await open('role=client&device=desktop&theme=light&notes=0&pagesize=4', '#/directory');
   await check('Pager, page 1: numbers 1 and 2, 1 current, Previous dimmed and not a link, the range', `(() => { const n = document.querySelector('nav.pager.numbered'), s = n.querySelectorAll('.pager-step');
-    return ${pagerShown} === '1 2' && n.querySelector('[aria-current="page"]').getAttribute('aria-label') === 'Page 1' && !s[0].hasAttribute('href') && s[0].getAttribute('aria-disabled') === 'true' && s[1].getAttribute('rel') === 'next' && n.querySelector('.pager-range').textContent === 'Accountants 1–6 of 8'; })()`);
+    return ${pagerShown} === '1 2' && n.querySelector('[aria-current="page"]').getAttribute('aria-label') === 'Page 1' && !s[0].hasAttribute('href') && s[0].getAttribute('aria-disabled') === 'true' && s[1].getAttribute('rel') === 'next' && n.querySelector('.pager-range').textContent === 'Accountants 1–4 of 8'; })()`);
   const lefts = await js(stepLefts);
   await click('.pager-num[data-val="2"]');
   await check('Pager, page 2: Previous and Next in the same places, Next dimmed, the range', `(() => { const s = document.querySelectorAll('nav.pager .pager-step');
-    return JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts))} && s[0].getAttribute('rel') === 'prev' && !s[1].hasAttribute('href') && document.querySelector('nav.pager [aria-current="page"]').textContent === '2' && document.querySelector('.pager-range').textContent === 'Accountants 7–8 of 8' && document.querySelector('[data-address]').textContent.endsWith('/?page=2'); })()`);
+    return JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts))} && s[0].getAttribute('rel') === 'prev' && !s[1].hasAttribute('href') && document.querySelector('nav.pager [aria-current="page"]').textContent === '2' && document.querySelector('.pager-range').textContent === 'Accountants 5–8 of 8' && document.querySelector('[data-address]').textContent.endsWith('/?page=2'); })()`);
   await open('role=client&device=desktop&theme=light&notes=0&pagesize=1&dirpage=4', '#/directory');
   await check('Pager, 8 pages on page 4, desktop: 1 2 3 4 5 … 8', `${pagerShown} === '1 2 3 4 5 … 8' && document.querySelector('.pager-range').textContent === 'Accountant 4 of 8'`);
   const lefts8 = await js(stepLefts);
@@ -283,7 +285,7 @@ try {
   const leftsPhone = await js(stepLefts);
   await click('.pager-num[data-val="1"]');
   await check('Pager, 320 px phone, page 1 of 8: 1 … 8, with the arrows where they were on page 4', `${pagerShown} === '1 … 8' && JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(leftsPhone))}`);
-  await open('role=client&device=desktop&theme=light&notes=0&opt=pager-current', '#/directory');
+  await open('role=client&device=desktop&theme=light&notes=0&opt=pager-current&pagesize=4', '#/directory');
   await check('Pager before (opt=pager-current): Page 1 of 2 and Next, no numbers', `!document.querySelector('.pager-num') && document.querySelector('nav.pager').textContent === 'Page 1 of 2Next'`);
 
   for (const [device, width, theme] of [['desktop',1440,'dark'],['phone',390,'light'],['phone',390,'dark'],['phone',320,'light'],['desktop',700,'light']]) {
@@ -298,7 +300,7 @@ try {
   }
   for (const look of ['taxbuddy','modern','ledger','neighbourly','clear']) {
     await open(`device=desktop&theme=light&look=${look}&notes=0`);
-    await check(`${look} comparison direction`, `document.querySelectorAll('.results .card').length===6`);
+    await check(`${look} comparison direction`, `document.querySelectorAll('.results .card').length===8`);
   }
   await open('device=desktop&theme=light&notes=0');
   await cdp('Emulation.setEmulatedMedia', { features: [{ name:'prefers-reduced-motion', value:'reduce' }] });
@@ -331,7 +333,7 @@ try {
   for (const palette of ['ink','lagoon','plum','marigold']) {
     for (const theme of ['light','dark']) {
       await open(`device=desktop&theme=${theme}&notes=0&palette=${palette}`);
-      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
+      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===8`);
       const contrast = await js(contrastJS);
       paletteContrast[`${palette}-${theme}`] = contrast;
       results.push({name:`${palette} ${theme}: 17 semantic contrast pairs`,pass:contrast.every(r=>r.pass)});
@@ -351,7 +353,7 @@ try {
   await set('#sel-palette', 'forest');
   await check('Palette control returns to the current palette', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.sitebar img.brand-logo')`);
   await open('device=desktop&theme=light&notes=0&look=modern&palette=ink');
-  await check('Palette options do not affect earlier looks', `document.querySelector('#sel-palette').disabled && !document.querySelector('#app .brand-inline') && document.querySelectorAll('.results .card').length===6`);
+  await check('Palette options do not affect earlier looks', `document.querySelector('#sel-palette').disabled && !document.querySelector('#app .brand-inline') && document.querySelectorAll('.results .card').length===8`);
   await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
   await check('Phone simulation controls start collapsed', `!document.querySelector('#prototype-controls').open`);
   await cdp('Input.dispatchKeyEvent', {type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
@@ -361,7 +363,7 @@ try {
   await check('Skip link preserves route and focuses prototype', `document.activeElement.id==='device' && location.hash==='#/directory'`);
   await check('Phone controls meet 44px target', `[...document.querySelectorAll('#app .btn,#app .chip,#app .tabbar a,#app .tabbar button,#app .sortlink,#app .pager a,#app .infolinks a')].every(e=>e.getBoundingClientRect().height>=44)`);
   await set('#svc', 'Payroll');
-  await check('C03 phone service menu waits for Search', `document.querySelectorAll('.results .card').length===6 && !document.querySelector('[data-address]').textContent.includes('service=')`);
+  await check('C03 phone service menu waits for Search', `document.querySelectorAll('.results .card').length===8 && !document.querySelector('[data-address]').textContent.includes('service=')`);
   await click('.hero-search>[data-action="dir-submit"]');
   await check('Phone Search applies the service menu', `document.querySelector('[data-address]').textContent.endsWith('/?service=Payroll') && [...document.querySelectorAll('.results .card')].every(c=>c.innerText.includes('Payroll'))`);
 
@@ -593,21 +595,21 @@ try {
   const shownBar = `!!document.querySelector('.pagebar[role="status"]')`;
   await open('speed=slow&theme=light&notes=0');
   await check('Slow: the directory skeleton shows once its 300 ms are up', `!!document.querySelector('.skel[aria-busy="true"]:not([data-hidden])')`);
-  await until(() => js(`document.querySelectorAll('.results .card').length===6`), 6000);
+  await until(() => js(`document.querySelectorAll('.results .card').length===8`), 6000);
   await click('[data-action="sort"][data-val="rating"]');
   await check('Slow: a sort shows nothing in its first 300 ms', `!document.querySelector('.pagebar') && !document.querySelector('.results.refreshing')`);
   await delay(450);
   await check('Slow: then the page-move bar runs and the old results dim, the address unchanged', `${shownBar} && !!document.querySelector('.results.refreshing[aria-busy="true"]') && !${address}.includes('sort=')`);
   await screenshot('loading-slow-sort-desktop-light');
   await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('sort=rating')`), 5000);
-  await check('Slow: the sorted results arrive in place, no longer dimmed', `!document.querySelector('.results.refreshing') && document.querySelectorAll('.results .card').length===6`);
+  await check('Slow: the sorted results arrive in place, no longer dimmed', `!document.querySelector('.results.refreshing') && document.querySelectorAll('.results .card').length===8`);
   await click('a[href="#/about"]'); await delay(450);
   await check('Slow: a link keeps the old page and its address under the page-move bar', `${shownBar} && !!document.querySelector('.results') && !${address}.includes('about')`);
   await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('about')`), 5000);
   await layout('Slow: the page after a page move');
 
   await open('speed=quick&theme=light&notes=0');
-  await until(() => js(`document.querySelectorAll('.results .card').length===6`));
+  await until(() => js(`document.querySelectorAll('.results .card').length===8`));
   await js(`window.__sawWait=false; new MutationObserver(()=>{ if(document.querySelector('.pagebar, .refreshing, .skel:not([data-hidden])')) window.__sawWait=true; }).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true})`);
   await click('[data-action="sort"][data-val="rating"]');
   await until(() => js(`${address}.includes('sort=rating')`), 3000);

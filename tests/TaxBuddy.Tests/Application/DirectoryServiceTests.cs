@@ -74,7 +74,8 @@ public sealed class DirectoryServiceTests
     {
         var row = new CardRow(AccountantId.New(), "Andrea Villanueva", "CPA", "Makati City", "Summary", ["Bookkeeping"],
             [new YearMonth(2021, 3), new YearMonth(2014, 1)]);
-        var service = new DirectoryService(new FakeStore(new DirectoryRows([row], 13, 2, AnyListed: true)), Clock());
+        // 25 matches at 12 a page (PRD D05) make 3 pages.
+        var service = new DirectoryService(new FakeStore(new DirectoryRows([row], 25, 2, AnyListed: true)), Clock());
 
         var result = await service.SearchAsync(DirectoryQuery.From(null, null, "2"));
 

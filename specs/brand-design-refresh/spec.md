@@ -243,7 +243,7 @@ The user said "add option a to the prototype", and A became the prototype's defa
   - **Wide screens:** every number up to 7 pages. With more, the first, the current with one each side, and the last, with "…" between; a gap of one page shows that number instead (page 5 of 8: `1 … 4 5 6 7 8`).
   - **Phones:** Previous and Next become 44 px arrow icons, and their names are still read out. Every number shows up to 3 pages; with more, the first, the current and the last (`1 … 4 … 8`). That's what fits 320 px with 44 px targets: 252 of the 259 px available. At 4 numbers it wouldn't fit.
 - **Without script:** every number, Previous and Next is a plain link with the search, filter and sort, as today (`?page=n`), so Back and shared links keep working. A static page can't know the screen, so the page draws both sets of numbers and the stylesheet hides the other set (`.pg-wide`, `.pg-narrow`). On the site that's the phone breakpoint (`max-width: 47.4375rem`).
-- **No scope change:** R01, R02 and BR02 are unchanged. The page size is still open (PRD D05; 6 for now).
+- **No scope change:** R01, R02 and BR02 are unchanged. The page size was still open then (PRD D05; 6 for now). Since 2026-12-04 it's 12, so the prototype's 8 accountants fit on one page and `pagesize=4` shows two.
 - **Not suggested for the prototype:**
   - B, the range and two arrows, which can't jump to a page;
   - C, "Show more", which would change what `?page=` means and make long pages.

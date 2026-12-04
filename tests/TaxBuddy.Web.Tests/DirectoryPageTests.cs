@@ -8,7 +8,7 @@ namespace TaxBuddy.Web.Tests;
 /// <summary>F01 directory page through the whole app (FT01–FT03, FT07; TP01). Seed data: 8 listed, 1 without consent.</summary>
 public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<SeededAppFixture>
 {
-    private static readonly string[] SeededNamesAToZ =
+    internal static readonly string[] SeededNamesAToZ =
     [
         "Andrea Villanueva", "Benjie Ramos", "Carla Mendoza", "Daniel Cruz",
         "Elaine Navarro", "Francis Lim", "Grace Tan", "Hannah de Guzman",
@@ -24,8 +24,8 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
         Assert.Contains("<title>Find an accountant · Tax Buddy</title>", html);
         Assert.Matches("""<link rel="canonical" href="http://localhost/"\s*/?>""", html);
         Assert.Contains("""<meta name="description" content="Browse accountants""", html);
-        AssertInOrder(html, SeededNamesAToZ.Take(6));
-        Assert.DoesNotContain("Grace Tan", html); // page 2 (6 per page)
+        AssertInOrder(html, SeededNamesAToZ);
+        Assert.DoesNotContain("""<nav class="pager" """.Trim(), html); // 12 a page (PRD D05): the 8 fit on one page
         Assert.DoesNotContain("Sam Aquino", html); // no consent: never listed (BR01)
         Assert.Contains("8 accountants", html);
         // FT01: no sign-in prompt. Since F04 the header has a "Sign in" link, which is navigation, not a prompt
@@ -36,32 +36,6 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
         const string forAccountants = """<p class="hero-foot">Are you an accountant? <a href="/for-accountants">See how listing works</a></p>""";
         Assert.Equal(2, html.Split(forAccountants).Length - 1);
         Assert.Matches("""<a href="/" class="active" aria-current="page"[^>]*>Find an accountant</a>""", html);
-    }
-
-    [DatabaseFact]
-    public async Task Page_two_has_the_rest_and_every_accountant_appears_once()
-    {
-        var client = app.Factory.CreateClient();
-        var first = await client.GetHtmlAsync("/");
-        var second = await client.GetHtmlAsync("/?page=2");
-
-        // F02 BD18 (2026-12-04): numbered pages between Previous and Next, with the range under them. At the ends Previous
-        // and Next are dimmed and aren't links.
-        Assert.Contains("""rel="next" href="/?page=2" """.Trim(), first);
-        Assert.Matches("""<a class="pager-num" href="/" aria-label="Page 1" aria-current="page">1</a>""", first);
-        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2">2</a>""", first);
-        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true">(?:(?!</a>).)*Previous</span></a>""", first);
-        Assert.Contains("""<p class="pager-range">Accountants 1–6 of 8</p>""", first);
-        Assert.Contains("""rel="prev" href="/" """.Trim(), second);
-        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2" aria-current="page">2</a>""", second);
-        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true"><span class="pager-word">Next</span>""", second);
-        Assert.Contains("""<p class="pager-range">Accountants 7–8 of 8</p>""", second);
-        Assert.DoesNotContain("Page 1 of 2", first);
-        AssertInOrder(second, SeededNamesAToZ.Skip(6));
-        foreach (var name in SeededNamesAToZ)
-        {
-            Assert.Equal(1, Count(first, name) + Count(second, name));
-        }
     }
 
     [DatabaseFact]
@@ -138,9 +112,9 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
         Assert.Contains("""<meta name="robots" content="noindex, nofollow" """.Trim(), html);
     }
 
-    private static int Count(string html, string text) => Regex.Matches(html, Regex.Escape(text)).Count;
+    internal static int Count(string html, string text) => Regex.Matches(html, Regex.Escape(text)).Count;
 
-    private static void AssertInOrder(string html, IEnumerable<string> names)
+    internal static void AssertInOrder(string html, IEnumerable<string> names)
     {
         var last = -1;
         foreach (var name in names)
@@ -148,6 +122,47 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
             var at = html.IndexOf(name, StringComparison.Ordinal);
             Assert.True(at > last, $"'{name}' is missing or out of order");
             last = at;
+        }
+    }
+}
+
+/// <summary>
+/// FT03 and F02 BD18 at 12 accountants a page (PRD D05, decided 2026-12-04). The seed's 8 fit on one page, so this class
+/// adds 6 synthetic accountants to its own schema, after the seed's names, to make two pages of 12 and 2.
+/// </summary>
+public sealed class DirectoryPagesTests(SeededAppFixture app) : IClassFixture<SeededAppFixture>
+{
+    private static readonly string[] AddedNamesAToZ =
+        ["Irene Bautista", "Jomar Castillo", "Katrina Domingo", "Leo Esguerra", "Mika Flores", "Noel Gonzales"];
+
+    [DatabaseFact]
+    public async Task Page_two_has_the_rest_and_every_accountant_appears_once()
+    {
+        await app.Schema.AddAsync([.. AddedNamesAToZ.Select(name => Profiles.Listed(name))]);
+        string[] all = [.. DirectoryPageTests.SeededNamesAToZ, .. AddedNamesAToZ];
+        var client = app.Factory.CreateClient();
+        var first = await client.GetHtmlAsync("/");
+        var second = await client.GetHtmlAsync("/?page=2");
+
+        // F02 BD18 (2026-12-04): numbered pages between Previous and Next, with the range under them. At the ends Previous
+        // and Next are dimmed and aren't links.
+        Assert.Contains("14 accountants", first);
+        Assert.Contains("""rel="next" href="/?page=2" """.Trim(), first);
+        Assert.Matches("""<a class="pager-num" href="/" aria-label="Page 1" aria-current="page">1</a>""", first);
+        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2">2</a>""", first);
+        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true">(?:(?!</a>).)*Previous</span></a>""", first);
+        Assert.Contains("""<p class="pager-range">Accountants 1–12 of 14</p>""", first);
+        Assert.Contains("""rel="prev" href="/" """.Trim(), second);
+        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2" aria-current="page">2</a>""", second);
+        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true"><span class="pager-word">Next</span>""", second);
+        Assert.Contains("""<p class="pager-range">Accountants 13–14 of 14</p>""", second);
+        Assert.DoesNotContain("Page 1 of 2", first);
+        DirectoryPageTests.AssertInOrder(first, all.Take(12));
+        DirectoryPageTests.AssertInOrder(second, all.Skip(12));
+        foreach (var name in all)
+        {
+            // On exactly one page. The added cards' synthetic summaries repeat the name, so this doesn't count occurrences.
+            Assert.True(first.Contains(name, StringComparison.Ordinal) ^ second.Contains(name, StringComparison.Ordinal), name);
         }
     }
 }

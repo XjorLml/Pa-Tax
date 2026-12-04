@@ -1,6 +1,6 @@
 # F12: Account deletion
 
-Governing requirements: [PRD](../../docs/PRD.md) R09, BR06, R11; decisions D07 (decided 2026-11-21) and D27 (partly). Technical contracts: [SDD](../../docs/SDD.md) (sign-in, sessions and authorization; data and persistence; render modes). UI: [DESIGN](../../docs/DESIGN.md#screen-and-component-states) row "Account deletion (R09)", and the prototype's `deleteHTML`, the "Delete account" item in `meHTML`, and `threadParts` for a deleted accountant. Approach: [plan](plan.md). Tracking: [tasks](tasks.md).
+Governing requirements: [PRD](../../docs/PRD.md) R09, BR06, R11; decisions D07 (decided 2026-11-21) and D27 (decided 2026-12-04). Technical contracts: [SDD](../../docs/SDD.md) (sign-in, sessions and authorization; data and persistence; render modes). UI: [DESIGN](../../docs/DESIGN.md#screen-and-component-states) row "Account deletion (R09)", and the prototype's `deleteHTML`, the "Delete account" item in `meHTML`, and `threadParts` for a deleted accountant. Approach: [plan](plan.md). Tracking: [tasks](tasks.md).
 
 ## Intent and scope
 
@@ -16,13 +16,14 @@ A signed-in person deletes their own account on the site, after confirming. The 
 - **An accountant:** the profile goes, with its services, experience, highlights, reviews and replies.
 - **A client:** their reviews go, and ratings recalculate because they're computed.
 - **Chats:** each one stays with the other person, shown as from "Deleted user", who can no longer reply. The deleting side's block is set, so the existing block rule refuses sends both ways. A conversation whose other person was already deleted is removed with its messages.
+- **Service work (D27, 2026-12-04):** a service whose other person was already deleted is removed, with its tasks, history and documents, as such a conversation is. While the other person's account exists, the service stays with them (F03 CS11).
 - **Picture:** the object in storage is deleted after the database change.
 - **Sessions:** the person is signed out. Other sessions end at the next security check, now every minute instead of every 30.
 - **Coming back:** signing in again with the same Google account starts a new registration.
 
 **Exclusions:**
 - Notification email settings: R08 wasn't built when this was written, so the page didn't mention emails. Since 2026-11-24 (R08 built in F14) the list says "Your profile picture and email notifications for this account.", as in the prototype.
-- Service work and documents (F03, D27).
+- Service work and documents while the other person's account exists: F03 (CS11) and D27.
 - Undoing a deletion.
 - An admin page; the RELEASE moderation steps still cover closing accounts by hand.
 - What happens to reports a deleted person sent: they stay, linked to the nameless account, and are kept for 12 months as the Privacy Policy says.
@@ -43,6 +44,7 @@ A signed-in person deletes their own account on the site, after confirming. The 
 | AD10 / SDD | A visitor opens `/account/delete`; a post comes without the form's token | Visitor: asked to sign in. Post: refused, nothing changes | Web test |
 | AD11 / R16 | Someone who hasn't agreed to the current terms opens `/account/delete` | Not redirected to agree first: they can leave without accepting new terms | Web test |
 | AD12 / BR18, [PRD D31](../../docs/PRD.md#open-decisions) (2026-12-03) | They press "Delete my account" twice (a double click), so the second post still carries the session | Deleted once. Both posts sign out and go to "Your account was deleted". Before, the second was sent to sign in, because its account was already deleted ([evidence](../../docs/delivery/evidence/2026-12-03-d31-repeated-posts.md)) | Web test (`RepeatedPostTests`) |
+| AD13 / [PRD D27](../../docs/PRD.md#open-decisions) (2026-12-04) | Both people in a service delete their accounts, the second with a document of their own in it | After the first, the service stays with the other person. After the second it's gone, with its tasks, history and documents, and the document's bytes are deleted ([evidence](../../docs/delivery/evidence/2026-12-04-d05-d27-follow-ups.md)) | Web test (`ServiceDocumentsTests`) |
 
 ## State, dependencies, and unresolved decisions
 
