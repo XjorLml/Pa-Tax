@@ -1,6 +1,6 @@
 # ADR 012: Host the site in Docker on an Oracle Cloud Infrastructure Compute VM
 
-Status: Accepted. Decision date: 2026-11-24. Decision owner: lumabanls, by the user's instruction "im changing the deployment to releasing to oic via dockcer", read as Oracle Cloud Infrastructure (OCI). The user then chose, from the agent's options the same day: a Compute VM running Docker Compose, the Singapore region, and a free sslip.io name for the test site's address. This replaces the host part of [ADR 007](007-supabase-brevo-container-host.md) (Render); its database (Supabase) and email (Brevo) decisions stand.
+Status: Accepted. Decision date: 2026-11-24. Decision owner: lumabanls, by the user's instruction "im changing the deployment to releasing to oic via dockcer", read as Oracle Cloud Infrastructure (OCI). The user then chose, from the agent's options the same day: a Compute VM running Docker Compose, the Singapore region, and a free sslip.io name for the test site's address. This replaces the host part of [ADR 007](007-supabase-brevo-container-host.md) (Render); its database (Supabase) and email (Brevo) decisions stand. Decisions 2 and 5 were amended on 2026-12-03 by [ADR 013](013-shared-proxy-xjordev-subdomains.md): one Caddy shared by the VM's projects, and the test site at `taxbuddy.xjor.dev`.
 
 ## Context
 
@@ -9,10 +9,10 @@ ADR 007 kept the Blazor design of [ADR 005](005-web-platform-blazor.md) and prop
 ## Decision
 
 1. The site runs as a Docker container on one OCI Compute VM in the Singapore region (`ap-singapore-1`), beside the Supabase project. An Arm (Ampere A1) shape is assumed, built on the VM itself; the shape and its Always Free eligibility are confirmed when the VM is created.
-2. Docker Compose ([deploy/oci](../../deploy/oci/compose.yaml)) runs the app and Caddy. Caddy terminates HTTPS with an automatic certificate, passes WebSockets through, and forwards the scheme. The app's port is not published, so only Caddy reaches it.
+2. Docker Compose ([deploy/oci](../../deploy/oci/compose.yaml)) runs the app and Caddy. Caddy terminates HTTPS with an automatic certificate, passes WebSockets through, and forwards the scheme. The app's port is not published, so only Caddy reaches it. *Amended by ADR 013: Caddy runs in its own Compose project, shared by the VM's projects, and reaches the app over the `taxbuddy-edge` network.*
 3. The image ([Dockerfile](../../Dockerfile)) builds the Tailwind styles, publishes with the SDK that `global.json` pins, and runs as a non-root user on the ASP.NET Core 11.0 runtime. A second target holds the EF migration bundle, run by hand before a new build starts (RELEASE step 3).
 4. The app trusts forwarded headers (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`), keeps data-protection keys in a Docker volume (`DataProtection:KeysPath`), and answers `/health` with the build's git commit.
-5. The test site's address is the VM's public IP as an sslip.io name (for example `152-67-1-2.sslip.io`) until a domain is chosen (PRD D01).
+5. The test site's address is the VM's public IP as an sslip.io name (for example `152-67-1-2.sslip.io`) until a domain is chosen (PRD D01). *Amended by ADR 013: the test site is `taxbuddy.xjor.dev`; Tax Buddy's own domain stays open.*
 
 ## Alternatives and rationale
 

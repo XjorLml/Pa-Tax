@@ -110,6 +110,7 @@ Use the [evidence template](evidence/TEMPLATE.md). A template/procedure is not a
 | [Prototype accountant dashboard options](evidence/2026-11-26-prototype-dashboard-options.md) | 2026-11-26 | Uncommitted work on `06e9be6`; prototype SHA-256 prefixes in the record | Headless Edge 158.0.4370.33 from WSL2; Windows Node 22.12.0 | Agent-observed | 259 prototype checks (35 new) and 11 options-page click checks; screenshots viewed; three faults fixed. No DOM comparison of the default pages with the previous prototype (no committed baseline); no real phones, screen readers or contrast calculations |
 | [Prototype page titles on the workspace pages](evidence/2026-11-26-prototype-page-titles.md) | 2026-11-26 | Uncommitted work on `06e9be6`; prototype SHA-256 prefixes in the record | Headless Edge 158.0.4370.33 from WSL2; Windows Node 22.12.0 | Agent-observed | 279 prototype checks (20 new) and 18 options-page click checks; screenshots viewed; one wording fix. No DOM comparison with the previous prototype; no real phones, screen readers or contrast calculations |
 | [Repeated posts on every other static form (PRD D31)](evidence/2026-12-03-d31-repeated-posts.md) | 2026-12-03 | Uncommitted work on `0c1b065`; source SHA-256 prefixes in the record | WSL2 Ubuntu 24.04.1 with .NET SDK 11.0.100; development database (throwaway schemas) | Agent-observed | Release build with 0 warnings; 208 web tests and 224 unit tests pass. Five forms fixed (F05 PE10, F10 RB10, F12 AD12, F03 CS24, CS25). Posts sent one after the other, not at the same moment; no browser |
+| [Shared Caddy and the xjordev.com test site (F16 DP08, ADR 013)](evidence/2026-12-03-shared-proxy-xjordev.md) | 2026-12-03 | Uncommitted work on `d868f88`; deploy files' SHA-256 prefixes in the record | WSL2 with Docker Engine 29.10.1 and Compose v5.8.0; `caddy:2` (v2.11.9); a stub app; Caddy's local certificates | Agent-observed | Both Compose files and the Caddyfile valid. HTTPS through Caddy gives the app `https` and the client's address; HTTP redirects; an unknown name gets no certificate; a container on another network can't reach the app. Test containers, volumes and networks removed. Follow-up: `xjor.dev` registered at Cloudflare (RDAP), Caddyfile re-validated with `taxbuddy.xjor.dev`. No DNS record, real certificate, real image or VM |
 
 ## Remaining gates and decisions
 
@@ -553,3 +554,14 @@ The subsequent F03 expansion added PRD R19–R23, ADR 009, private workspace con
     - posts at the same moment;
     - a browser or the running site;
     - nothing committed.
+- 2026-12-03, the user asked which registrar to use and answered "iwant the .com only". They asked for "a dns that can be use by different project like a subdomain so i dont need to create a new dns everytime i create new project", then said "go for xjordev" ([ADR 013](../adr/013-shared-proxy-xjordev-subdomains.md), amending ADR 012; [F16](../../specs/deployment-oci/spec.md); [evidence](evidence/2026-12-03-shared-proxy-xjordev.md)).
+  - **Decided:** the owner's domain `xjordev.com`, at Cloudflare Registrar and DNS, with a wildcard record pointing at the VM. The test site is `taxbuddy.xjordev.com`, replacing the sslip.io name. Tax Buddy's own domain (D01) stays open. `xjor.com` is taken (registered since 2005).
+  - **Changed:**
+    - Caddy moved out of Tax Buddy's Compose file into `deploy/proxy`, one Caddy for every project on the VM;
+    - Tax Buddy's app joins only the `taxbuddy-edge` network, so only Caddy reaches it;
+    - `deploy/oci/env.example` and `deploy/oci/Caddyfile` were removed;
+    - RELEASE has a DNS step (7) and a "start the shared Caddy" step (11), and says how to add another project;
+    - SDD and PRD D01 were updated to match.
+  - **Checked:** with Docker, now installed in WSL, both Compose files and the Caddyfile ran locally with a stub app (DP08, all pass). The test containers, volumes and networks were removed.
+  - **Then, the same evening:** "ive create a cloudflare named xjor.dev". The user registered `xjor.dev` at Cloudflare in place of `xjordev.com`. RDAP shows it registered until 2027-12-03, on Cloudflare's name servers. The test site is now `taxbuddy.xjor.dev` in every current document and deploy file. The Caddyfile was validated again, and the local run passed with the new name ([evidence](evidence/2026-12-03-shared-proxy-xjordev.md#follow-up-the-same-day-xjordev-in-place-of-xjordevcom)).
+  - **Not done:** the `*` DNS record, which waits for the VM's IP; a real certificate; the real image; the VM; nothing committed.

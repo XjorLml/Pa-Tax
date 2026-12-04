@@ -8,11 +8,11 @@ State on 2026-11-11: no build, host or domain exists. The first audience is invi
 
 | Item | Selected value / owner |
 |---|---|
-| Site name and domain | Tax Buddy, by the user's instruction of 2026-11-12 (PRD D01); domain and name availability checks remain open |
+| Site name and domain | Tax Buddy, by the user's instruction of 2026-11-12 (PRD D01). The test site is `taxbuddy.xjor.dev`, a subdomain of the owner's domain for all their projects ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md), 2026-12-03). Tax Buddy's own domain and the name availability checks remain open |
 | Environments | Local development, and one test site for invited testers. A separate production site is decided before public launch (PRD D11) |
 | Who can use the test site | Invited testers only; the mechanism is open (PRD D20) |
 | Version identity | Proposed: each deployment records its git commit, shown on a health or about page, so a tester's report can be tied to a build |
-| Hosting | Docker on one Oracle Cloud Infrastructure Compute VM in Singapore (`ap-singapore-1`), with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md), 2026-11-24, replacing Render). Files: [Dockerfile](../Dockerfile) and [deploy/oci](../deploy/oci/compose.yaml). The test site's address is the VM's IP as an sslip.io name until a domain is chosen (D01). Owner lumabanls |
+| Hosting | Docker on one Oracle Cloud Infrastructure Compute VM in Singapore (`ap-singapore-1`), with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md), 2026-11-24, replacing Render). Caddy is shared by every project on the VM ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md), 2026-12-03). Files: [Dockerfile](../Dockerfile), [deploy/oci](../deploy/oci/compose.yaml) (the app) and [deploy/proxy](../deploy/proxy/compose.yaml) (the shared Caddy). Domain `xjor.dev`, registered and served by Cloudflare. Owner lumabanls |
 | Database | Supabase, with a separate project for the test site in the region closest to its users. The plan and backups are decided with the host |
 | Sign-in registrations | One Google app registration per environment, with that environment's redirect address `https://<site>/signin-google` ([ADR 006](adr/006-web-sign-in.md)). Microsoft sign-in is archived (2026-11-23): leave `Authentication:Microsoft:Enabled` unset and register nothing at Microsoft |
 | Email service and sender | Brevo; built in F14 (2026-11-23) with a development sender. Before real emails: create a Brevo account, verify a sender domain, and put `Email:Brevo:ApiKey`, `Email:SenderAddress` and `Email:SiteAddress` (the site's public HTTPS address) in the host's secret store. Without them a deployed site skips emails and logs event 1504 (G11) |
@@ -42,9 +42,9 @@ Host requirements, and how the OCI set-up ([ADR 012](adr/012-oci-compute-docker-
 
 | Need | Why |
 |---|---|
-| HTTPS with a valid certificate; HSTS | Sign-in and session cookies require it. Caddy gets and renews the certificate for `SITE_ADDRESS`; the app adds HSTS |
+| HTTPS with a valid certificate; HSTS | Sign-in and session cookies require it. Caddy gets and renews the certificate for each site in its [Caddyfile](../deploy/proxy/Caddyfile); the app adds HSTS |
 | WebSockets enabled | Interactive pages work best over WebSockets. Caddy passes them through |
-| Forwarded-headers set-up, if behind a proxy | So the site sees the real scheme and address; sign-in redirects depend on it. The image sets `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`; only Caddy can reach the app |
+| Forwarded-headers set-up, if behind a proxy | So the site sees the real scheme and address; sign-in redirects depend on it. The image sets `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`; only Caddy can reach the app, over the `taxbuddy-edge` network |
 | Data-protection keys stored outside the app's files | Otherwise sessions and form tokens can break after a redeploy. The `dpkeys` volume at `/keys` |
 | Production secrets in the host's secret store | The Google client secret, the database connection, the Supabase key, the email service key: in `deploy/oci/.env.web` on the VM, readable only by its owner (`chmod 600`), never committed. Rotation owner: lumabanls |
 | One server instance, or session affinity plus a shared chat notifier | Live chat updates are in-process ([SDD](SDD.md#live-chat-and-email-notifications)). One VM, one `web` container |
@@ -98,9 +98,11 @@ The owner does these steps, in the OCI console and then over SSH. Details added 
 
    That keeps about 50 MB per container. How long logs are kept is still open (PRD D14).
 6. **Clone the repository** on the VM, and check out the revision to release. The GitHub repository is public (checked 2026-11-27), so cloning needs no credentials, and anyone can read what is committed. The secrets live only in the two ignored files of the next step.
-7. **Fill in the settings.** In `deploy/oci`, copy `env.example` to `.env` and `env.web.example` to `.env.web`, fill them in, and run `chmod 600 .env.web`. `SITE_ADDRESS` is the public IP as an sslip.io name, for example `152-67-1-2.sslip.io`.
-8. In Google Cloud, add `https://<SITE_ADDRESS>/signin-google` to the OAuth client's redirect URIs, and set `Email__SiteAddress` to `https://<SITE_ADDRESS>`. While the consent screen is in Testing mode, only the Google accounts listed as test users can sign in, so add each tester.
-9. The test site's Supabase project ([separate from development](#identity-and-environments)) needs the `profile-pictures` and `service-documents` buckets ([SETUP](SETUP.md#local-development)). Its connection string in `.env.web` uses the session pooler, in Npgsql keyword format, as in development.
+7. **Point the domain at the VM** ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)). `xjor.dev` is registered at Cloudflare (2026-12-03). In Cloudflare, under the domain's DNS → Records, add an `A` record with name `*` and the VM's public IP as its content, with Proxy status **DNS only** (grey cloud). Never turn the proxy on: Cloudflare would then end HTTPS before Caddy, and the app would see Cloudflare's addresses instead of visitors'. This one record covers every project's subdomain, so later projects need no DNS change. Check it from any machine: `nslookup taxbuddy.xjor.dev` prints the VM's IP. If the VM is ever replaced and its IP changes, edit this record.
+8. **Fill in the settings.** In `deploy/oci`, copy `env.web.example` to `.env.web`, fill it in, and run `chmod 600 .env.web`.
+9. In Google Cloud, add `https://taxbuddy.xjor.dev/signin-google` to the OAuth client's redirect URIs. If Google asks, add `xjor.dev` to the consent screen's authorized domains. `Email__SiteAddress` is `https://taxbuddy.xjor.dev`. While the consent screen is in Testing mode, only the Google accounts listed as test users can sign in, so add each tester.
+10. The test site's Supabase project ([separate from development](#identity-and-environments)) needs the `profile-pictures` and `service-documents` buckets ([SETUP](SETUP.md#local-development)). Its connection string in `.env.web` uses the session pooler, in Npgsql keyword format, as in development.
+11. **Start the shared Caddy**, once: `cd deploy/proxy && docker compose up -d`. It holds ports 80 and 443 for every project on the VM. It also creates the `taxbuddy-edge` network that Tax Buddy's Compose file joins, so it must run before the first release: without it, Tax Buddy refuses to start with "network taxbuddy-edge declared as external, but could not be found". Caddy gets the certificate on the first visit to `https://taxbuddy.xjor.dev`, which needs step 7's DNS record. `docker compose logs caddy` shows whether it succeeded.
 
 ### Each release, on the VM
 
@@ -109,7 +111,7 @@ cd deploy/oci
 git pull
 docker compose --profile migrate run --rm --build migrate           # database changes first (step 3 below)
 VERSION=$(git rev-parse --short HEAD) docker compose up -d --build  # then the new build
-curl -s https://<SITE_ADDRESS>/health                                # names the commit just deployed
+curl -s https://taxbuddy.xjor.dev/health                          # names the commit just deployed
 ```
 
 Rolling back: check out the previous commit and run the second command again; a schema change follows that release's rollback plan.
@@ -129,20 +131,21 @@ Before any public launch, PRD D10 (privacy review, including a lawyer's review o
 
 ### Docker on the VM
 
-Rules for running the [Compose set-up](../deploy/oci/compose.yaml) on the VM, written 2026-11-28:
+Rules for running the [Compose set-up](../deploy/oci/compose.yaml) and the [shared Caddy](../deploy/proxy/compose.yaml) on the VM, written 2026-11-28 and updated 2026-12-03 for the shared Caddy:
 
-- **Never publish port 8080.** The image trusts forwarded headers from any sender (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`). That is safe only because Compose keeps 8080 internal (`expose`), so only Caddy reaches it. If it were published, anyone could pose as HTTPS and fake their address.
-- **Keep the volumes.** `dpkeys` holds the data-protection keys, and losing it signs everyone out. `caddy_data` holds the certificate. Losing it forces a new one, and Let's Encrypt limits how many it issues for the same name each week. Never run `docker compose down -v`, `docker volume prune` or `docker system prune --volumes`.
+- **Never publish port 8080.** The image trusts forwarded headers from any sender (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`). That is safe only because Compose keeps 8080 internal (`expose`) and the app joins only `taxbuddy-edge`, a network no other project joins, so only Caddy reaches it. If it were published, or another project joined that network, anyone there could pose as HTTPS and fake their address.
+- **Keep the volumes.** `dpkeys` (Tax Buddy's project) holds the data-protection keys, and losing it signs everyone out. `caddy_data` (the proxy's project) holds every site's certificate. Losing it forces new ones, and Let's Encrypt limits how many it issues for the same domain each week. Never run `docker compose down -v`, `docker volume prune` or `docker system prune --volumes`.
+- **Another project on the VM:** in [deploy/proxy](../deploy/proxy/compose.yaml), add a network named `<project>-edge` under `networks:` and in Caddy's list. Add a block for `<project>.xjor.dev` to the [Caddyfile](../deploy/proxy/Caddyfile), proxying to the app's alias, then run `docker compose up -d` there. Every site drops for a few seconds while Caddy restarts. The project's own Compose file joins `<project>-edge` as an external network, gives its app that alias, and publishes no ports. The wildcard DNS record already covers the name. A change to the Caddyfile alone needs only `docker compose restart caddy`.
 - **Keep secrets off screen.** `docker compose config` and `docker inspect taxbuddy-web-1` print the values from `.env.web`, the database password included. Don't paste their output into chats, issues or evidence.
 - **Build on the VM.** An image is built for the processor of the machine that builds it. An image built on an amd64 PC fails on the Arm VM with "exec format error".
 - **Order each release:** the `migrate` run first, then `up -d --build` ([above](#each-release-on-the-vm)).
-- **Reboots:** `restart: unless-stopped` brings both containers back after a reboot. The exception is a container stopped by hand with `docker compose stop`.
+- **Reboots:** `restart: unless-stopped` brings the app and Caddy back after a reboot. The exception is a container stopped by hand with `docker compose stop`.
 - **Disk:** each release adds an image tagged with its commit, plus build cache. Check with `docker system df`. `docker image ls taxbuddy-web` lists earlier releases, and `docker image prune -a` removes every image no container uses. Rolling back rebuilds from git, so old images aren't needed. `docker builder prune` clears the build cache.
 - **Updates:**
   - Docker itself updates with `sudo apt upgrade`.
-  - Caddy updates with `docker compose pull caddy`, then `docker compose up -d`.
+  - Caddy updates from `deploy/proxy` with `docker compose pull`, then `docker compose up -d`.
   - .NET patches mean moving the image tags in the [Dockerfile](../Dockerfile) (`sdk:11.0.100`, `aspnet:11.0.0`) together with `global.json` ([SETUP](SETUP.md#sdk-selection)).
-- **Everyday commands**, run from `deploy/oci`: `docker compose ps` (what is running), `docker compose logs -f web` (the app's log), and `curl -s https://<SITE_ADDRESS>/health` (the live commit).
+- **Everyday commands**, run from `deploy/oci`: `docker compose ps` (what is running), `docker compose logs -f web` (the app's log), and `curl -s https://taxbuddy.xjor.dev/health` (the live commit). From `deploy/proxy`: `docker compose logs -f caddy` (certificates and proxy errors).
 
 ## Recovery and support
 

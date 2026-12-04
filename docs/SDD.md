@@ -97,7 +97,7 @@ One table for the whole stack. The owner approved every choice in this table on 
 | Email | Brevo, called from a background service in the application | Decided 2026-11-11 (ADR 007) |
 | Background work | ASP.NET Core's built-in hosted services | Decided 2026-11-11 |
 | Tests | xUnit; `WebApplicationFactory` for integration tests; bUnit for components where useful | Decided 2026-11-11 |
-| Hosting | Docker on an Oracle Cloud Infrastructure Compute VM in Singapore, with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md)) | Decided 2026-11-24, replacing Render (ADR 007); the VM's shape is still to confirm |
+| Hosting | Docker on an Oracle Cloud Infrastructure Compute VM in Singapore, with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md)). One Caddy is shared by the VM's projects. The test site is `taxbuddy.xjor.dev` ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)) | Decided 2026-11-24, replacing Render (ADR 007); shared Caddy and test-site address 2026-12-03; the VM's shape is still to confirm |
 | Editor | VS Code with C# Dev Kit | Owner asked to use it, 2026-11-11 ([SETUP](SETUP.md#reproducibility-record)) |
 | CI | GitHub Actions, once the repository has a remote | Decided 2026-11-11 |
 
@@ -111,7 +111,7 @@ Exact SDK versions are in SETUP.
 |---|---|---|---|---|
 | Desktop browsers: Chrome, Edge, Firefox, Brave, Safari | Current versions (PRD D17). Blazor's supported list names Chrome, Edge, Firefox and Safari ([REFERENCES](REFERENCES.md#toolchain-and-platforms)). Brave is built on the same engine as Chrome and is tested separately, with its tracking protection left on | HTTPS, cookies; JavaScript and WebSockets for interactive pages | Without JavaScript, the directory and profile pages still work and signed-in pages show a notice. Without WebSockets, behavior is to be verified at implementation | Pending ([STATUS](delivery/STATUS.md)) |
 | Phone browsers: Chrome and Brave on Android, Safari on iOS | Same | Same, plus a layout that works from the smallest supported width (D15) | Same | Pending |
-| Server host | ASP.NET Core on .NET 11, in a Docker container on an OCI Compute VM in Singapore, behind Caddy ([ADR 012](adr/012-oci-compute-docker-host.md); [Dockerfile](../Dockerfile), [deploy/oci](../deploy/oci/compose.yaml)) | WebSockets, persisted data-protection keys, outbound email, the database | — | Pending: the image is written, not built or deployed |
+| Server host | ASP.NET Core on .NET 11, in a Docker container on an OCI Compute VM in Singapore, behind the VM's shared Caddy ([ADR 012](adr/012-oci-compute-docker-host.md), [ADR 013](adr/013-shared-proxy-xjordev-subdomains.md); [Dockerfile](../Dockerfile), [deploy/oci](../deploy/oci/compose.yaml), [deploy/proxy](../deploy/proxy/compose.yaml)) | WebSockets, persisted data-protection keys, outbound email, the database | — | Pending: the image is written, not built or deployed |
 | Native Android, Windows, iOS, Mac apps | Not targeted ([ADR 005](adr/005-web-platform-blazor.md)) | — | — | Not applicable |
 
 ## Data and persistence contracts
@@ -472,7 +472,7 @@ Interactive components read the signed-in user from the authentication state the
 - **Transport and forms:** HTTPS everywhere, with HSTS in production. Antiforgery protection on every form. All input is validated on the server.
 - **Abuse limits:** rate limits on sign-in, message sending and directory search, counted per server instance. Message length and profile field lengths are capped so a connection can't make the server hold unbounded data.
 - **Keys and secrets:** data-protection keys are persisted outside the app's files, so sessions survive restarts and redeployments. As built (2026-11-24): a Docker volume on the VM, unencrypted at rest on the private VM. No secrets in the repository or in `appsettings*.json`; the deployed settings live in `deploy/oci/.env.web`, which git ignores.
-- **Behind the proxy:** the container sets `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, so the app trusts Caddy's `X-Forwarded-Proto` and `X-Forwarded-For` and builds `https` callback addresses. The app's port isn't published, so only Caddy can send those headers.
+- **Behind the proxy:** the container sets `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, so the app trusts Caddy's `X-Forwarded-Proto` and `X-Forwarded-For` and builds `https` callback addresses. The app's port isn't published, and the app joins only the `taxbuddy-edge` network, which no other project on the VM joins ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)). So only Caddy can send those headers.
 - **Health:** `GET /health` answers `{"status":"ok","version":"<git commit>"}` without touching the database (`Site:Version`, set when the image is built).
 - **Search engines:** public pages are built to be indexed. Each one gives its full content in the first response, with its own title, description and canonical address, and a sitemap can list the listed profiles. Whether indexing is switched on is PRD [D19](PRD.md#open-decisions). Until it is decided, and always on the invite-only test site (D20), public pages ask not to be indexed.
 

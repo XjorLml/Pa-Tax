@@ -1,0 +1,32 @@
+# The VM's one HTTPS front door, shared by every project on it (ADR 013; steps in docs/RELEASE.md).
+# Caddy holds ports 80 and 443 and gets a certificate for each site in the Caddyfile. It reaches each project over
+# that project's own network, which no other project joins. Start it once, before any project:
+#   docker compose up -d
+# Adding a project: a network below, the same name in Caddy's list, a site block in the Caddyfile, then
+# docker compose up -d again (every site drops for a few seconds while Caddy restarts).
+name: proxy
+
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - taxbuddy
+    restart: unless-stopped
+
+networks:
+  # One per project. The project's Compose file joins it by this name as an external network.
+  taxbuddy:
+    name: taxbuddy-edge
+
+volumes:
+  # The certificates. Losing them forces new ones, and Let's Encrypt limits how many it issues each week.
+  caddy_data:
+  caddy_config:
