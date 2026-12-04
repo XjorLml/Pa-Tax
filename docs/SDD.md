@@ -516,7 +516,7 @@ Interactive components read the signed-in user from the authentication state the
 
 Significant rationale: [ADR index](adr/README.md). Conflicts: C04 open; C03 resolved 2026-11-12 ([docs index](README.md#history-and-unresolved-conflicts)). Remaining technical risks, owner lumabanls:
 - Restarts and deployments drop interactive connections (TP15 checks what users see).
-- Email delivery depends on Brevo and on setting up a sender domain (D18).
+- Email delivery depends on Brevo (D18). The sender domain `xjor.dev` was authenticated on 2026-12-04, and its DMARC policy is `p=none`. The free plan sends 300 emails a day, and Brevo blocks API calls from addresses it doesn't know once it has seen no new ones for 30 days.
 - Supabase's Free plan pauses a project after a week without activity, which takes the test site down until it is resumed, so it needs a paid plan before testers rely on the site. (Render's sleeping free service no longer applies: the host is an OCI VM, ADR 012.)
 
 Verified state belongs in [STATUS](delivery/STATUS.md).

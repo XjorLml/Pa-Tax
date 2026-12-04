@@ -34,4 +34,4 @@ A client or accountant is told by email about a new message while they're away, 
 
 ## Evidence limits
 
-No real email has been sent: there's no Brevo account yet (G11). Results are in [STATUS](../../docs/delivery/STATUS.md).
+Until 2026-12-04 no real email had been sent, because there was no Brevo account (G11). On 2026-12-04 the app's Brevo sender sent one email, in EM02's form, from development to `taxbuddy@xjor.dev`, and it arrived ([evidence](../../docs/delivery/evidence/2026-12-04-brevo-first-email.md)). The full path hasn't been run with real email: a chat message between two signed-in accounts, then the outbox. Results are in [STATUS](../../docs/delivery/STATUS.md).
