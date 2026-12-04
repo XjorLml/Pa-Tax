@@ -178,6 +178,28 @@ const CLIENT_PAGES = [
       scope: true, routes: { desktop: '#/me/details', phone: '#/me/details' } } },
     also: [['The accountant\'s page for Maria', '#/clients/u-maria'], ['A request from Jose, as the accountant', '#/work/e2']] },
   chatHeadPage('Andrea', '#/thread/c1'),
+  /* Directory pages, 2026-12-04 (F02 BD18): the user asked "suggest another design for the pagination", the agent
+     suggested A (numbered pages), B (a range and arrows) and C (Show more), recommending A, and the user said "add option
+     a to the prototype", then "implement option a to the site". A is the default and is built on the site; "before"
+     (opt=pager-current) is Previous, "Page 2 of 4" and Next. The States
+     set a smaller page size so the prototype's 8 accountants make more pages. */
+  { key: 'pager', name: 'Directory pages', statesLabel: 'Pages', route: { desktop: '#/directory', phone: '#/directory' },
+    states: [['many', 'Eight pages, on page 4', 'client', '&pagesize=1&dirpage=4'], ['two', 'Two pages (6 a page)', 'client', '']],
+    notes: [
+      ['Why A', 'In the design before it, Next moved: page 1 has no Previous, so Next sat elsewhere on page 2, and someone pressing it again had to aim again. "Page 2 of 4" said where you are but not which accountants you\'re seeing, and you couldn\'t jump to a page.'],
+      ['Scope', 'A layout change for DESIGN; R01, R02 and BR02 are unchanged. The addresses stay ?page=n, so Back and shared links keep working. Built on the site on 2026-12-04 (Pager.razor). The page size is still open (PRD D05; 6 for now).'],
+      ['Not suggested here', 'B, the range and two arrows, which can\'t jump to a page; C, "Show more", which would change what ?page= means and make long pages. Both were suggestions in chat only.']],
+    options: {
+      current: { chosen: true, name: 'Current: Numbered pages (chosen 2026-12-04)', idea: 'Page numbers between Previous and Next, the current page as a pill, and which accountants you\'re seeing under them.',
+        changes: 'Added at the user\'s request on 2026-12-04 and now the prototype\'s default, built on the site the same day. Each number is a link. The current page is a pill in the cards\' tag colour, read out as "Page 4, current page". Previous and Next stay at the row\'s edges, however many numbers show: on the first and last page they\'re dimmed and not links. "Accountants 7–12 of 23" sits under them. With more than 7 pages a wide screen shows the first, the current with one each side, and the last, with "…" for the rest.',
+        tradeoff: 'Next never moves, the range says which accountants are shown, and you can jump. A few more targets to read than two buttons.',
+        noscript: 'Works: every number, Previous and Next is a plain link with the search, filter and sort, as today. The page can\'t know the screen, so it draws the wide and the phone numbers and the stylesheet hides one set.',
+        phone: 'Previous and Next become arrow icons (their names are still read out). Up to 3 pages every number shows; with more, the first, the current and the last, as 1 … 4 … 8. With 44 px targets that\'s what fits a 320 px phone.',
+        try: 'Press 5, then the arrows. Switch Pages to Two pages and scroll to the end of the list.' },
+      before: { opt: 'current', name: 'Page 2 of 4 with Previous and Next (before)', idea: 'Previous, "Page 2 of 4" and Next, centred under the cards.',
+        changes: 'The prototype\'s default and the site\'s design until 2026-12-04. Previous is missing on the first page and Next on the last.',
+        tradeoff: 'Simple and small. Next moves between page 1 and page 2, the text doesn\'t say which accountants are shown, and you can\'t jump to a page.',
+        noscript: 'Works: Previous and Next are plain links.', phone: 'The same, with 44 px buttons.' } } }
 ];
 const ACCOUNTANT_PAGES = [
   /* My profile, 2026-11-25: the user chose B ("in the My profile implement Option B: Preview beside the form in the

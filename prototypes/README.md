@@ -163,6 +163,24 @@ On 2026-12-03 the user said: "in the chat move the report and block above on the
 
 Why A: a flag and a ban sign are easy to mix up, and phones show no tooltips, so words make each action clear. A mis-tap only opens the menu, and the name keeps its room on phones. Report and Block stay at the top of every conversation (R15), and Block asks first. Client Chats option B (step 3) has a similar More menu as a text button.
 
+## Directory pages
+
+On 2026-12-04 the user asked: "suggest another design for the pagination". The agent suggested three designs in chat, recommending A, and the user said "add option a to the prototype". A is the directory's default pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18)). The same day the user said "implement option a to the site", and the site has it too.
+
+- **Under the cards:** Previous, the page numbers and Next, with "Accountants 7–12 of 23" below. The current page is a pill in the cards' tag colour with a ring.
+- **Previous and Next keep their places:** they sit at the row's edges, with the numbers centred between them, so they don't move however many numbers a page shows. On the first and last page they're dimmed and not links.
+- **Many pages:** a wide screen shows every number up to 7 pages, else the first, the current with one each side, and the last, with "…" between. A phone shows arrows and, past 3 pages, the first, the current and the last (`1 … 4 … 8`), which fits 320 px with 44 px targets.
+- **To see many pages:** the prototype has 8 accountants, 6 to a page. Add `pagesize=1` (1 to 5) and `dirpage=4` to the address, for example `index.html?pagesize=1&dirpage=4#/directory`.
+
+**Flow → Client → 7 Directory pages** in [options.html](options.html) keeps both designs, with the States "Eight pages, on page 4" and "Two pages":
+
+| Option | What it shows |
+|---|---|
+| **Current · Numbered pages (chosen 2026-12-04)** | The pager above |
+| Before · Page 2 of 4 with Previous and Next | Previous, "Page 2 of 4" and Next, centred. Previous is missing on the first page and Next on the last, so Next moves (`opt=pager-current`) |
+
+Not added: B, the range and two arrows, which can't jump to a page; C, "Show more", which would change what `?page=` means.
+
 ## Accountant dashboard options
 
 **Archived on 2026-11-26.** The same day the user said "archive dashboard design in the prototype for now", and no option was chosen.

@@ -176,6 +176,24 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .tag{padding:3px 9px;border-radius:var(--r-pill);background:var(--surface-2);font-size:12.5px}
 .tag.strong{flex:none;background:var(--primary-soft);color:var(--on-soft);font-weight:700}
 .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+/* Directory pages, numbered (F02 BD18, 2026-12-04). The current page is a pill in the cards' tag colour with an edge.
+   Previous and Next sit at the row's edges, so they stay put however many numbers a page shows. */
+.pager.numbered{flex-direction:column;align-items:stretch;gap:8px;margin-top:16px}
+.pager-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.pager-list{display:flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:0;list-style:none}
+.pager-num{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:var(--r-pill);color:var(--text);font-size:14px;font-weight:600;text-decoration:none}
+.pager-num:hover{background:var(--surface-2)}
+.pager-num[aria-current="page"]{background:var(--primary-soft);color:var(--on-soft);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--primary-edge)}
+.pager-gap{min-width:16px;color:var(--muted);text-align:center}
+.pager-step[aria-disabled="true"]{opacity:.45;cursor:default}
+.pager-range{margin:0;text-align:center}
+.device.phone .pager-row{gap:4px}
+.device.phone .pager-list{gap:0}
+.device.phone .pager-num{min-width:44px;height:44px}
+.device.phone .pager-gap{min-width:12px}
+.device.phone .pager-step{width:44px;padding:0}
+.device.phone .pager-word{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.device.phone .pager .pg-wide,.device.desktop .pager .pg-narrow{display:none}
 .search-row{display:flex;align-items:flex-end;gap:8px}
 .search-row .search{flex:1;min-width:0}
 .dir-submit{flex:none;min-height:46px;margin-bottom:10px}
@@ -604,7 +622,7 @@ window.addEventListener('error', function (e) {
 
 /* ---------- Constants and synthetic data ---------- */
 const TZ = 'Asia/Manila';
-const PAGE = 6;            // prototype page size; product paging size remains open
+let PAGE = 6;              // prototype page size; product paging size remains open (pagesize=1 to 5 shows more pages)
 const MAX_MSG = 2000;      // proposal for D06
 const MAX_SUMMARY = 1000;  // proposal for D04
 const SERVICES = ['Bookkeeping', 'Tax filing', 'Payroll', 'Financial statements', 'Audit', 'Business registration', 'Tax advisory'];
@@ -745,8 +763,10 @@ const S = {
   /* Accountant dashboard (2026-11-26): dash. No dashboard today; A and B are a new /dashboard, C the top of Clients.
      Archived the same day at the user's request: no option chosen; they still work with opt=dash-a|b|c. */
   /* Chat header (2026-12-03): chathead, for both roles. The user chose A that day ("GO WITH MORE BUTTON"): one More icon
-     with a menu, the default. opt=chathead-current is the design before it, Report and Block as two icons. */
-  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'current', heads: 'current', chathead: 'a' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
+     with a menu, the default. opt=chathead-current is the design before it, Report and Block as two icons.
+     Directory pages (2026-12-04): pager, numbered pages (A), the default at the user's request ("add option a to the
+     prototype"). opt=pager-current is the design before it: Previous, "Page 2 of 4" and Next. */
+  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'current', heads: 'current', chathead: 'a', pager: 'a' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
   route: null, routeChanged: false, guardTarget: null, focusSel: null
 };
 const qs = new URLSearchParams(location.search);
@@ -768,6 +788,10 @@ if (['current', 'side'].indexOf(qs.get('wsnav')) >= 0) S.wsNav = qs.get('wsnav')
    'current' brings back the design a chosen option replaced (opt=editor-current). */
 (qs.get('opt') || '').split(',').forEach(x => { const [k, v] = x.split('-'); if (k in S.opt && ['a', 'b', 'c', 'current'].includes(v)) S.opt[k] = v; });
 if (qs.get('embed') === '1') document.documentElement.classList.add('embed');
+/* Directory pages: a smaller page size and a starting page show the pager with many pages, as a bigger directory
+   would (options.html, "Directory pages"). Prototype only; the product's page size is still open (PRD D05). */
+if (/^[1-5]$/.test(qs.get('pagesize') || '')) PAGE = +qs.get('pagesize');
+if (/^[1-9]$/.test(qs.get('dirpage') || '')) S.dir.page = +qs.get('dirpage');
 
 /* ---------- Helpers ---------- */
 const $id = id => document.getElementById(id);
@@ -1045,8 +1069,40 @@ function dirResultsHTML(sel) {
   return '<div class="meta-row"><span>' + what + (q || d.service ? ' <button type="button" class="linkbtn" data-action="clear-search" data-fkey="clear-inline">Clear</button>' : '') + '</span>' +
     '<span class="sortctl" role="group" aria-label="Sort">Sort: ' + sortLink('name', 'Name (A–Z)') + sortLink('rating', 'Highest rated') + '</span></div>' +
     (S.opt.directory === 'a' ? '<ul class="dir-rows">' + shown.map(rowHTML).join('') + '</ul>' : '<ul class="cards">' + shown.map(p => cardHTML(p, sel)).join('') + '</ul>') +
-    (pages > 1 ? '<nav class="pager" aria-label="Result pages">' + (page > 1 ? pageLink(page - 1, 'Previous') : '') +
-      '<span>Page ' + page + ' of ' + pages + '</span>' + (page < pages ? pageLink(page + 1, 'Next') : '') + '</nav>' : '');
+    (pages < 2 ? '' : S.opt.pager === 'current' ? '<nav class="pager" aria-label="Result pages">' + (page > 1 ? pageLink(page - 1, 'Previous') : '') +
+      '<span>Page ' + page + ' of ' + pages + '</span>' + (page < pages ? pageLink(page + 1, 'Next') : '') + '</nav>' : pagerHTML(page, pages, list.length));
+}
+/* Directory pages (2026-12-04, F02 BD18): numbered pages, the agent's option A, added at the user's request. Every
+   number, Previous and Next is a plain link carrying the search, filter and sort, as on the static page. Previous and
+   Next keep their places on every page, at the row's edges: on the first and last page they're dimmed and not links,
+   and the numbers between them can change in count without moving them.
+   A wide screen shows every number up to 7 pages, else the first, the current with one each side, and the last; a phone
+   shows every number up to 3 pages, else the first, the current and the last, which is what fits 320 px with 44 px
+   targets. A static page can't know the screen, so both sets are drawn and the stylesheet hides the other (.pg-wide,
+   .pg-narrow). A gap sits at n + 0.5, after page n. */
+const pagerSlots = (page, pages, near, all) => {
+  if (pages <= all) return Array.from({ length: pages }, (_, i) => i + 1);
+  const nums = [...new Set([1, page - near, page, page + near, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b), out = [];
+  nums.forEach((n, i) => { const gap = i ? n - nums[i - 1] - 1 : 0; if (gap === 1 && near) out.push(n - 1); else if (gap) out.push(nums[i - 1] + 0.5); out.push(n); });
+  return out;
+};
+function pagerHTML(page, pages, total) {
+  const wide = pagerSlots(page, pages, 1, 7), narrow = pagerSlots(page, pages, 0, 3);
+  const slot = s => {
+    const only = wide.includes(s) && narrow.includes(s) ? '' : wide.includes(s) ? ' pg-wide' : ' pg-narrow';
+    if (s % 1) return '<li class="pager-gap' + only + '">…</li>';
+    return '<li' + (only ? ' class="' + only.trim() + '"' : '') + '><a href="#/directory" class="pager-num" data-action="page" data-val="' + s + '" data-fkey="page-' + s + '" aria-label="Page ' + s + '"' +
+      (s === page ? ' aria-current="page"' : '') + '>' + s + '</a></li>';
+  };
+  const step = (n, word, ok) => {
+    const inner = word === 'Previous' ? icon('back', 16) + '<span class="pager-word">Previous</span>' : '<span class="pager-word">Next</span>' + icon('chevron', 16);
+    return ok ? '<a href="#/directory" class="btn sm pager-step" rel="' + (word === 'Previous' ? 'prev' : 'next') + '" data-action="page" data-val="' + n + '" data-fkey="page-' + word.toLowerCase() + '">' + inner + '</a>'
+      : '<a class="btn sm pager-step" role="link" aria-disabled="true">' + inner + '</a>';
+  };
+  const from = (page - 1) * PAGE + 1, to = Math.min(page * PAGE, total);
+  return '<nav class="pager numbered" aria-label="Result pages"><div class="pager-row">' + step(page - 1, 'Previous', page > 1) +
+    '<ul class="pager-list">' + [...new Set(wide.concat(narrow))].sort((a, b) => a - b).map(slot).join('') + '</ul>' + step(page + 1, 'Next', page < pages) + '</div>' +
+    '<p class="pager-range">' + (from === to ? 'Accountant ' + from : 'Accountants ' + from + '–' + to) + ' of ' + total + '</p></nav>';
 }
 const dirPages = list => Math.max(1, Math.ceil(list.length / PAGE));
 /* An out-of-range page value is ignored, as the SDD address contract says for malformed values. */

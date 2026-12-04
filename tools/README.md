@@ -61,6 +61,8 @@ The helper also covers the palette options (F02 BD08): the default palette, each
 
 Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
 
+Since 2026-12-04 it checks the directory's numbered pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18), prototype only). It covers the numbers and the range, Previous and Next keeping their places, 8 pages (`pagesize=1`) on desktop and on a 320 px phone, and the design before it (`opt=pager-current`).
+
 From WSL, run the checker with Windows Node and a Windows browser against a copy of `prototypes/` and `tools/` in a Windows folder. Use Windows paths for every argument. The checker opens files by path and reads the browser's debugging port from its profile folder, so mixing Linux and Windows paths does not work.
 
 ## Add automation when needed

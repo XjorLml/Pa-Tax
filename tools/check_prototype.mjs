@@ -255,6 +255,37 @@ try {
     const order = [...bar.children].map(e => e.matches('h1') ? 'name' : e.getAttribute('aria-label') || (e.classList.contains('thread-safety') ? 'safety' : '')).join('|');
     return /^Back\\|name\\|View profile\\|safety\\|Switch to/.test(order) && bar.querySelectorAll('.thread-safety .icon-btn').length === 2 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 40; })()`);
 
+  // Directory pages, 2026-12-04 (F02 BD18): numbered pages, the default. Previous and Next keep their places; at the ends
+  // they're dimmed and not links. pagesize=1 makes the 8 accountants 8 pages. opt=pager-current is the design before it.
+  const pagerShown = `[...document.querySelectorAll('nav.pager .pager-list > li')].filter(e => e.getClientRects().length).map(e => e.textContent).join(' ')`;
+  const stepLefts = `[...document.querySelectorAll('nav.pager .pager-step')].map(e => Math.round(e.getBoundingClientRect().left))`;
+  await open('role=client&device=desktop&theme=light&notes=0', '#/directory');
+  await check('Pager, page 1: numbers 1 and 2, 1 current, Previous dimmed and not a link, the range', `(() => { const n = document.querySelector('nav.pager.numbered'), s = n.querySelectorAll('.pager-step');
+    return ${pagerShown} === '1 2' && n.querySelector('[aria-current="page"]').getAttribute('aria-label') === 'Page 1' && !s[0].hasAttribute('href') && s[0].getAttribute('aria-disabled') === 'true' && s[1].getAttribute('rel') === 'next' && n.querySelector('.pager-range').textContent === 'Accountants 1–6 of 8'; })()`);
+  const lefts = await js(stepLefts);
+  await click('.pager-num[data-val="2"]');
+  await check('Pager, page 2: Previous and Next in the same places, Next dimmed, the range', `(() => { const s = document.querySelectorAll('nav.pager .pager-step');
+    return JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts))} && s[0].getAttribute('rel') === 'prev' && !s[1].hasAttribute('href') && document.querySelector('nav.pager [aria-current="page"]').textContent === '2' && document.querySelector('.pager-range').textContent === 'Accountants 7–8 of 8' && document.querySelector('[data-address]').textContent.endsWith('/?page=2'); })()`);
+  await open('role=client&device=desktop&theme=light&notes=0&pagesize=1&dirpage=4', '#/directory');
+  await check('Pager, 8 pages on page 4, desktop: 1 2 3 4 5 … 8', `${pagerShown} === '1 2 3 4 5 … 8' && document.querySelector('.pager-range').textContent === 'Accountant 4 of 8'`);
+  const lefts8 = await js(stepLefts);
+  await click('.pager-num[data-val="5"]');
+  await check('Pager, desktop: pressing 5 opens page 5, with 1 … 4 5 6 7 8 (one hidden page shows as its number)', `${pagerShown} === '1 … 4 5 6 7 8' && document.querySelector('nav.pager [aria-current="page"]').textContent === '5'`);
+  await click('.pager-num[data-val="1"]');
+  await check('Pager, desktop, page 1 of 8: 1 2 … 8, with Previous and Next where they were on page 4 though fewer numbers show', `${pagerShown} === '1 2 … 8' && JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts8))}`);
+  await js(`document.querySelector('nav.pager').scrollIntoView({ block: 'center' })`); await screenshot('pager-desktop-light');
+  await open('role=client&device=phone&theme=dark&notes=0&pagesize=1&dirpage=4', '#/directory', 320, 900);
+  await check('Pager, 320 px phone: arrows, 1 … 4 … 8, 44 px targets, named arrows, no overflow', `(() => { const n = document.querySelector('nav.pager.numbered'), row = n.querySelector('.pager-row');
+    return ${pagerShown} === '1 … 4 … 8' && [...n.querySelectorAll('.pager-step, .pager-num')].filter(e => e.getClientRects().length).every(e => e.getBoundingClientRect().height >= 44 && e.getBoundingClientRect().width >= 44)
+      && [...n.querySelectorAll('.pager-step')].map(e => e.textContent).join() === 'Previous,Next' && row.scrollWidth <= row.clientWidth && row.getBoundingClientRect().right <= n.getBoundingClientRect().right + 1; })()`);
+  await layout('Pager on a 320 px phone');
+  await js(`document.querySelector('nav.pager').scrollIntoView({ block: 'center' })`); await screenshot('pager-phone-320-dark');
+  const leftsPhone = await js(stepLefts);
+  await click('.pager-num[data-val="1"]');
+  await check('Pager, 320 px phone, page 1 of 8: 1 … 8, with the arrows where they were on page 4', `${pagerShown} === '1 … 8' && JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(leftsPhone))}`);
+  await open('role=client&device=desktop&theme=light&notes=0&opt=pager-current', '#/directory');
+  await check('Pager before (opt=pager-current): Page 1 of 2 and Next, no numbers', `!document.querySelector('.pager-num') && document.querySelector('nav.pager').textContent === 'Page 1 of 2Next'`);
+
   for (const [device, width, theme] of [['desktop',1440,'dark'],['phone',390,'light'],['phone',390,'dark'],['phone',320,'light'],['desktop',700,'light']]) {
     const name = `${device}-${width}-${theme}`;
     await open(`device=${device}&theme=${theme}&notes=0`, '#/directory', width, 1100);

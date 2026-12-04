@@ -45,10 +45,18 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
         var first = await client.GetHtmlAsync("/");
         var second = await client.GetHtmlAsync("/?page=2");
 
-        Assert.Contains("""href="/?page=2" """.Trim(), first);
-        Assert.Contains("Page 1 of 2", first);
-        Assert.Contains("Page 2 of 2", second);
+        // F02 BD18 (2026-12-04): numbered pages between Previous and Next, with the range under them. At the ends Previous
+        // and Next are dimmed and aren't links.
+        Assert.Contains("""rel="next" href="/?page=2" """.Trim(), first);
+        Assert.Matches("""<a class="pager-num" href="/" aria-label="Page 1" aria-current="page">1</a>""", first);
+        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2">2</a>""", first);
+        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true">(?:(?!</a>).)*Previous</span></a>""", first);
+        Assert.Contains("""<p class="pager-range">Accountants 1–6 of 8</p>""", first);
         Assert.Contains("""rel="prev" href="/" """.Trim(), second);
+        Assert.Matches("""<a class="pager-num" href="/\?page=2" aria-label="Page 2" aria-current="page">2</a>""", second);
+        Assert.Matches("""<a class="btn btn-sm pager-step" role="link" aria-disabled="true"><span class="pager-word">Next</span>""", second);
+        Assert.Contains("""<p class="pager-range">Accountants 7–8 of 8</p>""", second);
+        Assert.DoesNotContain("Page 1 of 2", first);
         AssertInOrder(second, SeededNamesAToZ.Skip(6));
         foreach (var name in SeededNamesAToZ)
         {

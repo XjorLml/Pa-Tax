@@ -3487,6 +3487,126 @@ main:has(> .panes) {
   }
 }
 
+/* F02 BD18 (2026-12-04): the directory's numbered pages (prototype pagerHTML, .pager.numbered; Pager.razor). Previous and
+   Next sit at the row's edges, so they keep their places however many numbers show. The current page is a pill in the
+   cards' tag colour with a ring; the prototype's ring token, --primary-edge, equals --primary in Paper & Forest. Wide
+   screens and phones get different numbers (PagerLayout): .pg-wide and .pg-narrow hide the other set. */
+@layer components {
+  .pager {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .pager-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pager-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pager-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    border-radius: var(--r-pill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pager-num:hover {
+    background: var(--surface-2);
+  }
+
+  .pager-num[aria-current="page"] {
+    background: var(--primary-soft);
+    color: var(--on-soft);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px var(--primary);
+  }
+
+  .pager-gap {
+    min-width: 16px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .pager-step[aria-disabled="true"],
+  .pager-step[aria-disabled="true"]:hover {
+    border-color: var(--ctl);
+    background: var(--surface);
+    opacity: .45;
+    cursor: default;
+  }
+
+  .pager-range {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Phones: 44 px targets, arrows without their words (still read out), and the first, current and last page. */
+  @media (max-width: 47.4375rem) {
+    .pager-row {
+      gap: 4px;
+    }
+
+    .pager-list {
+      gap: 0;
+    }
+
+    .pager-num {
+      min-width: 44px;
+      height: 44px;
+    }
+
+    .pager-gap {
+      min-width: 12px;
+    }
+
+    .pager-step {
+      width: 44px;
+      padding: 0;
+    }
+
+    .pager-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .pager .pg-wide {
+      display: none;
+    }
+  }
+
+  @media (min-width: 47.5rem) {
+    .pager .pg-narrow {
+      display: none;
+    }
+  }
+}
+
 /* F10 report and block (prototype .reasons, .report-row, .rev-report, .overlay, .sheet, .btn.danger). The chat's Report and
    Block are in its More menu since 2026-12-03 (F02 BD17, .thread-menu with the chat styles). */
 @layer components {

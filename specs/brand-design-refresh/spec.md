@@ -219,6 +219,48 @@ The user said: "in the chat move the report and block above on the right side ed
 |---|---|---|---|
 | BD17 / R15 | A client and an accountant open a conversation on desktop and on 390 and 320 px phones, in light and dark; open More; block, then unblock, from the header and from the app bar; report the conversation; press the name; a client opens a new chat | One More icon at the right of the header, with nothing above the messages. Its menu names the other person's page (View profile, or View client details), Report conversation and Block {first}; Block asks first, and Escape or Cancel blocks nothing. The name, with a chevron, opens the same page; there's no View profile button or icon, in a thread or a new chat. While blocked the menu offers Unblock {first}, and the note keeps its Unblock. The other side sees the blocked note live. On phones the app bar is Back, the name, More and the theme icon, with no overflow. After a report, the thanks line is above the message box | Prototype checker (286 checks, 7 for this) and the options page's click checks. Web tests (`ReportPageTests`, `AccountDeletionTests`). Site Edge check, 40 of 40 ([evidence](../../docs/delivery/evidence/2026-12-03-f02-chat-header-site.md); the prototype's first version: [evidence](../../docs/delivery/evidence/2026-12-03-prototype-chat-header.md)). The name link and View profile in the menu: prototype checker (292 checks) and a site Edge check, 28 of 28 ([evidence](../../docs/delivery/evidence/2026-12-03-f17-chat-only-client.md)) |
 
+## Directory pages: numbered pager, 2026-12-04 (BD18)
+
+The user asked: "suggest another design for the pagination". The agent suggested three designs in chat:
+- A, numbered pages (recommended);
+- B, a range and two arrows;
+- C, "Show more".
+
+The user said "add option a to the prototype", and A became the prototype's default. Then they said "implement option a to the site", and it's built on the site the same day (`Pager.razor`).
+
+- **Why the design before it fell short:**
+  - Next moved: page 1 has no Previous, so Next sat elsewhere on page 2, and someone pressing it again had to aim again;
+  - "Page 2 of 4" said where you are but not which accountants you're seeing;
+  - you couldn't jump to a page.
+- **What A shows, under the cards:**
+  - Previous, the page numbers, then Next, with "Accountants 7–12 of 23" below them ("Accountant 13 of 13" when a page holds one);
+  - each number is a link, read out as "Page 4", and the current one as "Page 4, current page" (`aria-current="page"`);
+  - **the current page:** a pill in the cards' tag colour (`--primary-soft`, `--on-soft`) with a `--primary-edge` ring, so it isn't marked by colour alone.
+- **Previous and Next keep their places:**
+  - On the first and last page they're dimmed (`aria-disabled="true"`) and aren't links.
+  - They sit at the row's edges, Previous at the left and Next at the right, with the numbers centred between them. The prototype first centred the whole row. Before the site was built the agent found that a centred row still moves them when a page shows more or fewer numbers: of 8 pages, page 1 shows `1 2 … 8` and page 2 `1 2 3 … 8`. The 2-page check hadn't caught it, so the prototype was changed the same day.
+- **Which numbers show:**
+  - **Wide screens:** every number up to 7 pages. With more, the first, the current with one each side, and the last, with "…" between; a gap of one page shows that number instead (page 5 of 8: `1 … 4 5 6 7 8`).
+  - **Phones:** Previous and Next become 44 px arrow icons, and their names are still read out. Every number shows up to 3 pages; with more, the first, the current and the last (`1 … 4 … 8`). That's what fits 320 px with 44 px targets: 252 of the 259 px available. At 4 numbers it wouldn't fit.
+- **Without script:** every number, Previous and Next is a plain link with the search, filter and sort, as today (`?page=n`), so Back and shared links keep working. A static page can't know the screen, so the page draws both sets of numbers and the stylesheet hides the other set (`.pg-wide`, `.pg-narrow`). On the site that's the phone breakpoint (`max-width: 47.4375rem`).
+- **No scope change:** R01, R02 and BR02 are unchanged. The page size is still open (PRD D05; 6 for now).
+- **Not suggested for the prototype:**
+  - B, the range and two arrows, which can't jump to a page;
+  - C, "Show more", which would change what `?page=` means and make long pages.
+- **Prototype:**
+  - `pagerHTML` and `pagerSlots` in `index.html`, with the `.pager.numbered` styles beside `.pager`;
+  - `opt=pager-current` brings back the design before it;
+  - `pagesize=1` to `5` and `dirpage=n` make the 8 synthetic accountants into more pages, for review only;
+  - the "Directory pages" step at the end of the client flow in `options.html`, with the States "Eight pages, on page 4" and "Two pages".
+- **Site:**
+  - `Pager.razor` draws the pager, and `PagerLayout` (in `Components/Shared`) chooses the numbers for both sets and writes the range;
+  - the styles are `.pager` and its parts in `app.css`. The prototype's ring token, `--primary-edge`, equals `--primary` in Paper & Forest, so the site uses `--primary`;
+  - the links are the same addresses as before, built by `Display.DirectoryPath`.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD18 / R01, R02 | A visitor or client goes through the directory's pages on desktop and on 390 and 320 px phones, with 2 pages and with more | The numbers sit between Previous and Next, with the current page as a ringed pill and the range under them. Previous and Next stay at the row's edges on every page, however many numbers show, dimmed and not links at the ends. Of 8 pages, page 4 shows `1 2 3 4 5 … 8` on wide screens and page 5 `1 … 4 5 6 7 8`; phones show arrows and `1 … 4 … 8`, with 44 px targets and no overflow. The addresses are `?page=n` as before | Prototype checker (302 checks, 10 for this) and an options-page click check, 7 of 7 ([evidence](../../docs/delivery/evidence/2026-12-04-prototype-pager.md)). Site: `PagerLayoutTests` and `DirectoryPageTests`, and a site Edge check with 54 accountants ([evidence](../../docs/delivery/evidence/2026-12-04-f02-pager-site.md)) |
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.
