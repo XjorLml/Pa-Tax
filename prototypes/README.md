@@ -29,6 +29,7 @@ Double-click `index.html`, keeping `taxbuddy.css`, `service-workspace.js` and th
   - a breadcrumb that names the client and the service;
   - on phones, Back from a service goes to its client;
 - online or offline;
+- the response time: Usual (each screen's own prototype timing), Quick (every wait answers in 0.2 s) or Slow (2 s), to see the [loading states](#loading-and-busy-states);
 - the theme;
 - simulated failures;
 - the notes panel, which lists the requirement IDs and open decisions for the current page;
@@ -50,6 +51,7 @@ Optional URL settings, useful for sharing a specific state:
 | `embed` | `1` shows the simulated browser alone, without the bar or notes; used by `options.html` |
 | `theme` | `light`, `dark` (default follows the system) |
 | `offline` | `1` |
+| `speed` | `quick` or `slow` for the Response time control (default Usual) |
 | `email` | `off` to start with email notifications turned off |
 | `notes` | `0` to hide the notes panel |
 
@@ -180,6 +182,21 @@ On 2026-12-04 the user asked: "suggest another design for the pagination". The a
 | Before · Page 2 of 4 with Previous and Next | Previous, "Page 2 of 4" and Next, centred. Previous is missing on the first page and Next on the last, so Next moves (`opt=pager-current`) |
 
 Not added: B, the range and two arrows, which can't jump to a page; C, "Show more", which would change what `?page=` means.
+
+## Loading and busy states
+
+On 2026-12-04 the user said "draw the pending states in the prototype first then start creating a plan to implement these things". The prototype now draws the states the [loading standard](../docs/DESIGN.md#loading-and-busy-feedback) needed and didn't have ([F02 BD19](../specs/brand-design-refresh/spec.md#loading-states-in-the-prototype-2026-12-04-bd19)). The site's plan is [F18](../specs/loading-feedback/spec.md).
+
+Set **Response time** to **Slow** (or add `speed=slow` to the address) and:
+- **follow a link,** or a sort or page link on the directory: the old page and its address stay, and after 300 ms a thin bar runs along the top of the window. On the directory the old results also dim and can't be pressed. The new page arrives after 2 s (PRD D33);
+- **open the directory fresh:** the skeleton keeps its place but stays hidden for its first 300 ms (D29);
+- **open a chat:** Send, Retry, Block and Unblock are disabled until the panel has connected;
+- **block, then unblock:** "Blocking…" and "Unblocking…" with the spinner show at once. Block keeps its width (both labels share one grid cell), and the dialog's Cancel is disabled meanwhile;
+- **simulate an incoming message on Chats:** the list dims under a thin bar while it reloads.
+
+With **Quick**, every answer comes within 0.2 s and none of these shows, except a busy button for that moment. **Usual** keeps the prototype's own timings: page moves are instant, as before.
+
+Not drawn: the blocking dialog, which no screen in scope needs.
 
 ## Accountant dashboard options
 

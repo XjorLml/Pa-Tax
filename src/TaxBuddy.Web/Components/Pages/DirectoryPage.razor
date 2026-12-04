@@ -92,7 +92,8 @@
         <p>Explore the experience, services and people behind each profile.</p>
     </div>
 
-    <div>
+    @* F18 (D33, E2; prototype data-dir-results): the results region the page script dims while a sort or page link loads. *@
+    <div data-dir-results>
         @if (failed)
         {
             <StateMessage IconName="alert" Title="We couldn't load the accountants" Text="That's a problem on our side, not yours. Please try again.">

@@ -261,6 +261,35 @@ The user said "add option a to the prototype", and A became the prototype's defa
 |---|---|---|---|
 | BD18 / R01, R02 | A visitor or client goes through the directory's pages on desktop and on 390 and 320 px phones, with 2 pages and with more | The numbers sit between Previous and Next, with the current page as a ringed pill and the range under them. Previous and Next stay at the row's edges on every page, however many numbers show, dimmed and not links at the ends. Of 8 pages, page 4 shows `1 2 3 4 5 … 8` on wide screens and page 5 `1 … 4 5 6 7 8`; phones show arrows and `1 … 4 … 8`, with 44 px targets and no overflow. The addresses are `?page=n` as before | Prototype checker (302 checks, 10 for this) and an options-page click check, 7 of 7 ([evidence](../../docs/delivery/evidence/2026-12-04-prototype-pager.md)). Site: `PagerLayoutTests` and `DirectoryPageTests`, and a site Edge check with 54 accountants ([evidence](../../docs/delivery/evidence/2026-12-04-f02-pager-site.md)) |
 
+## Loading states in the prototype, 2026-12-04 (BD19)
+
+The user asked whether the site had the prototype's loading patterns. The agent's review found the site had its failure states but none of the busy or loading states, apart from chat's message states, and that several states the [loading standard](../../docs/DESIGN.md#loading-and-busy-feedback) needs weren't drawn anywhere. The user said: "draw the pending states in the prototype first then start creating a plan to implement these things". The site's plan is [F18](../loading-feedback/spec.md).
+
+- **The Response time control** (`speed=quick|slow`):
+  - **Usual** keeps each screen's own timing; page moves stay instant, so every earlier check and review is unchanged;
+  - **Quick** answers every wait in 0.2 s, and nothing shows;
+  - **Slow** answers in 2 s, and the states below show.
+- **Timing (D29):** one helper (`startWait`, `endWait`) shows an indicator only after 300 ms and keeps a shown one for at least 400 ms. A busy button shows at once. The directory's skeleton keeps its place but is hidden (`data-hidden`) for its first 300 ms.
+- **Moving between pages (D33):**
+  - a link keeps the old page and its address until the new one arrives, with a 3 px bar along the top of the window (`.pagebar`, a `--link` stripe on `--primary-soft`, named "Loading the page…");
+  - the bar overlays the top edge, so showing it moves nothing;
+  - a sort or page link on the directory also dims the old results to 0.3, not pressable and `aria-busy`. A page link then moves focus to the first new card, as before.
+- **The chat panel connecting:** Send, Retry, Block and Unblock are disabled until the panel has connected, on a page move or a fresh load.
+- **Busy Block and Unblock (D34):**
+  - the dialog's Block shows the spinner and "Blocking…" and Cancel is disabled meanwhile; Unblock shows "Unblocking…";
+  - a second press does nothing;
+  - the button keeps its width: both labels share one grid cell (`.label-stack`), the hidden one `aria-hidden`. Delete my account uses the same.
+- **The chat list refreshing (E1):** after a simulated incoming message, the list stays, dimmed under a thin bar named "Refreshing your chats…", until it reloads.
+- **Not drawn:** the blocking dialog, which no screen in scope needs.
+- **Prototype:**
+  - the helpers `startWait`, `endWait`, `moveTo`, `dirMove`, `connectChat`, `busyLabel` and `refreshWrap` in `index.html`;
+  - the styles after `.spin.lg`;
+  - the "try" shortcuts in the notes for the directory, a chat and Chats.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD19 / DESIGN loading standard, D29, D33, D34 | Response time Slow: sort the directory, follow a link, open a chat, block and unblock, simulate an incoming message on Chats; then Quick | Nothing shows for the first 300 ms. Then the page-move bar, with the old page and address kept, and the dimmed results on a sort. The chat buttons are disabled while it connects. "Blocking…" keeps Block's width, with Cancel disabled. The chat list dims under a thin bar. With Quick, no bar, dimming or skeleton ever shows | Prototype checker, 12 checks for this ([evidence](../../docs/delivery/evidence/2026-12-04-prototype-loading-states.md)) |
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

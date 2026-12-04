@@ -170,7 +170,7 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         Assert.True(Offers(Menu(blocked, "live"), "block")); // The blocked side can block too.
         var blocker = await accountant.GetHtmlAsync($"/chats/{conversation:D}");
         Assert.Contains("You blocked Olive. They can't message you.", blocker);
-        Assert.Contains(">Unblock</button>", blocker);
+        Assert.Contains(">Unblock</span>", blocker); // The visible half of its BusyLabel (F18).
         Assert.Contains("Unblock Olive</button>", Menu(blocker, "live"));
         Assert.Null(Offers(Menu(blocker, "live"), "block"));
         Assert.True(Offers(Menu(blocker, "static"), "unblock"));

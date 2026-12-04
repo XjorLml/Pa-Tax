@@ -1,0 +1,147 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "observedAt": "2026-12-04T06:51:02.969Z",
+  "results": [
+    {
+      "name": "The page-move bar is in the page, hidden",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Slow sort: nothing shows in the first 300 ms",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Slow sort: then the bar shows and the old results dim, still on screen",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Slow sort: the sorted page arrives in place, the bar hidden, the results undimmed",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Slow link to a profile: the bar shows, the directory results not dimmed",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Slow link: the profile arrives and the bar is hidden",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Fast move (12 ms): no bar ever shows",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Continue with Google: \"Redirecting to Google…\" with the spinner just after the form is sent, disabled and aria-busy",
+      "pass": true,
+      "note": "{\"disabled\":true,\"text\":\"Redirecting to Google…\",\"width\":354}"
+    },
+    {
+      "name": "Continue with Google: keeps its width while busy",
+      "pass": true,
+      "note": "354 → 354"
+    },
+    {
+      "name": "Continue with Google: a second press while busy sends nothing more",
+      "pass": true,
+      "note": "1 posts; pressed while disabled"
+    },
+    {
+      "name": "Save profile: \"Saving…\" with the spinner just after the form is sent, disabled and aria-busy",
+      "pass": true,
+      "note": "{\"disabled\":true,\"text\":\"Saving…\",\"width\":320}"
+    },
+    {
+      "name": "Save profile: keeps its width while busy",
+      "pass": true,
+      "note": "320 → 320"
+    },
+    {
+      "name": "Save profile: a second press while busy sends nothing more",
+      "pass": true,
+      "note": "1 posts; pressed while disabled"
+    },
+    {
+      "name": "Save profile: the saved page arrives once released",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Before the panel is live, both Block buttons are disabled",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Once the panel is live, both Block buttons are enabled (the static one by the panel script)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Block showed \"Blocking…\" while it ran, disabled and aria-busy",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Cancel was disabled while blocking",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Block kept its width while busy",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Unblock showed \"Unblocking…\" while it ran",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "With text typed and the panel live, Send is enabled",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "While the notice shows: the page is marked offline, Block and Send are disabled, the text stays",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "When the notice ends, Block and Send come back, with the text",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Delete my account: \"Deleting…\" with the spinner just after the form is sent, disabled and aria-busy",
+      "pass": true,
+      "note": "{\"disabled\":true,\"text\":\"Deleting…\",\"width\":154.78125}"
+    },
+    {
+      "name": "Delete my account: keeps its width while busy",
+      "pass": true,
+      "note": "154.78125 → 154.78125"
+    },
+    {
+      "name": "Delete my account: a second press while busy sends nothing more",
+      "pass": true,
+      "note": "1 posts; pressed while disabled"
+    },
+    {
+      "name": "Delete my account: \"Your account was deleted\" once released",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "No script errors on the site's pages",
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "pageErrors": []
+}

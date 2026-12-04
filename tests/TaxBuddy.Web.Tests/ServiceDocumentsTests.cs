@@ -77,7 +77,7 @@ public sealed class ServiceDocumentsTests(EmptyAppFixture app) : IClassFixture<E
         var retry = await client.Client.GetHtmlAsync($"/work/{service}?file=wrong-type&task={task}");
         Assert.Contains("That file isn't a PDF, JPEG or PNG. Choose one of those.", retry);
         Assert.Matches($"""<option value="{task}" selected""", retry);
-        Assert.Contains(">Retry upload</button>", retry);
+        Assert.Contains(">Retry upload</span>", retry); // The visible half of its BusyLabel (F18).
 
         var (_, _, other) = await AcceptedAsync("Audit");
         var foreignTask = await TaskIdAsync(other, 0);

@@ -36,7 +36,7 @@
             else if (listFailed)
             {
                 <StateMessage IconName="alert" Title="We couldn't load your chats" Text="That's a problem on our side, not yours. Please try again.">
-                    <button type="button" class="btn" @onclick="ReloadAsync">Try again</button>
+                    <button type="button" class="btn" data-needs-connection disabled="@NotLive" @onclick="ReloadAsync">Try again</button>
                 </StateMessage>
             }
             else if (conversations is { Count: 0 })
@@ -54,6 +54,14 @@
             }
             else if (conversations is not null)
             {
+                @* F18 (E1; prototype refreshWrap): after a live update the list reloads. If that takes over 300 ms it stays,
+                   dimmed and not pressable, under a thin bar, until the new list replaces it (WaitIndicator). *@
+                <div class="refreshing-wrap" aria-busy="@(refresh.Shown ? "true" : null)">
+                @if (refresh.Shown)
+                {
+                    <div class="refreshbar" role="status"><span class="sr-only">Refreshing your chats…</span></div>
+                }
+                <div class="@(refresh.Shown ? "refreshing" : null)">
                 @if (emailOn is { } on)
                 {
                     @* F14 (R08): prototype convListHTML's note for accountants (joined 2026-11-24). *@
@@ -82,6 +90,8 @@
                         </li>
                     }
                 </ul>
+                </div>
+                </div>
             }
         </div>
     </section>
@@ -130,7 +140,7 @@
                        header. Desktop only: on phones this header is for screen readers, and the app bar has the page's own menu. *@
                     <ThreadMenu Class="desk-only" ConversationId="thread.ConversationId" PeerFirst="@Display.FirstName(PeerName)"
                                 PeerHref="@PeerHref" PeerLabel="@PeerLabel"
-                                CanBlock="!thread.PeerDeleted" BlockedByMe="thread.BlockedByMe"
+                                CanBlock="!thread.PeerDeleted" BlockedByMe="thread.BlockedByMe" Disabled="@(NotLive || busy is not null)"
                                 OnBlock="AskToBlock" OnUnblock="() => SetBlockAsync(false)" />
                 }
             </div>
@@ -138,7 +148,7 @@
                 @if (threadFailed)
                 {
                     <StateMessage IconName="alert" Title="We couldn't load this conversation" Text="That's a problem on our side, not yours. Please try again.">
-                        <button type="button" class="btn" @onclick="ReloadAsync">Try again</button>
+                        <button type="button" class="btn" data-needs-connection disabled="@NotLive" @onclick="ReloadAsync">Try again</button>
                     </StateMessage>
                 }
                 else
@@ -195,7 +205,7 @@
                                             case SendStatus.Failed:
                                                 <span>·</span>
                                                 <span class="err">Not sent.</span>
-                                                <button type="button" class="linkbtn" @onclick="() => RetryAsync(m.Id)">Retry</button>
+                                                <button type="button" class="linkbtn" data-needs-connection disabled="@NotLive" @onclick="() => RetryAsync(m.Id)">Retry</button>
                                                 break;
                                             default:
                                                 <span>· Sent</span>
@@ -238,7 +248,8 @@
                         <p class="note blocked-note">
                             <span>
                                 You blocked @Display.FirstName(PeerName). They can't message you.
-                                <button type="button" class="linkbtn" @onclick="() => SetBlockAsync(false)">Unblock</button>
+                                @* F18 (D34): "Unblocking…" with the spinner at once, the button keeping its size. *@
+                                <button type="button" class="linkbtn" data-needs-connection disabled="@(NotLive || busy is not null)" aria-busy="@(busy == "unblock" ? "true" : null)" @onclick="() => SetBlockAsync(false)"><BusyLabel Busy="Unblocking…" IsBusy="@(busy == "unblock")">Unblock</BusyLabel></button>
                                 @if (blockFailed)
                                 {
                                     <span class="err" role="alert">We couldn't do that. Please try again.</span>
@@ -283,8 +294,9 @@
                     <p class="ferr" role="alert">We couldn't block them. Please try again.</p>
                 }
                 <div class="actions">
-                    <button type="button" class="btn" data-dialog-focus @onclick="CancelBlock">Cancel</button>
-                    <button type="button" class="btn btn-danger" @onclick="() => SetBlockAsync(true)">Block</button>
+                    @* F18 (D34; prototype block dialog with busy): "Blocking…" at once, the same width; Cancel waits too. *@
+                    <button type="button" class="btn" data-dialog-focus data-needs-connection disabled="@(busy is not null)" @onclick="CancelBlock">Cancel</button>
+                    <button type="button" class="btn btn-danger" data-needs-connection disabled="@(busy is not null)" aria-busy="@(busy == "block" ? "true" : null)" @onclick="() => SetBlockAsync(true)"><BusyLabel Busy="Blocking…" IsBusy="@(busy == "block")">Block</BusyLabel></button>
                 </div>
             </div>
         </div>
@@ -380,6 +392,17 @@
     private bool blockFailed;
     private string? blockNotice;
     private (bool BlockedByMe, bool CanBlock, bool PeerLink)? menuShown;
+
+    /// <summary>F18: "block" or "unblock" while that call runs. Set before the first await, so a second press does nothing (D31).</summary>
+    private string? busy;
+
+    /// <summary>F18 (E1): the list's refresh after a live update, shown only past 300 ms and then for at least 400 ms.</summary>
+    private readonly WaitIndicator refresh = new(TimeProvider.System);
+    private bool reloading;
+    private bool reloadAgain;
+
+    /// <summary>F18: before the live connection, a press on the panel's buttons would be lost, so they are drawn disabled.</summary>
+    private bool NotLive => !RendererInfo.IsInteractive;
 
     private bool IsList => Mode == ListMode;
 
@@ -554,6 +577,11 @@
     /// <summary>Focus goes back to the More button that opened the dialog.</summary>
     private void CancelBlock()
     {
+        if (busy is not null)
+        {
+            return; // Blocking is under way; Escape waits for it, as Cancel does.
+        }
+
         confirmingBlock = false;
         blockFailed = false;
         focusMenu = true;
@@ -575,7 +603,10 @@
         }
         else if (action == "unblock" && thread.BlockedByMe)
         {
-            await SetBlockAsync(false);
+            // Not an event handler, so render the busy state ("Unblocking…") before waiting for the call.
+            var unblocking = SetBlockAsync(false);
+            StateHasChanged();
+            await unblocking;
         }
 
         StateHasChanged();
@@ -592,11 +623,14 @@
     /// <summary>Block or Unblock (R15). The service checks the participant again; both panels reload through the notifier.</summary>
     private async Task SetBlockAsync(bool blocked)
     {
-        if (viewer is null || thread is null)
+        if (viewer is null || thread is null || busy is not null)
         {
             return;
         }
 
+        // F18: the busy state shows at once (the event handler renders when this first waits), and a second press is
+        // nothing until the call has settled, success or failure.
+        busy = blocked ? "block" : "unblock";
         try
         {
             if (await Chat.SetBlockAsync(viewer.AccountId, thread.ConversationId, blocked))
@@ -612,6 +646,10 @@
         catch (Application.Directory.DataUnavailableException)
         {
         }
+        finally
+        {
+            busy = null;
+        }
 
         blockFailed = true;
     }
@@ -619,10 +657,34 @@
     /// <summary>"Try again": the event handler renders afterwards.</summary>
     private Task ReloadAsync() => LoadAsync();
 
-    /// <summary>From the notifier, on another thread: reload on this page's dispatcher, then render.</summary>
+    /// <summary>
+    /// From the notifier, on another thread: reload on this page's dispatcher, then render. A reload that takes over
+    /// 300 ms dims the list under a bar (F18, E1). Updates during a reload are taken as one more reload after it, so the
+    /// newest state decides and two reloads never overlap.
+    /// </summary>
     private Task OnConversationChanged(Guid conversationId) => InvokeAsync(async () =>
     {
-        await LoadAsync();
+        if (reloading)
+        {
+            reloadAgain = true;
+            return;
+        }
+
+        reloading = true;
+        try
+        {
+            do
+            {
+                reloadAgain = false;
+                await refresh.RunAsync(LoadAsync, () => InvokeAsync(StateHasChanged));
+            }
+            while (reloadAgain);
+        }
+        finally
+        {
+            reloading = false;
+        }
+
         StateHasChanged();
     });
 

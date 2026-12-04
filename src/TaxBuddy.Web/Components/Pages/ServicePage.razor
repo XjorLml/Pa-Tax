@@ -269,7 +269,9 @@
                             {
                                 <p class="work-error" role="alert">@uploadError</p>
                             }
-                            <button type="submit" class="btn btn-primary">@(FileErrorText is not null && FileResult != "download-failed" ? "Retry upload" : "Upload document")</button>
+                            @* F18, D36: "Uploading…" with the spinner just after the form is sent (the page script); the browser
+                               shows the upload's own progress meanwhile. *@
+                            <button type="submit" class="btn btn-primary" data-busy><BusyLabel Busy="Uploading…">@(FileErrorText is not null && FileResult != "download-failed" ? "Retry upload" : "Upload document")</BusyLabel></button>
                         </form>
                     }
                 </section>

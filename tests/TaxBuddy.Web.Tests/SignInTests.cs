@@ -221,7 +221,8 @@ public sealed class SignInWithoutDatabaseTests : IDisposable
         Assert.Contains("""name="returnUrl" value="/accountants/x" """.Trim(), html);
         Assert.Contains("Continue with Google", html);
         // Google's "G" sits before the text and is hidden from screen readers; the text names the provider (2026-11-24).
-        Assert.Matches("""<button type="submit" class="btn btn-block btn-provider"><svg class="provider-mark"[^>]*aria-hidden="true"[\s\S]*?</svg>\s*Continue with Google</button>""", html);
+        // Since F18 (D36) the label sits in a BusyLabel, beside the hidden "Redirecting to Google…".
+        Assert.Matches("""<button type="submit" class="btn btn-block btn-provider" data-busy(="")?><span class="label-stack"><span><svg class="provider-mark"[^>]*aria-hidden="true"[\s\S]*?</svg>\s*Continue with Google</span>""", html);
         Assert.Contains("name=\"__RequestVerificationToken\"", html);
     }
 

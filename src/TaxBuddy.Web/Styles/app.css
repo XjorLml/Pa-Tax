@@ -4000,3 +4000,123 @@ main:has(> .panes) {
     text-decoration: none;
   }
 }
+
+/*
+  Loading and busy feedback (F18; DESIGN "Loading and busy feedback"; PRD D29, D33, D34, D36), ported 2026-12-04 from
+  the prototype (prototypes/index.html, the styles after .spin.lg). The prototype's --link is the site's --primary.
+  The reduced-motion rule above stops both animations; the spinner is then a still ring and the bar a still stripe.
+*/
+@layer components {
+  /* The one spinner: 16 px in the current text colour (inside a button, the button's own); .lg is 32 px. */
+  .spin {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rot .8s linear infinite;
+  }
+
+  .spin.lg {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+    color: var(--primary);
+  }
+
+  @keyframes rot {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* A busy button keeps its size (D34): both labels share one grid cell, and only the current one shows. */
+  .label-stack {
+    display: inline-grid;
+  }
+
+  /* The halves keep the button's own gap between an icon and the words: .btn's 8 px, the Google button's 10 px. */
+  .label-stack > span {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-provider .label-stack > span {
+    gap: 10px;
+  }
+
+  .label-stack > [aria-hidden="true"] {
+    visibility: hidden;
+  }
+
+  /* Prototype .btn:disabled; links and menu items fade the same way. */
+  .btn:disabled,
+  .linkbtn:disabled,
+  .thread-menu-list button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  /* D33: the page-move bar along the top of the window, and the same bar along the top of content being refreshed. */
+  .pagebar,
+  .refreshbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    overflow: hidden;
+    background: var(--primary-soft);
+  }
+
+  .pagebar {
+    position: fixed;
+    z-index: 60;
+  }
+
+  .refreshbar {
+    z-index: 2;
+  }
+
+  .pagebar::before,
+  .refreshbar::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: var(--primary);
+    content: "";
+    animation: slide 1.1s ease-in-out infinite;
+  }
+
+  .pagebar[hidden] {
+    display: none;
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  /* E1: content on screen stays while it refreshes, dimmed and not pressable. */
+  .refreshing-wrap {
+    position: relative;
+  }
+
+  .refreshing {
+    opacity: .3;
+    pointer-events: none;
+    transition: opacity .15s;
+  }
+}

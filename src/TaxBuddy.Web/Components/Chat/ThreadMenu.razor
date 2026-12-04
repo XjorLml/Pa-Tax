@@ -13,21 +13,24 @@
             <a href="@PeerHref" data-peer-link><Icon Name="user" />@PeerLabel</a>
         }
         <a href="@($"/report/conversation/{ConversationId:D}")"><Icon Name="flag" />Report conversation</a>
+        @* F18: Block and Unblock need the panel's live connection. Until it is there they are disabled, so a press is never
+           silently lost: the panel's menu while Disabled, the static menu until the panel's script enables it. The page
+           script disables them again while the connection notice shows (data-needs-connection). *@
         @if (CanBlock && IsLive)
         {
             @if (BlockedByMe)
             {
-                <button type="button" data-chat-action="unblock" @onclick="OnUnblock"><Icon Name="block" />Unblock @PeerFirst</button>
+                <button type="button" data-chat-action="unblock" data-needs-connection disabled="@Disabled" @onclick="OnUnblock"><Icon Name="block" />Unblock @PeerFirst</button>
             }
             else
             {
-                <button type="button" class="danger" data-chat-action="block" @onclick="OnBlock"><Icon Name="block" />Block @PeerFirst</button>
+                <button type="button" class="danger" data-chat-action="block" data-needs-connection disabled="@Disabled" @onclick="OnBlock"><Icon Name="block" />Block @PeerFirst</button>
             }
         }
         else if (CanBlock)
         {
-            <button type="button" class="danger" data-chat-action="block" hidden="@BlockedByMe"><Icon Name="block" />Block @PeerFirst</button>
-            <button type="button" data-chat-action="unblock" hidden="@(!BlockedByMe)"><Icon Name="block" />Unblock @PeerFirst</button>
+            <button type="button" class="danger" data-chat-action="block" data-needs-connection disabled hidden="@BlockedByMe"><Icon Name="block" />Block @PeerFirst</button>
+            <button type="button" data-chat-action="unblock" data-needs-connection disabled hidden="@(!BlockedByMe)"><Icon Name="block" />Unblock @PeerFirst</button>
         }
     </div>
 </details>
@@ -53,6 +56,9 @@
     [Parameter] public EventCallback OnBlock { get; set; }
 
     [Parameter] public EventCallback OnUnblock { get; set; }
+
+    /// <summary>The panel's menu: true before the panel is interactive and while a block or unblock runs (F18).</summary>
+    [Parameter] public bool Disabled { get; set; }
 
     [Parameter] public string? Class { get; set; }
 

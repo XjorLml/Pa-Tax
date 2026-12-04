@@ -13,6 +13,8 @@ const write = (key, value) => {
 };
 const newId = () => crypto.randomUUID();
 const finePointer = () => matchMedia("(pointer: fine)").matches;
+// F18 (R10): the page script marks the page offline while the connection notice shows; Send waits for the connection.
+const offline = () => document.documentElement.hasAttribute("data-offline");
 
 export function init(root, dotnet, key, fallbackKey) {
     const form = root.querySelector("[data-chat-composer]");
@@ -39,7 +41,7 @@ export function init(root, dotnet, key, fallbackKey) {
         const length = field.value.length;
         count.textContent = `${length.toLocaleString("en-US")} / ${MAX.toLocaleString("en-US")}`;
         count.classList.toggle("over", length > MAX);
-        button.disabled = sending || !field.value.trim() || length > MAX;
+        button.disabled = sending || offline() || !field.value.trim() || length > MAX;
         status.innerHTML = "";
         if (error) {
             const span = document.createElement("span");
@@ -71,7 +73,7 @@ export function init(root, dotnet, key, fallbackKey) {
 
     form.addEventListener("submit", async e => {
         e.preventDefault();
-        if (sending || !field.value.trim() || field.value.length > MAX) return;
+        if (sending || offline() || !field.value.trim() || field.value.length > MAX) return;
         sending = true;
         error = "";
         update();
@@ -119,6 +121,9 @@ export function init(root, dotnet, key, fallbackKey) {
     form.chatConfirmed = sentId => {
         if (read(key)?.id === sentId && !field.value) write(key, null);
     };
+    // After the page script has marked the page offline or back online (its listener runs first; this waits a tick).
+    document.getElementById("components-reconnect-modal")
+        ?.addEventListener("components-reconnect-state-changed", () => setTimeout(update));
     update();
 }
 
@@ -153,6 +158,9 @@ export function menus(dotnet, blockedByMe, canBlock, peerLink) {
     panel = dotnet;
     document.querySelectorAll('[data-thread-menu="static"] [data-chat-action]').forEach(button => {
         button.hidden = !canBlock || (button.dataset.chatAction === "block") === blockedByMe;
+        // F18: drawn disabled until the panel can take the press; now it can, unless the connection is down.
+        if (document.documentElement.hasAttribute("data-offline")) button.dataset.offlineDisabled = "1";
+        else button.disabled = false;
     });
     document.querySelectorAll('[data-thread-menu="static"] [data-peer-link]').forEach(link => { link.hidden = !peerLink; });
     document.querySelectorAll(".appbar a.title-link").forEach(title => {

@@ -302,7 +302,7 @@ Addresses are proposed; the first feature spec refines the directory ones.
 | `/account/delete` | Signed-in user; `step=confirm` for the second step; `done=1` for the result after sign-out | None | Two steps; on success the user is signed out and sees "Your account was deleted" (`?done=1`); a failure keeps them signed in with the page and a banner. Built in F12; service files will follow D27 |
 | `/workspace`, `/clients/{id}`, `/accountants/{id}/request-service`, `/work/{id}` | Authenticated participant and valid parent IDs; [private-workspace contract](#private-service-workspaces) | Draft request/task/note state retained on failed write. Documents (2026-11-23): after a failed upload the task choice is kept (`?task=`) and the file is chosen again, as browsers don't keep a file choice across pages; resending the same form stores one document | Missing/unauthorized is generic unavailable; built 2026-11-23, with `/work/{id}/files` (upload) and `/work/{id}/files/{fileId}` (download) |
 
-On interactive pages a submit button is disabled while its operation runs, so a double click can't run it twice. On static forms a double click sends the form twice, and the server makes the repeat change nothing ([PRD D31](PRD.md#open-decisions), decided 2026-11-25; checks in [DEVELOPMENT](DEVELOPMENT.md#loading-and-busy-feedback)). Until then this sentence named every submit button.
+On interactive pages a submit button is disabled while its operation runs, so a double click can't run it twice. Since 2026-12-04 the page script also disables the pressed button of the four static forms with a busy label ([PRD D36](PRD.md#open-decisions)). On the other static forms, or without script, a double click sends the form twice, and the server makes the repeat change nothing ([PRD D31](PRD.md#open-decisions), decided 2026-11-25; checks in [DEVELOPMENT](DEVELOPMENT.md#loading-and-busy-feedback)). Until then this sentence named every submit button.
 
 ### As built in F01 (2026-11-13)
 
@@ -446,6 +446,21 @@ The profile and client pair is unique (BR09). Reviews are deleted with the profi
 **Chat:** `ThreadView.PeerDeleted` (from `users.deleted_at`) shows the deleted note instead of the composer, and hides Block.
 
 **Logs:** event 1401 "Account deleted", 1402 deletion failed (error type only) and 1403 picture left in storage. None of them records IDs, names or emails.
+
+### As built in F18 (2026-12-04)
+
+[Evidence](delivery/evidence/2026-12-04-f18-loading-site.md); scenarios in [F18](../specs/loading-feedback/spec.md); presentation in [DESIGN](DESIGN.md#loading-and-busy-feedback). No data, schema or address change.
+
+**The page script** (`wwwroot/TaxBuddy.Web.lib.module.js`, the JavaScript initializer every page loads) gained three parts, none needed for a page to work:
+- **The page-move bar (D33):** on Blazor's `enhancednavigationstart` it shows the layout's hidden `[data-pagebar]` after 300 ms, and on `enhancednavigationend` hides it once it has had 400 ms, or after 12 s at most. The events carry no address, so a capture-phase click listener notes the last link pressed; a link from `/` to `/` also dims `[data-dir-results]` (`refreshing`, `aria-busy`). The bar is `data-permanent`, so enhanced navigation doesn't patch it away mid-move. Blazor puts the new address in the browser bar when the link is pressed, before the page arrives.
+- **Busy buttons on static forms (D36):** a submit button marked `data-busy` (Save profile, Delete my account, Upload document, Continue with Google) is made busy in a timer just after its `submit` event: disabled, `aria-busy`, and its `BusyLabel` halves swapped. A page restored from the back-forward cache (`pageshow` with `persisted`) is cleared.
+- **The connection notice:** on `components-reconnect-state-changed` from the reconnect modal, any state but `hide` marks `<html data-offline>` and disables the enabled `[data-needs-connection]` buttons; `hide` enables the ones it disabled.
+
+**The chat panel (`ChatPanes`, `ThreadMenu`, `ChatPanes.razor.js`):**
+- Try again, Retry, Block, Unblock and the block dialog's buttons carry `data-needs-connection`. The panel draws them disabled until `RendererInfo.IsInteractive`; the static phone menu draws its Block and Unblock disabled, and the panel's script enables them when it binds the menus.
+- Block and Unblock set a `busy` field before the first `await` and clear it in `finally`; a second press, or Escape while blocking, does nothing. `FromMenu` renders before it waits, as it isn't an event handler.
+- A live update's reload runs under `WaitIndicator` (`Components/Shared`; `TimeProvider`, 300 ms, 400 ms). Updates during a reload are taken as one more reload after it, so two never overlap.
+- The composer's Send is also disabled while `<html data-offline>` is set.
 
 ## DI, startup, async work, and lifecycle
 

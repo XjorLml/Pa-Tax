@@ -68,7 +68,8 @@
                 <AntiforgeryToken />
                 <div class="actions">
                     <a class="btn" href="/account">Cancel</a>
-                    <button type="submit" class="btn btn-danger">Delete my account</button>
+                    @* F18, D36: "Deleting…" with the spinner just after the form is sent (the page script). *@
+                    <button type="submit" class="btn btn-danger" data-busy><BusyLabel Busy="Deleting…">Delete my account</BusyLabel></button>
                 </div>
             </form>
         </div>

@@ -247,7 +247,8 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
 
                     <p class="save-status @SaveStatusClass" role="status">@SaveStatusText</p>
                     <div class="desk-footer save-bar">
-                        <button type="submit" name="command" value="save" class="btn btn-primary btn-block">Save profile</button>
+                        @* F18, D36: "Saving…" with the spinner just after the form is sent (the page script). *@
+                        <button type="submit" name="command" value="save" class="btn btn-primary btn-block" data-busy><BusyLabel Busy="Saving…">Save profile</BusyLabel></button>
                     </div>
                 </form>
             </div>

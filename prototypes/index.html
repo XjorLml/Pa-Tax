@@ -220,6 +220,20 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .sk{height:12px;margin:8px 0;border-radius:6px;background:var(--surface-2);animation:pulse 1.2s ease-in-out infinite}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite}
 .spin.lg{width:32px;height:32px;border-width:3px;color:var(--link)}
+/* Loading and busy feedback (DESIGN; PRD D29, D33, D34; drawn 2026-12-04). A skeleton waits 300 ms before it shows.
+   A move between pages runs a thin bar along the top of the window; content being refreshed is dimmed, can't be
+   pressed, and has the same bar along its own top. A busy button keeps its size: both labels share one grid cell. */
+.skel[data-hidden]{visibility:hidden}
+.pagebar-wrap{position:relative;height:0;z-index:40}
+.pagebar,.refreshbar{position:absolute;top:0;left:0;right:0;height:3px;overflow:hidden;background:var(--primary-soft)}
+.pagebar::before,.refreshbar::before{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--link);animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.refreshing-wrap{position:relative}
+.refreshbar{z-index:2}
+.refreshing{opacity:.3;pointer-events:none;transition:opacity .15s}
+.label-stack{display:inline-grid}
+.label-stack>span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.label-stack>[aria-hidden="true"]{visibility:hidden}
 .note{display:flex;gap:10px;margin:16px 0 0;padding:10px 12px;font-size:13.5px;color:var(--muted);background:var(--surface-2);border-radius:var(--r-md)}
 .note .ic{margin-top:2px}
 .placeholder{background:transparent;border:1px dashed var(--ctl)}
@@ -565,6 +579,9 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
     <label class="pctl">Directory data
       <select id="sel-dir"><option value="normal">Loads normally</option><option value="slow">Slow (stays loading)</option><option value="empty">Empty directory</option><option value="error">Load fails</option></select>
     </label>
+    <label class="pctl">Response time
+      <select id="sel-speed"><option value="usual">Usual (prototype timings)</option><option value="quick">Quick: 0.2 s, nothing shows</option><option value="slow">Slow: 2 s, loading states show</option></select>
+    </label>
     <label class="pctl">Workspace data<select id="sel-work-data"><option value="normal">Normal</option><option value="empty">Empty list</option><option value="loading">Loading</option><option value="error">Load fails</option></select></label>
     <label class="pctl">Work save<select id="sel-work-save"><option value="ok">Succeeds</option><option value="fail">Fails</option></select></label>
     <label class="pctl">Service upload<select id="sel-work-upload"><option value="ok">Succeeds</option><option value="fail">Fails</option></select></label>
@@ -745,6 +762,9 @@ const PERSONAS = {
 const S = {
   device: window.innerWidth >= 900 ? 'desktop' : 'phone', theme: 'system', look: 'taxbuddy', palette: 'forest', online: true, notes: true, howOpen: false,
   dirScenario: 'normal', sendScenario: 'ok',
+  /* Loading and busy feedback (2026-12-04): speed is the Response time control; waiting holds the indicators on screen
+     (page, dir, chats); chatLive is false while the chat panel connects; busy names a button whose action is running. */
+  speed: 'usual', waiting: {}, chatLive: true, busy: null,
   me: null,
   /* Applied search/service/sort/page are what the static page was requested with (its address).
      typed and svcDraft are the form's unsubmitted values (C03: nothing applies until submitted). */
@@ -775,6 +795,7 @@ if (['phone', 'desktop'].includes(qs.get('device'))) S.device = qs.get('device')
 if (['light', 'dark'].indexOf(qs.get('theme')) >= 0) S.theme = qs.get('theme');
 if (PERSONAS[qs.get('role')]) S.me = Object.assign({}, PERSONAS[qs.get('role')]);
 if (qs.get('offline') === '1') S.online = false;
+if (['quick', 'slow'].indexOf(qs.get('speed')) >= 0) S.speed = qs.get('speed');
 if (qs.get('email') === 'off') S.emailOn = false;
 if (qs.get('notes') === '0') S.notes = false;
 if (['taxbuddy', 'modern', 'ledger', 'neighbourly', 'clear'].indexOf(qs.get('look')) >= 0) S.look = qs.get('look');
@@ -924,8 +945,10 @@ function parseRoute() {
 function go(h) { if (location.hash === h) onRoute(); else location.hash = h; }
 function onRoute() {
   const h = location.hash || '#/directory';
-  if (h !== S.route) { S.route = h; S.routeChanged = true; S.replyTo = null; }
+  const moved = h !== S.route;
+  if (moved) { S.route = h; S.routeChanged = true; S.replyTo = null; }
   const r = parseRoute();
+  if (moved) { if (['chats', 'thread', 'compose'].indexOf(r.name) >= 0) connectChat(); else { clearTimeout(liveTimer); S.chatLive = true; } }
   if (r.name !== 'signin') S.signin = null;
   else if (!S.signin) S.signin = { step: 'choose', next: '#/directory' };
   if (r.name !== 'delete') S.del = null;
@@ -947,22 +970,88 @@ function resolveRedirects() {
   }
 }
 
+/* ---------- Waits (DESIGN loading and busy feedback; PRD D29, D33) ---------- */
+/* Response time: Usual keeps each screen's own prototype timing (page moves are instant); Quick and Slow answer every
+   wait in 0.2 s or 2 s, so the reviewer sees that a quick answer shows nothing and a slow one shows the indicators. */
+const SPEED_MS = { quick: 200, slow: 2000 };
+const answerIn = usual => S.speed in SPEED_MS ? SPEED_MS[S.speed] : usual;
+/* D29: an in-page indicator shows only after 300 ms, so a quick answer never flashes, and once shown it stays at least
+   400 ms, so it never flickers. A busy button is the exception: it shows at once. */
+const SHOW_AFTER = 300, SHOW_AT_LEAST = 400, waits = {};
+function startWait(kind) {
+  stopWait(kind);
+  const w = waits[kind] = { shownAt: 0 };
+  w.timer = setTimeout(() => { w.shownAt = Date.now(); S.waiting[kind] = true; render(); }, SHOW_AFTER);
+}
+function stopWait(kind) {
+  const w = waits[kind];
+  if (w) { clearTimeout(w.timer); delete waits[kind]; }
+  S.waiting[kind] = false;
+}
+/* Ends a wait when its answer arrives, holding a shown indicator until it has had its 400 ms. */
+function endWait(kind, then) {
+  const w = waits[kind];
+  if (w) clearTimeout(w.timer);
+  const left = w && w.shownAt ? SHOW_AT_LEAST - (Date.now() - w.shownAt) : 0;
+  const finish = () => { if (waits[kind] === w) stopWait(kind); then(); };
+  if (left > 0) setTimeout(finish, left); else finish();
+}
+/* D33: a move between pages (the site's enhanced navigation) keeps the old page, and its address, until the new one
+   arrives, with a thin bar along the top of the window. A move that stays on the directory (sort, page) also dims
+   its results. Only with a Quick or Slow response time; Usual moves at once, as the prototype always has. */
+let pageTok = 0;
+function moveTo(href, apply) {
+  const tok = ++pageTok;
+  startWait('page');
+  setTimeout(() => {
+    if (tok !== pageTok) return;
+    endWait('page', () => {
+      if (tok !== pageTok) return;
+      S.dir.moving = false;
+      if (apply) apply(); else go(href);
+    });
+  }, answerIn(0));
+}
+/* The site's chat panel is drawn first and then connects; until then the buttons that need the connection are
+   disabled, so a press is never silently lost (DESIGN, before the page is interactive). Shown with Quick or Slow. */
+let liveTimer = null;
+function connectChat() {
+  clearTimeout(liveTimer);
+  if (S.speed === 'usual') { S.chatLive = true; return; }
+  S.chatLive = false;
+  liveTimer = setTimeout(() => { S.chatLive = true; render(); }, answerIn(0));
+}
+const liveOff = () => S.chatLive ? '' : ' disabled';
+/* A busy button keeps its size (D34): the idle and busy labels share one grid cell, and only the current one shows.
+   The busy label is the prototype's spinner and words, as on Save and Delete. */
+const busyLabel = (idleHTML, busyText, busy) => '<span class="label-stack"><span' + (busy ? ' aria-hidden="true"' : '') + '>' + idleHTML + '</span>' +
+  '<span' + (busy ? '' : ' aria-hidden="true"') + '><span class="spin" aria-hidden="true"></span>' + esc(busyText) + '</span></span>';
+
+/* E1: content already on screen stays while it refreshes, dimmed and not pressable, with a thin bar along its top. */
+const refreshWrap = (kind, html, name) => S.waiting[kind]
+  ? '<div class="refreshing-wrap" aria-busy="true"><div class="refreshbar" role="status"><span class="sr-only">' + name + '</span></div><div class="refreshing">' + html + '</div></div>'
+  : html;
+
 /* ---------- Directory loading ---------- */
 let dirTok = 0;
-function resetDir() { dirTok++; S.dir.status = 'idle'; }
+function resetDir() { dirTok++; stopWait('dir'); S.dir.status = 'idle'; }
 function startDirLoad() {
   S.dir.status = 'loading';
+  startWait('dir');
   if (S.dirScenario === 'slow') return;
   const tok = ++dirTok;
   setTimeout(() => {
     if (tok !== dirTok) return;
-    if (!S.online || S.dirScenario === 'error') S.dir.status = 'error';
-    else {
-      S.dir.status = 'ready';
-      S.dir.data = S.dirScenario === 'empty' ? [] : listedProfiles();
-    }
-    render();
-  }, 700);
+    endWait('dir', () => {
+      if (tok !== dirTok) return;
+      if (!S.online || S.dirScenario === 'error') S.dir.status = 'error';
+      else {
+        S.dir.status = 'ready';
+        S.dir.data = S.dirScenario === 'empty' ? [] : listedProfiles();
+      }
+      render();
+    });
+  }, answerIn(700));
 }
 
 /* ---------- Shared fragments ---------- */
@@ -1023,7 +1112,8 @@ function searchHTML(desktop) {
     (desktop ? dirSubmitHTML() : '') + '</div>';
 }
 function skeletonHTML() {
-  let h = '<div class="skel" aria-busy="true"><p class="sr-only">Loading accountants…</p>';
+  /* D29: it keeps its place on the page but stays hidden for the first 300 ms, so a quick load never flashes it. */
+  let h = '<div class="skel" aria-busy="true"' + (S.waiting.dir ? '' : ' data-hidden') + '><p class="sr-only">Loading accountants…</p>';
   for (let i = 0; i < 4; i++) {
     h += '<div class="skeleton" aria-hidden="true"><div class="card-top"><span class="avatar"></span><div style="flex:1"><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div></div><div class="sk"></div><div class="sk" style="width:80%"></div></div>';
   }
@@ -1245,7 +1335,7 @@ function statusText(m) {
   switch (m.status) {
     case 'sending': return '<span>· Sending…</span>';
     case 'checking': return '<span>· Checking whether it was sent…</span>';
-    case 'failed': return '<span>·</span><span class="err">Not sent.</span><button class="linkbtn" data-action="retry-msg" data-mid="' + m.id + '">Retry</button>';
+    case 'failed': return '<span>·</span><span class="err">Not sent.</span><button class="linkbtn" data-action="retry-msg" data-mid="' + m.id + '"' + liveOff() + '>Retry</button>';
     default: return '<span>· Sent</span>';
   }
 }
@@ -1277,7 +1367,7 @@ function composerHTML(key) {
   return '<div class="composer"><p class="composer-note" id="composer-note">' + icon('lock', 14) + '<span>Don\'t share TINs, tax returns or ID numbers in chat.</span></p>' +
     '<label class="sr-only" for="composer">Message</label>' +
     '<textarea id="composer" rows="1" data-fkey="composer" data-bind="draft" data-key="' + esc(key) + '" placeholder="Write a message" aria-describedby="composer-note">' + esc(t) + '</textarea>' +
-    '<button class="btn primary" data-action="send" data-key="' + esc(key) + '" data-fkey="send"' + (empty || over ? ' disabled' : '') + '>' + icon('send', 18) + '<span>' + (S.me ? 'Send' : 'Sign in to send') + '</span></button>' +
+    '<button class="btn primary" data-action="send" data-key="' + esc(key) + '" data-fkey="send"' + (empty || over || !S.chatLive ? ' disabled' : '') + '>' + icon('send', 18) + '<span>' + (S.me ? 'Send' : 'Sign in to send') + '</span></button>' +
     '<div class="composer-meta"><span class="cerr" role="status">' + (err ? '<span class="err">' + esc(err) + '</span>' : hint) + '</span>' +
     '<span class="count' + (over ? ' over' : '') + '" data-count>' + num(t.length) + ' / ' + num(MAX_MSG) + '</span></div></div>';
 }
@@ -1310,18 +1400,19 @@ function threadParts(r) {
      above the messages. opt=chathead-current is the design shown earlier that day, two icons (a flag, and a circle
      with a line) after View profile; there Block goes while you've blocked them. Either way Unblock stays in the note
      above the message box. */
-  const first = esc(firstName(peerName(conv))), ch = S.opt.chathead;
+  const first = esc(firstName(peerName(conv))), ch = S.opt.chathead, unblocking = S.busy === 'unblock:' + conv.id;
   const peerHref = isClient ? (accGone ? '' : '#/profile/' + acc.id) : (W.canSeeClient(conv.clientId) ? '#/clients/' + conv.clientId : '');
   const peerLabel = isClient ? 'View profile' : 'View client details';
   const safetyIcons = '<span class="thread-safety"><button type="button" class="icon-btn" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat" aria-label="Report this conversation" title="Report">' + icon('flag') + '</button>' +
-    (blockedByMe ? '' : '<button type="button" class="icon-btn" data-action="block" data-id="' + conv.id + '" data-fkey="block" aria-label="Block ' + first + '" title="Block ' + first + '">' + icon('block') + '</button>') + '</span>';
+    (blockedByMe ? '' : '<button type="button" class="icon-btn" data-action="block" data-id="' + conv.id + '" data-fkey="block" aria-label="Block ' + first + '" title="Block ' + first + '"' + liveOff() + '>' + icon('block') + '</button>') + '</span>';
   const safetyMenu = () => '<details class="opt-more thread-menu"><summary class="icon-btn" data-fkey="thread-menu" aria-label="More actions for this chat" title="More">' + icon('more') + '</summary><div class="opt-more-menu">' +
     (peerHref ? '<a href="' + peerHref + '" data-fkey="peer-link">' + icon('user', 18) + peerLabel + '</a>' : '') +
     '<button type="button" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat">' + icon('flag', 18) + 'Report conversation</button>' +
-    (blockedByMe ? '<button type="button" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock-menu">' + icon('block', 18) + 'Unblock ' + first + '</button>'
-      : '<button type="button" class="danger" data-action="block" data-id="' + conv.id + '" data-fkey="block">' + icon('block', 18) + 'Block ' + first + '</button>') + '</div></details>';
+    (blockedByMe ? '<button type="button" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock-menu"' + (unblocking ? ' disabled' : liveOff()) + '>' + icon('block', 18) + 'Unblock ' + first + '</button>'
+      : '<button type="button" class="danger" data-action="block" data-id="' + conv.id + '" data-fkey="block"' + liveOff() + '>' + icon('block', 18) + 'Block ' + first + '</button>') + '</div></details>';
   const footer = isClient && accGone ? '<p class="note"><span>This accountant deleted their account. You can still read this conversation, but you can\'t reply.</span></p>'
-    : blockedByMe ? '<p class="note"><span>You blocked ' + other + '. They can\'t message you. <button class="linkbtn" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock">Unblock</button></span></p>'
+    : blockedByMe ? '<p class="note"><span>You blocked ' + other + '. They can\'t message you. <button class="linkbtn" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock"' +
+      (unblocking ? ' disabled aria-busy="true"' : liveOff()) + '>' + busyLabel('Unblock', 'Unblocking…', unblocking) + '</button></span></p>'
     : blockedByThem ? '<p class="note"><span>You can\'t send messages in this conversation.</span></p>'
     : composerHTML('thread:' + conv.id);
   /* Design option B: Report and Block move into a More disclosure in the header. Option A: the details disclosure.
@@ -1329,7 +1420,7 @@ function threadParts(r) {
   const o = isClient ? S.opt.chats : 'current', oa = isClient ? 'current' : S.opt.achats;
   const more = '<details class="opt-more"><summary class="btn sm">More<span class="sr-only"> actions for this chat</span></summary><div class="opt-more-menu">' +
     '<button type="button" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat">Report</button>' +
-    (blockedByMe ? '' : '<button type="button" data-action="block" data-id="' + conv.id + '" data-fkey="block">Block</button>') + '</div></details>';
+    (blockedByMe ? '' : '<button type="button" data-action="block" data-id="' + conv.id + '" data-fkey="block"' + liveOff() + '>Block</button>') + '</div></details>';
   const mini = o === 'a' && !accGone ? chatDetailsMini(acc) : oa === 'a' ? clientDetailsMini(conv) : '';
   const chosen = ch === 'a' && o !== 'b';
   const safety = o === 'b' ? more : ch === 'a' ? safetyMenu() : safetyIcons;
@@ -1680,7 +1771,7 @@ function saveEditor() {
     ed.status = 'saved';
     resetDir();
     render();
-  }, 800);
+  }, answerIn(800));
 }
 
 /* ---------- Delete account ---------- */
@@ -1699,8 +1790,8 @@ function deleteHTML() {
   }
   return '<div class="card static"><h2 class="h2">Are you sure?</h2><p>Deleting your account can\'t be undone.</p>' +
     (d.status === 'failed' ? '<div class="banner danger inline" role="alert">' + icon('alert', 18) + '<div>Couldn\'t delete your account, so nothing was removed. You\'re still signed in. Check your connection and try again.</div></div>' : '') +
-    '<div class="actions"><a class="btn" href="#/me">Cancel</a><button class="btn danger" data-action="del-confirm" data-fkey="del-confirm"' + (d.status === 'deleting' ? ' disabled' : '') + '>' +
-    (d.status === 'deleting' ? '<span class="spin" aria-hidden="true"></span> Deleting…' : 'Delete my account') + '</button></div></div>';
+    '<div class="actions"><a class="btn" href="#/me">Cancel</a><button class="btn danger" data-action="del-confirm" data-fkey="del-confirm"' + (d.status === 'deleting' ? ' disabled aria-busy="true"' : '') + '>' +
+    busyLabel('Delete my account', 'Deleting…', d.status === 'deleting') + '</button></div></div>';
 }
 
 /* ---------- Design rework: looks, hero, filter, checklist ---------- */
@@ -1792,14 +1883,19 @@ function welcomeStripHTML(desktop) {
   };
   return '<section class="opt-welcome' + (desktop ? '' : ' phone') + '" aria-label="Your accountants"><div class="opt-wb-head"><p>Welcome back, ' + esc(firstName(S.me.name)) + '</p><a href="#/workspace">My accountants</a></div><ul>' + ids.map(item).join('') + '</ul></section>';
 }
+/* The results region. While a sort or page move is shown (D33), the old results stay, dimmed and not pressable. */
+function resultsOpen() {
+  const moving = S.dir.moving && S.waiting.page;
+  return '<div class="results' + (moving ? ' refreshing' : '') + '" data-dir-results role="region" aria-label="Accountant search results" aria-live="polite" aria-atomic="false"' + (moving ? ' aria-busy="true"' : '') + '>';
+}
 function directoryBodyHTML(sel, desktop) {
-  const o = S.opt.directory, results = '<div class="results" data-dir-results role="region" aria-label="Accountant search results" aria-live="polite" aria-atomic="false">' + dirResultsHTML(sel) + '</div>';
+  const o = S.opt.directory, results = resultsOpen() + dirResultsHTML(sel) + '</div>';
   const tail = desktop ? (S.me ? '' : howHTML(true)) : infoLinksHTML();
   if (o === 'a') return slimSearchHTML(desktop) + results + tail;
   if (o === 'b' && desktop) return '<div class="opt-band"><h1 id="screen-title" tabindex="-1">Find an accountant</h1><p>Explore the experience, services and people behind each profile.</p></div><div class="opt-filter-grid">' + filterColumnHTML() + results + '</div>' + tail;
   if (o === 'c' && S.me && S.me.role === 'client') return welcomeStripHTML(desktop) + heroHTML(desktop) + '<div class="directory-heading"><div><h2>Meet your next accountant</h2><p>Explore the experience, services and people behind each profile.</p></div></div>' + results + tail;
   return heroHTML(desktop) + '<div class="directory-heading"><div><h2>Meet your next accountant</h2><p>Explore the experience, services and people behind each profile.</p></div></div>' +
-    '<div class="results" data-dir-results role="region" aria-label="Accountant search results" aria-live="polite" aria-atomic="false">' + dirResultsHTML(sel) + '</div>' + (desktop ? (S.me ? '' : howHTML(true)) : infoLinksHTML());
+    resultsOpen() + dirResultsHTML(sel) + '</div>' + (desktop ? (S.me ? '' : howHTML(true)) : infoLinksHTML());
 }
 function listingSteps(f) {
   return [
@@ -2200,7 +2296,7 @@ function phoneScreen(r) {
     case 'signin':
       return { title: 'Sign in', back: S.signin && S.signin.next && S.signin.next !== '#/signin' ? S.signin.next : '#/directory', body: signinHTML() };
     case 'agree': return { title: 'Updated terms', body: agreeHTML() };
-    case 'chats': return { title: 'Chats', body: convListHTML(''), tabs: true };
+    case 'chats': return { title: 'Chats', body: refreshWrap('chats', convListHTML(''), 'Refreshing your chats…'), tabs: true };
     case 'me': return { title: 'Account', body: meHTML(), tabs: true };
     case 'editor': { const e = editorParts(); return { title: e.title, back: '#/me', body: e.body, footer: e.footer }; }
     case 'delete': return { title: 'Delete account', back: '#/me', body: deleteHTML() };
@@ -2260,7 +2356,7 @@ function desktopMain(r) {
           (t.top ? '<div class="opt-top">' + t.top + '</div>' : '') + '<div class="pane-scroll pad"' + (t.scrollBottom ? ' data-scroll-bottom' : '') + '>' + t.body + '</div>' + (t.footer ? '<div class="footer">' + t.footer + '</div>' : '') + '</section>';
       }
       const list = '<section class="pane-list" aria-label="Conversations"><div class="pane-head"><h1' + (r.name === 'chats' ? ' id="screen-title" tabindex="-1"' : '') + '>Chats</h1></div>' +
-        '<div class="pane-scroll" data-skey="d-convs">' + convListHTML(r.name === 'thread' ? r.id : '') + '</div></section>';
+        '<div class="pane-scroll" data-skey="d-convs">' + refreshWrap('chats', convListHTML(r.name === 'thread' ? r.id : ''), 'Refreshing your chats…') + '</div></section>';
       return '<div class="panes' + (S.me && S.me.role === 'client' && S.opt.chats === 'b' ? ' opt-focus' : '') + (panel ? ' opt-has-panel' : '') + '">' + list + detail + panel + '</div>';
     }
   }
@@ -2316,7 +2412,9 @@ function overlaysHTML() {
   if (S.dialog) {
     o += '<div class="overlay center"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" style="width:min(360px,90%);border-radius:var(--r-lg)">' +
       '<h2 id="dlg-t">' + esc(S.dialog.title) + '</h2><p>' + esc(S.dialog.body) + '</p><div class="actions">' +
-      S.dialog.actions.map((a, i) => '<button class="btn' + (a.kind ? ' ' + a.kind : '') + '" data-action="' + a.action + '"' + (i === 0 ? ' data-dfocus' : '') + '>' + esc(a.label) + '</button>').join('') + '</div></div></div>';
+      /* While the dialog's action runs (busy), both buttons are disabled and the one with a busy label shows it. */
+      S.dialog.actions.map((a, i) => '<button class="btn' + (a.kind ? ' ' + a.kind : '') + '" data-action="' + a.action + '"' + (i === 0 ? ' data-dfocus' : '') +
+        (S.dialog.busy ? ' disabled' + (a.busy ? ' aria-busy="true"' : '') : '') + '>' + (a.busy ? busyLabel(esc(a.label), a.busy, !!S.dialog.busy) : esc(a.label)) + '</button>').join('') + '</div></div></div>';
   }
   if (S.emailNote) {
     o += '<div class="osnote" role="status"><span class="avatar" aria-hidden="true">' + icon('mail') + '</span><div><span class="muted small">Simulated email to ' + esc(S.emailNote.to) + '</span><br><strong>New message from ' + esc(S.emailNote.from) + '</strong><br><span class="small">Open Tax Buddy to read it.</span>' +
@@ -2329,7 +2427,9 @@ function buildApp() {
   const r = parseRoute();
   const chrome = S.device === 'desktop' ? titlebarHTML() : statusbarHTML();
   const body = S.device === 'desktop' ? desktopShell(r) : phoneShell(r);
-  return chrome + body + overlaysHTML();
+  /* D33: the page-move bar sits over the top edge of the page, so showing it moves nothing. */
+  const bar = S.waiting.page ? '<div class="pagebar-wrap"><div class="pagebar" role="status"><span class="sr-only">Loading the page…</span></div></div>' : '';
+  return chrome + bar + body + overlaysHTML();
 }
 
 /* ---------- Notes panel ---------- */
@@ -2338,7 +2438,7 @@ const NOTES = {
   directory: { title: 'Directory',
     refs: [['R01', 'Browse listed accountants without signing in. New visitors get a short introduction and "How it works".'], ['R02', 'A plain form, as on the planned static page (C03): typing changes nothing until Search is pressed; on wide screens a service button submits at once. Search, service, sort and page live in the address (see the browser bar), so Back and shared links keep them. "No matches" is different from an empty directory.'], ['BR02', 'Stable order with a unique tie-breaker, so the page links never repeat or skip anyone.'], ['R10', 'A failed load shows an error with a retry, never an empty list.'], ['FT01–FT03, FT06, FT07', 'Feature F01 scenarios.']],
     open: [['D05', 'Adopted for now (2026-11-12): text search on name, title, city and services; one service filter (a menu on phones, buttons on wide screens); A–Z order by default; "Highest rated" arrives with ratings. Page size is still open: pages of 6 here.'], ['D04', 'Adopted for now (2026-11-12): cards show years of experience, counted from the earliest start month the accountant entered.'], ['D19', 'Whether search engines may index these public pages.']],
-    tries: [['Empty directory', 'scenario', 'dirScenario', 'empty'], ['Load fails', 'scenario', 'dirScenario', 'error'], ['Slow loading', 'scenario', 'dirScenario', 'slow'], ['Go offline, then reload', 'offline-reload'], ['Normal data', 'scenario', 'dirScenario', 'normal'], ['View as a client', 'role', '', 'client']] },
+    tries: [['Empty directory', 'scenario', 'dirScenario', 'empty'], ['Load fails', 'scenario', 'dirScenario', 'error'], ['Slow loading', 'scenario', 'dirScenario', 'slow'], ['Go offline, then reload', 'offline-reload'], ['Normal data', 'scenario', 'dirScenario', 'normal'], ['View as a client', 'role', '', 'client'], ['Slow responses: page-move bar and dimmed results', 'scenario', 'speed', 'slow'], ['Quick responses: nothing flashes', 'scenario', 'speed', 'quick'], ['Usual response time', 'scenario', 'speed', 'usual']] },
   profile: { title: 'Profile',
     refs: [['R03', 'Career summary, services, experience and contact details. Services come before experience because clients look for a service first. No prices.'], ['R11', 'Contact details are public because the accountant chose to publish them.'], ['BR01', 'Only listed profiles appear, including through old links.'], ['BR03', 'Only clients can start chats. Try viewing as an accountant.'], ['R12', 'Portfolio highlights written by the accountant, without client names.'], ['R13, R14', 'Rating and reviews from clients the accountant has replied to, with one public reply each.'], ['R15', 'Anyone signed in can report the profile or a review.'], ['FT04, FT05', 'Feature F01 scenarios.']],
     open: [['D04', 'Proposal shown: title, city, career summary, experience (role, company, start and end month), services from a fixed list with a short description, email, phone, website.'], ['D09', 'Decided 2026-11-21: no licence checks. The note at the end of the profile says so and points clients to the PRC.']],
@@ -2346,7 +2446,7 @@ const NOTES = {
   thread: { title: 'Chat',
     refs: [['R06', 'A client starts a chat from a profile. A visitor can type first; sign-in comes before sending, and the text is kept. Message ideas help people start.'], ['R07', 'Accountants read and reply. Unread marks clear when the chat is opened.'], ['R10', 'Connection lost: the text stays in the field and nothing is queued.'], ['BR04', 'Plain text only; empty messages can\'t be sent; a retry never creates a second copy (TP09).'], ['TP03, TP08, TP09', 'Test procedures.']],
     open: [['D06', 'Proposal shown: one ongoing chat per client–accountant pair; 2,000-character limit.'], ['D10', 'Decided 2026-11-21: a hint above the message box says not to share TINs, tax returns or ID numbers in chat.'], ['D07', 'Decided 2026-11-21: if the accountant deletes their account, the client keeps the conversation, shown as from “Deleted user”, and can\'t reply.'],['R15', 'Report and Block sit at the top of every chat. A blocked person can no longer send messages and is not told why.']],
-    tries: [['Make sending fail', 'scenario', 'sendScenario', 'fail'], ['Make sending time out', 'scenario', 'sendScenario', 'unknown'], ['Go offline', 'offline'], ['Start as a visitor', 'jump', '', 'compose'], ['Sending succeeds', 'scenario', 'sendScenario', 'ok']] },
+    tries: [['Make sending fail', 'scenario', 'sendScenario', 'fail'], ['Make sending time out', 'scenario', 'sendScenario', 'unknown'], ['Go offline', 'offline'], ['Start as a visitor', 'jump', '', 'compose'], ['Sending succeeds', 'scenario', 'sendScenario', 'ok'], ['Slow responses: connecting, Blocking…, Unblocking…', 'scenario', 'speed', 'slow'], ['Usual response time', 'scenario', 'speed', 'usual']] },
   signin: { title: 'Sign in',
     refs: [['R04', 'Google or Microsoft account. The first sign-in chooses client or accountant.'], ['R06', 'A visitor\'s typed message is shown here, so they can see it was kept.'], ['ADR 006', 'The browser goes to Google or Microsoft and comes back to the site; provider secrets stay on the server.']],
     open: [['D03', 'Proposal shown: one role per account.'], ['D10', 'Decided 2026-11-21: the box reads "I agree to the Terms of use and have read the Privacy policy", so the privacy policy is acknowledged rather than bundled into one consent. Accounts are for people 18 and older.'], ['R16', 'Decided 2026-11-21: when the text changes, a signed-in person sees "We\'ve updated our terms" and agrees again or signs out (Jump to: Updated terms).']],
@@ -2354,7 +2454,7 @@ const NOTES = {
   chats: { title: 'Chats',
     refs: [['R07', 'Conversation list with unread marks ("2 new" as text, not color only).'], ['R08', 'Both sides get an email about a new message when they are not on the site. The email has no message text, links to the conversation, and can be turned off from the email itself.'], ['BR05', 'Only the two participants can see a conversation.']],
     open: [['D18', 'Email service, and how often emails are sent. Proposal shown: one email per conversation until it is opened.']],
-    tries: [['Simulate an incoming message', 'push'], ['View as accountant', 'role', '', 'accountant'], ['View as client', 'role', '', 'client']] },
+    tries: [['Simulate an incoming message', 'push'], ['View as accountant', 'role', '', 'accountant'], ['View as client', 'role', '', 'client'], ['Slow responses: the list dims while it reloads', 'scenario', 'speed', 'slow'], ['Usual response time', 'scenario', 'speed', 'usual']] },
   me: { title: 'Account',
     refs: [['R04', 'Sign out ends the session in this browser.'], ['R08', 'Accountants can turn email notifications off and on.'], ['R09', 'Account deletion starts here.'], ['R24', 'The pencil on the picture opens the file chooser; the photo is previewed, then saved. The Picture design control also shows the panel used without script (A) and the options not chosen (B to D).']],
     open: [['D18', 'How often emails are sent per conversation.'], ['R25', 'Since 2026-11-25 a client keeps a name, phone, city and business under "Your details" (Edit details), shared with the accountants they have a service with, and since 2026-12-03 those they have a conversation with (unless either has blocked the other). Built on the site as F17.']],
@@ -2440,12 +2540,20 @@ function applyDir(changes) {
   S.dir.typed = S.dir.search; S.dir.svcDraft = S.dir.service;
   render();
 }
+/* Sort and page are links on the site, so with a Quick or Slow response time they are page moves (D33): the old
+   results stay, dimmed, under the page-move bar until the new page arrives. Focus moves to the first new card. */
+function dirMove(changes, focusSel) {
+  const apply = () => { if (focusSel) S.focusSel = focusSel; applyDir(changes); };
+  if (S.speed === 'usual') { apply(); return; }
+  S.dir.moving = true;
+  moveTo(null, apply);
+}
 function updateComposer(key) {
   const t = S.drafts[key] || '';
   const c = app.querySelector('[data-count]');
   if (c) { c.textContent = num(t.length) + ' / ' + num(MAX_MSG); c.classList.toggle('over', t.length > MAX_MSG); }
   const b = app.querySelector('[data-action="send"]');
-  if (b) b.disabled = !t.trim() || t.length > MAX_MSG;
+  if (b) b.disabled = !t.trim() || t.length > MAX_MSG || !S.chatLive;
   if (S.composeErr[key]) {
     delete S.composeErr[key];
     const ce = app.querySelector('.cerr');
@@ -2476,6 +2584,7 @@ function syncToolbar() {
   $id('sel-work-data').value = W.dataMode;
   $id('sel-theme').value = S.theme;
   $id('sel-dir').value = S.dirScenario;
+  $id('sel-speed').value = S.speed;
   $id('sel-send').value = S.sendScenario;
   $id('chk-notes').checked = S.notes;
   $id('btn-push').disabled = !S.me;
@@ -2532,7 +2641,21 @@ function maybeReply(conv) {
   }, 2600);
 }
 let noteTimer = null;
+/* With a Quick or Slow response time, the open chat list reloads after the live update, as the site's panel does: the
+   list stays, dimmed under a thin bar, until the reload answers (E1). */
+let chatTok = 0;
 function simulatePush() {
+  if (!S.me) return;
+  const r = parseRoute();
+  if (S.speed !== 'usual' && (r.name === 'chats' || r.name === 'thread')) {
+    const tok = ++chatTok;
+    startWait('chats');
+    setTimeout(() => { if (tok === chatTok) endWait('chats', () => { pushNow(); render(); }); }, answerIn(0));
+    return;
+  }
+  pushNow();
+}
+function pushNow() {
   if (!S.me) return;
   const isAcc = S.me.role === 'accountant';
   const mine = CONVS.filter(c => isParticipant(c) && !c.blockedBy);
@@ -2674,15 +2797,31 @@ const ACTIONS = {
     const c = CONVS.find(x => x.id === el.dataset.id); if (!c) return;
     S.blockTarget = c.id;
     S.dialog = { id: 'block', title: 'Block ' + firstName(peerName(c)) + '?', body: 'They won\'t be able to message you, and they aren\'t told. You can unblock them later.',
-      actions: [{ label: 'Cancel', action: 'dlg-keep' }, { label: 'Block', action: 'block-confirm', kind: 'danger' }] };
+      actions: [{ label: 'Cancel', action: 'dlg-keep' }, { label: 'Block', action: 'block-confirm', kind: 'danger', busy: 'Blocking…' }] };
     render();
   },
+  /* With a Quick or Slow response time, Block and Unblock show their busy state at once and take a second press as
+     nothing (D31); Usual applies them at once, as before. */
   'block-confirm': () => {
     const c = CONVS.find(x => x.id === S.blockTarget);
-    S.dialog = null; S.blockTarget = null;
-    if (c && S.me) { c.blockedBy = S.me.role; toast('Blocked. They can\'t message you.'); } else render();
+    const apply = () => {
+      S.dialog = null; S.blockTarget = null;
+      if (c && S.me) { c.blockedBy = S.me.role; toast('Blocked. They can\'t message you.'); } else render();
+    };
+    if (S.speed === 'usual') { apply(); return; }
+    if (!S.dialog || S.dialog.busy) return;
+    S.dialog.busy = true; render();
+    const d = S.dialog;
+    setTimeout(() => { if (S.dialog === d) apply(); }, answerIn(0));
   },
-  'unblock': el => { const c = CONVS.find(x => x.id === el.dataset.id); if (c) c.blockedBy = null; toast('Unblocked.'); },
+  'unblock': el => {
+    const c = CONVS.find(x => x.id === el.dataset.id); if (!c) return;
+    const apply = () => { S.busy = null; c.blockedBy = null; toast('Unblocked.'); };
+    if (S.speed === 'usual') { apply(); return; }
+    if (S.busy) return;
+    S.busy = 'unblock:' + c.id; render();
+    setTimeout(apply, answerIn(0));
+  },
   'email-unsub': () => { S.emailOn = false; S.emailNote = null; clearTimeout(noteTimer); go('#/email-off'); },
   'add-pf': () => { const f = S.editor.f; f.portfolio.push({ title: '', sector: '', work: '', result: '' }); S.editor.dirty = true; S.focusSel = '#f-pf-' + (f.portfolio.length - 1) + '-title'; render(); },
   'del-pf': el => { S.editor.f.portfolio.splice(+el.dataset.i, 1); S.editor.errors = {}; S.editor.dirty = true; S.focusSel = '#add-pf'; render(); },
@@ -2690,11 +2829,10 @@ const ACTIONS = {
   'clear-search': () => { S.focusSel = '#q'; applyDir({ search: '', service: '', page: 1 }); },
   'dir-submit': () => applyDir({ search: S.dir.typed.trim(), service: S.device === 'phone' ? S.dir.svcDraft : S.dir.service, page: 1 }),
   'service': el => applyDir({ search: S.dir.typed.trim(), service: el.dataset.val, page: 1 }),
-  'sort': el => applyDir({ sort: el.dataset.val === 'rating' ? 'rating' : 'name', page: 1 }),
+  'sort': el => dirMove({ sort: el.dataset.val === 'rating' ? 'rating' : 'name', page: 1 }),
   'page': el => {
     const n = +el.dataset.val, first = filtered()[(n - 1) * PAGE];
-    if (first) S.focusSel = '[data-fkey="card-' + first.id + '"]';
-    applyDir({ page: n });
+    dirMove({ page: n }, first ? '[data-fkey="card-' + first.id + '"]' : null);
   },
   'start-signin': el => { S.signin = { step: 'choose', next: el.dataset.next || '#/directory' }; go('#/signin'); },
   'provider': el => {
@@ -2787,7 +2925,7 @@ const ACTIONS = {
       resetDir();
       go('#/directory');
       toast('Your account was deleted.');
-    }, 1100);
+    }, answerIn(1100));
   },
   'dlg-keep': () => { S.dialog = null; S.guardTarget = null; render(); },
   'dlg-discard': () => { const t = S.guardTarget; S.dialog = null; S.guardTarget = null; S.editor = null; if (t) location.hash = t; else render(); }
@@ -2808,7 +2946,7 @@ function edTouched() {
 }
 function tryAction(kind, k, v) {
   switch (kind) {
-    case 'scenario': S[k] = v; if (k === 'dirScenario') resetDir(); render(); break;
+    case 'scenario': S[k] = v; if (k === 'dirScenario') resetDir(); if (k === 'speed' && v === 'usual') { clearTimeout(liveTimer); S.chatLive = true; } render(); break;
     case 'go': go(v); break;
     case 'role': setPersona(v); render(); break;
     case 'device': S.device = v; render(); break;
@@ -2822,7 +2960,13 @@ function tryAction(kind, k, v) {
 /* ---------- Events ---------- */
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
-  if (!el || !app.contains(el)) return;
+  if (!el || !app.contains(el)) {
+    /* D33: with a Quick or Slow response time a link to another page is a page move: the old page and its address stay
+       until the new page arrives, with the page-move bar after 300 ms. */
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && app.contains(a) && S.speed !== 'usual' && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); moveTo(a.getAttribute('href')); }
+    return;
+  }
   const h = ACTIONS[el.dataset.action];
   if (h) { e.preventDefault(); h(el, e); }
 });
@@ -2913,6 +3057,7 @@ $id('sel-look').addEventListener('change', e => { S.look = e.target.value; rende
 $id('sel-palette').addEventListener('change', e => { S.palette = e.target.value; render(); });
 $id('sel-picture').addEventListener('change', e => { S.picMode = e.target.value; S.pic = picBlank(); if (parseRoute().name === 'picture' && S.picMode !== 'd') go('#/me'); else render(); });
 $id('sel-dir').addEventListener('change', e => { S.dirScenario = e.target.value; resetDir(); render(); });
+$id('sel-speed').addEventListener('change', e => { S.speed = e.target.value; if (S.speed === 'usual') { clearTimeout(liveTimer); S.chatLive = true; } render(); });
 $id('sel-send').addEventListener('change', e => { S.sendScenario = e.target.value; });
 $id('btn-push').addEventListener('click', simulatePush);
 $id('sel-jump').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (JUMPS[v]) JUMPS[v](); });
@@ -2930,6 +3075,8 @@ applyTheme();
 if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#/directory');
 S.route = location.hash;
 if (parseRoute().name === 'signin') S.signin = { step: 'choose', next: '#/directory' };
+/* A chat page opened directly is drawn first and connects after, as on the site (Quick or Slow response time only). */
+if (['chats', 'thread', 'compose'].indexOf(parseRoute().name) >= 0) connectChat();
 render();
 })();
 </script>

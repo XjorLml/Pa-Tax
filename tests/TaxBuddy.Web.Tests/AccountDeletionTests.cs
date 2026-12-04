@@ -46,7 +46,7 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         var confirm = await client.Client.GetHtmlAsync(ConfirmPage);
         Assert.Contains("Are you sure?", confirm);
         Assert.Contains("Deleting your account can't be undone.", confirm);
-        Assert.Contains(""">Delete my account</button>""", confirm);
+        Assert.Contains(""">Delete my account</span>""", confirm); // The visible half of its BusyLabel (F18).
     }
 
     [DatabaseFact]

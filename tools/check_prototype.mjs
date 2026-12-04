@@ -588,6 +588,51 @@ try {
   await open('device=phone&role=accountant&theme=light&notes=0&opt=heads-c', '#/work/e1', 320, 900);
   await check('Page titles C, phone: the pages above are 44 px links at the top', `[...document.querySelectorAll('.heads-phone-trail a')].map(a=>a.textContent).join('/')==='Clients/Maria Santos' && [...document.querySelectorAll('.heads-phone-trail a')].every(a=>a.getBoundingClientRect().height>=44)`);
   await layout('Page titles C, service, 320 px');
+  // Loading and busy feedback (DESIGN; PRD D29, D33, D34; drawn 2026-12-04): the Response time control at Slow (2 s)
+  // and Quick (0.2 s). An indicator waits 300 ms and then stays at least 400 ms; a busy button shows at once.
+  const shownBar = `!!document.querySelector('.pagebar[role="status"]')`;
+  await open('speed=slow&theme=light&notes=0');
+  await check('Slow: the directory skeleton shows once its 300 ms are up', `!!document.querySelector('.skel[aria-busy="true"]:not([data-hidden])')`);
+  await until(() => js(`document.querySelectorAll('.results .card').length===6`), 6000);
+  await click('[data-action="sort"][data-val="rating"]');
+  await check('Slow: a sort shows nothing in its first 300 ms', `!document.querySelector('.pagebar') && !document.querySelector('.results.refreshing')`);
+  await delay(450);
+  await check('Slow: then the page-move bar runs and the old results dim, the address unchanged', `${shownBar} && !!document.querySelector('.results.refreshing[aria-busy="true"]') && !${address}.includes('sort=')`);
+  await screenshot('loading-slow-sort-desktop-light');
+  await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('sort=rating')`), 5000);
+  await check('Slow: the sorted results arrive in place, no longer dimmed', `!document.querySelector('.results.refreshing') && document.querySelectorAll('.results .card').length===6`);
+  await click('a[href="#/about"]'); await delay(450);
+  await check('Slow: a link keeps the old page and its address under the page-move bar', `${shownBar} && !!document.querySelector('.results') && !${address}.includes('about')`);
+  await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('about')`), 5000);
+  await layout('Slow: the page after a page move');
+
+  await open('speed=quick&theme=light&notes=0');
+  await until(() => js(`document.querySelectorAll('.results .card').length===6`));
+  await js(`window.__sawWait=false; new MutationObserver(()=>{ if(document.querySelector('.pagebar, .refreshing, .skel:not([data-hidden])')) window.__sawWait=true; }).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true})`);
+  await click('[data-action="sort"][data-val="rating"]');
+  await until(() => js(`${address}.includes('sort=rating')`), 3000);
+  await click('a[href="#/about"]');
+  await until(() => js(`${address}.includes('about')`), 3000); await delay(200);
+  await check('Quick: answers under 300 ms show no bar, dimming or skeleton', `window.__sawWait===false`);
+
+  await open('speed=slow&role=accountant&theme=light&notes=0', '#/thread/c1');
+  await check('Slow: while the chat panel connects, Send and Block are disabled', `!!document.querySelector('[data-action="send"][disabled]') && [...document.querySelectorAll('[data-action="block"]')].every(b=>b.disabled)`);
+  await until(() => js(`[...document.querySelectorAll('[data-action="block"]')].every(b=>!b.disabled)`), 5000);
+  await click('[data-action="block"]');
+  const idleWidth = await js(`document.querySelector('[data-action="block-confirm"]').getBoundingClientRect().width`);
+  await click('[data-action="block-confirm"]');
+  await screenshot('loading-slow-blocking-desktop-light');
+  await check('Slow: Block shows "Blocking…" at once, keeps its width, and both buttons are disabled', `(() => { const b=document.querySelector('[data-action="block-confirm"]'); const k=document.querySelector('[data-action="dlg-keep"]'); return !!b && b.disabled && k.disabled && b.getAttribute('aria-busy')==='true' && b.innerText.trim()==='Blocking…' && Math.abs(b.getBoundingClientRect().width-${idleWidth})<1; })()`);
+  await until(() => js(`!!document.querySelector('.footer [data-action="unblock"]')`), 5000);
+  await click('.footer [data-action="unblock"]');
+  await check('Slow: Unblock shows "Unblocking…" at once and is disabled', `(() => { const b=document.querySelector('.footer [data-action="unblock"]'); return !!b && b.disabled && b.innerText.trim()==='Unblocking…'; })()`);
+  await until(() => js(`!!document.querySelector('#composer')`), 5000);
+  await route('#/chats'); await until(() => js(`[...document.querySelectorAll('[data-action="block"]')].every(b=>!b.disabled)`), 5000);
+  await click('#btn-push'); await delay(450);
+  await screenshot('loading-slow-chat-refresh-desktop-light');
+  await check('Slow: an incoming message dims the chat list under a refresh bar while it reloads', `!!document.querySelector('.refreshing-wrap[aria-busy="true"] .refreshbar[role="status"]') && !!document.querySelector('.refreshing .convs')`);
+  await until(() => js(`!document.querySelector('.refreshing')`), 5000);
+
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`PASS: ${results.length} prototype checks; ${version.Browser}`);
 } catch (e) {

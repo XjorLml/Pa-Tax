@@ -41,7 +41,9 @@ else
                         <AntiforgeryToken />
                         <input type="hidden" name="provider" value="@AccountSetup.GoogleScheme" />
                         <input type="hidden" name="returnUrl" value="@returnUrl" />
-                        <button type="submit" class="btn btn-block btn-provider"><GoogleMark />Continue with Google</button>
+                        @* F18, D36: "Redirecting to Google…" with the spinner just after the form is sent (the page script),
+                           in place of the prototype's whole "Redirecting" state. *@
+                        <button type="submit" class="btn btn-block btn-provider" data-busy><BusyLabel Busy="Redirecting to Google…"><GoogleMark />Continue with Google</BusyLabel></button>
                     </form>
                 }
                 @if (microsoftAvailable)
