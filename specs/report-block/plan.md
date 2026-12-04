@@ -14,7 +14,7 @@
 | `Components/Pages/ReportPage.razor`, `NotFound.razor` | The report page and "This isn't available" | RB01–RB05 |
 | `AccountantProfilePage.razor`, `ReviewPage.razor`, `ChatThreadPage.razor` | Report links, thanks lines, the blocked review state | RB02, RB08 |
 | `Components/Chat/ChatPanes.razor` (+ `.razor.js`) | Thread tools, the block dialog, the notes, the composer re-attached after Unblock | RB06, RB07 |
-| `Styles/app.css` | `.reasons`, `.chip.reason`, `.report-row`, `.rev-report`, `.thread-tools`, `.overlay`, `.sheet`, `.btn-danger`; tokens `--on-danger` and `--overlay` from the prototype | RB09 |
+| `Styles/app.css` | `.reasons`, `.chip.reason`, `.report-row`, `.rev-report`, `.thread-tools` (replaced by `.thread-menu` on 2026-12-03, [F02 BD17](../brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17)), `.overlay`, `.sheet`, `.btn-danger`; tokens `--on-danger` and `--overlay` from the prototype | RB09 |
 
 ## Approach
 

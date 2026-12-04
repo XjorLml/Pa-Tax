@@ -113,12 +113,13 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             var engagements = await db.ServiceEngagements.AsNoTracking().Include(e => e.Tasks)
                 .Where(e => e.AccountantAccountId == accountantId && e.ClientAccountId == clientId)
                 .OrderBy(e => e.CreatedAt).ToListAsync(cancellationToken);
-            if (engagements.Count == 0)
+            // F17 (R25): the client shares their details with accountants they have a service with, and since 2026-12-03 (CD09)
+            // those they have an unblocked conversation with, who then see this page with no services yet.
+            if (engagements.Count == 0 && !await ClientDetailsSharing.SharesWithAsync(db, clientId, accountantId, cancellationToken))
             {
                 return null;
             }
 
-            // F17 (R25): the client shares their details with accountants they have a service with, as here.
             var client = await db.Users.Where(u => u.Id == clientId)
                 .Select(u => new { u.DisplayName, u.PhoneNumber, u.City, u.BusinessName, u.BusinessType, u.Industry }).FirstOrDefaultAsync(cancellationToken);
             var name = client?.DisplayName ?? "Client";

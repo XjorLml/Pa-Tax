@@ -145,6 +145,24 @@ On phones, the app bar repeats the page type above the large title. **Flow → A
 
 All three drop the eyebrow and the slogans. The current design stays the default. It's a DESIGN change with no PRD effect: the site builds these headers in `WorkFrame` and `WorkIntro`, so a chosen option would be built there. On the site, the sections' headings would move up a level so none is skipped. The Side list proposal (Workspace navigation) keeps its own header.
 
+## Chat header: Report and Block
+
+On 2026-12-03 the user said: "in the chat move the report and block above on the right side edge of the name and make it as an icon. update the prototype first and suggest for better recommendation". The prototype first showed two icons, and the agent suggested one More menu (option A). The same day the user chose A ("GO WITH MORE BUTTON"), and it's built on the site ([F02 BD17](../specs/brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17)).
+
+- **The default, for clients and accountants:** one More icon (three dots) at the right edge of the conversation's header opens a menu. It holds "View profile" (a client) or "View client details" (an accountant), "Report conversation", and "Block Andrea" in red (or "Unblock Andrea" while blocked), each with its icon. The row of links above the messages is gone; Unblock also stays in the note above the message box.
+- **The name is a link (2026-12-03, the user's follow-up):** the conversation's name, with a small chevron, opens the same page as the menu's first item, so there's no View profile button or icon; the app bar is Back, the name, More and the theme icon. A new chat's name links to the profile the same way.
+- **A client who has only chatted** ([F17 CD09](../specs/client-details/spec.md#acceptance-scenarios), the user's choice that day): signed in as the accountant, open **Paolo Tan** (`#/thread/c5`). His name opens Andrea's page for him, with his details, the chat and "No services with Paolo yet". Block him, and the name is plain text and his page isn't available. Maria's sharing note on Account names the accountants she has a service or an unblocked chat with.
+- **The site** builds it the same way (`ThreadMenu.razor`, in `ChatPanes.razor` and the thread page's app bar).
+
+**Flow → Client → 6 Chat header**, and **Flow → Accountant → 6 Chat header**, in [options.html](options.html) keep both designs:
+
+| Option | What it shows |
+|---|---|
+| **Current · One More menu (chosen 2026-12-03)** | The menu and the name link above. At 390 px the full name fits in the app bar |
+| Before · Two icons in the header (not chosen) | Report as a flag and Block as a circle with a line, after View profile, each with a spoken name and a tooltip. On a 320 px phone the app bar holds five buttons, so a client sees only "A…" of "Andrea Villanueva" (`opt=chathead-current`) |
+
+Why A: a flag and a ban sign are easy to mix up, and phones show no tooltips, so words make each action clear. A mis-tap only opens the menu, and the name keeps its room on phones. Report and Block stay at the top of every conversation (R15), and Block asks first. Client Chats option B (step 3) has a similar More menu as a text button.
+
 ## Accountant dashboard options
 
 **Archived on 2026-11-26.** The same day the user said "archive dashboard design in the prototype for now", and no option was chosen.

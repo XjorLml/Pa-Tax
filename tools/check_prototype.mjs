@@ -207,9 +207,53 @@ try {
   await check('Blocked chat hides composer', `!document.querySelector('#composer') && !!document.querySelector('[data-action="unblock"]')`);
   await click('[data-action="unblock"]');
   await check('Unblock restores composer', `!!document.querySelector('#composer')`);
+
   await route('#/me/profile'); await set('#f-summary', 'Synthetic unsaved profile edit.', 'input'); await route('#/directory');
   await check('Unsaved profile guard', `!!document.querySelector('[data-action="dlg-keep"]')`);
   await click('[data-action="dlg-discard"]');
+
+  // Chat header, 2026-12-03 (F02 BD17): one More icon at the right of the conversation's header, with a menu that names
+  // each action (chosen that day, the default); the name links to the other person's page, which the menu also names.
+  // opt=chathead-current is the two icons shown before it. The query is in another order so the page reloads as the
+  // client: the same query with another hash only changes the hash.
+  await open('role=client&device=desktop&theme=light&notes=0', '#/thread/c1');
+  await check('Chat header: the name links to the profile; one More icon whose menu names View profile, Report and Block; none above the messages', `(() => { const h = document.querySelector('.pane-detail .pane-head'), m = h && h.querySelector('details.thread-menu'), s = m && m.querySelector('summary.icon-btn[aria-label="More actions for this chat"]');
+    const t = m ? [...m.querySelectorAll('.opt-more-menu > *')].map(e => e.textContent) : [];
+    return !!(s && s.querySelector('svg')) && h.lastElementChild === m && t[0] === 'View profile' && t[1] === 'Report conversation' && /^Block \\S/.test(t[2]) && !!m.querySelector('[data-action="block"].danger') && !!h.querySelector('h2 > a.title-link[href^="#/profile/"] > svg') && !h.querySelector('a.btn') && !document.querySelector('.thread-safety') && !document.querySelector('.pane-scroll [data-action="report"], .pane-scroll [data-action="block"]'); })()`);
+  await js(`document.querySelector('.thread-menu').open = true`); await click('.thread-menu [data-action="block"]');
+  await check('Chat header: Block from the menu asks first', `!!document.querySelector('[data-action="block-confirm"]')`);
+  await click('[data-action="block-confirm"]');
+  await check('Chat header: the menu offers Unblock while blocked; Unblock stays by the composer', `/Unblock \\S/.test(document.querySelector('.thread-menu .opt-more-menu').textContent) && !document.querySelector('.thread-menu [data-action="block"]') && !!document.querySelector('.footer [data-action="unblock"]')`);
+  await click('.footer [data-action="unblock"]');
+  await open('device=phone&role=client&theme=light&notes=0', '#/thread/c1', 320, 900);
+  await check('Chat header on a 320 px phone: Back, the name as a link, More, theme; View profile in the menu', `(() => { const bar = document.querySelector('.appbar'), h1 = bar.querySelector('h1');
+    return !bar.querySelector(':scope > a[aria-label="View profile"]') && !!h1.querySelector('a.title-link[href^="#/profile/"]') && !!bar.querySelector('.thread-menu .opt-more-menu a[href^="#/profile/"]') && bar.querySelectorAll(':scope > .icon-btn, :scope > details').length === 3 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 100; })()`);
+  await open('device=desktop&role=client&theme=light&notes=0', '#/compose/a2');
+  await check('Compose: the name links to the profile, with no View profile button', `!!document.querySelector('.pane-head h2 > a.title-link[href="#/profile/a2"]') && !document.querySelector('.pane-head a.btn')`);
+  // A client who has only chatted (2026-12-03, F17 CD09): the accountant opens their page from the chat.
+  await open('role=accountant&device=desktop&notes=0&theme=light', '#/thread/c5');
+  await check('Chat header, accountant: the name and "View client details" open their page for the client', `(() => { const h = document.querySelector('.pane-detail .pane-head'); const t = [...h.querySelectorAll('.thread-menu .opt-more-menu > *')].map(e => e.textContent);
+    return !!h.querySelector('h2 > a.title-link[href="#/clients/u-paolo"]') && t[0] === 'View client details' && !!h.querySelector('.thread-menu a[href="#/clients/u-paolo"]'); })()`);
+  await click('.pane-head a.title-link');
+  await check('Client page for a client who has only chatted: their details, the chat, no services yet, nothing to add', `(() => { const a = document.querySelector('.opt-about-client'); const t = document.querySelector('#app').textContent;
+    return !!a && a.textContent.includes('+63 900 000 0204') && a.textContent.includes('Tan Online Store') && t.includes('No services with Paolo yet.') && !!document.querySelector('a[href="#/thread/c5"]') && !document.querySelector('[data-action="ws-add-service"]'); })()`);
+  await route('#/thread/c5'); await js(`document.querySelector('.thread-menu').open = true`); await click('.thread-menu [data-action="block"]'); await click('[data-action="block-confirm"]');
+  await check('While blocked, the chat-only client\'s name is plain text and the menu has no page to open', `!document.querySelector('.pane-head a.title-link') && !document.querySelector('.thread-menu a[href^="#/clients/"]') && document.querySelector('.pane-head h2').textContent === 'Paolo Tan'`);
+  await route('#/clients/u-paolo');
+  await check('While blocked, the chat-only client\'s page is not available', `!document.querySelector('.opt-about-client') && document.querySelector('#app').textContent.includes('This workspace is not available')`);
+  await route('#/thread/c5'); await click('.footer [data-action="unblock"]');
+  await check('After Unblock, the name links to the client\'s page again', `!!document.querySelector('.pane-head a.title-link[href="#/clients/u-paolo"]')`);
+  await open('device=desktop&role=client&theme=light&notes=0&opt=chathead-current', '#/thread/c1');
+  await check('Chat header before: Report and Block icons after the name', `(() => { const h = document.querySelector('.pane-detail .pane-head'), s = h && h.querySelector('.thread-safety');
+    const r = s && s.querySelector('button.icon-btn[data-action="report"][aria-label="Report this conversation"][title]'), b = s && s.querySelector('button.icon-btn[data-action="block"][aria-label^="Block "][title]');
+    return !!(r && b && r.querySelector('svg') && b.querySelector('svg')) && h.lastElementChild === s && !document.querySelector('.thread-menu'); })()`);
+  await click('.pane-head [data-action="block"]'); await click('[data-action="block-confirm"]');
+  await check('Chat header before: Block leaves the header while blocked', `!document.querySelector('.pane-head [data-action="block"]') && !!document.querySelector('.pane-head [data-action="report"]') && !!document.querySelector('.footer [data-action="unblock"]')`);
+  await click('[data-action="unblock"]');
+  await open('device=phone&role=client&theme=light&notes=0&opt=chathead-current', '#/thread/c1', 320, 900);
+  await check('Chat header before, 320 px phone: Back, name, View profile, Report, Block, theme, no overflow', `(() => { const bar = document.querySelector('.appbar'), h1 = bar.querySelector('h1');
+    const order = [...bar.children].map(e => e.matches('h1') ? 'name' : e.getAttribute('aria-label') || (e.classList.contains('thread-safety') ? 'safety' : '')).join('|');
+    return /^Back\\|name\\|View profile\\|safety\\|Switch to/.test(order) && bar.querySelectorAll('.thread-safety .icon-btn').length === 2 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 40; })()`);
 
   for (const [device, width, theme] of [['desktop',1440,'dark'],['phone',390,'light'],['phone',390,'dark'],['phone',320,'light'],['desktop',700,'light']]) {
     const name = `${device}-${width}-${theme}`;

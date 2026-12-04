@@ -313,7 +313,8 @@
             <span>
                 @if (names.Count == 0)
                 {
-                    @("Shared with the accountants you contact, once you request a service. Never shown publicly.")
+                    @* F17 CD09 (2026-12-03): the accountants a client messages see the details too, as they do a service's. *@
+                    @("Shared with the accountants you message or request a service from. Never shown publicly.")
                 }
                 else
                 {

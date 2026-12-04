@@ -127,9 +127,61 @@ export function confirmed(root, sentId) {
     root.querySelector("[data-chat-composer]")?.chatConfirmed?.(sentId);
 }
 
-/** Moves focus into the block dialog, or back to the Block link after Cancel (F10). */
+/** Moves focus into the block dialog (F10). */
 export function focus(root, selector) {
     root.querySelector(selector)?.focus();
+}
+
+// F02 BD17: the conversation's More menus (ThreadMenu.razor). The panel's menu is in the header on desktop; the static
+// page's is in the phone's app bar, outside the panel. A press on a menu item closes the menu; Escape or a press
+// elsewhere closes it too. The static menu's Block and Unblock are passed to the panel, which shows the one that applies.
+const shown = el => el.getClientRects().length > 0;
+let panel = null;
+let bound = false;
+
+const close = (menu, refocus) => {
+    if (!menu.open) return;
+    menu.open = false;
+    if (refocus) menu.querySelector("summary")?.focus();
+};
+
+/**
+ * Binds the menus once per page, then keeps the static app bar in step with the panel: Block or Unblock in its menu, and
+ * its links to the other person's page (the name and the menu item), which an accountant loses while blocked (F17 CD09).
+ */
+export function menus(dotnet, blockedByMe, canBlock, peerLink) {
+    panel = dotnet;
+    document.querySelectorAll('[data-thread-menu="static"] [data-chat-action]').forEach(button => {
+        button.hidden = !canBlock || (button.dataset.chatAction === "block") === blockedByMe;
+    });
+    document.querySelectorAll('[data-thread-menu="static"] [data-peer-link]').forEach(link => { link.hidden = !peerLink; });
+    document.querySelectorAll(".appbar a.title-link").forEach(title => {
+        title.dataset.href ||= title.getAttribute("href") || "";
+        if (peerLink && title.dataset.href) title.setAttribute("href", title.dataset.href);
+        else title.removeAttribute("href");
+    });
+    if (bound) return;
+    bound = true;
+
+    document.addEventListener("click", e => {
+        const open = document.querySelectorAll("[data-thread-menu][open]");
+        const item = e.target.closest?.("[data-thread-menu] .thread-menu-list a, [data-thread-menu] .thread-menu-list button");
+        open.forEach(menu => {
+            if (item ? menu.contains(item) : !menu.contains(e.target)) close(menu, !!item && item.matches("button"));
+        });
+        const action = item?.closest('[data-thread-menu="static"]') && item.dataset.chatAction;
+        if (action && panel) panel.invokeMethodAsync("FromMenu", action).catch(() => { });
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        const menu = e.target.closest?.("[data-thread-menu][open]");
+        if (menu) close(menu, true);
+    });
+}
+
+/** Back to the More button that opened the block dialog: the one on screen, in the header or the app bar. */
+export function focusMenu() {
+    [...document.querySelectorAll("[data-thread-menu] > summary")].find(shown)?.focus();
 }
 
 /** Shows the newest message. */

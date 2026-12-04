@@ -83,6 +83,29 @@ select{min-height:38px;padding:0 8px;border:1px solid var(--border);border-radiu
 'use strict';
 /* Pages and options per flow. Each option is rendered by index.html with opt=<page>-<option>, signed in as the flow's
    persona; the texts are the review notes. Client flow 2026-11-24; accountant flow 2026-11-25. */
+/* Chat header, 2026-12-03 (F02 BD17): the user said "in the chat move the report and block above on the right side edge of
+   the name and make it as an icon. update the prototype first and suggest for better recommendation", then chose A, the
+   agent's recommendation ("GO WITH MORE BUTTON"). A is the prototype's default and is built on the site; "before"
+   (opt=chathead-current) is the two icons shown earlier that day. The last step of both flows, so the other steps keep
+   their numbers. */
+function chatHeadPage(peer, route) {
+  return { key: 'chathead', name: 'Chat header', route: { desktop: route, phone: route },
+    notes: [
+      ['Why A', 'A flag and a circle with a line are easy to mistake for each other, and phones have no tooltips to tell them apart, so the words in a menu make each action clear. A mis-tap only opens the menu, and Block asks first either way. On phones the name keeps its room.'],
+      ['Scope', 'A layout change for DESIGN; R15 is unchanged (Report and Block stay at the top of every conversation). Built on the site on 2026-12-03: ChatPanes.razor draws the menu in the conversation\'s header, and the thread page draws it in the phone\'s app bar. The row of links above the messages is gone.'],
+      ['Overlap', 'Client Chats option B (step 3) also puts Report and Block in a More menu, as a text button. If B is ever chosen, it would use this icon menu instead.']],
+    options: {
+      current: { chosen: true, name: 'Current: One More menu (chosen 2026-12-03)', idea: 'One More icon (three dots) at the right of the header opens a short menu that names each action.',
+        changes: 'Chosen by the user on 2026-12-03 and now the prototype\'s default, built on the site the same day. The menu holds ' + (peer === 'Andrea' ? '"View profile"' : '"View client details" (their page for the client, with the details they share)') + ', "Report conversation" and "Block ' + peer + '" in red, each with its icon; while you\'ve blocked them, "Unblock ' + peer + '". The name, with a small arrow, is a link to the same page, so there\'s no separate View profile button; the app bar has Back, the name, More and the theme icon. Before that day, Report and Block were a row of links above the messages.',
+        tradeoff: 'Words make each action clear, a mis-tap only opens the menu, and the name keeps its room on phones. Report and Block are one tap further away (still at the top of every chat, R15).',
+        noscript: 'Opens without script: More is a details element, as in Chats option B. The panel is live anyway (Interactive Server, F07).',
+        phone: 'Back, the name (a link), More and the theme icon.', try: 'Press the name, or open More, then Block ' + peer + '.' },
+      before: { opt: 'current', name: 'Two icons in the header (not chosen)', idea: 'Report and Block are two icons at the right edge of the conversation\'s header, after View profile.',
+        changes: 'The prototype\'s default earlier on 2026-12-03, at the user\'s first instruction; replaced by the More menu the same day, and never built on the site. A flag reports the conversation; a circle with a line blocks ' + peer + '. Each has a spoken name and a tooltip ("Report this conversation", "Block ' + peer + '"). Block goes while you\'ve blocked them; Unblock stays in the note above the message box.',
+        tradeoff: 'One tap away and out of the reading area. The icons have no words, a flag and a ban sign are easy to mix up on a phone with no tooltips, and Block sits next to View profile. On a 320 px phone the app bar holds five buttons, so longer names are cut.',
+        noscript: 'The conversation panel is live (Interactive Server, F07); the icons are plain buttons.',
+        phone: 'The app bar: Back, the name, ' + (peer === 'Andrea' ? 'View profile, ' : '') + 'Report, Block, then the theme icon.', try: 'Press the circle with a line, then Cancel or Block.' } } };
+}
 const CLIENT_PAGES = [
   { key: 'directory', name: 'Directory', route: { desktop: '#/directory', phone: '#/directory' }, options: {
     current: { name: 'Current', idea: 'A big "Find an accountant" search band with service buttons, then accountants as cards in two columns.',
@@ -111,7 +134,7 @@ const CLIENT_PAGES = [
       tradeoff: 'Clean and simple; the actions scroll out of view on long profiles.', noscript: 'Works.',
       phone: 'The buttons stack under the name, with the contact details below them.' } } },
   { key: 'chats', name: 'Chats', route: { desktop: '#/thread/c1', phone: '#/chats' }, options: {
-    current: { name: 'Current', idea: 'The conversation list with previews on the left, the conversation on the right, Report and Block above the messages.',
+    current: { name: 'Current', idea: 'The conversation list with previews on the left, the conversation on the right, with Report and Block in its More menu (since 2026-12-03; see Chat header).',
       tradeoff: 'Familiar messaging layout; nothing about your service work with the accountant is shown.', noscript: 'The page is static and the conversation panel is live (Interactive Server), as built in F07.' },
     a: { name: 'Details panel', idea: 'A third column with the accountant and your services with them.',
       changes: 'From about 1000 px: the accountant\'s name, title and rating, your services with them and their status, Request a service and View profile. Narrower screens and phones get an "About Andrea" disclosure above the messages.',
@@ -153,7 +176,8 @@ const CLIENT_PAGES = [
       changes: 'Like A, plus a preview of the "About Maria" card that accountants see on their page for you and in your requests, as last saved. On phones it\'s a disclosure above the form.',
       tradeoff: 'Makes sharing clear before you save; more on the page.', noscript: 'Works: the preview is drawn on the server and changes after Save.',
       scope: true, routes: { desktop: '#/me/details', phone: '#/me/details' } } },
-    also: [['The accountant\'s page for Maria', '#/clients/u-maria'], ['A request from Jose, as the accountant', '#/work/e2']] }
+    also: [['The accountant\'s page for Maria', '#/clients/u-maria'], ['A request from Jose, as the accountant', '#/work/e2']] },
+  chatHeadPage('Andrea', '#/thread/c1'),
 ];
 const ACCOUNTANT_PAGES = [
   /* My profile, 2026-11-25: the user chose B ("in the My profile implement Option B: Preview beside the form in the
@@ -175,7 +199,7 @@ const ACCOUNTANT_PAGES = [
       tradeoff: 'Less scrolling for returning accountants; the checklist is easier to miss.', noscript: 'Works: the fold is a details element and Save a sticky bar.',
       phone: 'The folded checklist; Save was already in view on phones.' } } },
   { key: 'achats', name: 'Chats', route: { desktop: '#/thread/c2', phone: '#/chats' }, options: {
-    current: { name: 'Current', idea: 'The list with the email-notification note, previews and unread badges; the conversation with Report and Block.',
+    current: { name: 'Current', idea: 'The list with the email-notification note, previews and unread badges; the conversation with Report and Block in its More menu (since 2026-12-03; see Chat header).',
       tradeoff: 'Familiar; nothing about the client\'s requests or services while you reply.', noscript: 'The page is static and the conversation panel is live (Interactive Server), as built in F07.' },
     a: { name: 'Client panel', idea: 'A third column with the client and their services with you.',
       changes: 'From about 1000 px: the client, a new request with Review request, the services with this client and their status, and Open client page. Narrower screens and phones get an "About Jose" disclosure under the header.',
@@ -238,6 +262,7 @@ const ACCOUNTANT_PAGES = [
         changes: 'The pages above are muted links before the name, at the same size; the name is the h1. The sentence stays below. No eyebrow or slogan.',
         tradeoff: 'Where you are, in one line; long names wrap, and the links compete with the name.', noscript: 'Works.',
         phone: 'The app bar shows the name; the pages above are links at the top of the page.' } } },
+  chatHeadPage('Jose', '#/thread/c2'),
   /* Dashboard, 2026-11-26: the user asked for a first page after sign-in that answers "what needs me today?" and "how
      is my listing doing?". Proposals only, not in the PRD; each uses only data the site already has. The State switch
      signs in a different accountant, or makes the load fail. Archived the same day at the user's request: it left the

@@ -61,6 +61,10 @@ public sealed class ChatPageTests(EmptyAppFixture app) : IClassFixture<EmptyAppF
         var compose = await (await client.GetAsync($"/chats/new/{profile}")).ReadHtmlAsync();
         Assert.Contains("Say hello to Nina and describe what you need help with.", compose);
         Assert.Contains(">Send</span>", compose);
+        // F02 BD17: the name links to the profile, in place of the View profile button and icon.
+        Assert.Contains($"""<a class="title-link" href="/accountants/{profile}" title="View profile">""", compose);
+        Assert.Contains($"""<a class="appbar-title title-link" href="/accountants/{profile}" title="View profile">""", compose);
+        Assert.DoesNotContain("aria-label=\"View profile\"", compose);
         var conversation = await SendAsync(clientId, profile, "Hi! I need help with monthly bookkeeping.");
 
         var list = await (await accountant.GetAsync("/chats")).ReadHtmlAsync();
@@ -78,6 +82,7 @@ public sealed class ChatPageTests(EmptyAppFixture app) : IClassFixture<EmptyAppF
         Assert.Contains("Hi! I need help with monthly bookkeeping.", threadHtml);
         Assert.Contains(">Today</div>", threadHtml);
         Assert.DoesNotContain("View profile", threadHtml); // A client has no public profile.
+        Assert.Contains("View client details</a>", threadHtml); // Their page for the client instead (F17 CD09).
         var clientThread = await (await client.GetAsync($"/chats/{conversation:D}")).ReadHtmlAsync();
         Assert.Contains($"href=\"/accountants/{profile}\"", clientThread);
         Assert.Contains("· Sent", clientThread);

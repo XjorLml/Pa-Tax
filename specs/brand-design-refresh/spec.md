@@ -183,6 +183,42 @@ Of the three designs for the accountant's profile editor on the [options page](.
 |---|---|---|---|
 | BD16 / R05 | A listed accountant opens My profile on a wide desktop page, changes the city and saves; the page at 700 px; a new accountant on a phone opens the disclosure | The card sits right of the form and keeps the old city until Save, then shows the new one. At 700 px the card is a closed disclosure above the form. The new accountant's disclosure says "Not listed yet" and has no card | Prototype checker (224 checks, 12 for this) and the options page's click checks ([evidence](../../docs/delivery/evidence/2026-11-25-prototype-editor-preview.md)). On the site: [F05](../profile-editing/spec.md) PE09 ([evidence](../../docs/delivery/evidence/2026-11-25-f05-editor-preview.md)) |
 
+## Chat header: Report and Block in a More menu, 2026-12-03 (BD17)
+
+The user said: "in the chat move the report and block above on the right side edge of the name and make it as an icon. update the prototype first and suggest for better recommendation". The prototype first made them two icons, and the agent recommended one More menu instead (option A). The same day the user chose it: "go with option A and implement to site", then "GO WITH MORE BUTTON". It's the prototype's default for clients and accountants, and it's built on the site.
+
+- **Where:** one More icon (three dots) at the right edge of the conversation's header. On desktop that's the conversation pane's header, after View profile; on phones it's the app bar, before the theme icon (BD14). Until then Report and Block were a row of links above the messages (`thread-tools`).
+- **What:** a 44 px icon in the muted text colour, with the spoken name "More actions for this chat" and the tooltip "More". It opens a menu that names each action, each with its icon:
+  - the other person's page, on phones and desktop: "View profile" for a client; "View client details" for an accountant, while they can open their page for that client ([F17 CD09](../client-details/spec.md#acceptance-scenarios));
+  - "Report conversation", which opens the report page (F10);
+  - "Block {first}" in the danger colour, which asks first. While you've blocked them it says "Unblock {first}". Unblock also stays in the note above the message box.
+- **The name is a link (2026-12-03, the user's follow-up):** the user asked to put View profile inside More or make the name a link, and agreed to both. The conversation's name, with a small chevron after it, links to the same page as the menu's first item, with that item's words as its tooltip. There's no View profile button on desktop and no View profile icon on phones. A new chat's header does the same. An accountant's link goes while the client page is closed to them (a block), and comes back after Unblock.
+- **On the site:**
+  - **Closing:** pressing an item, pressing Escape or pressing elsewhere closes the menu. Focus goes back to More after Escape, Cancel or Block.
+  - **Messages:** "Thanks. Your report was sent to the Tax Buddy team.", "Blocked…" and "Unblocked." show as a line above the message box, where they stay in view; they used to be in the row. Block and Unblock are also announced to screen readers.
+- **Why A:**
+  - a flag and a ban sign are easy to mix up, and phones show no tooltips;
+  - a mis-tap only opens the menu;
+  - the name keeps its room. On the site it shows in full at 390 px and as "Andrea Villa…" with its chevron at 320 px; with two icons the prototype showed "A…" at 320 px.
+- **No scope change:** R15 is unchanged; Report and Block stay at the top of every conversation.
+- **Without script:** the menu is a `details` element and opens without script, and Report is a link. Block needs the live panel, as before.
+- **Not chosen:** two icons (a flag, "Report this conversation"; a circle with a line, "Block {first}"), the prototype's default for part of that day. They stay on the options page as "Before" (`opt=chathead-current`).
+- **Prototype:**
+  - in `threadParts`, `safetyMenu` (the default) and `safetyIcons` (Before);
+  - the `flag`, `block` and `more` icons;
+  - `.thread-menu` and `.title-link` in `taxbuddy.css`, and `.thread-safety` in `index.html`;
+  - `titleHTML` draws the name as a link; the conversation `c5` (Paolo Tan, chat only) shows an accountant's link to a client who has only chatted;
+  - the "Chat header" step at the end of both flows in `options.html`.
+- **Site:**
+  - **The menu:** `ThreadMenu.razor` draws it. The live chat panel (`ChatPanes.razor`) puts it in the conversation's header, with its own handlers. The thread page (`ChatThreadPage.razor`) puts it in the phone's app bar.
+  - **The phone's Block and Unblock:** that app bar is static and outside the panel, so they reach the panel through the panel's script (`ChatPanes.razor.js`), which also shows whichever applies ([SDD](../../docs/SDD.md#as-built-in-f10-2026-11-18)).
+  - **The name:** the panel's header and `PhoneBar` (`TitleHref`, `TitleTip`) draw it as a link to `ChatDisplay.PeerPath`. The phone's app bar is static, so the panel's script removes or restores its address with the client page's access.
+  - **Styles:** `.thread-menu`, `.title-link` and `.thread-notice` in `app.css`, with the prototype's `--elev-hover` shadow token.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD17 / R15 | A client and an accountant open a conversation on desktop and on 390 and 320 px phones, in light and dark; open More; block, then unblock, from the header and from the app bar; report the conversation; press the name; a client opens a new chat | One More icon at the right of the header, with nothing above the messages. Its menu names the other person's page (View profile, or View client details), Report conversation and Block {first}; Block asks first, and Escape or Cancel blocks nothing. The name, with a chevron, opens the same page; there's no View profile button or icon, in a thread or a new chat. While blocked the menu offers Unblock {first}, and the note keeps its Unblock. The other side sees the blocked note live. On phones the app bar is Back, the name, More and the theme icon, with no overflow. After a report, the thanks line is above the message box | Prototype checker (286 checks, 7 for this) and the options page's click checks. Web tests (`ReportPageTests`, `AccountDeletionTests`). Site Edge check, 40 of 40 ([evidence](../../docs/delivery/evidence/2026-12-03-f02-chat-header-site.md); the prototype's first version: [evidence](../../docs/delivery/evidence/2026-12-03-prototype-chat-header.md)). The name link and View profile in the menu: prototype checker (292 checks) and a site Edge check, 28 of 28 ([evidence](../../docs/delivery/evidence/2026-12-03-f17-chat-only-client.md)) |
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TaxBuddy.TestSupport;
@@ -133,8 +134,31 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         await SendAsync(new ChatViewer(accountantId, AccountRole.Accountant), null, conversation, "Yes.");
 
         var open = await client.GetHtmlAsync($"/chats/{conversation:D}");
-        Assert.Contains($"href=\"/report/conversation/{conversation:D}\">Report</a>", open);
-        Assert.Contains(">Block</button>", open);
+        // F02 BD17 (chosen 2026-12-03): Report and Block are in the More menu, drawn in the phone's app bar by the static page
+        // and in the header by the live panel, with nothing above the messages.
+        foreach (var menu in new[] { Menu(open, "static"), Menu(open, "live") })
+        {
+            Assert.Contains($"href=\"/report/conversation/{conversation:D}\">", menu);
+            Assert.Contains("Report conversation</a>", menu);
+            Assert.Contains("Block Nina</button>", menu);
+            Assert.True(Offers(menu, "block"));
+        }
+
+        Assert.False(Offers(Menu(open, "static"), "unblock")); // Drawn, and hidden until the panel shows it.
+        Assert.Null(Offers(Menu(open, "live"), "unblock"));
+        foreach (var menu in new[] { Menu(open, "static"), Menu(open, "live") })
+        {
+            Assert.Contains($"href=\"/accountants/{profile}\" data-peer-link>", menu); // View profile is in both menus.
+            Assert.Contains("View profile</a>", menu);
+        }
+
+        // The name links to the profile in the header and the app bar; no separate View profile button or icon.
+        Assert.Contains($"""<a class="title-link" href="/accountants/{profile}" title="View profile">""", open);
+        Assert.Contains($"""<a class="appbar-title title-link" href="/accountants/{profile}" title="View profile">""", open);
+        Assert.DoesNotContain("btn-sm\" href=\"/accountants/", open);
+        Assert.DoesNotContain("aria-label=\"View profile\"", open);
+        Assert.Equal(2, Regex.Matches(open, "aria-label=\"More actions for this chat\"").Count);
+        Assert.DoesNotContain("thread-tools", open);
         Assert.Contains("data-chat-composer", open);
 
         await BlockAsync(accountantId, conversation);
@@ -143,10 +167,15 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         Assert.Contains("You can't send messages in this conversation.", blocked);
         Assert.DoesNotContain("data-chat-composer", blocked);
         Assert.DoesNotContain("You blocked", blocked); // Not told why.
+        Assert.True(Offers(Menu(blocked, "live"), "block")); // The blocked side can block too.
         var blocker = await accountant.GetHtmlAsync($"/chats/{conversation:D}");
         Assert.Contains("You blocked Olive. They can't message you.", blocker);
         Assert.Contains(">Unblock</button>", blocker);
-        Assert.DoesNotContain(">Block</button>", blocker);
+        Assert.Contains("Unblock Olive</button>", Menu(blocker, "live"));
+        Assert.Null(Offers(Menu(blocker, "live"), "block"));
+        Assert.True(Offers(Menu(blocker, "static"), "unblock"));
+        Assert.False(Offers(Menu(blocker, "static"), "block"));
+        Assert.DoesNotContain("View profile", blocker); // A client has no public profile.
 
         Assert.Contains("Thanks. Your report was sent to the Tax Buddy team.", await client.GetHtmlAsync($"/chats/{conversation:D}?reported=1"));
     }
@@ -238,5 +267,20 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         db.AccountantProfiles.Add(profile);
         await db.SaveChangesAsync();
         return profile.Id;
+    }
+
+    /// <summary>The conversation's More menu (F02 BD17): "static" in the phone's app bar, "live" in the panel's header.</summary>
+    private static string Menu(string html, string kind)
+    {
+        var start = html.IndexOf($"data-thread-menu=\"{kind}\"", StringComparison.Ordinal);
+        Assert.True(start >= 0, $"No {kind} More menu.");
+        return html[start..html.IndexOf("</details>", start, StringComparison.Ordinal)];
+    }
+
+    /// <summary>The menu's Block or Unblock button: null when it isn't drawn, otherwise whether it is shown.</summary>
+    private static bool? Offers(string menu, string action)
+    {
+        var button = Regex.Match(menu, $"<button[^>]*data-chat-action=\"{action}\"[^>]*>");
+        return button.Success ? !Regex.IsMatch(button.Value, @"\shidden\b") : null;
     }
 }

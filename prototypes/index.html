@@ -458,8 +458,9 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
 .starbtn{width:48px;height:48px;border:1px solid var(--ctl);border-radius:var(--r-md);background:var(--surface);color:var(--ctl);font-size:24px;line-height:1;cursor:pointer}
 .starbtn.on{color:var(--link);border-color:var(--link);background:var(--primary-soft)}
 .reasons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.thread-tools{display:flex;justify-content:flex-end;gap:14px;margin-bottom:4px;font-size:12.5px}
-.thread-tools .linkbtn{font-weight:400}
+.thread-safety{display:inline-flex;flex:none;gap:2px}
+.thread-safety .icon-btn{color:var(--muted)}
+.thread-safety .icon-btn:hover{color:var(--text)}
 .agree{margin:14px 0 4px;text-align:left}
 .choice:disabled{opacity:.5;cursor:not-allowed}
 .infolinks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
@@ -704,7 +705,12 @@ const CONVS = [
     msg('accountant', 'You are welcome, Liza. Let me know if the bank asks for anything else.', 3990)] },
   { id: 'c4', clientId: 'u-maria', clientName: 'Maria Santos', accountantId: 'a5', unread: { client: 1, accountant: 0 }, messages: [
     msg('client', 'Hello, do you offer tax advisory for a small food business?', 2900),
-    msg('accountant', 'Hi Maria, I do. We can start with a short review of your current filings.', 2800)] }
+    msg('accountant', 'Hi Maria, I do. We can start with a short review of your current filings.', 2800)] },
+  /* A client who has only chatted (2026-12-03, F17 CD09): no service with Andrea, yet Andrea sees Paolo's details on
+     their page for him, because he messaged her. Added last, so the earlier records keep their generated IDs. */
+  { id: 'c5', clientId: 'u-paolo', clientName: 'Paolo Tan', accountantId: 'a1', unread: { client: 0, accountant: 0 }, messages: [
+    msg('client', 'Hi Andrea! Do you do bookkeeping for online sellers? I sell on two marketplaces.', 5200),
+    msg('accountant', 'Hi Paolo, I do. About how many orders do you get in a month?', 5100)] }
 ];
 
 const PERSONAS = {
@@ -738,7 +744,9 @@ const S = {
      second title; A, B and C give each page one title. */
   /* Accountant dashboard (2026-11-26): dash. No dashboard today; A and B are a new /dashboard, C the top of Clients.
      Archived the same day at the user's request: no option chosen; they still work with opt=dash-a|b|c. */
-  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'current', heads: 'current' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
+  /* Chat header (2026-12-03): chathead, for both roles. The user chose A that day ("GO WITH MORE BUTTON"): one More icon
+     with a menu, the default. opt=chathead-current is the design before it, Report and Block as two icons. */
+  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'current', heads: 'current', chathead: 'a' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
   route: null, routeChanged: false, guardTarget: null, focusSel: null
 };
 const qs = new URLSearchParams(location.search);
@@ -813,7 +821,11 @@ const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-  file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'
+  file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',
+  /* Chat header, 2026-12-03: Report (a flag), Block (a circle with a slash) and More (three dots). */
+  flag: '<path d="M5 21V4"/><path d="M5 4h11l-2.5 4.5L16 13H5"/>',
+  block: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
 };
 const icon = (n, size) => '<svg class="ic" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
 
@@ -1219,6 +1231,8 @@ function threadParts(r) {
     if (!acc) return { title: 'Chat', back: '#/directory', body: stateHTML('alert', 'This accountant is no longer available', '', '<a class="btn" href="#/directory">Back to directory</a>') };
     if (S.me && S.me.role === 'accountant') return { title: acc.name, back: '#/profile/' + acc.id, body: stateHTML('chat', 'Only clients can start chats', 'You\'re signed in as an accountant.', '<a class="btn" href="#/profile/' + acc.id + '">Back to profile</a>') };
     const key = 'compose:' + acc.id;
+    /* Since 2026-12-03 (BD17) the name is the link to the profile; before, a View profile button and icon. */
+    if (S.opt.chathead === 'a') return { title: acc.name, titleHref: '#/profile/' + acc.id, titleTip: 'View profile', back: '#/profile/' + acc.id, body: messagesHTML(null, acc), footer: composerHTML(key), scrollBottom: true };
     return { title: acc.name, back: '#/profile/' + acc.id, body: messagesHTML(null, acc), footer: composerHTML(key), scrollBottom: true,
       actions: '<a class="icon-btn" href="#/profile/' + acc.id + '" aria-label="View profile">' + icon('user') + '</a>',
       headExtra: '<a class="btn sm" href="#/profile/' + acc.id + '">View profile</a>' };
@@ -1232,8 +1246,24 @@ function threadParts(r) {
   const accGone = !acc || acc.deleted;
   const isClient = S.me.role === 'client', other = esc(firstName(peerName(conv)));
   const blockedByMe = conv.blockedBy === S.me.role, blockedByThem = !!conv.blockedBy && !blockedByMe;
-  const tools = '<div class="thread-tools"><button class="linkbtn" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat">Report</button>' +
-    (blockedByMe ? '' : '<button class="linkbtn" data-action="block" data-id="' + conv.id + '" data-fkey="block">Block</button>') + '</div>';
+  /* Chat header (2026-12-03, F02 BD17): one More icon at the right edge of the conversation's header, whose menu names
+     each action: the other person's page, Report conversation, and Block {first} in red or Unblock {first}. The name is
+     a link to the same page: a client's to the accountant's profile ("View profile"), an accountant's to their page for
+     that client ("View client details", while they can open it: W.canSeeClient). No View profile button or icon, so
+     the app bar keeps room for the name. Chosen by the user that day; until then Report and Block were a row of links
+     above the messages. opt=chathead-current is the design shown earlier that day, two icons (a flag, and a circle
+     with a line) after View profile; there Block goes while you've blocked them. Either way Unblock stays in the note
+     above the message box. */
+  const first = esc(firstName(peerName(conv))), ch = S.opt.chathead;
+  const peerHref = isClient ? (accGone ? '' : '#/profile/' + acc.id) : (W.canSeeClient(conv.clientId) ? '#/clients/' + conv.clientId : '');
+  const peerLabel = isClient ? 'View profile' : 'View client details';
+  const safetyIcons = '<span class="thread-safety"><button type="button" class="icon-btn" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat" aria-label="Report this conversation" title="Report">' + icon('flag') + '</button>' +
+    (blockedByMe ? '' : '<button type="button" class="icon-btn" data-action="block" data-id="' + conv.id + '" data-fkey="block" aria-label="Block ' + first + '" title="Block ' + first + '">' + icon('block') + '</button>') + '</span>';
+  const safetyMenu = () => '<details class="opt-more thread-menu"><summary class="icon-btn" data-fkey="thread-menu" aria-label="More actions for this chat" title="More">' + icon('more') + '</summary><div class="opt-more-menu">' +
+    (peerHref ? '<a href="' + peerHref + '" data-fkey="peer-link">' + icon('user', 18) + peerLabel + '</a>' : '') +
+    '<button type="button" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat">' + icon('flag', 18) + 'Report conversation</button>' +
+    (blockedByMe ? '<button type="button" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock-menu">' + icon('block', 18) + 'Unblock ' + first + '</button>'
+      : '<button type="button" class="danger" data-action="block" data-id="' + conv.id + '" data-fkey="block">' + icon('block', 18) + 'Block ' + first + '</button>') + '</div></details>';
   const footer = isClient && accGone ? '<p class="note"><span>This accountant deleted their account. You can still read this conversation, but you can\'t reply.</span></p>'
     : blockedByMe ? '<p class="note"><span>You blocked ' + other + '. They can\'t message you. <button class="linkbtn" data-action="unblock" data-id="' + conv.id + '" data-fkey="unblock">Unblock</button></span></p>'
     : blockedByThem ? '<p class="note"><span>You can\'t send messages in this conversation.</span></p>'
@@ -1245,9 +1275,12 @@ function threadParts(r) {
     '<button type="button" data-action="report" data-kind="chat" data-id="' + conv.id + '" data-fkey="report-chat">Report</button>' +
     (blockedByMe ? '' : '<button type="button" data-action="block" data-id="' + conv.id + '" data-fkey="block">Block</button>') + '</div></details>';
   const mini = o === 'a' && !accGone ? chatDetailsMini(acc) : oa === 'a' ? clientDetailsMini(conv) : '';
-  return { title: peerName(conv), back: '#/chats', top: mini, body: (o === 'b' ? '' : tools) + messagesHTML(conv, acc || { name: 'Accountant' }), footer: footer, scrollBottom: true,
-    actions: (isClient && !accGone ? '<a class="icon-btn" href="#/profile/' + acc.id + '" aria-label="View profile">' + icon('user') + '</a>' : '') + (o === 'b' ? more : ''),
-    headExtra: (isClient && !accGone ? '<a class="btn sm" href="#/profile/' + acc.id + '">View profile</a>' : '') + (o === 'b' ? more : ''),
+  const chosen = ch === 'a' && o !== 'b';
+  const safety = o === 'b' ? more : ch === 'a' ? safetyMenu() : safetyIcons;
+  const profileIcon = isClient && !accGone && !chosen ? '<a class="icon-btn" href="#/profile/' + acc.id + '" aria-label="View profile" title="View profile">' + icon('user') + '</a>' : '';
+  return { title: peerName(conv), titleHref: chosen ? peerHref : '', titleTip: peerLabel, back: '#/chats', top: mini, body: messagesHTML(conv, acc || { name: 'Accountant' }), footer: footer, scrollBottom: true,
+    actions: profileIcon + safety,
+    headExtra: (isClient && !accGone && !chosen ? '<a class="btn sm" href="#/profile/' + acc.id + '">View profile</a>' : '') + safety,
     panel: o === 'a' && !accGone ? '<aside class="opt-cd-panel" aria-label="About ' + esc(acc.name) + '">' + chatDetailsInner(acc) + '</aside>'
       : oa === 'a' ? '<aside class="opt-cd-panel" aria-label="About ' + esc(conv.clientName) + '">' + clientDetailsInner(conv) + '</aside>' : '' };
 }
@@ -1397,9 +1430,10 @@ function cdFld(id, label, field, o) {
     (o.hint ? '<span class="hint" id="' + id + '-hint">' + o.hint + '</span>' : '') + (err ? '<span class="ferr" id="' + id + '-err">' + esc(err) + '</span>' : '') + '</div>';
 }
 function sharedWithHTML() {
-  /* The accountants who can see the details: those with a service, on their client page and in requests (F17, as built). */
-  const names = W.servicedBy(S.me.clientId).map(id => getListed(id)).filter(Boolean).map(p => '<strong>' + esc(p.name) + '</strong>');
-  return '<p class="opt-cd-share">' + icon('lock', 16) + '<span>' + (names.length ? 'Shared with the accountants you contact: ' + names.join(', ') + '.' : 'Shared with the accountants you contact, once you request a service.') + ' Never shown publicly.</span></p>';
+  /* The accountants who can see the details (F17): those with a service, and since 2026-12-03 (the user's choice, CD09)
+     those the client has a conversation with, unless either has blocked the other there. */
+  const names = W.sharedWith(S.me.clientId).map(id => getListed(id)).filter(Boolean).map(p => '<strong>' + esc(p.name) + '</strong>');
+  return '<p class="opt-cd-share">' + icon('lock', 16) + '<span>' + (names.length ? 'Shared with the accountants you contact: ' + names.join(', ') + '.' : 'Shared with the accountants you message or request a service from.') + ' Never shown publicly.</span></p>';
 }
 function clientDetailsFormHTML() {
   const cd = ensureClientDetails(), d = cd.d;
@@ -2128,12 +2162,17 @@ function themeToggleHTML() {
   return '<button type="button" class="icon-btn theme-toggle" data-action="toggle-theme" data-fkey="theme-toggle" aria-label="' +
     (dark ? 'Switch to light theme' : 'Switch to dark theme') + '" title="' + (dark ? 'Light theme' : 'Dark theme') + '">' + icon(dark ? 'sun' : 'moon', 20) + '</button>';
 }
+/* A conversation's name as a link to the other person's page (F02 BD17, 2026-12-03), with a small chevron as the hint
+   that it can be pressed; otherwise the plain title. */
+function titleHTML(sc) {
+  return sc.titleHref ? '<a class="title-link" href="' + sc.titleHref + '" title="' + esc(sc.titleTip || '') + '" data-fkey="title-link"><span>' + esc(sc.title) + '</span>' + icon('chevron', 18) + '</a>' : esc(sc.title);
+}
 function phoneShell(r) {
   const sc = phoneScreen(r);
   const scroll = sc.scrollBottom ? ' data-scroll-bottom' : ' data-skey="p' + esc(location.hash) + '"';
   return '<header class="appbar' + (sc.back ? ' has-back' : '') + '">' +
     (sc.back ? '<a class="icon-btn" href="' + sc.back + '" aria-label="Back" data-fkey="back">' + icon('back') + '</a>' : '') +
-    '<h1 id="screen-title" tabindex="-1">' + (r.name === 'directory' ? '<span class="brand">' + brandIconHTML() + 'Tax Buddy</span>' : esc(sc.title)) + '</h1>' + (sc.actions || '') + themeToggleHTML() + '</header>' +
+    '<h1 id="screen-title" tabindex="-1">' + (r.name === 'directory' ? '<span class="brand">' + brandIconHTML() + 'Tax Buddy</span>' : titleHTML(sc)) + '</h1>' + (sc.actions || '') + themeToggleHTML() + '</header>' +
     offlineBanner() + (sc.top ? '<div class="opt-top">' + sc.top + '</div>' : '') + '<div class="content"' + scroll + '>' + sc.body + (r.name !== 'directory' && r.name !== 'me' ? '<footer class="mobile-site-links">' + infoLinksHTML() + '</footer>' : '') + '</div>' +
     (sc.footer ? '<div class="footer">' + sc.footer + '</div>' : '') + (sc.tabs ? tabbarHTML(r) : '');
 }
@@ -2161,7 +2200,7 @@ function desktopMain(r) {
       } else {
         const t = threadParts(r);
         panel = t.panel || '';
-        detail = '<section class="pane-detail" aria-label="Conversation"><div class="pane-head"><h2 id="screen-title" tabindex="-1">' + esc(t.title) + '</h2>' + (t.headExtra || '') + '</div>' +
+        detail = '<section class="pane-detail" aria-label="Conversation"><div class="pane-head"><h2 id="screen-title" tabindex="-1">' + titleHTML(t) + '</h2>' + (t.headExtra || '') + '</div>' +
           (t.top ? '<div class="opt-top">' + t.top + '</div>' : '') + '<div class="pane-scroll pad"' + (t.scrollBottom ? ' data-scroll-bottom' : '') + '>' + t.body + '</div>' + (t.footer ? '<div class="footer">' + t.footer + '</div>' : '') + '</section>';
       }
       const list = '<section class="pane-list" aria-label="Conversations"><div class="pane-head"><h1' + (r.name === 'chats' ? ' id="screen-title" tabindex="-1"' : '') + '>Chats</h1></div>' +
@@ -2262,7 +2301,7 @@ const NOTES = {
     tries: [['Simulate an incoming message', 'push'], ['View as accountant', 'role', '', 'accountant'], ['View as client', 'role', '', 'client']] },
   me: { title: 'Account',
     refs: [['R04', 'Sign out ends the session in this browser.'], ['R08', 'Accountants can turn email notifications off and on.'], ['R09', 'Account deletion starts here.'], ['R24', 'The pencil on the picture opens the file chooser; the photo is previewed, then saved. The Picture design control also shows the panel used without script (A) and the options not chosen (B to D).']],
-    open: [['D18', 'How often emails are sent per conversation.'], ['R25', 'Since 2026-11-25 a client keeps a name, phone, city and business under "Your details" (Edit details), shared with the accountants they have a service with. Built on the site as F17.']],
+    open: [['D18', 'How often emails are sent per conversation.'], ['R25', 'Since 2026-11-25 a client keeps a name, phone, city and business under "Your details" (Edit details), shared with the accountants they have a service with, and since 2026-12-03 those they have a conversation with (unless either has blocked the other). Built on the site as F17.']],
     tries: [['View as accountant', 'role', '', 'accountant'], ['View as client', 'role', '', 'client'], ['View as visitor', 'role', '', 'visitor'], ['Edit client details', 'jump', '', 'client-details']] },
   editor: { title: 'My profile',
     refs: [['R05', 'Accountants create and edit their own profile. Beside the form is their directory card as clients see it, as last saved; on phones it\'s a disclosure above the form (the user\'s choice of 2026-11-25).'], ['BR01', 'A checklist shows what is still needed. The profile is listed as soon as it is complete and saved; there is no approval step.'], ['R11', 'Agreeing to show contact details publicly is part of publishing.']],

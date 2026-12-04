@@ -54,13 +54,15 @@ public static class DeletedAccount
 /// differs is asked to agree again (F11). The text lives in docs/legal and was approved by the owner on 2026-11-21
 /// without a lawyer's review (D10). A change to the text needs a new version here and in both documents (F11 LP14).
 /// Version 2026-11-23.2 adds saved accountants, service work and documents, and awaits the owner's approval.
+/// Version 2026-12-03 shares a client's details with the accountants they have a conversation with (owner's choice of
+/// 2026-12-03, F17 CD09), so everyone is asked to agree again.
 /// </summary>
 public static class LegalText
 {
-    public const string CurrentVersion = "2026-11-25";
+    public const string CurrentVersion = "2026-12-03";
 
     /// <summary>The date shown on the pages and the agree page.</summary>
-    public const string UpdatedOn = "25 November 2026";
+    public const string UpdatedOn = "3 December 2026";
 
     /// <summary>The operator named in the text (owner's details of 2026-11-21; no registered business name yet).</summary>
     public const string Operator = "Lemnuel Lumaban";

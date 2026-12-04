@@ -12,6 +12,12 @@
             @* Prototype phoneScreen directory title: the symbol and "Tax Buddy" in the heading face (taxbuddy.css .appbar .brand). *@
             <a href="/" class="appbar-title brand"><BrandIcon Size="30" />Tax Buddy</a>
         }
+        else if (TitleHref is not null)
+        {
+            @* F02 BD17 (2026-12-03): a conversation's name links to the other person's page; the chevron says it can be
+               pressed. A real link, so it isn't hidden from assistive technology. *@
+            <a class="appbar-title title-link" href="@TitleHref" title="@TitleTip"><span>@Title</span><Icon Name="chevron" /></a>
+        }
         else
         {
             <p class="appbar-title" aria-hidden="true">@Title</p>
@@ -26,6 +32,12 @@
     public const string Section = "phone-bar";
 
     [Parameter] public string? Title { get; set; }
+
+    /// <summary>Makes the title a link (a conversation's name to the other person's page, F02 BD17).</summary>
+    [Parameter] public string? TitleHref { get; set; }
+
+    /// <summary>The title link's tooltip, such as "View profile".</summary>
+    [Parameter] public string? TitleTip { get; set; }
 
     /// <summary>Where the back arrow goes; no arrow when null.</summary>
     [Parameter] public string? Back { get; set; }

@@ -1,6 +1,8 @@
 using System.Net;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using TaxBuddy.TestSupport;
+using TaxBuddy.Web.Application.Chat;
 using TaxBuddy.Web.Domain;
 using TaxBuddy.Web.Tests.Support;
 using static TaxBuddy.Web.Tests.Support.FormPosts;
@@ -53,7 +55,7 @@ public sealed class ClientDetailsTests(EmptyAppFixture app) : IClassFixture<Empt
         }
 
         Assert.Contains(client.Email + "<span class=\"hint\">From your Google sign-in. Not shown to accountants.</span>", page);
-        Assert.Contains("Shared with the accountants you contact, once you request a service. Never shown publicly.", page);
+        Assert.Contains("Shared with the accountants you message or request a service from. Never shown publicly.", page);
         Assert.Contains("Don't add your TIN or other ID numbers here.", page);
         Assert.Contains(">Save details</button>", page);
         Assert.Contains("""<a class="btn" href="/account#details">Cancel</a>""", page);
@@ -143,6 +145,57 @@ public sealed class ClientDetailsTests(EmptyAppFixture app) : IClassFixture<Empt
     }
 
     [DatabaseFact]
+    public async Task A_client_who_has_only_chatted_shares_the_details_with_that_accountant_while_neither_has_blocked()
+    {
+        // CD09 (the owner's choice of 2026-12-03): a conversation shares the details as a service does, until a block.
+        var accountant = await RegisterAsync(AccountRole.Accountant, "Nina Ocampo");
+        var profile = await ListProfileAsync(accountant.Id, "Nina Ocampo");
+        var client = await RegisterAsync(AccountRole.Client, "Olive Reyes");
+        await SaveAsync(client, "Olive Reyes", "+63 900 000 0201", "Pasig City", "Reyes Print Shop", "Not registered yet", "Printing");
+        var address = $"/clients/{client.Id}";
+        var stranger = await RegisterAsync(AccountRole.Accountant, "Paolo Lim");
+        Assert.Equal(HttpStatusCode.NotFound, (await accountant.Client.GetAsync(address)).StatusCode); // No conversation yet.
+
+        Guid conversation;
+        using (var scope = app.Factory.Services.CreateScope())
+        {
+            var sent = await scope.ServiceProvider.GetRequiredService<ChatService>()
+                .SendAsync(new ChatViewer(client.Id, AccountRole.Client), null, profile, Guid.NewGuid(), "Hi! Can you help with my taxes?");
+            conversation = sent.ConversationId!.Value;
+        }
+
+        var page = await accountant.Client.GetAsync(address);
+        var html = await page.ReadHtmlAsync();
+        Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        Assert.Contains("<h3>About Olive</h3>", html);
+        Assert.Contains("<dt>Phone</dt><dd>+63 900 000 0201</dd>", html);
+        Assert.Contains("No services with Olive yet. When Olive requests a service, it shows here.", html);
+        Assert.Contains($"href=\"/chats/{conversation:D}\"", html);
+        Assert.DoesNotContain("Add a service for this client", html); // That needs an accepted relationship (BR14).
+        Assert.Contains("Shared with the accountants you contact: <strong>Nina Ocampo</strong>.", await client.Client.GetHtmlAsync(EditPage));
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.Client.GetAsync(address)).StatusCode);
+
+        // F02 BD17: the accountant's chat links to the page, from the name and the More menus.
+        var chat = await accountant.Client.GetHtmlAsync($"/chats/{conversation:D}");
+        Assert.Contains($"""<a class="title-link" href="{address}" title="View client details">""", chat);
+        Assert.Contains($"""<a class="appbar-title title-link" href="{address}" title="View client details">""", chat);
+        Assert.Equal(2, Occurrences(chat, "View client details</a>"));
+
+        // A block by either side stops the sharing that comes from the conversation; Unblock brings it back.
+        foreach (var blocker in new[] { client.Id, accountant.Id })
+        {
+            await BlockAsync(blocker, conversation, true);
+            Assert.Equal(HttpStatusCode.NotFound, (await accountant.Client.GetAsync(address)).StatusCode);
+            Assert.Contains("Shared with the accountants you message or request a service from. Never shown publicly.", await client.Client.GetHtmlAsync(EditPage));
+            var blocked = await accountant.Client.GetHtmlAsync($"/chats/{conversation:D}");
+            Assert.DoesNotContain(address, blocked);
+            Assert.DoesNotContain("View client details", blocked);
+            await BlockAsync(blocker, conversation, false);
+            Assert.Equal(HttpStatusCode.OK, (await accountant.Client.GetAsync(address)).StatusCode);
+        }
+    }
+
+    [DatabaseFact]
     public async Task Deleting_the_account_removes_the_details()
     {
         var client = await RegisterAsync(AccountRole.Client, "Olive Reyes");
@@ -200,6 +253,12 @@ public sealed class ClientDetailsTests(EmptyAppFixture app) : IClassFixture<Empt
         fields["Form.Service"] = service;
         var target = Target(await client.Client.PostAsync($"/accountants/{profile.Value}/request-service", new FormUrlEncodedContent(fields)))!;
         return Guid.Parse(target["/work/".Length..target.IndexOf('?')]);
+    }
+
+    private async Task BlockAsync(Guid accountId, Guid conversation, bool blocked)
+    {
+        using var scope = app.Factory.Services.CreateScope();
+        Assert.True(await scope.ServiceProvider.GetRequiredService<ChatService>().SetBlockAsync(accountId, conversation, blocked));
     }
 
     private static int Occurrences(string text, string value)

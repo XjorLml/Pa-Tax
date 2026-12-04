@@ -83,7 +83,9 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         Assert.Contains(DeletedAccount.DisplayName, chat);
         Assert.Contains("This client deleted their account. You can still read this conversation, but you can't reply.", chat);
         Assert.DoesNotContain("data-chat-composer", chat);
-        Assert.DoesNotContain(">Block</button>", chat);
+        Assert.Contains("Report conversation</a>", chat);
+        Assert.DoesNotContain("data-chat-action", chat); // Neither More menu offers Block or Unblock (F02 BD17).
+        Assert.DoesNotContain("View client details", chat); // No page for a deleted client from the chat (F17 CD09).
         using var scope = app.Factory.Services.CreateScope();
         var reply = await scope.ServiceProvider.GetRequiredService<ChatService>()
             .SendAsync(new ChatViewer(accountant.Id, AccountRole.Accountant), conversation, null, Guid.NewGuid(), "Still there?");
@@ -126,6 +128,8 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         Assert.Contains(DeletedAccount.DisplayName, chat);
         Assert.Contains("This accountant deleted their account. You can still read this conversation, but you can't reply.", chat);
         Assert.DoesNotContain("data-chat-composer", chat);
+        Assert.DoesNotContain("data-chat-action", chat); // F02 BD17: the More menus keep Report only.
+        Assert.DoesNotContain("View profile", chat);
     }
 
     [DatabaseFact]

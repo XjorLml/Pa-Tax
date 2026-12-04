@@ -12,7 +12,7 @@ The feature categories are authorized. Unresolved policy stays in PRD D24–D28.
 
 | ID / requirement | Given / when | Observable result | Boundary |
 |---|---|---|---|
-| CS01 / R19 | Accountant opens Clients | Only requesting/engaged clients for that accountant appear, grouped with their services; no public client directory | Prototype role simulation; later server integration |
+| CS01 / R19 | Accountant opens Clients | Only requesting/engaged clients for that accountant appear, grouped with their services; no public client directory. Since 2026-12-03 a client who has only chatted has a page too, reached from the chat and not listed here ([F17 CD09](../client-details/spec.md#acceptance-scenarios)) | Prototype role simulation; later server integration |
 | CS02 / R20 | Client adds an accountant from a profile | Added once to My accountants; no client relationship is created just by saving; empty and unavailable states are clear | Prototype |
 | CS03 / R21 | Client requests a service; accountant accepts or declines | Pending request is distinct from active work; actions are limited to the relevant roles; acceptance creates a starting checklist | Prototype; confirmed save/request/accept model, other D24 policies open |
 | CS04 / R21–R22 | Accountant changes tasks and posts a shared note | Saved statuses and notes appear to the client with author/time; progress is completed tasks / total tasks; zero tasks is not completion | Prototype |

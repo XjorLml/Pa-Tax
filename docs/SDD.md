@@ -161,7 +161,7 @@ Authorization rules, enforced in Application services on the server:
 - Only the reviewed accountant can reply to a review. Nobody can edit another person's review (BR11).
 - Reporting and blocking need a signed-in user. Nobody reports their own profile or review, and only a participant reports a conversation (an outsider gets 404). One report per person per item, 10 a day.
 - While either participant has blocked the other, neither can add messages to that conversation (R15). Only a participant sets or lifts their own block. A client whom the accountant has blocked cannot write or edit a review of them, but can delete their own (BR19).
-- A client's details (F17) are edited only by that client and read only by an accountant on that client's page or a service page where they're the accountant ([client details](#client-details)).
+- A client's details (F17) are edited only by that client and read only by an accountant on that client's page or a service page where they're the accountant ([client details](#client-details)). Since 2026-12-03 (D35) the client's page opens for an accountant with a service or an unblocked conversation with that client.
 - Saved-accountant lists belong to their authenticated client. A private client list is scoped to its accountant; saving alone never exposes a client's account in the confirmed save/request/accept model.
 - Service tasks, updates and files inherit both participant IDs from their engagement. Every read/write/download/removal resolves the parent relationship and current actor, including asynchronous completion. Proposed editor/removal permissions follow the private-workspace table below; UI guards do not enforce security.
 
@@ -216,7 +216,7 @@ Proposed same-site routes: `/workspace` (role-aware private list), `/clients/{cl
 **As built, F03 stage 1 (2026-11-23):** [evidence](delivery/evidence/2026-11-23-f03-stage1.md).
 - **Migration `AddClientServices`:** `saved_accountants` (client and profile, unique; deleted with the profile), `service_engagements` (client, accountant, service name, phase, version; one non-declined service per pair and name through a filtered unique index), `service_tasks` (title, status, position; deleted with the service) and `service_updates` (author, time, text, note or activity; deleted with the service). Links to `users` refuse deletion, because account rows are never deleted (F12). Deleting an account removes the client's saved list; shared service work stays with the other person, as chats do; the rest is still D27.
 - **Code:** `WorkService` (Application/Work) checks the participant on every operation, and `WorkStore` (Data) runs each change in one context, with `Version` as the concurrency token. A stale checklist save returns Stale, and the page shows the posted choices with "Saved now: …".
-- **Pages, all static with named forms** (C04 closed for service work): `/workspace` (My accountants or Clients), `/clients/{clientId}` (an accountant's services with one client, and adding one), `/accountants/{id}/request-service`, `/work/{id}` (request, checklist, notes, history). Saving posts to `POST /my-accountants` (an endpoint, so the static profile page needs no named form).
+- **Pages, all static with named forms** (C04 closed for service work): `/workspace` (My accountants or Clients), `/clients/{clientId}` (an accountant's services with one client, and adding one; since 2026-12-03 also a client who has only chatted, with no services, [client details](#client-details)), `/accountants/{id}/request-service`, `/work/{id}` (request, checklist, notes, history). Saving posts to `POST /my-accountants` (an endpoint, so the static profile page needs no named form).
 - **Unavailable:** an unknown or someone else's service or client answers 404, and the not-found page shows "This workspace is not available" for `/work/` and `/clients/`. Since 2026-11-24 the same goes for `/accountants/{id}/request-service` opened by an accountant or for an unknown or unlisted profile; before that it answered 200 with a page of its own. Visitors are asked to sign in, malformed addresses included.
 - **Navigation:** "My accountants" or "Clients" in the site bar and the phone tabs, and since 2026-11-24 a row on Account ("My accountants and service progress" or "Clients and service work"), as in the prototype's `meHTML` and [DESIGN](DESIGN.md#service-workspace-presentation).
 - **Not yet:** live updates between open tabs (a reload shows changes).
@@ -254,9 +254,11 @@ Prototype boundary: all service metadata lives in memory; drafts are separated b
   - A refused or failed save shows the form again with everything typed (BR18).
 - **Who sees them:**
   - only the client edits them;
-  - an accountant reads them only on pages they can already open for that client: their page for the client (`/clients/{id}`, which needs a service) and a service page where they're the accountant (`WorkStore` gives them to the accountant only);
-  - nothing is added to public pages, chat or any new address;
-  - the form names the accountants who can see them: those with a service.
+  - an accountant reads them only on pages they can already open for that client: their page for the client (`/clients/{id}`) and a service page where they're the accountant (`WorkStore` gives them to the accountant only);
+  - **who counts (2026-12-03, [PRD D35](PRD.md#open-decisions), [F17 CD09](../specs/client-details/spec.md#acceptance-scenarios)):** an accountant with a service with the client, or with a conversation with the client that neither side has blocked. Through a conversation, the client's account must also still exist. One place holds the rule, `Data/ClientDetailsSharing.cs`, used by the client page (`WorkStore`), the chat's link to it (`ChatStore`, `ThreadView.PeerClientId`) and the Account list (`ClientDetailsService`). Until then `/clients/{id}` needed a service;
+  - **a client who has only chatted:** `/clients/{id}` shows their details and the chat link, says there are no services yet, and has no "Add a service" form (that still needs an active service, BR14). A block, from either side, makes the page answer 404 again, as for anyone else; Unblock opens it again;
+  - nothing is added to public pages or chat messages;
+  - the form names the accountants who can see them, by the same rule.
 - **Deletion:** account deletion clears all five fields with the name and email (BR06).
 - **Diagnostics:** events 1701 (saved) and 1702 (save failed), with the error type or Identity's codes only, never the details.
 
@@ -412,7 +414,11 @@ The profile and client pair is unique (BR09). Reviews are deleted with the profi
 **Pages:**
 - The report page is static.
 - **Profile page:** "Report this profile" for everyone except the owner (a visitor signs in on the report page), and "Report this review" for signed-in users other than its author.
-- **Chat panel:** shows Report and Block above the messages, and asks before blocking in a sheet that Escape closes. It replaces the composer with the blocked notes, and re-attaches the composer script after Unblock.
+- **Chat panel:** asks before blocking in a sheet that Escape closes. It replaces the composer with the blocked notes, and re-attaches the composer script after Unblock.
+- **Report and Block in the More menu (2026-12-03, [F02 BD17](../specs/brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17)):** until then a row above the messages. The menu also names the other person's page ("View profile" for a client; "View client details" for an accountant, while the client page opens for them), and the conversation's name links to the same page (`ChatDisplay.PeerPath`). One component (`ThreadMenu.razor`) is drawn twice:
+  - **Desktop:** in the panel's header, with the panel's own handlers.
+  - **Phones:** in the app bar, which the static thread page draws outside the interactive panel. Its Report is a link to the static report page. Its Block and Unblock act only through the panel's script (`ChatPanes.razor.js`), which passes the press to the panel; the panel checks the state again before asking or unblocking. The script also shows Block or Unblock as the panel's state changes, and removes or restores the app bar's link to the client page as a block takes it away or Unblock brings it back. A page first loaded while blocked gets those links on its next load. Before the panel connects, they do nothing, as the panel's own buttons don't.
+  - No new endpoint or client: blocking still happens only in the panel through `ChatService.SetBlockAsync`.
 
 ### As built in F12 (2026-11-23)
 

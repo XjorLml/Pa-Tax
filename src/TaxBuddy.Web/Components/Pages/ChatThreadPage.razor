@@ -26,12 +26,13 @@ else if (loadFailed)
 }
 else if (thread is not null)
 {
-    <PhoneBar Title="@thread.PeerName" Back="/chats">
+    @* F02 BD17 (chosen 2026-12-03): the name links to the other person's page, and one More menu names it with Report and
+       Block, so the name keeps its room. The panel's script keeps both in step with the panel (a block). *@
+    <PhoneBar Title="@thread.PeerName" Back="/chats" TitleHref="@ChatDisplay.PeerPath(thread)" TitleTip="@ChatDisplay.PeerLabel(thread)">
         <Actions>
-            @if (thread is { ViewerIsClient: true, PeerProfileId: { } profile })
-            {
-                <a class="icon-btn" href="@Display.ProfilePath(profile)" aria-label="View profile"><Icon Name="user" /></a>
-            }
+            <ThreadMenu ConversationId="Id" PeerFirst="@Display.FirstName(thread.PeerName)"
+                        PeerHref="@ChatDisplay.PeerPath(thread)" PeerLabel="@ChatDisplay.PeerLabel(thread)"
+                        CanBlock="!thread.PeerDeleted" BlockedByMe="thread.BlockedByMe" />
         </Actions>
     </PhoneBar>
     <ChatPanes @rendermode="InteractiveServer" Mode="@ChatPanes.ThreadMode" ConversationId="Id" Reported="@(Reported == "1")" />

@@ -1,8 +1,8 @@
 # Privacy Policy
 
-> **Owner-approved text, not reviewed by a lawyer.** Written on 2026-11-21 from the [drafting prompt](terms-privacy-drafting-prompt.md) and the owner's decisions, and approved by the owner the same day without a lawyer's review (PRD D10, STATUS G13). Version 2026-11-23 replaced "email us until deletion is available" with deletion on the site (F12). **Version 2026-11-25 is not yet approved by the owner:** it adds a client's details (name, phone, city and business; PRD R25, F17), what they're for, who sees them and their deletion. It includes version 2026-11-23.2, also not yet approved: it switches on the blocks for saved accountants and service work (F03), fills in service documents as decided in D26 and D28, and says what happens to the rest of the service work when an account is deleted, as the site does it. The Microsoft blocks stay off: the owner archived Microsoft sign-in on 2026-11-23 (F15). On 2026-11-24 the hosting provider changed from Render to Oracle Cloud Infrastructure, still in Singapore (ADR 012). The site's `/privacy` page shows this text (F11). `[OPTIONAL — …]` blocks cover features that aren't built yet and stay off the site until they launch; `[DECISION …]` marks what is still open. Remaining questions are in the [drafting notes](drafting-notes.md). This box isn't part of the published text.
+> **Owner-approved text, not reviewed by a lawyer.** Written on 2026-11-21 from the [drafting prompt](terms-privacy-drafting-prompt.md) and the owner's decisions, and approved by the owner the same day without a lawyer's review (PRD D10, STATUS G13). Version 2026-11-23 replaced "email us until deletion is available" with deletion on the site (F12). **Version 2026-11-25 is not yet approved by the owner:** it adds a client's details (name, phone, city and business; PRD R25, F17), what they're for, who sees them and their deletion. It includes version 2026-11-23.2, also not yet approved: it switches on the blocks for saved accountants and service work (F03), fills in service documents as decided in D26 and D28, and says what happens to the rest of the service work when an account is deleted, as the site does it. **Version 2026-12-03** shares a client's details also with the accountants they have a conversation with, unless either has blocked the other in it; the owner chose this on 2026-12-03 (PRD R25, BR14; F17 CD09). The Microsoft blocks stay off: the owner archived Microsoft sign-in on 2026-11-23 (F15). On 2026-11-24 the hosting provider changed from Render to Oracle Cloud Infrastructure, still in Singapore (ADR 012). The site's `/privacy` page shows this text (F11). `[OPTIONAL — …]` blocks cover features that aren't built yet and stay off the site until they launch; `[DECISION …]` marks what is still open. Remaining questions are in the [drafting notes](drafting-notes.md). This box isn't part of the published text.
 
-Version: 2026-11-25 · Last updated: 25 November 2026
+Version: 2026-12-03 · Last updated: 3 December 2026
 
 ## The short version
 
@@ -68,7 +68,7 @@ This policy explains what we do with personal information on the Site. It doesn'
 | Keep a record of what you agreed to, and when | Time and version of agreement | Our legitimate interest in showing what you agreed to |
 | Show accountant profiles, pictures, highlights, ratings, reviews and replies | Profile, picture, highlights, reviews, replies | Contract. Consent for an accountant's public contact details |
 | Show a client's picture to the accountants they chat with | Client's picture | Contract |
-| Show a client's details to the accountants they have a service with | Client's name and details | Contract |
+| Show a client's details to the accountants they message or have a service with | Client's name and details | Contract |
 | Deliver messages and show unread marks | Messages | Contract |
 | Check who may write a review, and show reviews | Conversation history, reviews | Contract; our legitimate interest in trustworthy reviews |
 | Keep a client's private list of accountants | Saved accountants | Contract |
@@ -97,7 +97,7 @@ Search engines may index public pages and show them in their results. While the 
 
 - Your name: with the people you chat with.
 - A client's picture: with that client and the accountants they have a conversation with.
-- A client's details (phone, city and business): with that client and the accountants they have a service with.
+- A client's details (phone, city and business): with that client, the accountants they have a service with, and the accountants they have a conversation with, unless either has blocked the other in that conversation.
 - Messages: with the conversation's client and accountant only.
 - Service work and service documents: with that service's client and accountant only.
 - Saved accountants: with that client only.

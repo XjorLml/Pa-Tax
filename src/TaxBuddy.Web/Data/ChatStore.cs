@@ -113,8 +113,11 @@ public sealed class ChatStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
                 .ToListAsync(cancellationToken);
             messages.Reverse();
 
+            // F17 CD09: an accountant links to their page for the client while they can open it.
+            var sharesClientPage = conversation.AccountantAccountId == viewerId && peer?.DeletedAt is null
+                && await ClientDetailsSharing.SharesWithAsync(db, conversation.ClientAccountId, viewerId, cancellationToken);
             return new ThreadData(conversation, PeerName(profile?.DisplayName, peer?.DisplayName), peer?.PictureObject, listedProfile, messages,
-                PeerDeleted: peer?.DeletedAt is not null);
+                PeerDeleted: peer?.DeletedAt is not null, SharesClientPage: sharesClientPage);
         }, cancellationToken);
 
     public async Task<StoredMessage> AddMessageAsync(

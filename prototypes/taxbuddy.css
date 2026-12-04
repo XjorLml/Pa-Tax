@@ -490,6 +490,18 @@
 .opt-more-menu { position:absolute; top:calc(100% + 6px); right:0; z-index:20; display:grid; min-width:160px; padding:6px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev-hover); }
 .opt-more-menu button { min-height:40px; padding:0 12px; border:0; border-radius:var(--r-sm); background:none; color:var(--text); font:inherit; font-size:13.5px; text-align:left; cursor:pointer; }
 .opt-more-menu button:hover { background:var(--surface-2); }
+/* Chat header A · One More menu (2026-12-03): an icon opens it, and each item has an icon and words. */
+.thread-menu .opt-more-menu { min-width:210px; }
+.thread-menu .opt-more-menu button, .thread-menu .opt-more-menu a { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; border-radius:var(--r-sm); color:var(--text); font-size:13.5px; text-decoration:none; }
+.thread-menu .opt-more-menu a:hover { background:var(--surface-2); }
+/* F02 BD17 (2026-12-03): a conversation's name links to the other person's page; the chevron says it can be pressed. */
+.title-link { display:inline-flex; align-items:center; gap:2px; max-width:100%; min-height:44px; color:inherit; text-decoration:none; vertical-align:middle; }
+.title-link > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.title-link > svg { flex:none; color:var(--muted); }
+.title-link:hover > span { text-decoration:underline; text-underline-offset:3px; }
+.thread-menu .opt-more-menu .danger { color:var(--danger); }
+.thread-menu summary[aria-label] { color:var(--muted); }
+.thread-menu[open] summary { background:var(--surface-2); color:var(--text); }
 
 /* Chats C · Sorted list */
 .opt-conv-h { margin:14px 0 6px; color:var(--muted); font:600 11px/1.4 var(--font-body); letter-spacing:.15em; text-transform:uppercase; }

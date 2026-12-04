@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-03T10:27:10.341Z",
+  "browser": "Edge headless",
+  "base": "https://localhost:5301",
+  "results": [
+    {
+      "who": "client",
+      "name": "signed in and on the conversation",
+      "pass": true,
+      "info": "https://localhost:5301/chats/335e1022-e625-421c-8c01-24489efbba44"
+    },
+    {
+      "who": "accountant",
+      "name": "signed in and on the conversation",
+      "pass": true,
+      "info": "https://localhost:5301/chats/335e1022-e625-421c-8c01-24489efbba44"
+    },
+    {
+      "who": "client",
+      "name": "desktop 1440: the header is the name, View profile, then More at the right edge",
+      "pass": true,
+      "info": [
+        "<h1 tabindex=\"-1\">Andrea Villanueva</h1>",
+        "<a class=\"btn btn-sm\" href=\"/accountants/2368c590-ab60-41b6-ab27-79352d1c63aa\">V",
+        "<details class=\"thread-menu desk-only\" data-thread-menu=\"live\"><summary class=\"i"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "desktop: nothing above the messages, and the app bar and its menu are hidden",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: More is a 44 px icon with the spoken name \"More actions for this chat\"",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: More opens a menu with Report conversation and Block Andrea (red), inside the window",
+      "pass": true,
+      "info": [
+        "Report conversation",
+        "Block Andrea"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "desktop: Escape closes the menu and keeps focus on More",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: a press elsewhere closes the menu",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: Block asks first, with focus on Cancel, and the menu closes",
+      "pass": true,
+      "info": [
+        "Block Andrea?",
+        "<button type=\"button\" class=\"btn\" data-dialog-focus=\"\">Cancel</button>"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "desktop: Escape closes the dialog, blocks nothing, and focus goes back to More",
+      "pass": true,
+      "info": "<summary class=\"icon-btn\" aria-label=\"More actions for this chat\" title=\"More\"><"
+    },
+    {
+      "who": "client",
+      "name": "desktop: after Block, the note with Unblock, the \"Blocked…\" line, and focus back on More",
+      "pass": true,
+      "info": [
+        "Blocked. They can't message you.\n                                You blocked Andrea. They can't message you.\n                                Unblock",
+        "<summary class=\"icon-btn\" aria-label=\"More actions for this chat\" title=\"More\"><"
+      ]
+    },
+    {
+      "who": "accountant",
+      "name": "the other side sees \"You can't send messages in this conversation.\" live",
+      "pass": true,
+      "info": "You can't send messages in this conversation."
+    },
+    {
+      "who": "client",
+      "name": "desktop: while blocked the menu offers Unblock Andrea, not Block",
+      "pass": true,
+      "info": [
+        "Report conversation",
+        "Unblock Andrea"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "desktop: Unblock from the menu brings the composer back, says \"Unblocked.\", and focus stays on More",
+      "pass": true,
+      "info": [
+        "Unblocked.Don't share TINs, tax returns or ID numbers in chat.\n                        Message\n                        \n                        Send\n                        Enter to send · Shift+Enter for a new line\n                            0 / 2,000",
+        "<summary class=\"icon-btn\" aria-label=\"More actions for this chat\" title=\"More\"><"
+      ]
+    },
+    {
+      "who": "accountant",
+      "name": "the other side gets the composer back live",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the app bar is Back, the name, More, then the theme icon, with no overflow",
+      "pass": true,
+      "info": [
+        [
+          "<a class=\"icon-btn\" href=\"/chats\" aria-label=\"Back\"><svg wid",
+          "<p class=\"appbar-title\" aria-hidden=\"true\">Andrea Villanueva",
+          "<details class=\"thread-menu \" data-thread-menu=\"static\"><sum",
+          "<form method=\"post\" action=\"/preferences/theme\" class=\"theme"
+        ],
+        []
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the name fits in full",
+      "pass": true,
+      "info": [
+        "Andrea Villanueva",
+        221,
+        221
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the header's own menu is hidden, and nothing sits above the messages",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 390: More opens View profile, Report conversation and Block Andrea, inside the screen",
+      "pass": true,
+      "info": [
+        "View profile",
+        "Report conversation",
+        "Block Andrea"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 390: Escape closes the menu and keeps focus on More",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the app bar is Back, the name, More, then the theme icon, with no overflow",
+      "pass": true,
+      "info": [
+        [
+          "<a class=\"icon-btn\" href=\"/chats\" aria-label=\"Back\"><svg wid",
+          "<p class=\"appbar-title\" aria-hidden=\"true\">Andrea Villanueva",
+          "<details class=\"thread-menu \" data-thread-menu=\"static\"><sum",
+          "<form method=\"post\" action=\"/preferences/theme\" class=\"theme"
+        ],
+        []
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the name keeps at least 100 px",
+      "pass": true,
+      "info": [
+        "Andrea Villanueva",
+        151,
+        171
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the header's own menu is hidden, and nothing sits above the messages",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 320: More opens View profile, Report conversation and Block Andrea, inside the screen",
+      "pass": true,
+      "info": [
+        "View profile",
+        "Report conversation",
+        "Block Andrea"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone 320: Escape closes the menu and keeps focus on More",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone: Block in the app bar's menu opens the panel's dialog, with focus on Cancel",
+      "pass": true,
+      "info": [
+        true,
+        "<button type=\"button\" class=\"btn\" data-dialog-focus=\"\">Cancel</button>"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone: Cancel closes the dialog, blocks nothing, and focus goes back to the app bar's More",
+      "pass": true,
+      "info": "<summary class=\"icon-btn\" aria-label=\"More actions for this chat\" title=\"More\"><"
+    },
+    {
+      "who": "client",
+      "name": "phone: after Block, the note shows and the app bar's menu offers Unblock Andrea instead",
+      "pass": true,
+      "info": [
+        "Blocked. They can't message you.\n                                You blocked Andrea. They can't message you.\n                                Unblock",
+        [
+          "block:true",
+          "unblock:false"
+        ]
+      ]
+    },
+    {
+      "who": "accountant",
+      "name": "the other side is blocked live (phone block)",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone: the app bar's menu reads View profile, Report conversation, Unblock Andrea",
+      "pass": true,
+      "info": [
+        "View profile",
+        "Report conversation",
+        "Unblock Andrea"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "phone: Unblock from the app bar's menu brings the composer back and the menu offers Block again",
+      "pass": true,
+      "info": [
+        "block:false",
+        "unblock:true"
+      ]
+    },
+    {
+      "who": "accountant",
+      "name": "the other side gets the composer back live (phone unblock)",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone: a press elsewhere closes the menu",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone 390 dark: Back, \"Olive Reyes\", More and the theme icon; no overflow",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone 390 dark: the menu is Report conversation and Block Olive (no profile for a client)",
+      "pass": true,
+      "info": [
+        "Report conversation",
+        "Block Olive"
+      ]
+    },
+    {
+      "who": "accountant",
+      "name": "desktop dark: the header is the name and More",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "Report conversation opens the report page",
+      "pass": true,
+      "info": "https://localhost:5301/report/conversation/335e1022-e625-421c-8c01-24489efbba44"
+    },
+    {
+      "who": "accountant",
+      "name": "after sending, back in the chat with the thanks line above the message box",
+      "pass": true,
+      "info": [
+        "https://localhost:5301/chats/335e1022-e625-421c-8c01-24489efbba44?reported=1",
+        "Thanks. Your report was sent to the Tax Buddy team.Don't share TINs, tax returns or ID numbers in chat.\n                        Message\n                        \n                        Send\n                        Enter to send · Shift+Enter for a new line\n                            0 / 2,000"
+      ]
+    },
+    {
+      "who": "client",
+      "name": "no script errors on the page",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "no script errors on the page",
+      "pass": true
+    }
+  ]
+}

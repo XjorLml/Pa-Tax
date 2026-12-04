@@ -6,7 +6,9 @@ window.createServiceWorkspace = function (ctx) {
   const states = ['Not started', 'In progress', 'Waiting for client', 'Completed'];
   const clients = { 'u-maria':'Maria Santos', 'u-jose':'Jose Reyes', 'u-liza':'Liza Fernandez',
     /* Elaine Navarro's clients, for the busy state of the dashboard options (2026-11-26). */
-    'u-paula':'Paula Mercado', 'u-rina':'Rina Castillo', 'u-ben':'Ben Torres', 'u-carmen':'Carmen Lao', 'u-dan':'Dan Uy' };
+    'u-paula':'Paula Mercado', 'u-rina':'Rina Castillo', 'u-ben':'Ben Torres', 'u-carmen':'Carmen Lao', 'u-dan':'Dan Uy',
+    /* A client who has only chatted with Andrea (conversation c5, 2026-12-03). */
+    'u-paolo':'Paolo Tan' };
   const saved = { 'u-maria':['a1','a5'] };
   const tasks = (names, statuses = []) => names.map((name,i) => ({ id:nid('task'), name, status:statuses[i] || states[0] }));
   const work = [
@@ -154,9 +156,14 @@ window.createServiceWorkspace = function (ctx) {
     if(S.device==='phone')return sel?accPanel(sel):note+list;
     return note+'<div class="opt-acc-split">'+list+'<div class="opt-acc-detail">'+accPanel(sel||ids[0])+'</div></div>';
   }
+  /* An accountant's page for a client (F17, 2026-12-03 CD09): with a service, or since the user's choice that day with a
+     conversation neither has blocked. A client who has only chatted gets their details and the chat, no services yet,
+     and no "Add a service" (that needs an accepted relationship, BR14). */
   function clientHTML(id) {
     if (S.me.role!=='accountant') return unavailable();
-    const es=ownWork().filter(e=>e.clientId===id); if(!es.length)return unavailable();
+    const es=ownWork().filter(e=>e.clientId===id); if(!es.length&&!api.canSeeClient(id))return unavailable();
+    if(!es.length)return heading(clients[id]||'Client','Services shared with you. Only this client and you can see the work below.')+aboutClientHTML(id)+
+      '<div class="actions">'+chatLink(id,S.me.accountantId)+'</div><p class="work-quiet">No services with '+esc(first(clients[id]))+' yet. When '+esc(first(clients[id]))+' requests a service, it shows here.</p>';
     const p=PROFILES.find(p=>p.id===S.me.accountantId), d=draft('client:'+id), active=es.some(e=>e.phase==='active');
     return heading(clients[id]||'Client','Services shared with you. Only this client and you can see the work below.')+aboutClientHTML(id)+
       '<div class="actions">'+chatLink(id,S.me.accountantId)+'</div><ul class="work-services">'+es.map(workCard).join('')+'</ul>'+
@@ -241,7 +248,7 @@ window.createServiceWorkspace = function (ctx) {
     const e=r.name==='work'?find(r.id):null, ok=!!S.me&&api.dataMode==='normal';
     const other=e?(isAcc?first(clients[e.clientId]):first(PROFILES.find(p=>p.id===e.accountantId)?.name)):'';
     if(r.name==='workspace')return {title:root.label,parents:[],privacy:isAcc?'Private to you and each client':'Private to you'};
-    if(r.name==='client'&&ok&&isAcc&&ownWork().some(x=>x.clientId===r.id))return {title:clients[r.id]||'Client',parents:[root],privacy:'Private to you and '+first(clients[r.id])};
+    if(r.name==='client'&&ok&&isAcc&&api.canSeeClient(r.id))return {title:clients[r.id]||'Client',parents:[root],privacy:'Private to you and '+first(clients[r.id])};
     if(e&&ok)return {title:e.service,parents:isAcc?[root,{label:clients[e.clientId]||'Client',href:'#/clients/'+e.clientId}]:[root],privacy:'Private to you and '+other};
     if(r.name==='request'&&ok){const p=getListed(r.accId);return {title:'Request a service',parents:[root],privacy:p?'Shared with '+first(p.name)+' only':'Private'};}
     return {title:r.name==='client'?'Client services':r.name==='request'?'Request a service':'Service progress',parents:[root],privacy:'Private'};
@@ -257,13 +264,18 @@ window.createServiceWorkspace = function (ctx) {
   const clientDetails = {
     'u-maria':{name:'Maria Santos',phone:'+63 900 000 0201',city:'Pasig City',bizName:'Santos Bakeshop',bizType:'Sole proprietor',industry:'Food and drink'},
     'u-jose':{name:'Jose Reyes',phone:'',city:'Quezon City',bizName:'Reyes Print Shop',bizType:'Not registered yet',industry:'Printing'},
-    'u-liza':{name:'Liza Fernandez',phone:'+63 900 000 0203',city:'Mandaluyong City',bizName:'Fernandez Home Goods',bizType:'Partnership',industry:'Retail'}
+    'u-liza':{name:'Liza Fernandez',phone:'+63 900 000 0203',city:'Mandaluyong City',bizName:'Fernandez Home Goods',bizType:'Partnership',industry:'Retail'},
+    'u-paolo':{name:'Paolo Tan',phone:'+63 900 000 0204',city:'Makati City',bizName:'Tan Online Store',bizType:'Sole proprietor',industry:'Online retail'}
   };
   const first = n => String(n||'').split(' ')[0];
   api.detailsFor = id => Object.assign({name:clients[id]||'',phone:'',city:'',bizName:'',bizType:'',industry:''}, clientDetails[id]||{});
   api.setDetails = (id,d) => { clientDetails[id]={name:d.name,phone:d.phone,city:d.city,bizName:d.bizName,bizType:d.bizType,industry:d.industry}; if(d.name)clients[id]=d.name; };
   api.servicedBy = id => [...new Set(work.filter(e=>e.clientId===id).map(e=>e.accountantId))];
   api.contactedBy = id => [...new Set(CONVS.filter(c=>c.clientId===id).map(c=>c.accountantId).concat(work.filter(e=>e.clientId===id).map(e=>e.accountantId)))];
+  /* Who sees a client's details (F17; 2026-12-03, CD09): accountants with a service, and accountants with a conversation
+     that neither side has blocked. */
+  api.sharedWith = id => [...new Set(work.filter(e=>e.clientId===id).map(e=>e.accountantId).concat(CONVS.filter(c=>c.clientId===id&&!c.blockedBy).map(c=>c.accountantId)))];
+  api.canSeeClient = id => !!S.me && S.me.role==='accountant' && api.sharedWith(id).includes(S.me.accountantId);
   function aboutClientHTML(id,compact) {
     if(!S.opt||!S.opt.details||S.opt.details==='current')return '';
     const d=api.detailsFor(id), biz=[d.bizName,d.bizType,d.industry].filter(Boolean).join(' · ');
@@ -294,7 +306,7 @@ window.createServiceWorkspace = function (ctx) {
     const e=r.name==='work'?find(r.id):null;
     if(e&&isAcc)return [root,{label:clients[e.clientId]||'Client',href:'#/clients/'+e.clientId},{label:e.service}];
     if(e)return [root,{label:e.service}];
-    if(r.name==='client'&&isAcc&&ownWork().some(x=>x.clientId===r.id))return [root,{label:clients[r.id]||'Client'}];
+    if(r.name==='client'&&isAcc&&api.canSeeClient(r.id))return [root,{label:clients[r.id]||'Client'}];
     return [root,{label:api.page(r).title}];
   };
   api.sideHTML = r => {

@@ -38,6 +38,12 @@ public sealed record ThreadView(
     /// <summary>The other participant deleted their account (F12, D07): read only, shown as from "Deleted user".</summary>
     public bool PeerDeleted { get; init; }
 
+    /// <summary>
+    /// For an accountant: the client's account while the accountant can open their page for that client (F17 CD09, F02
+    /// BD17), so the conversation's name and More menu link to it. Null for a client viewer.
+    /// </summary>
+    public Guid? PeerClientId { get; init; }
+
     public bool IsBlocked => BlockedByMe || BlockedByThem;
 }
 
@@ -95,7 +101,8 @@ public sealed record ThreadData(
     string? PeerPictureObject,
     AccountantId? PeerListedProfileId,
     IReadOnlyList<ChatMessage> Messages,
-    bool PeerDeleted = false);
+    bool PeerDeleted = false,
+    bool SharesClientPage = false);
 
 public enum StoreMessageOutcome
 {

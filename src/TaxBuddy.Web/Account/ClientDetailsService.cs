@@ -53,7 +53,8 @@ public sealed class ClientDetailsService(
         }
 
         await using var db = await contexts.CreateDbContextAsync();
-        var accountants = await db.ServiceEngagements.Where(e => e.ClientAccountId == user.Id).Select(e => e.AccountantAccountId).Distinct().ToListAsync();
+        // A service, or since 2026-12-03 an unblocked conversation (F17 CD09).
+        var accountants = await ClientDetailsSharing.AccountantsOf(db, user.Id).ToListAsync();
         var profiles = await db.AccountantProfiles.Where(p => p.OwnerAccountId != null && accountants.Contains(p.OwnerAccountId.Value))
             .ToDictionaryAsync(p => p.OwnerAccountId!.Value, p => p.DisplayName);
         var names = await db.Users.Where(u => accountants.Contains(u.Id) && u.DeletedAt == null)

@@ -13,11 +13,8 @@
 @switch (newChat?.Outcome)
 {
     case NewChatOutcome.Ready:
-        <PhoneBar Title="@Name" Back="@Display.ProfilePath(profileId)">
-            <Actions>
-                <a class="icon-btn" href="@Display.ProfilePath(profileId)" aria-label="View profile"><Icon Name="user" /></a>
-            </Actions>
-        </PhoneBar>
+        @* F02 BD17 (2026-12-03): the name links to the profile, in place of the View profile icon. *@
+        <PhoneBar Title="@Name" Back="@Display.ProfilePath(profileId)" TitleHref="@Display.ProfilePath(profileId)" TitleTip="View profile" />
         <ChatPanes @rendermode="InteractiveServer" Mode="@ChatPanes.NewMode" ProfileId="profileId.Value" />
         break;
     @* These two states keep the conversation list beside them on wide screens, as the prototype's panes do (2026-11-24). *@

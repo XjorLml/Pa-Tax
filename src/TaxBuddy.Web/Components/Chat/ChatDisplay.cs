@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Security.Claims;
 using TaxBuddy.Web.Application.Chat;
+using TaxBuddy.Web.Components.Shared;
 using TaxBuddy.Web.Domain;
 
 namespace TaxBuddy.Web.Components.Chat;
@@ -13,6 +14,17 @@ public static class ChatDisplay
     public static string ThreadPath(Guid conversationId) => $"/chats/{conversationId:D}";
 
     public static string NewChatPath(AccountantId profileId) => $"/chats/new/{profileId}";
+
+    /// <summary>
+    /// The other person's page in a conversation (F02 BD17): a client's link to the accountant's public profile, an
+    /// accountant's link to their page for the client while they can open it (F17 CD09). Null when there's none.
+    /// </summary>
+    public static string? PeerPath(ThreadView thread) => thread.ViewerIsClient
+        ? thread.PeerProfileId is { } profile ? Display.ProfilePath(profile) : null
+        : thread.PeerClientId is { } client ? $"/clients/{client}" : null;
+
+    /// <summary>"View profile" for a client; "View client details" for an accountant.</summary>
+    public static string PeerLabel(ThreadView thread) => thread.ViewerIsClient ? "View profile" : "View client details";
 
     /// <summary>The signed-in account and its role, or null for a visitor (or a sign-in without them).</summary>
     public static ChatViewer? ViewerOf(ClaimsPrincipal? user)

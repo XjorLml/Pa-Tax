@@ -112,10 +112,26 @@
         else
         {
             <div class="pane-head">
-                <h1 tabindex="-1">@PeerName</h1>
-                @if (PeerProfile is { } profile)
+                <h1 tabindex="-1">
+                    @if (PeerHref is { } href)
+                    {
+                        @* F02 BD17 (2026-12-03): the name links to the other person's page; the chevron says it can be pressed.
+                           It replaces the View profile button, which is now in the More menu. *@
+                        <a class="title-link" href="@href" title="@PeerLabel"><span>@PeerName</span><Icon Name="chevron" /></a>
+                    }
+                    else
+                    {
+                        @PeerName
+                    }
+                </h1>
+                @if (Mode == ThreadMode && thread is not null)
                 {
-                    <a class="btn btn-sm" href="@Display.ProfilePath(profile)">View profile</a>
+                    @* F02 BD17 (chosen 2026-12-03): the other person's page, Report and Block in a More menu at the right of the
+                       header. Desktop only: on phones this header is for screen readers, and the app bar has the page's own menu. *@
+                    <ThreadMenu Class="desk-only" ConversationId="thread.ConversationId" PeerFirst="@Display.FirstName(PeerName)"
+                                PeerHref="@PeerHref" PeerLabel="@PeerLabel"
+                                CanBlock="!thread.PeerDeleted" BlockedByMe="thread.BlockedByMe"
+                                OnBlock="AskToBlock" OnUnblock="() => SetBlockAsync(false)" />
                 }
             </div>
             <div class="pane-scroll pad" data-chat-scroll>
@@ -127,29 +143,6 @@
                 }
                 else
                 {
-                    @if (Mode == ThreadMode && thread is not null)
-                    {
-                        @* F10 (prototype threadParts thread-tools): Report goes to the static report page; Block asks first. *@
-                        <div class="thread-tools">
-                            @if (blockNotice is not null)
-                            {
-                                @* The prototype's toasts "Blocked. They can't message you." and "Unblocked." as a line. *@
-                                <span class="save-status ok" role="status">@blockNotice</span>
-                            }
-                            @if (Reported)
-                            {
-                                <span class="save-status ok" role="status">Thanks. Your report was sent to the Tax Buddy team.</span>
-                            }
-                            else
-                            {
-                                <a class="linkbtn" href="@($"/report/conversation/{thread.ConversationId:D}")">Report</a>
-                            }
-                            @if (!thread.BlockedByMe && !thread.PeerDeleted)
-                            {
-                                <button type="button" class="linkbtn" data-block @onclick="AskToBlock">Block</button>
-                            }
-                        </div>
-                    }
                     <div class="thread">
                         @if (Messages.Count == 0 && pending.Count == 0)
                         {
@@ -218,6 +211,22 @@
             @if (!threadFailed)
             {
                 <div class="footer">
+                    @if (Mode == ThreadMode && thread is not null && (Reported || blockNotice is not null))
+                    {
+                        @* F10: the prototype's toasts as a line. Above the message box since BD17 moved Report and Block into the
+                           header's menu, so it stays in view however long the conversation is. Block and Unblock are also
+                           announced through the status line at the end of the panel. *@
+                        <p class="save-status ok thread-notice">
+                            @if (Reported)
+                            {
+                                <span>Thanks. Your report was sent to the Tax Buddy team.</span>
+                            }
+                            @if (blockNotice is not null)
+                            {
+                                <span>@blockNotice</span>
+                            }
+                        </p>
+                    }
                     @if (thread is { PeerDeleted: true })
                     {
                         @* F12 (D07): the conversation stays to read; the deleted side's block stops any reply (prototype threadParts). *@
@@ -323,7 +332,7 @@
     /// <summary>The accountant's profile for a new chat.</summary>
     [Parameter] public Guid? ProfileId { get; set; }
 
-    /// <summary>Just reported (F10): the thanks line replaces the Report link.</summary>
+    /// <summary>Just reported (F10): the thanks line shows above the message box.</summary>
     [Parameter] public bool Reported { get; set; }
 
     private enum SendStatus { Sent, Sending, Checking, Failed }
@@ -367,15 +376,21 @@
     private bool composerReady;
     private bool confirmingBlock;
     private bool focusDialog;
-    private bool focusBlockLink;
+    private bool focusMenu;
     private bool blockFailed;
     private string? blockNotice;
+    private (bool BlockedByMe, bool CanBlock, bool PeerLink)? menuShown;
 
     private bool IsList => Mode == ListMode;
 
     private string PeerName => thread?.PeerName ?? newChat?.Recipient?.Name ?? "Chat";
 
-    private AccountantId? PeerProfile => Mode == NewMode ? newChat?.Recipient?.ProfileId : thread is { ViewerIsClient: true } t ? t.PeerProfileId : null;
+    /// <summary>The other person's page (F02 BD17): the accountant's profile in a new chat; in a thread, see <see cref="ChatDisplay.PeerPath"/>.</summary>
+    private string? PeerHref => Mode == NewMode
+        ? newChat?.Recipient?.ProfileId is { } profile ? Display.ProfilePath(profile) : null
+        : thread is not null ? ChatDisplay.PeerPath(thread) : null;
+
+    private string PeerLabel => thread is not null ? ChatDisplay.PeerLabel(thread) : "View profile";
 
     private IReadOnlyList<MessageView> Messages => thread?.Messages ?? [];
 
@@ -436,11 +451,25 @@
                 composerReady = true;
             }
 
-            if (focusDialog || focusBlockLink)
+            // BD17: the phone's app bar is the static page's; its menu shows Block or Unblock as this panel does, and its
+            // name and menu link to the client's page only while this panel does (F17 CD09: not while blocked).
+            var shown = thread is null ? ((bool, bool, bool)?)null : (thread.BlockedByMe, !thread.PeerDeleted, PeerHref is not null);
+            if (shown is { } menu && menuShown != menu)
             {
-                await module.InvokeVoidAsync("focus", root, focusDialog ? "[data-dialog-focus]" : "[data-block]");
-                focusDialog = focusBlockLink = false;
+                menuShown = menu;
+                await module.InvokeVoidAsync("menus", self, menu.Item1, menu.Item2, menu.Item3);
             }
+
+            if (focusDialog)
+            {
+                await module.InvokeVoidAsync("focus", root, "[data-dialog-focus]");
+            }
+            else if (focusMenu)
+            {
+                await module.InvokeVoidAsync("focusMenu");
+            }
+
+            focusDialog = focusMenu = false;
 
             var count = Messages.Count + pending.Count;
             if (count != renderedCount)
@@ -522,11 +551,34 @@
         focusDialog = true;
     }
 
+    /// <summary>Focus goes back to the More button that opened the dialog.</summary>
     private void CancelBlock()
     {
         confirmingBlock = false;
         blockFailed = false;
-        focusBlockLink = true;
+        focusMenu = true;
+    }
+
+    /// <summary>Block or Unblock from the phone's More menu, which the static page draws in the app bar (BD17). The
+    /// panel's script passes the press on; the state is checked again here, as the menu may be older than the panel.</summary>
+    [JSInvokable]
+    public async Task FromMenu(string action)
+    {
+        if (thread is null || thread.PeerDeleted)
+        {
+            return;
+        }
+
+        if (action == "block" && !thread.BlockedByMe)
+        {
+            AskToBlock();
+        }
+        else if (action == "unblock" && thread.BlockedByMe)
+        {
+            await SetBlockAsync(false);
+        }
+
+        StateHasChanged();
     }
 
     private void CloseOnEscape(KeyboardEventArgs e)
@@ -551,7 +603,8 @@
             {
                 confirmingBlock = false;
                 blockFailed = false;
-                blockNotice = blocked ? "Blocked. They can't message you." : "Unblocked.";
+                blockNotice = announcement = blocked ? "Blocked. They can't message you." : "Unblocked.";
+                focusMenu = blocked; // Back to the More button that opened the dialog.
                 await LoadAsync();
                 return;
             }

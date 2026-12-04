@@ -6,7 +6,8 @@
 @inject WorkService Work
 @inject NavigationManager Navigation
 @* F03 (R19, D24 proposal): an accountant's view of one client's services, and adding a service for a client they already
-   work with (prototype clientHTML). Anyone else, and a client the accountant has no services with, gets "not available". *@
+   work with (prototype clientHTML). Since 2026-12-03 (F17 CD09) a client who has only chatted with the accountant, while
+   neither has blocked the other, opens too, with no services yet. Anyone else gets "not available". *@
 
 <SeoHead Title="Client services · Tax Buddy" Description="A client's services on Tax Buddy." CanonicalPath="@($"/clients/{ClientId}")" />
 <PhoneBar Title="Client services" Back="/workspace" />
@@ -34,12 +35,21 @@
         {
             <div class="actions"><a class="btn btn-sm" href="@ChatDisplay.ThreadPath(chat)"><Icon Name="chat" Size="16" />Open chat</a></div>
         }
-        <ul class="work-services">
-            @foreach (var card in view.Services)
-            {
-                <ServiceCardItem Card="card" />
-            }
-        </ul>
+        @if (view.Services.Count == 0)
+        {
+            @* F17 CD09 (2026-12-03): a client who has only chatted shares their details too; there's no work yet, and adding a
+               service needs an accepted relationship (BR14). Prototype clientHTML. *@
+            <p class="work-quiet work-services-empty">No services with @Display.FirstName(view.ClientName) yet. When @Display.FirstName(view.ClientName) requests a service, it shows here.</p>
+        }
+        else
+        {
+            <ul class="work-services">
+                @foreach (var card in view.Services)
+                {
+                    <ServiceCardItem Card="card" />
+                }
+            </ul>
+        }
         @if (view.CanAdd.Count > 0)
         {
             <section class="work-panel">
