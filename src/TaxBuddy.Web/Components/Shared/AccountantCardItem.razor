@@ -1,0 +1,42 @@
+@* A directory card (PRD R01; prototype cardHTML, F02 BD10). The heading link covers the whole card, so there is one link
+   per card. The highlight count came with R12 (F08), the rating line with R13 (F09). *@
+<li>
+    <article class="card">
+        <div class="card-top">
+            <Avatar Name="@Card.Name" Picture="@Card.PictureAddress" />
+            <div class="min-w-0 flex-1">
+                <h3>
+                    <a href="@Display.ProfilePath(Card.Id)" class="text-text no-underline after:absolute after:inset-0 after:rounded-xl after:content-['']">@Card.Name</a>
+                </h3>
+                <p class="sub">@Card.Title</p>
+            </div>
+        </div>
+        <p class="rating"><RatingLine Rating="@(Card.Rating ?? TaxBuddy.Web.Application.Reviews.RatingSummary.None)" /></p>
+        <p class="facts">
+            @if (Card.City is not null)
+            {
+                <span><Icon Name="pin" Size="14" />@Card.City</span>
+            }
+            @if (Card.YearsOfExperience is { } years)
+            {
+                <span>@Display.YearsOfExperience(years)</span>
+            }
+            @if (Card.HighlightCount > 0)
+            {
+                <span>@Display.HighlightCount(Card.HighlightCount)</span>
+            }
+        </p>
+        <ul class="tags" aria-label="Services">
+            @foreach (var service in Card.Services)
+            {
+                <li class="tag">@service</li>
+            }
+        </ul>
+        <p class="clamp-2">@Card.Summary</p>
+        <span class="card-foot" aria-hidden="true"><span class="card-link">View profile <Icon Name="chevron" Size="16" /></span></span>
+    </article>
+</li>
+
+@code {
+    [Parameter, EditorRequired] public AccountantCard Card { get; set; } = default!;
+}

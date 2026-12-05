@@ -1,0 +1,9 @@
+# Sites on this VM (ADR 013). Each name needs a DNS record pointing at the VM; the *.xjor.dev record covers
+# every subdomain. Caddy gets and renews each certificate, passes WebSockets through, and sets X-Forwarded-Proto
+# and X-Forwarded-For. A name with no block here gets no certificate and no answer.
+
+# Tax Buddy's test site (deploy/oci). taxbuddy-web is the app's alias on the taxbuddy-edge network.
+taxbuddy.xjor.dev {
+	encode zstd gzip
+	reverse_proxy taxbuddy-web:8080
+}

@@ -1,6 +1,6 @@
 # F03: Client relationships, service progress and private documents
 
-Status: scope expansion authorized for documentation and prototype, 2026-11-11. The user requested accountant client lists, per-client service checklists, a client's added-accountant list and files for service progress, then instructed execution of the expanded brief. [PRD](../../docs/PRD.md) R19–R23 own the behavior; [SDD](../../docs/SDD.md#private-service-workspaces) owns contracts; [DESIGN](../../docs/DESIGN.md#service-workspace-presentation) owns presentation. [Plan](plan.md), [tasks](tasks.md).
+Status: scope expansion authorized for documentation and prototype, 2026-11-11. **Application stage 1 built 2026-11-23** (saved accountants, requests, accept and decline, checklists, notes; [evidence](../../docs/delivery/evidence/2026-11-23-f03-stage1.md)). **Application stage 2, documents (R23), built the same day** ([evidence](../../docs/delivery/evidence/2026-11-23-f03-stage2-f15.md); see [stage 2 in the application](#stage-2-in-the-application-2026-11-23)). The user adopted the prototype's D24–D25 proposals for now and chose D26/D28 for documents: PDF and images up to 10 MB in a private Supabase Storage bucket. The user requested accountant client lists, per-client service checklists, a client's added-accountant list and files for service progress, then instructed execution of the expanded brief. [PRD](../../docs/PRD.md) R19–R23 own the behavior; [SDD](../../docs/SDD.md#private-service-workspaces) owns contracts; [DESIGN](../../docs/DESIGN.md#service-workspace-presentation) owns presentation. [Plan](plan.md), [tasks](tasks.md).
 
 ## Scope and baseline
 
@@ -12,7 +12,7 @@ The feature categories are authorized. Unresolved policy stays in PRD D24–D28.
 
 | ID / requirement | Given / when | Observable result | Boundary |
 |---|---|---|---|
-| CS01 / R19 | Accountant opens Clients | Only requesting/engaged clients for that accountant appear, grouped with their services; no public client directory | Prototype role simulation; later server integration |
+| CS01 / R19 | Accountant opens Clients | Only requesting/engaged clients for that accountant appear, grouped with their services; no public client directory. Since 2026-12-03 a client who has only chatted has a page too, reached from the chat and not listed here ([F17 CD09](../client-details/spec.md#acceptance-scenarios)) | Prototype role simulation; later server integration |
 | CS02 / R20 | Client adds an accountant from a profile | Added once to My accountants; no client relationship is created just by saving; empty and unavailable states are clear | Prototype |
 | CS03 / R21 | Client requests a service; accountant accepts or declines | Pending request is distinct from active work; actions are limited to the relevant roles; acceptance creates a starting checklist | Prototype; confirmed save/request/accept model, other D24 policies open |
 | CS04 / R21–R22 | Accountant changes tasks and posts a shared note | Saved statuses and notes appear to the client with author/time; progress is completed tasks / total tasks; zero tasks is not completion | Prototype |
@@ -22,6 +22,57 @@ The feature categories are authorized. Unresolved policy stays in PRD D24–D28.
 | CS08 / R23 | Uploader removes an own file | Confirmation, then removal in this demo; counterpart cannot remove it. Production retention/deletion remain D27 | Prototype |
 | CS09 / DESIGN | Desktop, phone, dark theme and keyboard | List, checklist, upload states and actions fit; controls labelled, progress textual, status announcements present | Recorded browser/layout checks |
 | CS10 / preservation | Run existing regression checker and documentation check | Old flows preserved; current evidence is separate from F02; links and traceability resolve | Automated checks and diff |
+
+## Stage 2 in the application (2026-11-23)
+
+At the user's request "implement Service documents and Microsoft sign-in", with D26/D28 as decided (PDF, JPEG and PNG, checked by content, up to 10 MB, a private Supabase Storage bucket, no virus scanning) and the D27 proposal (uploader-only removal) adopted with the rest of the prototype's proposals. Contract: [SDD](../../docs/SDD.md#private-service-workspaces); presentation and deviations: [DESIGN](../../docs/DESIGN.md#service-workspace-presentation).
+
+| ID / requirement | Given / when | Observable result in the application | Verification |
+|---|---|---|---|
+| CS06a / R23, BR17 | A participant of an accepted service uploads a PDF to a task | "Document attached."; both see it with uploader, time, task and size; the other downloads it as an attachment with its name; the history says "Attached … to …"; the service card counts it | Web test |
+| CS07a / R10, R23, D26 | A non-PDF named `.pdf`, a PNG signature without an image, a PDF with no end marker, over 10 MB, an empty file, or another service's task | A message for each; the task choice kept and "Retry upload"; nothing stored | Web test, unit tests |
+| CS07b / BR18 | The same upload form sent twice | One document, one history line | Web test |
+| CS07c / BR18 | Storage refuses the write | "The document could not be uploaded…", nothing listed, a log line with the error type only | Web test |
+| CS05a / BR15 | A stranger, another accountant, a visitor, a guessed ID, a file under another service, or an upload before acceptance | 404 (visitors sign in); nothing stored; "Documents can be added after acceptance." | Web test |
+| CS08a / R23, D27 | The uploader removes their document; the other participant tries | A confirmation step, then "Document removed." and a history line; the other sees no Remove and a forged post changes nothing | Web test |
+| CS11 / R09, D27 | A participant deletes their account | Their documents and bytes go, with a history line; the other's documents stay | Web test |
+| CS12 / D28 | No document storage configured | "Document upload isn't set up on this site yet." | Web test |
+
+Working value: 50 documents per service (D26 counts and quotas are open). Not done: a real Supabase bucket round trip (the `service-documents` bucket exists since 2026-11-23, but this machine has no Supabase API key for the site), the signed-in pages in a browser, and the privacy impact assessment the legal notes recommend before real documents (issue 2.10).
+
+## Account row (2026-11-24)
+
+The user asked whether the prototype's Account screen was completely implemented, and then: "yes add the clients row, keep my reviews out". The prototype's `meHTML` opens Account's menu with the workspace row, and DESIGN lists Account among the workspace's ways in, but stage 1 added only the site bar and phone tabs. "My reviews" stays out ([F09](../reviews/spec.md)).
+
+| ID / requirement | Given / when | Observable result in the application | Verification |
+|---|---|---|---|
+| CS13 / R19, R20, DESIGN | A signed-in accountant or client opens Account | The first row links to `/workspace`: "Clients and service work" or "My accountants and service progress", with "Private checklists, shared updates and service documents" and a chevron; visitors don't see it; no "My reviews" row | Web test; rendered page in Edge ([evidence](../../docs/delivery/evidence/2026-11-24-account-workspace-row.md)) |
+
+## Prototype alignment (2026-11-24)
+
+After a [comparison](../../docs/delivery/evidence/2026-11-24-prototype-site-comparison.md), the user said "yes fix the first two" (its bugs and lapsed items, then the layout problems). Presentation: [DESIGN](../../docs/DESIGN.md#service-workspace-presentation).
+
+| ID / requirement | Given / when | Observable result in the application | Verification |
+|---|---|---|---|
+| CS14 / DESIGN | A signed-in user opens any workspace page on a wide screen | The full page width, a breadcrumb starting with "Clients" or "My accountants", and the page's h1; the site bar marks Clients or My accountants, including on Request a service | Web test |
+| CS15 / R20 | Adding or removing an accountant fails | "We couldn't change your list. Please try again." as a red alert, on the profile and in My accountants | Web test |
+| CS16 / R22 | A history entry from today, yesterday or earlier | "10:42 AM", "Yesterday · 10:42 AM", "Nov 16 · 10:42 AM"; the time is never shown twice | Unit test |
+| CS17 / BR15 | An accountant opens Request a service, or the profile is unknown or unlisted; or a workspace address is malformed | 404 with "This workspace is not available" in the workspace frame; a visitor is asked to sign in | Web test |
+
+## Repeated posts (2026-11-25)
+
+[PRD D31](../../docs/PRD.md#open-decisions), decided 2026-11-25: on a static form, a repeated post changes nothing. "Add task" and the shared note had no guard, so the user said "fix the two forms first" (CS18–CS20). The other three forms stored nothing twice, but a repeat showed the wrong result, so the user then said "fix the other three too" (CS21–CS23). On 2026-12-03 the user said "finish the repeated post tests": two more forms stored nothing twice but answered a repeat with an empty HTTP 400, and were fixed the same way (CS24, CS25; [evidence](../../docs/delivery/evidence/2026-12-03-d31-repeated-posts.md)). Contract: [SDD](../../docs/SDD.md#private-service-workspaces).
+
+| ID / requirement | Given / when | Observable result in the application | Verification |
+|---|---|---|---|
+| CS18 / BR18, D31 | The accountant sends the same "Add task" or shared-note form twice, one after the other or at the same moment | One task and one history line, or one note. Both posts return to the page with "Task added." or "Progress update shared." | Web tests |
+| CS19 / BR18, D31 | The note form from an older copy of the page (the browser's Back) is sent with a different text | A second note: the same key with another text is a new post, not a repeat | Web test |
+| CS20 / D31 | The note form arrives without its key (a page drawn before this change) | "We couldn't save that. Your changes are kept; please try again.", with the text kept and the form drawn again with a key; nothing stored | Web test |
+| CS21 / BR18, D31 | The accountant sends Accept or Decline twice, one after the other, or Accept twice at the same moment | Accepted or declined once: one starting checklist and one history line. Every post shows "Request accepted." or "Request declined."; the second used to get an empty HTTP 400, because the page no longer drew the form. A Decline sent after Accept from the same old page shows the service as it is | Web tests |
+| CS22 / BR18, D31 | The accountant sends the same checklist save twice, one after the other or at the same moment | Every post shows "Checklist progress saved.", and the history has one line. A different choice saved from an older version still gets "Someone saved this checklist since you opened it" | Web tests |
+| CS23 / BR18, D31 | The upload form from an older copy of the page is sent with another file, or with the same file for another task | A new document each time. The same file and task again stays one document; before, another file got "Document attached." and nothing was stored | Web test |
+| CS24 / BR18, D31 (2026-12-03) | On a client's page, the accountant sends "Add service" twice for the last service they offer that the client doesn't have | One service. The first post opens it with "Service added.", the second with "This service already has a workspace." Before, the second got an empty HTTP 400, because the page no longer drew the form | Web test (`RepeatedPostTests`) |
+| CS25 / BR18, D31 (2026-12-03) | The uploader sends "Remove document" twice | Removed once, with one history line. The first post shows "Document removed.", the second the documents as they are. Before, the second got an empty HTTP 400, because the page no longer drew the confirm step | Web test (`ServiceDocumentsTests`) |
 
 ## Decisions and evidence limits
 

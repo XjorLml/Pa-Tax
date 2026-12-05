@@ -1,0 +1,66 @@
+@* F02 BD17, chosen 2026-12-03 (prototype threadParts safetyMenu): the conversation's More menu, which names each action:
+   the other person's page ("View profile" for a client, "View client details" for an accountant, as the name's link),
+   "Report conversation", and "Block {first}" or "Unblock {first}". The live chat panel
+   draws it in the conversation's header on desktop, with its own handlers. On phones the static page draws it in the app
+   bar, outside the panel, so its Block and Unblock reach the panel through the panel's script (ChatPanes.razor.js),
+   which also shows the one that applies as the panel changes. A details element, so it opens without script. *@
+<details class="thread-menu @Class" data-thread-menu="@(IsLive ? "live" : "static")">
+    <summary class="icon-btn" aria-label="More actions for this chat" title="More"><Icon Name="more" /></summary>
+    <div class="thread-menu-list">
+        @if (PeerHref is not null)
+        {
+            @* The static menu's link is shown or hidden by the panel's script as the panel changes (a block, F17 CD09). *@
+            <a href="@PeerHref" data-peer-link><Icon Name="user" />@PeerLabel</a>
+        }
+        <a href="@($"/report/conversation/{ConversationId:D}")"><Icon Name="flag" />Report conversation</a>
+        @* F18: Block and Unblock need the panel's live connection. Until it is there they are disabled, so a press is never
+           silently lost: the panel's menu while Disabled, the static menu until the panel's script enables it. The page
+           script disables them again while the connection notice shows (data-needs-connection). *@
+        @if (CanBlock && IsLive)
+        {
+            @if (BlockedByMe)
+            {
+                <button type="button" data-chat-action="unblock" data-needs-connection disabled="@Disabled" @onclick="OnUnblock"><Icon Name="block" />Unblock @PeerFirst</button>
+            }
+            else
+            {
+                <button type="button" class="danger" data-chat-action="block" data-needs-connection disabled="@Disabled" @onclick="OnBlock"><Icon Name="block" />Block @PeerFirst</button>
+            }
+        }
+        else if (CanBlock)
+        {
+            <button type="button" class="danger" data-chat-action="block" data-needs-connection disabled hidden="@BlockedByMe"><Icon Name="block" />Block @PeerFirst</button>
+            <button type="button" data-chat-action="unblock" data-needs-connection disabled hidden="@(!BlockedByMe)"><Icon Name="block" />Unblock @PeerFirst</button>
+        }
+    </div>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public Guid ConversationId { get; set; }
+
+    /// <summary>The other person's first name, for "Block {first}".</summary>
+    [Parameter, EditorRequired] public string PeerFirst { get; set; } = "";
+
+    /// <summary>The other person's page: the accountant's profile for a client, the accountant's page for the client; null for none.</summary>
+    [Parameter] public string? PeerHref { get; set; }
+
+    /// <summary>"View profile" or "View client details".</summary>
+    [Parameter] public string PeerLabel { get; set; } = "View profile";
+
+    /// <summary>False once the other person deleted their account: there is nothing to block (F12).</summary>
+    [Parameter] public bool CanBlock { get; set; } = true;
+
+    [Parameter] public bool BlockedByMe { get; set; }
+
+    /// <summary>The panel's handlers. Without them the menu is the static page's, and the panel's script runs it.</summary>
+    [Parameter] public EventCallback OnBlock { get; set; }
+
+    [Parameter] public EventCallback OnUnblock { get; set; }
+
+    /// <summary>The panel's menu: true before the panel is interactive and while a block or unblock runs (F18).</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    private bool IsLive => OnBlock.HasDelegate;
+}

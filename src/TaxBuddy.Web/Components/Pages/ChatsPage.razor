@@ -1,0 +1,35 @@
+@page "/chats"
+@using TaxBuddy.Web.Account
+@using TaxBuddy.Web.Components.Chat
+@* F07 conversation list (PRD R07; prototype convListHTML in its desktop panes). Static for visitors; signed in, the
+   list is the live chat panel (SDD render modes). *@
+
+<SeoHead Title="Chats · Tax Buddy" Description="Your conversations on Tax Buddy." CanonicalPath="/chats" />
+<PhoneBar Title="Chats" />
+<PhoneTabs Current="chats" />
+
+@if (ChatDisplay.ViewerOf(HttpContext?.User) is null)
+{
+    @* Prototype desktopMain chats for a visitor: the two panes, the list asking to sign in. Static: no server connection. *@
+    <div class="panes is-list">
+        <section class="pane-list" aria-label="Conversations">
+            <div class="pane-head"><h1 tabindex="-1">Chats</h1></div>
+            <div class="pane-scroll">
+                <StateMessage IconName="chat" Title="Sign in to see your chats" Text="Clients message accountants here, and accountants reply here.">
+                    <a class="btn btn-primary" href="@AccountEndpoints.SignInPageAddress("/chats")">Sign in</a>
+                </StateMessage>
+            </div>
+        </section>
+        <section class="pane-detail" aria-label="Conversation">
+            <div class="empty-detail"><div><Icon Name="chat" Size="40" /><p>Sign in to see your chats.</p></div></div>
+        </section>
+    </div>
+}
+else
+{
+    <ChatPanes @rendermode="InteractiveServer" Mode="@ChatPanes.ListMode" />
+}
+
+@code {
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+}

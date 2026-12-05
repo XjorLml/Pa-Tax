@@ -1,0 +1,135 @@
+@page "/register"
+@attribute [TermsNotRequired]
+@using TaxBuddy.Web.Account
+@using TaxBuddy.Web.Domain
+@inject AccountService Accounts
+@inject NavigationManager Navigation
+@* F04 first sign-in (PRD R04, R16; D03: one role per account). A named form posted to this page (SDD render modes). *@
+
+<SeoHead Title="Create your account · Tax Buddy" Description="Choose how you'll use Tax Buddy." CanonicalPath="/register" />
+<PhoneBar Title="Sign in" Back="@AccountEndpoints.SignInPageAddress(returnUrl)" />
+<h1 class="sr-only" tabindex="-1">Create your account</h1>
+
+@if (pending is not null)
+{
+    @* The prototype's role step (signinHTML): tick the agreement, then press one of the two choices. Its choices are
+       disabled until the box is ticked, which needs script; here the server checks the box instead (BD10 deviation). *@
+    <div class="center-col">
+        <h2>How will you use Tax Buddy?</h2>
+        <p class="muted">Signed in with @pending.ProviderName. Choose one: an account is either a client or an accountant.</p>
+
+        @if (failed)
+        {
+            <div class="banner danger" role="alert">
+                <Icon Name="alert" Size="18" />
+                <div>We couldn't create your account. Please try again.</div>
+            </div>
+        }
+
+        <form method="post" @formname="register" @onsubmit="RegisterAsync" novalidate>
+            <AntiforgeryToken />
+            <input type="hidden" name="Form.ReturnUrl" value="@returnUrl" />
+
+            <label class="check agree">
+                <input type="checkbox" name="Form.Agree" value="true" checked="@Form!.Agree"
+                       aria-describedby="@(agreeError is null ? null : "agree-error")" />
+                <span>I agree to the <a href="/terms">Terms of use</a> and have read the <a href="/privacy">Privacy policy</a>.</span>
+            </label>
+            @if (agreeError is not null)
+            {
+                <p id="agree-error" class="ferr mt-2 text-left" role="alert">@agreeError</p>
+            }
+
+            <div class="choices">
+                @foreach (var (value, title, description) in Choices)
+                {
+                    <button type="submit" name="Form.Role" value="@value" class="choice">
+                        <strong>@title</strong>
+                        <span>@description</span>
+                    </button>
+                }
+            </div>
+            @if (roleError is not null)
+            {
+                <p class="ferr mt-2 text-left" role="alert">@roleError</p>
+            }
+            else if (agreeError is null)
+            {
+                <p class="muted small mt-3">Tick the box, then choose.</p>
+            }
+        </form>
+    </div>
+}
+
+@code {
+    private static readonly (string Value, string Title, string Description)[] Choices =
+    [
+        ("client", "I'm looking for an accountant", "Browse accountants, message them, and review the ones who help you."),
+        ("accountant", "I'm an accountant", "Publish your profile and portfolio, and reply to client messages."),
+    ];
+
+    [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
+
+    [SupplyParameterFromForm(FormName = "register")] private RegisterForm? Form { get; set; }
+
+    private PendingSignIn? pending;
+    private string returnUrl = "/";
+    private string? roleError;
+    private string? agreeError;
+    private bool failed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Form ??= new RegisterForm { ReturnUrl = ReturnUrl };
+        returnUrl = LocalAddress.OrHome(Form.ReturnUrl);
+
+        // GS05: nothing to register without a sign-in in progress.
+        pending = await Accounts.GetPendingAsync();
+        if (pending is null)
+        {
+            Navigation.NavigateTo(AccountEndpoints.SignInPageAddress(returnUrl));
+        }
+    }
+
+    private async Task RegisterAsync()
+    {
+        if (pending is null)
+        {
+            return;
+        }
+
+        var role = AccountRoles.Parse(Form!.Role);
+        roleError = role is null ? "Choose whether you're looking for an accountant or you are one." : null;
+        // F11 (D10, 2026-11-21): agreement to the Terms; the Privacy policy is read, not consented to.
+        agreeError = Form.Agree ? null : "Tick the box to agree to the Terms of use.";
+        if (role is null || !Form.Agree)
+        {
+            return;
+        }
+
+        var result = await Accounts.RegisterAsync(role.Value);
+        switch (result.Outcome)
+        {
+            case RegistrationOutcome.SignedIn:
+                // F05: an accountant who started from the home page goes straight to their profile. The account's own
+                // role decides, since another tab may already have registered it with the other role.
+                Navigation.NavigateTo(result.Role == AccountRole.Accountant && returnUrl == "/" ? "/account/profile" : returnUrl);
+                break;
+            case RegistrationOutcome.NoPendingSignIn:
+                Navigation.NavigateTo(AccountEndpoints.SignInPageAddress(returnUrl));
+                break;
+            default:
+                failed = true;
+                break;
+        }
+    }
+
+    private sealed class RegisterForm
+    {
+        public string? Role { get; set; }
+
+        public bool Agree { get; set; }
+
+        public string? ReturnUrl { get; set; }
+    }
+}

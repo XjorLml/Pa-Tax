@@ -1,0 +1,4122 @@
+/* Tailwind input for TaxBuddy.Web. Built to wwwroot/app.css by the BuildTailwindCss target (SETUP). */
+@import "tailwindcss";
+@source "../Components";
+
+/* Quicksand (SIL Open Font License 1.1, wwwroot/fonts/OFL.txt): the one typeface, chosen to match the logo's letters. */
+@font-face {
+  font-family:"Quicksand"; font-style:normal; font-weight:300 700; font-display:swap; src:url("fonts/quicksand-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family:"Quicksand"; font-style:normal; font-weight:300 700; font-display:swap; src:url("fonts/quicksand-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/*
+  Semantic tokens: DESIGN "Tax Buddy palette" (Paper & Forest, chosen 2026-11-13).
+  Pages use these roles only; Tailwind's default colour palette is switched off below.
+
+  Theme (F02 BD09): <html data-theme="light|dark"> is written by the server from the theme switch's cookie. Without it
+  (System) the browser setting decides. The dark values appear twice, once per way of choosing dark; keep the two blocks
+  identical (a test in TaxBuddy.Web.Tests compares them).
+*/
+:root {
+  color-scheme: light;
+  --app-bg: #F7F7F2;
+  --surface: #FFFFFF;
+  --surface-2: #ECEFE8;
+  --text: #1E332C;
+  --muted: #556259;
+  --primary: #245C46;
+  --on-primary: #FFFFFF;
+  --primary-soft: #E5EEE4;
+  --on-soft: #254C36;
+  --border: #D7DED4;
+  --ctl: #7C8B80;
+  --danger: #A32925;
+  --danger-soft: #FCEBE9;
+  --on-danger: #FFFFFF;
+  --overlay: rgba(20, 38, 29, .5);
+  --warn: #745010;
+  --warn-soft: #FAEED4;
+  --hero: #E9EDE1;
+  --hero-art: #D9E1CD;
+  /* F02 BD10: from the prototype's Tax Buddy look. */
+  --primary-strong: #194735;
+  --ok: #245C46;
+  --ok-soft: #E5EEE4;
+  --t1: #E5EEE4;
+  --t2: #F3EBDC;
+  --t3: #E9EAF3;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --r-avatar: 14px;
+  --elev: 0 2px 4px rgba(25, 48, 41, .025);
+  --elev-hover: 0 6px 20px rgba(25, 48, 41, .09);
+}
+
+/* dark-tokens: system */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --app-bg: #111C18;
+    --surface: #192720;
+    --surface-2: #24352B;
+    --text: #EEF1E7;
+    --muted: #B3C0B3;
+    --primary: #B7D8A4;
+    --on-primary: #162D20;
+    --primary-soft: #2B402C;
+    --on-soft: #D8EACD;
+    --border: #3A4D3F;
+    --ctl: #7E9383;
+    --danger: #FFB4A9;
+    --danger-soft: #40251F;
+    --on-danger: #3A0D09;
+    --overlay: rgba(0, 0, 0, .65);
+    --warn: #ECCC8D;
+    --warn-soft: #3D321C;
+    --hero: #223328;
+    --hero-art: #304631;
+    --primary-strong: #CBE8BA;
+    --ok: #B7D8A4;
+    --ok-soft: #2B402C;
+    --t1: #2B402C;
+    --t2: #3D3424;
+    --t3: #303344;
+  }
+}
+
+/* dark-tokens: chosen */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-bg: #111C18;
+  --surface: #192720;
+  --surface-2: #24352B;
+  --text: #EEF1E7;
+  --muted: #B3C0B3;
+  --primary: #B7D8A4;
+  --on-primary: #162D20;
+  --primary-soft: #2B402C;
+  --on-soft: #D8EACD;
+  --border: #3A4D3F;
+  --ctl: #7E9383;
+  --danger: #FFB4A9;
+  --danger-soft: #40251F;
+  --on-danger: #3A0D09;
+  --overlay: rgba(0, 0, 0, .65);
+  --warn: #ECCC8D;
+  --warn-soft: #3D321C;
+  --hero: #223328;
+  --hero-art: #304631;
+  --primary-strong: #CBE8BA;
+  --ok: #B7D8A4;
+  --ok-soft: #2B402C;
+  --t1: #2B402C;
+  --t2: #3D3424;
+  --t3: #303344;
+}
+
+/* Tailwind's dark: variant follows the same choice, so a future dark: class can't disagree with the tokens. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+@theme {
+  --color-*: initial;
+  /* DESIGN layout: container breakpoints 480 and 760 px. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 47.5rem;
+  --breakpoint-lg: 65rem;
+  /* One typeface since 2026-11-19 (F02 BD13). The two names stay so that rules keep saying which role they mean. */
+  --font-heading: "Quicksand", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Quicksand", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-soft: var(--on-soft);
+  --color-border: var(--border);
+  --color-ctl: var(--ctl);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-hero: var(--hero);
+  --color-hero-art: var(--hero-art);
+  --color-primary-strong: var(--primary-strong);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+}
+
+@layer base {
+  html {
+    background: var(--app-bg);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--app-bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* FocusOnNavigate moves focus to the page heading; it is not an interactive control. */
+  h1:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 47.5rem) {
+    .page-container {
+      padding-inline: 32px;
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -60px;
+    z-index: 50;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 8px;
+  }
+
+  /* Buttons and button-like links. DESIGN: 44 px controls. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--ctl);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+
+  .btn-primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .btn-primary:hover {
+    border-color: var(--primary-strong);
+    background: var(--primary-strong);
+  }
+
+  /*
+    Prototype components (F02 BD10, 2026-11-16): ported from prototypes/index.html and taxbuddy.css (Tax Buddy look),
+    the design origin (CLAUDE.md). Names follow the prototype; buttons keep the app's btn-* modifiers.
+  */
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--primary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-2);
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  /* Prototype: phone controls are at least 44 px. */
+  @media (max-width: 47.4375rem) {
+    .btn-sm {
+      min-height: 44px;
+    }
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  /* A sign-in provider's button with its mark (GoogleMark): Google's spacing between the mark and the text. */
+  .btn-provider {
+    gap: 10px;
+  }
+
+  .btn-provider .provider-mark {
+    flex: none;
+  }
+
+  /* Site bar (desktopShell). Hidden on phones, where the app bar and tab bar take over (phoneShell). */
+  .sitebar {
+    display: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The prototype's bar runs the full width with 32 px sides (taxbuddy.css .sitebar). */
+  .sitebar-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 76px;
+    padding-inline: 32px;
+  }
+
+  .sitenav {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    align-self: stretch;
+  }
+
+  .sitenav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-top: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .sitenav a:hover {
+    background: var(--surface-2);
+  }
+
+  .sitenav a.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .siteuser {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .userlink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: var(--r-md);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .userlink:hover,
+  .userlink.active {
+    background: var(--surface-2);
+  }
+
+  @media (min-width: 47.5rem) {
+    .sitebar {
+      display: block;
+    }
+  }
+
+  /* Phone app bar and tab bar (phoneShell). */
+  .appbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 6px 6px 6px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .appbar.has-back {
+    padding-left: 4px;
+  }
+
+  .appbar-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-pill);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-2);
+  }
+
+  .tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .tabbar a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 60px;
+    color: var(--muted);
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  .tabbar a[aria-current="page"] {
+    box-shadow: inset 0 3px 0 var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Leave room for the fixed tab bar. */
+  body:has(.tabbar) {
+    padding-bottom: 61px;
+  }
+
+  @media (min-width: 47.5rem) {
+    .appbar,
+    .tabbar {
+      display: none;
+    }
+
+    body:has(.tabbar) {
+      padding-bottom: 0;
+    }
+  }
+
+  /* A page's own heading row: shown on desktop, replaced by the app bar on phones. */
+  .desk-only {
+    display: none;
+  }
+
+  @media (min-width: 47.5rem) {
+    .desk-only {
+      display: revert;
+    }
+  }
+
+  /* Footer (footerHTML). */
+  .sitefoot {
+    margin-top: 40px;
+    padding-block: 28px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
+
+  .sitefoot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    color: var(--muted);
+  }
+
+  .sitefoot-note {
+    max-width: 350px;
+    font-size: 12px;
+  }
+
+  .infolinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13.5px;
+  }
+
+  .infolinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Avatars with the prototype's three tones. */
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-avatar);
+    background: var(--t1);
+    color: var(--text);
+    font: 700 15px/1 var(--font-heading);
+  }
+
+  /* F06: a picture fills the avatar's shape; the initials tone stays behind it while it loads. */
+  .avatar.has-picture {
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar.t2 { background: var(--t2); }
+  .avatar.t3 { background: var(--t3); }
+  .avatar.sm { width: 30px; height: 30px; font-size: 12px; border-radius: 9px; }
+  .avatar.lg { width: 72px; height: 72px; font-size: 24px; }
+
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  /* Centred card: sign-in and role choice (signinHTML). */
+  .center-col {
+    max-width: 420px;
+    margin: 16px auto;
+    text-align: center;
+  }
+
+  @media (min-width: 47.5rem) {
+    .center-col {
+      margin-top: 32px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--elev);
+    }
+  }
+
+  .center-col h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+  }
+
+  .appdot-xl {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin: 0 0 8px;
+  }
+
+  .stack {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 10px;
+  }
+
+  .choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .choice {
+    display: grid;
+    gap: 4px;
+    min-height: 44px;
+    padding: 16px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-lg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .choice:hover {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+
+  .choice span {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+  }
+
+  .check .hint {
+    display: block;
+  }
+
+  /* Feedback: banners, notes, states (prototype "Feedback"). */
+  .banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 13.5px;
+    text-align: left;
+  }
+
+  .banner > svg {
+    flex: none;
+    margin-top: 1px;
+  }
+
+  .banner.warn { background: var(--warn-soft); color: var(--warn); }
+  .banner.danger { background: var(--danger-soft); color: var(--text); }
+  .banner.danger > svg { color: var(--danger); }
+
+  .note {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .note > svg {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .note.placeholder {
+    background: transparent;
+    border: 1px dashed var(--ctl);
+  }
+
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+
+  /* F06: the Account page's picture section and the editor's picture row, in the Account card style. */
+  .picture-card {
+    display: none;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--elev);
+  }
+
+  /* PP09: the panel shows when the pencil's link targets it, when there is a result to report, or when upload isn't set up. */
+  .picture-card:target,
+  .picture-card.is-open {
+    display: grid;
+  }
+
+  .picture-card .banner {
+    margin: 0;
+  }
+
+  /* PP10: with script, the name card previews and saves the picture, so the panel stays out of the way. */
+  .picture-js .picture-card,
+  .picture-js .picture-card:target {
+    display: none;
+  }
+
+  .pic-inline {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  .pic-pending {
+    margin-top: 2px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .pic-confirm-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .pic-confirm[hidden],
+  .pic-inline[hidden],
+  .banner[hidden] {
+    display: none;
+  }
+
+  /* The pencil on the Account and editor avatars (prototype .avatar-edit). */
+  .avatar-edit {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    border-radius: var(--r-avatar);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .avatar-edit .pencil {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .avatar-edit:hover .pencil {
+    background: var(--primary-strong);
+  }
+
+  .picture-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+
+  .picture-row-title {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .picture-card h2 {
+    margin: 0;
+    color: var(--muted);
+    font: 600 12.5px/1.4 var(--font-body);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .picture-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .picture-form label {
+    flex-basis: 100%;
+    font-size: 13.5px;
+  }
+
+  .picture-form input[type="file"] {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 13.5px;
+  }
+
+  .picture-form input[type="file"]::file-selector-button {
+    min-height: 44px;
+    margin-right: 10px;
+    padding: 0 14px;
+    border: 1px solid var(--ctl);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: 600 13px/1 var(--font-body);
+    cursor: pointer;
+  }
+
+  .banner.ok {
+    background: var(--ok-soft);
+    color: var(--on-soft);
+  }
+
+  .picture-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 14px;
+  }
+
+  /* Account (meHTML). */
+  .me-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--elev);
+  }
+
+  .me-card h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  /* F17 (PRD R25; prototype .opt-cd-card and .opt-about-client, F02 BD15): a client's details on Account, and the card
+     accountants see on their page for the client and in a service request. */
+  .details-card {
+    margin: 0 0 14px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    scroll-margin-top: 16px;
+  }
+
+  .details-card h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .details-card.is-editing h2 { margin-bottom: 12px; }
+  .details-card > p.muted { margin: 0; }
+  .details-card > .save-status { margin: 10px 0 0; }
+  .details-card .note { margin: 0 0 12px; }
+
+  .details-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .details-card .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .details-share {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .details-share > svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  .details-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .details-static {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .details-static .hint { display: block; }
+
+  .details-card dl,
+  .about-client dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 16px;
+    margin: 12px 0 8px;
+    font-size: 14px;
+  }
+
+  .details-card dt,
+  .about-client dt {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .details-card dd,
+  .about-client dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .about-client {
+    margin: 0 0 20px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  .about-client h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .about-client p { margin: 0; }
+
+  .about-client.is-compact {
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: var(--app-bg);
+  }
+
+  .about-client.is-compact h3 { font-size: 15px; }
+
+  .menu {
+    margin: 0 0 14px;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--elev);
+  }
+
+  .menu li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .mi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  a.mi:hover,
+  button.mi:hover {
+    background: var(--surface-2);
+  }
+
+  .mi-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* A long email address with no break points wraps instead of running under the row's button (2026-11-24). */
+  .mi-main small {
+    display: block;
+    color: var(--muted);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Body links are underlined, as in the prototype; buttons, navigation and cards are not. */
+  .checklist a,
+  .err-summary a,
+  .status-line a,
+  .note a,
+  .banner a,
+  .prose a:not(.btn),
+  .check a,
+  .center-col p a,
+  .hero-foot a,
+  .conv-note a {
+    text-decoration: underline;
+  }
+
+  /* "Are you an accountant? See how listing works" under the How it works steps (prototype howHTML, .hero-foot). */
+  .hero-foot {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  /* Heading band of single-column pages (prototype .single-wrap .pane-head). Screen-reader only on phones. */
+  .pane-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pane-head h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 47.5rem) {
+    .pane-head {
+      position: static;
+      display: flex;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      min-height: 64px;
+      padding: 8px 32px;
+      overflow: visible;
+      clip-path: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pane-head h1 {
+      flex: 0 1 680px;
+      align-self: center;
+    }
+  }
+
+  /* Single-column pages (desktopMain "single"). */
+  .single-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .single-inner > .infolinks {
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  .page-title {
+    margin: 0 0 16px;
+    font-size: 28px;
+  }
+
+  /* Forms (prototype "Forms"; the profile editor). */
+  .form fieldset {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+  }
+
+  .form legend {
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--muted);
+    font: 600 12.5px/1.4 var(--font-body);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .field {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .req {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .field textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .field [aria-invalid="true"] {
+    border-width: 2px;
+    border-color: var(--danger);
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .ferr {
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .row {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+  }
+
+  .row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start; /* an error under one month must not push the other down */
+    gap: 10px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .status-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0 0 10px;
+  }
+
+  .checklist {
+    margin: 0 0 18px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+
+  .checklist p {
+    margin: 0 0 8px;
+  }
+
+  .meter {
+    height: 8px;
+    margin: 0 0 10px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-pill);
+  }
+
+  .meter span {
+    display: block;
+    height: 100%;
+    background: var(--ok);
+  }
+
+  .checklist ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 14px;
+  }
+
+  .checklist li.done {
+    color: var(--muted);
+  }
+
+  .checklist li.done svg {
+    color: var(--ok);
+  }
+
+  .err-summary {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--danger-soft);
+    border: 1px solid var(--danger);
+    border-radius: var(--r-md);
+  }
+
+  .err-summary h2 {
+    margin: 0 0 6px;
+    color: var(--danger);
+    font: 700 15.5px/1.4 var(--font-body);
+  }
+
+  .err-summary ul {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+  }
+
+  .err-summary.warn {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+  }
+
+  .err-summary.warn h2 {
+    color: var(--warn);
+  }
+
+  .save-status {
+    min-height: 1.4em;
+    margin: 6px 0 0;
+    font-size: 13.5px;
+  }
+
+  .save-status.ok { color: var(--ok); }
+  .save-status.fail { color: var(--danger); }
+
+  .desk-footer {
+    max-width: 320px;
+    margin-top: 8px;
+  }
+
+  /* My profile: the directory card, as last saved, beside the form (F02 BD16; prototype editorParts design B and
+     taxbuddy.css .editor-*). Below 860 px, phones included, it's a closed disclosure above the form instead. The page
+     draws both, and only one is shown, so both work without script. */
+  .single-inner.editor-wide {
+    max-width: none;
+  }
+
+  .editor-preview {
+    display: none;
+  }
+
+  .editor-preview-mini {
+    margin: 0 0 14px;
+    background: var(--app-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+
+  .editor-preview-mini summary {
+    min-height: 44px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .editor-preview-mini[open] {
+    padding-bottom: 14px;
+  }
+
+  .editor-preview-mini > :not(summary) {
+    margin: 0 14px 10px;
+  }
+
+  .editor-preview-h {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font: 600 11px/1.4 var(--font-body);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 53.75rem) {
+    /* The heading lines up with the wider page: the page container's 1040 px less its 32 px sides. */
+    .pane-head.editor-wide h1 {
+      flex-basis: 976px;
+    }
+
+    .editor-preview-mini {
+      display: none;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .editor-preview {
+      position: sticky;
+      top: 16px;
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+    }
+
+    .editor-preview p {
+      margin: 0;
+    }
+  }
+
+  /* Information pages (infoPage in a narrow panel). */
+  .narrow {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .panel {
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--elev);
+  }
+
+  @media (min-width: 47.5rem) {
+    .panel {
+      padding: 32px;
+    }
+  }
+
+  .panel h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+  }
+
+  /* Tax Buddy look: section headings are 24 px, not small capitals (taxbuddy.css .section h3). */
+  .prose .section {
+    margin: 22px 0;
+  }
+
+  .prose .section h3 {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font: 600 24px/1.4 var(--font-body);
+    letter-spacing: -.02em;
+  }
+
+  .prose .section p {
+    margin: 0;
+  }
+
+  /* F11 legal pages (prototype legalPage): version line, "The short version", contents, numbered sections in the
+     24 px section style, and tables that stack into labelled rows on phones. */
+  .legal-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .legal-short {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    background: var(--surface-2);
+    border-radius: var(--r-md);
+  }
+
+  .legal-short h2,
+  .legal-toc h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .legal-short ul,
+  .legal-sec ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .legal-short li + li {
+    margin-top: 6px;
+  }
+
+  .legal-toc {
+    margin: 18px 0 0;
+  }
+
+  .legal-toc ol {
+    margin: 0;
+    padding-left: 24px;
+    list-style: decimal;
+  }
+
+  .legal-toc li {
+    break-inside: avoid;
+    padding: 2px 0;
+  }
+
+  @media (min-width: 47.5rem) {
+    .legal-toc ol {
+      columns: 2;
+      column-gap: 28px;
+    }
+  }
+
+  @media (max-width: 47.4375rem) {
+    .legal-toc a {
+      display: inline-block;
+      min-height: 32px;
+      padding-top: 4px;
+    }
+  }
+
+  .legal-sec {
+    margin: 22px 0;
+  }
+
+  .legal-sec h2 {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font: 600 24px/1.4 var(--font-body);
+    letter-spacing: -.02em;
+    scroll-margin-top: 12px;
+  }
+
+  .legal-sec p + p,
+  .legal-sec p + ul,
+  .legal-sec p + ol,
+  .legal-sec ul + p,
+  .legal-sec ol + p,
+  .legal-sec table + p {
+    margin-top: 10px;
+  }
+
+  .legal-sec ol {
+    margin: 0;
+    padding-left: 22px;
+    list-style: decimal;
+  }
+
+  .legal-sec li + li {
+    margin-top: 4px;
+  }
+
+  .legal-table {
+    width: 100%;
+    margin: 10px 0 0;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .legal-table th,
+  .legal-table td {
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .legal-table th {
+    font-weight: 600;
+  }
+
+  @media (max-width: 47.4375rem) {
+    .legal-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .legal-table tr {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legal-table td {
+      display: block;
+      padding: 2px 0;
+      border: 0;
+    }
+
+    .legal-table td::before {
+      content: attr(data-label) ": ";
+      font-weight: 600;
+    }
+
+    .legal-table td:first-child {
+      font-weight: 600;
+    }
+
+    .legal-table td:first-child::before {
+      content: none;
+    }
+  }
+
+  /* F03 client services (prototype taxbuddy.css .work-*): intro, stats, lists, panels, checklist, progress and history. */
+  /* The workspace pages' frame (WorkFrame; prototype .workspace, .work-page-title). Phones: the app bar has the title. */
+  .workspace {
+    padding-bottom: 24px;
+  }
+
+  .work-page-title {
+    margin: 8px 0 0;
+    font-size: 22px;
+  }
+
+  @media (max-width: 47.4375rem) {
+    .work-page-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .work-intro {
+    max-width: 760px;
+    margin: 8px 0 24px;
+  }
+
+  .work-intro .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .work-intro h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    line-height: 1.12;
+  }
+
+  .work-intro p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .work-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .work-stat {
+    padding: 12px 10px;
+    border-radius: var(--r-md);
+    background: var(--primary-soft);
+    color: var(--on-soft);
+  }
+
+  .work-stat > span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .work-stat strong {
+    display: block;
+    margin: 10px 0 4px;
+    font: 600 28px/1 var(--font-heading);
+  }
+
+  .work-stat small {
+    display: none;
+    font-size: 11px;
+  }
+
+  .work-people,
+  .work-services,
+  .work-tasks,
+  .work-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-people {
+    display: grid;
+    gap: 12px;
+  }
+
+  .work-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .work-person:hover {
+    border-color: var(--link);
+  }
+
+  .work-person > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .work-person h3 {
+    margin: 0 0 6px;
+    font: 600 17px/1.3 var(--font-body);
+  }
+
+  .work-person p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .work-accountants {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .work-panel {
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+
+  .work-panel h3 {
+    margin: 0 0 14px;
+    font-size: 22px;
+  }
+
+  .work-panel p {
+    line-height: 1.6;
+  }
+
+  .work-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .work-row h3 {
+    margin: 0;
+  }
+
+  .work-row h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .work-summary {
+    margin: 0 0 20px;
+  }
+
+  .work-services {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .work-service {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+  }
+
+  .work-service h3 {
+    font: 600 15px/1.4 var(--font-body);
+  }
+
+  .work-service .work-row.small a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .work-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font: 600 11px/1.3 var(--font-body);
+  }
+
+  .work-status.done {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .work-progress {
+    margin: 16px 0;
+  }
+
+  .work-progress progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 99px;
+    background: var(--surface-2);
+    accent-color: var(--primary);
+  }
+
+  .work-progress progress::-webkit-progress-bar {
+    border-radius: 99px;
+    background: var(--surface-2);
+  }
+
+  .work-progress progress::-webkit-progress-value {
+    border-radius: 99px;
+    background: var(--primary);
+  }
+
+  .work-progress span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .work-tasks li {
+    display: grid;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-task-name {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+    font-size: 14px;
+  }
+
+  .work-task-status {
+    display: grid;
+    gap: 4px;
+  }
+
+  .work-task-status select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .work-field {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .work-field input,
+  .work-field select,
+  .work-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: 500 15px/1.4 var(--font-body);
+  }
+
+  .work-field textarea {
+    resize: vertical;
+  }
+
+  .work-form {
+    max-width: 640px;
+  }
+
+  .work-timeline {
+    margin-top: 24px;
+  }
+
+  .work-timeline li {
+    position: relative;
+    padding: 0 0 24px 16px;
+    border-left: 1px solid var(--border);
+  }
+
+  .work-timeline li::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .work-timeline strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .work-timeline time {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .work-timeline p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .work-error {
+    padding: 12px;
+    border: 1px solid var(--danger);
+    border-radius: var(--r-sm);
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 13px;
+  }
+
+  .work-quiet {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* F17 CD09: a client who has only chatted has no services yet; the line takes the list's place and spacing. */
+  .work-services-empty {
+    margin: 20px 0;
+  }
+
+  /* F03 stage 2 (R23): service documents, prototype filesHTML. */
+  .work-files {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-files > li {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-files > li > div:first-child {
+    display: flex;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .work-files > li > div:first-child > svg {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .work-files strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+
+  .work-files small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .work-files .actions {
+    flex-wrap: wrap;
+    margin: 12px 0 0 30px;
+  }
+
+  .work-upload {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-upload .hint {
+    margin: -10px 0 0;
+  }
+
+  .work-field input[type="file"] {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  /* The remove step: the prototype's dialog as an in-place step, as the page has no script. */
+  .work-confirm {
+    margin: 12px 0 0 30px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--danger);
+    background: var(--surface-2);
+    border-radius: var(--r-sm);
+  }
+
+  .work-confirm h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .work-confirm p {
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+
+  .work-profile-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-profile-actions .cta-hint {
+    margin: 0;
+  }
+
+  .work-request {
+    border-left: 3px solid var(--primary);
+  }
+
+  @media (min-width: 47.5rem) {
+    .work-intro h2 {
+      font-size: 36px;
+    }
+
+    .work-stats {
+      gap: 14px;
+    }
+
+    .work-stat {
+      padding: 20px;
+    }
+
+    .work-stat strong {
+      font-size: 36px;
+    }
+
+    .work-stat small {
+      display: block;
+    }
+
+    .work-person {
+      gap: 16px;
+      padding: 22px;
+    }
+
+    .work-panel {
+      padding: 24px;
+    }
+
+    .work-tasks li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .work-task-status select {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 56.25rem) {
+    .work-accountants {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-grid {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+
+    .work-history {
+      position: sticky;
+      top: 20px;
+    }
+  }
+
+  /* F13 information pages (prototype infoPage: .prose .lead, .faq, .benefits). */
+  .prose .lead {
+    margin: 0 0 6px;
+    font-size: 17px;
+  }
+
+  .faq {
+    margin: 0;
+  }
+
+  .faq dt {
+    margin-top: 14px;
+    font-weight: 700;
+  }
+
+  .faq dd {
+    margin: 4px 0 0;
+  }
+
+  .benefits {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .benefits li {
+    display: grid;
+    gap: 2px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+  }
+
+  .benefits span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* The site bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
+  @media (max-width: 56.25rem) {
+    .siteuser-foracc {
+      display: none;
+    }
+  }
+
+  /* F12 account deletion (prototype deleteHTML, .card.static and .mi.danger). */
+  .delete-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .delete-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+
+  .delete-card p {
+    margin: 0 0 8px;
+  }
+
+  .delete-card ul {
+    margin: 0 0 4px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .delete-card li + li {
+    margin-top: 4px;
+  }
+
+  .mi.danger {
+    color: var(--danger);
+  }
+
+  /* F11 agree page (prototype agreeHTML): Continue, then Sign out as a quieter second form. */
+  .agree-actions {
+    justify-content: center;
+  }
+
+  .agree-signout {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  /* F02 BD10: directory hero (prototype heroHTML, Tax Buddy look). */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 32px;
+    padding: 22px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--hero);
+  }
+
+  .hero h1 {
+    max-width: 610px;
+    margin: 0 0 14px;
+    font-size: 31px;
+    line-height: 1.08;
+  }
+
+  .hero-sub {
+    max-width: 460px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .eyebrow {
+    display: block;
+    margin: 0 0 14px;
+    color: var(--primary);
+    font: 600 11px/1.4 var(--font-body);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero .dir-form {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+  }
+
+  .trustline {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (min-width: 47.5rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 210px;
+      padding: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.06;
+    }
+
+    .hero-art {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 60px 60px 12px 12px;
+      background: var(--hero-art);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .hero-art svg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      color: var(--primary);
+    }
+
+    .hero-art p {
+      margin: 0;
+      font: 600 20px/1.2 var(--font-heading);
+      letter-spacing: -.02em;
+    }
+
+    .hero-art span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font: 600 9px/1.5 var(--font-body);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+  }
+
+  /* Directory cards (prototype cardHTML, Tax Buddy look). */
+  .card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color .15s;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--primary);
+  }
+
+  @media (min-width: 47.5rem) {
+    .card {
+      padding: 20px;
+    }
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card .avatar {
+    width: 48px;
+    height: 52px;
+    font: 600 21px/1 var(--font-heading);
+  }
+
+  .card h3 {
+    margin: 0;
+    font: 600 17px/1.25 var(--font-body);
+    letter-spacing: -.025em;
+  }
+
+  .card .sub {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .card .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 12px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .card .facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card .tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .card .clamp-2 {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  .card-foot::before {
+    content: "Read their story";
+    color: var(--muted);
+    font: 500 12px/1.5 var(--font-heading);
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Profile (prototype profileBodyHTML, Tax Buddy look). */
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .profile-main {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .profile-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 14px;
+  }
+
+  .profile-head h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .profile-head .sub {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .facts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts-row li {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+    font-size: 13.5px;
+  }
+
+  .facts-row strong {
+    font: 700 16px/1 var(--font-heading);
+  }
+
+  .profile-main .section {
+    margin: 22px 0;
+  }
+
+  .profile-main .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    margin: 0 0 8px;
+    font-size: 24px;
+    letter-spacing: -.02em;
+  }
+
+  .svc,
+  .contact,
+  .timeline {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc li {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+
+  .svc strong,
+  .timeline strong {
+    display: block;
+  }
+
+  .timeline {
+    gap: 12px;
+  }
+
+  .timeline li {
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+  }
+
+  .profile-aside {
+    display: grid;
+    gap: 14px;
+  }
+
+  .aside-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .aside-card h2 {
+    margin: 18px 0 8px;
+    color: var(--muted);
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .cta-hint {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-aside .note {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  /* Phones: the prototype keeps the Message action in a bar under the content (phoneShell footer). */
+  .phone-cta {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  body:has(.phone-cta) {
+    padding-bottom: 72px;
+  }
+
+  .aside-cta {
+    display: none;
+  }
+
+  /* Phones: the app bar's back arrow replaces the breadcrumb, and the contact card starts with its heading. */
+  @media (max-width: 47.4375rem) {
+    .crumbs {
+      display: none;
+    }
+
+    .aside-card h2 {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 47.5rem) {
+    .profile-grid {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 32px;
+    }
+
+    .profile-main {
+      padding: 28px;
+    }
+
+    .profile-aside {
+      position: sticky;
+      top: 20px;
+    }
+
+    .phone-cta {
+      display: none;
+    }
+
+    body:has(.phone-cta) {
+      padding-bottom: 0;
+    }
+
+    .aside-cta {
+      display: block;
+    }
+
+    .aside-card h2:first-child {
+      margin-top: 0;
+    }
+  }
+
+  /* Logo: BrandLogo writes both files; show the one for the current theme. */
+  .logo-light {
+    display: block;
+  }
+
+  .logo-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .logo-light { display: none; }
+    :root:not([data-theme="light"]) .logo-dark { display: block; }
+  }
+
+  :root[data-theme="dark"] .logo-light { display: none; }
+  :root[data-theme="dark"] .logo-dark { display: block; }
+
+  /*
+    Theme toggle in the header (2026-11-23; replaces the footer switch of F02 BD09). One form, two icon buttons: the
+    moon in a light theme, the sun in a dark one, chosen exactly as the logo is above, so no script is needed.
+  */
+  .theme-toggle {
+    display: flex;
+    flex: none;
+  }
+
+  .theme-toggle .icon-btn {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .theme-toggle .icon-btn:hover {
+    background: var(--surface-2);
+  }
+
+  .theme-to-light { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-to-dark { display: none; }
+    :root:not([data-theme="light"]) .theme-to-light { display: inline-grid; }
+  }
+
+  :root[data-theme="dark"] .theme-to-dark { display: none; }
+  :root[data-theme="dark"] .theme-to-light { display: inline-grid; }
+
+  /*
+    The directory search form (SDD render modes, C03): a plain GET form.
+    Source order matters: the service menu comes before the service buttons, so a pressed button's value is sent last
+    and wins; the Search button comes before the service buttons, so Enter in the text box presses Search.
+  */
+  .dir-form {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+    grid-template-areas: "search" "filter" "submit";
+  }
+
+  /* Grid items default to their content's minimum width; at 320 px the text box's default size would push the form out. */
+  .dir-form,
+  .dir-form > * { min-width: 0; }
+
+  .dir-form .dir-search { grid-area: search; }
+  /* Layout lives here, not in utility classes: utilities sit in a later cascade layer and would undo the desktop hide. */
+  .dir-form .dir-filter { grid-area: filter; display: flex; align-items: center; gap: 12px; }
+  .dir-form .dir-submit { grid-area: submit; width: 100%; }
+  .dir-form .dir-chips { grid-area: chips; }
+
+  @media (min-width: 47.5rem) {
+    .dir-form {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "search submit" "chips chips";
+      align-items: end;
+    }
+
+    .dir-form .dir-filter { display: none; }
+    .dir-form .dir-submit { width: auto; min-height: 50px; }
+  }
+
+  /* Service buttons (prototype Tax Buddy look: 12 px, 6 px corners). */
+  .chip {
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--ctl);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--primary);
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+  }
+
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* F07 chat: the prototype's .panes, .convs, .thread and .composer (desktopMain chats, phoneShell thread), in the Tax
+   Buddy look. Phones show one pane at a time; from 760 px the list sits beside the conversation. */
+@layer components {
+  .badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 2px 7px;
+    border-radius: var(--r-pill);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .tabbar a {
+    position: relative;
+  }
+
+  .tabbar .badge {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 6px);
+  }
+
+  .panes {
+    display: flex;
+    min-height: 0;
+  }
+
+  .pane-list {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    background: var(--app-bg);
+  }
+
+  .pane-detail {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+  }
+
+  /* The accountant's email note above the conversation list (prototype convListHTML: margin 0 0 10px). */
+  .conv-note {
+    margin: 0 0 10px;
+  }
+
+  .pane-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 16px;
+  }
+
+  .panes .pane-head h1,
+  .panes .pane-head h2 {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 20px;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .empty-detail {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .pane-detail > .footer {
+    flex: none;
+    padding: 10px 16px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Phones: the list alone, or the conversation alone filling the screen under the app bar. */
+  @media (max-width: 47.4375rem) {
+    .panes.is-list .pane-detail,
+    .panes.is-thread .pane-list {
+      display: none;
+    }
+
+    .panes.is-list .pane-scroll {
+      overflow: visible;
+    }
+
+    .panes.is-thread {
+      height: calc(100dvh - 57px);
+    }
+  }
+
+  @media (min-width: 47.5rem) {
+    .panes {
+      height: calc(100dvh - 77px);
+      min-height: 420px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pane-list {
+      width: 300px;
+      border-right: 1px solid var(--border);
+    }
+
+    .panes .pane-head {
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 12px 8px 20px;
+    }
+
+    .pane-scroll.pad {
+      padding: 24px 32px;
+    }
+
+    .theirs .bubble {
+      background: var(--surface-2);
+    }
+  }
+
+  @media (min-width: 56.25rem) {
+    .pane-list {
+      width: 400px;
+    }
+  }
+
+  .convs {
+    margin: 0 -16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .conv {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .conv:hover {
+    background: var(--surface-2);
+  }
+
+  .conv[aria-current="true"] {
+    background: var(--primary-soft);
+    box-shadow: inset 4px 0 0 var(--primary);
+  }
+
+  .conv-main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .conv-top,
+  .conv-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .conv-name {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .conv.unread .conv-name {
+    font-weight: 800;
+  }
+
+  .conv-prev {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 13.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .conv.unread .conv-prev {
+    color: var(--text);
+  }
+
+  .time {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .thread {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .day {
+    align-self: center;
+    margin: 10px 0 4px;
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+  }
+
+  .msg.mine {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .msg.theirs {
+    align-self: flex-start;
+  }
+
+  .bubble {
+    padding: 9px 13px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .mine .bubble {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-bottom-right-radius: var(--r-sm);
+  }
+
+  .theirs .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: var(--r-sm);
+  }
+
+  .msg.failed .bubble {
+    background: var(--danger-soft);
+    color: var(--text);
+    border: 1px solid var(--danger);
+  }
+
+  .msg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 3px 4px 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .msg-meta .err,
+  .composer-meta .err {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .linkbtn {
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @media (max-width: 47.4375rem) {
+    .linkbtn {
+      min-height: 44px;
+      padding: 0 6px;
+    }
+  }
+
+  .thread-intro {
+    padding: 20px 8px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .thread-intro p {
+    margin: 0 0 12px;
+  }
+
+  .starters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Tax Buddy look: chips are 12 px in the text colour; a little vertical padding as the ideas wrap. */
+  .starters .chip {
+    height: auto;
+    padding: 6px 10px;
+    color: var(--text);
+    font-size: 12px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .composer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 8px;
+  }
+
+  .composer textarea {
+    min-height: 44px;
+    max-height: 120px;
+    padding: 11px 12px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.35;
+    resize: none;
+  }
+
+  .composer .btn {
+    gap: 6px;
+    padding: 0 14px;
+  }
+
+  .composer .btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .composer-meta {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .composer-meta .count.over {
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  /* F11 (D10): the hint above the message box (prototype composerHTML). */
+  .composer-note {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* F02 BD17 (chosen 2026-12-03; prototype .opt-more and .thread-menu): the conversation's More menu, at the right of
+     the header on desktop and in the app bar on phones. */
+  .thread-menu {
+    position: relative;
+    flex: none;
+  }
+
+  .thread-menu > summary {
+    color: var(--muted);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .thread-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .thread-menu > summary:hover,
+  .thread-menu[open] > summary {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .thread-menu-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    display: grid;
+    min-width: 210px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: var(--elev-hover);
+  }
+
+  .thread-menu-list a,
+  .thread-menu-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .thread-menu-list a:hover,
+  .thread-menu-list button:hover {
+    background: var(--surface-2);
+  }
+
+  .thread-menu-list .danger {
+    color: var(--danger);
+  }
+
+  .thread-menu-list [hidden] {
+    display: none;
+  }
+
+  /* F02 BD17 (2026-12-03; prototype .title-link): a conversation's name links to the other person's page, in the
+     conversation's header and the phone's app bar; the chevron says it can be pressed. Without an address (an
+     accountant's link while blocked, F17 CD09) it's plain text. */
+  .title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+
+  .title-link > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .title-link > svg {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .title-link[href]:hover > span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .title-link:not([href]) > svg {
+    display: none;
+  }
+
+  /* F10: "Thanks…", "Blocked…" and "Unblocked." above the message box. */
+  .thread-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-height: 0;
+    margin: 0 0 8px;
+  }
+}
+
+/* Chat pages fill the window, so the composer stays in view. Outside the layers, because the main element's spacing
+   comes from utility classes. */
+main:has(> .panes) {
+  max-width: none;
+  padding: 0;
+}
+
+/* F08 portfolio highlights (prototype .pf in profileBodyHTML). */
+@layer components {
+  .pf {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pf li {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+  }
+
+  .pf-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+
+  .pf p {
+    margin: 6px 0 0;
+    font-size: 14px;
+  }
+
+  .pf .pf-result {
+    font-weight: 600;
+  }
+}
+
+/* F09 ratings, reviews and the directory order (prototype .rating, .stars, .sortctl, .rev*, .starpick; Tax Buddy look). */
+@layer components {
+  .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0;
+    font-size: 13.5px;
+  }
+
+  .stars {
+    display: inline-flex;
+    gap: 1px;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .star {
+    color: var(--ctl);
+  }
+
+  .star.on {
+    color: var(--primary);
+  }
+
+  .rating-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    color: var(--text);
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+
+  .rating-link:hover {
+    text-decoration: underline;
+  }
+
+  .profile-head .rating {
+    margin-top: 2px;
+  }
+
+  /* Tax Buddy look: on cards the rating line carries the divider, and the facts follow it. */
+  .card .rating {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .card .rating + .facts {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .sortctl {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .sortlink {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .sortlink[aria-current="true"] {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .rev-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .rev-sum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rev-avg {
+    font: 700 26px/1 var(--font-heading);
+  }
+
+  .revs {
+    display: grid;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rev {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+
+  .rev-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rev-who {
+    font-weight: 600;
+  }
+
+  .rev-top .time {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .rev p {
+    margin: 6px 0 0;
+  }
+
+  .rev-reply {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    font-size: 14px;
+  }
+
+  .rev-reply textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px 12px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .rev-reply .actions {
+    margin-top: 8px;
+  }
+
+  .rev-reply-btn {
+    margin-top: 10px;
+  }
+
+  /* The star picker: real radio inputs (work without script), drawn as the prototype's star buttons. The checked star and
+     every star before it light up. */
+  .starpick {
+    display: flex;
+    gap: 6px;
+  }
+
+  .starpick input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .starbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ctl);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .starpick input:checked + .starbtn,
+  .starpick .starbtn:has(~ input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .starpick input:focus-visible + .starbtn {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Prototype: phone controls are at least 44 px, and the sort links sit on the right. */
+  @media (max-width: 47.4375rem) {
+    .rating-link {
+      min-height: 44px;
+    }
+
+    .sortctl {
+      margin-left: auto;
+    }
+
+    .sortlink {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+    }
+  }
+}
+
+/* F02 BD18 (2026-12-04): the directory's numbered pages (prototype pagerHTML, .pager.numbered; Pager.razor). Previous and
+   Next sit at the row's edges, so they keep their places however many numbers show. The current page is a pill in the
+   cards' tag colour with a ring; the prototype's ring token, --primary-edge, equals --primary in Paper & Forest. Wide
+   screens and phones get different numbers (PagerLayout): .pg-wide and .pg-narrow hide the other set. */
+@layer components {
+  .pager {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .pager-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pager-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pager-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    border-radius: var(--r-pill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pager-num:hover {
+    background: var(--surface-2);
+  }
+
+  .pager-num[aria-current="page"] {
+    background: var(--primary-soft);
+    color: var(--on-soft);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px var(--primary);
+  }
+
+  .pager-gap {
+    min-width: 16px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .pager-step[aria-disabled="true"],
+  .pager-step[aria-disabled="true"]:hover {
+    border-color: var(--ctl);
+    background: var(--surface);
+    opacity: .45;
+    cursor: default;
+  }
+
+  .pager-range {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Phones: 44 px targets, arrows without their words (still read out), and the first, current and last page. */
+  @media (max-width: 47.4375rem) {
+    .pager-row {
+      gap: 4px;
+    }
+
+    .pager-list {
+      gap: 0;
+    }
+
+    .pager-num {
+      min-width: 44px;
+      height: 44px;
+    }
+
+    .pager-gap {
+      min-width: 12px;
+    }
+
+    .pager-step {
+      width: 44px;
+      padding: 0;
+    }
+
+    .pager-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .pager .pg-wide {
+      display: none;
+    }
+  }
+
+  @media (min-width: 47.5rem) {
+    .pager .pg-narrow {
+      display: none;
+    }
+  }
+}
+
+/* F10 report and block (prototype .reasons, .report-row, .rev-report, .overlay, .sheet, .btn.danger). The chat's Report and
+   Block are in its More menu since 2026-12-03 (F02 BD17, .thread-menu with the chat styles). */
+@layer components {
+  .reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  /* Reason chips are labels around real radio inputs, so they work without script. */
+  .chip.reason {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  .chip.reason input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .chip.reason:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+  }
+
+  .chip.reason:has(input:focus-visible) {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .report-about {
+    margin: 12px 0 0;
+    font-weight: 600;
+  }
+
+  .report-row {
+    margin: 14px 0 0;
+    font-size: 13px;
+  }
+
+  .report-row .linkbtn,
+  .rev-report {
+    font-weight: 500;
+  }
+
+  .rev-report {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12.5px;
+  }
+
+  .blocked-note .err {
+    display: block;
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .btn-danger {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: var(--on-danger);
+  }
+
+  .btn-danger:hover {
+    filter: brightness(.92);
+  }
+
+  /* The block confirmation: a sheet over the page, at the bottom on phones and centred on wider screens. */
+  .overlay {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--overlay);
+  }
+
+  .sheet {
+    width: 100%;
+    padding: 20px 20px 24px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .sheet h2 {
+    margin: 8px 0;
+    font-size: 19px;
+  }
+
+  .sheet p {
+    margin: 0;
+  }
+
+  .sheet .actions {
+    justify-content: flex-end;
+  }
+
+  @media (min-width: 47.5rem) {
+    .overlay {
+      align-items: center;
+    }
+
+    .sheet {
+      width: min(360px, 90%);
+      border-radius: var(--r-lg);
+    }
+  }
+}
+
+/* 2026-11-18 prototype alignment (BD11): state blocks, info panels on phones, directory heading and How it works,
+   profile on phones, the editor's save bar, and small chat details. Values from prototypes/index.html and taxbuddy.css. */
+@layer components {
+  /* stateHTML: a plain centred block, the icon in a circle. */
+  .state {
+    padding: 40px 16px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .state > .ic {
+    box-sizing: content-box;
+    margin: 0 auto;
+    padding: 14px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+
+  .state h1,
+  .state h2 {
+    margin: 12px 0 6px;
+    color: var(--text);
+    font-size: 18px;
+  }
+
+  .state p {
+    margin: 0 0 16px;
+  }
+
+  .state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .info-state .state {
+    padding-bottom: 8px;
+  }
+
+  /* Phones: info pages, the error and not-found pages and the review page have no panel, and their title is in the app
+     bar (prototype phoneScreen), so the page's h1 is for screen readers only. */
+  @media (max-width: 47.4375rem) {
+    .narrow > .panel.prose,
+    .narrow > .panel.titled {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .narrow > .panel.prose > h1,
+    .narrow > .panel.titled > h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  /* Registration and sign-in (signinHTML). */
+  .agree {
+    margin: 14px 0 4px;
+    text-align: left;
+  }
+
+  .center-col h2 {
+    font-size: 20px;
+  }
+
+  .banner.inline {
+    margin-top: 14px;
+  }
+
+  /* Directory heading and results line (taxbuddy.css .directory-heading). */
+  .directory-heading {
+    margin: 8px 0 16px;
+  }
+
+  .directory-heading h2 {
+    margin: 0;
+    font-size: 25px;
+  }
+
+  .directory-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .card {
+    box-shadow: var(--elev);
+  }
+
+  .hero.signed-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* How it works (howHTML): a details toggle on phones, a row of steps after the results on wide screens. */
+  .how-toggle {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+
+  .how-toggle > summary {
+    display: inline-flex;
+    list-style: none;
+  }
+
+  .how-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .steps {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    counter-reset: step;
+    list-style: none;
+    text-align: left;
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    padding-left: 40px;
+    color: var(--text);
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font: 700 13px/1 var(--font-heading);
+  }
+
+  .steps strong {
+    font-size: 13px;
+  }
+
+  .steps span {
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .steps.row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .how {
+    margin: 36px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .how h2 {
+    margin: 0 0 4px;
+    font-size: 30px;
+  }
+
+  /* The profile's action bar on phones carries the hint or note too (profileAction in the phone footer). */
+  .phone-cta .cta-hint {
+    text-align: center;
+  }
+
+  .phone-cta .note {
+    margin: 0;
+  }
+
+  body:has(.phone-cta) {
+    padding-bottom: 104px;
+  }
+
+  /* Phones: no profile card, and Contact is a plain section (profileBodyHTML phone branch). */
+  @media (max-width: 47.4375rem) {
+    .profile-main,
+    .aside-card {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .aside-card h2 {
+      margin: 22px 0 8px;
+      color: var(--text);
+      font: 600 24px/1.2 var(--font-heading);
+      letter-spacing: -.02em;
+      text-transform: none;
+    }
+
+    .meta-row {
+      font-size: 13px;
+    }
+
+    /* The editor's Save sits in a bar at the bottom (prototype phone footer), still inside the form. */
+    .desk-footer.save-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      max-width: none;
+      margin: 8px -16px 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  }
+
+  @media (min-width: 47.5rem) {
+    .directory-heading {
+      margin: 28px 0 16px;
+    }
+
+    .directory-heading h2 {
+      font-size: 28px;
+    }
+
+    .directory-heading p {
+      font-size: 14px;
+    }
+
+    body:has(.phone-cta) {
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 47.4375rem) {
+    .steps.row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Chat: the dialog is a centred box at every width (overlaysHTML "overlay center"); the thread title is 18 px. */
+  .overlay.center {
+    align-items: center;
+  }
+
+  .overlay.center .sheet {
+    width: min(360px, 90%);
+    border-radius: var(--r-lg);
+  }
+
+  .pane-detail .pane-head h1 {
+    font-size: 18px;
+  }
+
+  .appbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font: 700 25px/1 var(--font-heading);
+    text-decoration: none;
+  }
+}
+
+/*
+  Loading and busy feedback (F18; DESIGN "Loading and busy feedback"; PRD D29, D33, D34, D36), ported 2026-12-04 from
+  the prototype (prototypes/index.html, the styles after .spin.lg). The prototype's --link is the site's --primary.
+  The reduced-motion rule above stops both animations; the spinner is then a still ring and the bar a still stripe.
+*/
+@layer components {
+  /* The one spinner: 16 px in the current text colour (inside a button, the button's own); .lg is 32 px. */
+  .spin {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rot .8s linear infinite;
+  }
+
+  .spin.lg {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+    color: var(--primary);
+  }
+
+  @keyframes rot {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* A busy button keeps its size (D34): both labels share one grid cell, and only the current one shows. */
+  .label-stack {
+    display: inline-grid;
+  }
+
+  /* The halves keep the button's own gap between an icon and the words: .btn's 8 px, the Google button's 10 px. */
+  .label-stack > span {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-provider .label-stack > span {
+    gap: 10px;
+  }
+
+  .label-stack > [aria-hidden="true"] {
+    visibility: hidden;
+  }
+
+  /* Prototype .btn:disabled; links and menu items fade the same way. */
+  .btn:disabled,
+  .linkbtn:disabled,
+  .thread-menu-list button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  /* D33: the page-move bar along the top of the window, and the same bar along the top of content being refreshed. */
+  .pagebar,
+  .refreshbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    overflow: hidden;
+    background: var(--primary-soft);
+  }
+
+  .pagebar {
+    position: fixed;
+    z-index: 60;
+  }
+
+  .refreshbar {
+    z-index: 2;
+  }
+
+  .pagebar::before,
+  .refreshbar::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: var(--primary);
+    content: "";
+    animation: slide 1.1s ease-in-out infinite;
+  }
+
+  .pagebar[hidden] {
+    display: none;
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  /* E1: content on screen stays while it refreshes, dimmed and not pressable. */
+  .refreshing-wrap {
+    position: relative;
+  }
+
+  .refreshing {
+    opacity: .3;
+    pointer-events: none;
+    transition: opacity .15s;
+  }
+}

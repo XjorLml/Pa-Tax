@@ -1,6 +1,6 @@
 # Agent workflow
 
-Tax Buddy (formerly Kuwenta, originally AccApp): a website built as one ASP.NET Core Blazor Web App on .NET 11, connecting clients with accountants through a directory, chat and private service workspaces. As of 2026-11-11 the repository holds documentation and a design prototype only. Its scope comes from owner decisions recorded in the PRD and ADRs; a "Proposed" or "Open" marking means not yet approved.
+Tax Buddy (formerly Kuwenta, originally AccApp): a website built as one ASP.NET Core Blazor Web App on .NET 11, connecting clients with accountants through a directory, chat and private service workspaces. As of 2026-11-13 the repository holds documentation, a design prototype and the first feature's source (F01: `src/TaxBuddy.Web`, `tests/`). Its scope comes from owner decisions recorded in the PRD and ADRs; a "Proposed" or "Open" marking means not yet approved.
 
 Start with [docs/README.md](docs/README.md), then read only the documents relevant to the task. Inspect applicable source and tests before making implementation claims.
 
@@ -8,7 +8,7 @@ Start with [docs/README.md](docs/README.md), then read only the documents releva
 
 - [PRD](docs/PRD.md): approved behavior, stable requirement IDs, exclusions, acceptance outcomes.
 - [SDD](docs/SDD.md): technical contracts, sign-in and authorization rules, and dependency boundaries.
-- [DESIGN](docs/DESIGN.md): UI standards and explicitly scoped concepts, including the [prototype](prototypes/README.md).
+- [DESIGN](docs/DESIGN.md): UI standards and explicitly scoped concepts, including the [prototype](prototypes/README.md). Since 2026-11-16 the prototype is the origin of every page's design; record any deviation in DESIGN ([CLAUDE.md](CLAUDE.md)).
 - [SETUP](docs/SETUP.md): chosen toolchain and reproducible commands.
 - [DEVELOPMENT](docs/DEVELOPMENT.md): implementation and review practices.
 - [STATUS](docs/delivery/STATUS.md): delivery state and attributed evidence.

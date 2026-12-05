@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-03T11:45:20.051Z",
+  "browser": "Edge headless",
+  "base": "https://localhost:5301",
+  "results": [
+    {
+      "who": "client",
+      "name": "desktop: the header is the name as a link to the profile (with a chevron), then More; no View profile button",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: the menu is View profile, Report conversation, Block Andrea",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: View profile in the menu opens the profile",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "desktop: pressing the name opens the profile",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the app bar is Back, the name as a link, More, the theme icon; no View profile icon; no overflow",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the name and its chevron fit in full",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 390: the menu is View profile, Report conversation, Block Andrea",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the app bar is Back, the name as a link, More, the theme icon; no View profile icon; no overflow",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the name keeps at least 100 px",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone 320: the menu is View profile, Report conversation, Block Andrea",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "phone: pressing the name in the app bar opens the profile",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "Account: the details are shared with Andrea, whom Olive has only messaged",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "compose (desktop): the name links to the profile; no View profile button",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "compose (phone): Back, the name as a link, the theme icon; no View profile icon",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "desktop: the name links to the client's page (\"View client details\"); then More",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "desktop: the menu is View client details, Report conversation, Block Olive",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "the client's page: About Olive with her phone and business, no services yet, Open chat, nothing to add",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "desktop: once blocked, the name is plain text and the menu has no client page",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "once blocked, the client's page answers 404",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "once the accountant blocks, Account no longer names Andrea",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "desktop: after Unblock the name links to the client's page again",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone 390: the app bar name links to the client's page; the menu starts with View client details",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone 390: the menu is View client details, Report conversation, Block Olive",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone: once blocked, the app bar name loses its link and the menu its client page",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone: after Unblock the name and the menu link to the client's page again",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "phone: View client details in the menu opens the client's page; no overflow",
+      "pass": true
+    },
+    {
+      "who": "client",
+      "name": "no script errors on the page",
+      "pass": true
+    },
+    {
+      "who": "accountant",
+      "name": "no script errors on the page",
+      "pass": true
+    }
+  ]
+}

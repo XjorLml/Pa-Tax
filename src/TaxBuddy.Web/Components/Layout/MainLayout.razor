@@ -1,0 +1,70 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Sections
+@inject NavigationManager Navigation
+@* Site shell from the prototype (F02 BD10): desktopShell from 760 px, phoneShell below it. Pages fill the phone app bar
+   (PhoneBar) and, on top-level screens, the phone tab bar (PhoneTabs). *@
+
+@* F18 (PRD D33; prototype pagebar): the page-move bar along the top of the window. The page script shows it when a link
+   inside the site has taken 300 ms to answer and hides it when the new page arrives. data-permanent keeps Blazor's
+   enhanced navigation from patching it away mid-move. Without script it stays hidden. *@
+<div class="pagebar" data-pagebar data-permanent hidden role="status"><span class="sr-only">Loading the page…</span></div>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="sitebar">
+    @* The prototype's bar runs the full width with 32 px sides (taxbuddy.css .sitebar); the content below keeps 1040 px. *@
+    <div class="sitebar-inner">
+        <a href="/" aria-label="Tax Buddy home"><BrandLogo /></a>
+        <nav class="sitenav" aria-label="Main">
+            @* F03: Clients for accountants, My accountants for clients (prototype desktopShell). The current item follows the
+               prototype's map (NavSection): profiles count as the directory, service requests and work as the workspace. *@
+            <a href="/" class="@Active(NavSection.Directory)" aria-current="@Current(NavSection.Directory)">Find an accountant</a>
+            <a href="/chats" class="@Active(NavSection.Chats)" aria-current="@Current(NavSection.Chats)">Chats<UnreadBadge /></a>
+            <AuthorizeView>
+                <Authorized>
+                    <a href="/workspace" class="@Active(NavSection.Workspace)" aria-current="@Current(NavSection.Workspace)">@(context.User.IsInRole("accountant") ? "Clients" : "My accountants")</a>
+                </Authorized>
+            </AuthorizeView>
+        </nav>
+        <SiteUser />
+    </div>
+</header>
+
+<SectionOutlet SectionName="@PhoneBar.Section" />
+<SectionOutlet SectionName="@DeskTitle.Section" />
+
+<main id="main" tabindex="-1" class="page-container flex-1 py-6 md:py-8">
+    @Body
+</main>
+
+<footer class="sitefoot">
+    <div class="page-container sitefoot-inner">
+        <BrandLogo />
+        @* PRD D09 proposal: Tax Buddy does not verify accountants. Wording still needs review. *@
+        <span class="sitefoot-note">Accountants write their own profiles. Tax Buddy doesn't check licences or qualifications.</span>
+        @* PRD R16, R17: the information and legal pages are reachable from every page (prototype infoLinksHTML). *@
+        <nav class="infolinks" aria-label="About Tax Buddy">
+            <a href="/about">About</a>
+            <a href="/help">Help</a>
+            <a href="/for-accountants">For accountants</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+        </nav>
+    </div>
+</footer>
+
+<SectionOutlet SectionName="@PhoneTabs.Section" />
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private string? Section => NavSection.Of(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0]);
+
+    private string? Active(string section) => Section == section ? "active" : null;
+
+    private string? Current(string section) => Section == section ? "page" : null;
+}

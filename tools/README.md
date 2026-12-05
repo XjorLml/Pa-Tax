@@ -44,13 +44,26 @@ Requires Node 22+ with the built-in WebSocket client and an installed Chromium-b
 node tools/check_prototype.mjs "<absolute-path-to-browser-executable>"
 ```
 
-Optionally pass an artifact directory as the second argument; default is ignored `artifacts/brand-refresh`. The helper opens the local prototype with synthetic data using a new isolated browser profile. It checks directory recovery, profile content, draft retention through simulated sign-in, send retry, reviews/replies, block/unblock, unsaved edits, layouts, comparison looks and reduced motion. It writes screenshots and `results.json`, exits 0 on pass or nonzero on failure, closes only its own browser, and removes its temporary profile. If renderer startup is restricted, running the same helper with the executor's approved process permissions may be necessary. A CDP timeout is not a product failure or a passing browser result.
+Optionally pass an artifact directory as the second argument; default is ignored `artifacts/brand-refresh`. The helper opens the local prototype with synthetic data using a new isolated browser profile. It checks directory recovery, profile content, draft retention through simulated sign-in, send retry, reviews/replies, block/unblock, unsaved edits, layouts, comparison looks and reduced motion. Since 2026-12-04 it also checks the loading and busy states with the Response time control at Slow and Quick ([F02 BD19](../specs/brand-design-refresh/spec.md#loading-states-in-the-prototype-2026-12-04-bd19)); those checks wait up to about 5 s each for the 2 s answers. It writes screenshots and `results.json`, exits 0 on pass or nonzero on failure, closes only its own browser, and removes its temporary profile. If renderer startup is restricted, running the same helper with the executor's approved process permissions may be necessary. A CDP timeout is not a product failure or a passing browser result.
 
 This is a prototype DOM/layout check in the supplied browser, not real device, screen-reader, zoom, OAuth, email, persistence or Blazor verification. Screenshot inspection is a separate observation. Keep artifacts local unless deliberately selected as sanitized evidence. Syntax can be checked by extracting the prototype's inline script and running `node --check` on it.
 
 F03 extends the helper with private client/added-accountant lists, request/accept/decline, task progress, shared notes, role guards, generated sample document validation/retry/removal, and account changes during upload. The download check intercepts the final anchor handoff to inspect a generated synthetic PDF Blob; it does not establish operating-system download behavior. Run `node --check prototypes/service-workspace.js` for the external module. Pass `artifacts/client-services` as the optional output directory to keep the current run separate from F02 artifacts; retained reports include source SHA-256 values. No actual user file or real upload is used.
 
+Since 2026-11-25 it also covers the client details card on Account ([F02 BD15](../specs/brand-design-refresh/spec.md#client-details-on-account-2026-11-25-bd15), prototype only):
+- view, edit in place, a refused phone, and a save;
+- layout on desktop and on a 390 px phone, with touch targets;
+- the accountant's "About Maria" card.
+
+The design options on `options.html` aren't covered.
+
 The helper also covers the palette options (F02 BD08): the default palette, each option in light and dark with its 17 contrast pairs, the phone frame, and the Palette control. It writes `contrast-palettes.json` beside the other reports. Pass `artifacts/palette-options` as the output directory to keep that run separate.
+
+Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
+
+Since 2026-12-04 it checks the directory's numbered pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18), prototype only). It covers the numbers and the range, Previous and Next keeping their places, 8 pages (`pagesize=1`) on desktop and on a 320 px phone, and the design before it (`opt=pager-current`).
+
+From WSL, run the checker with Windows Node and a Windows browser against a copy of `prototypes/` and `tools/` in a Windows folder. Use Windows paths for every argument. The checker opens files by path and reads the browser's debugging port from its profile folder, so mixing Linux and Windows paths does not work.
 
 ## Add automation when needed
 

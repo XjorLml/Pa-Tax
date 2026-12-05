@@ -1,0 +1,30 @@
+@using TaxBuddy.Web.Account
+@* Site bar user area (prototype desktopShell): the avatar and name link to Account, or "For accountants" and "Sign in",
+   then the theme toggle (BD14). *@
+<div class="siteuser">
+    <AuthorizeView>
+        <Authorized>
+            @{ var name = context.User.FindFirst(TaxBuddyClaimsFactory.DisplayNameClaim)?.Value ?? "Account"; }
+            @* Current on Account, the profile editor and deletion, not on the agree page (prototype desktopShell, NavSection). *@
+            <a class="userlink @(OnAccount ? "active" : null)" href="/account" aria-current="@(OnAccount ? "page" : null)">
+                <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
+                <span>@name</span>
+            </a>
+        </Authorized>
+        <NotAuthorized>
+            @* F13 (R17): prototype desktopShell's "For accountants" for visitors, hidden on narrow desktops. *@
+            <a class="btn btn-ghost btn-sm siteuser-foracc" href="/for-accountants">For accountants</a>
+            <a class="btn btn-primary btn-sm" href="@AccountEndpoints.SignInLinkFor(HttpContext)">Sign in</a>
+        </NotAuthorized>
+    </AuthorizeView>
+    <ThemeToggle />
+</div>
+
+@code {
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    private bool OnAccount => TaxBuddy.Web.Components.Layout.NavSection.Of(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0])
+        == TaxBuddy.Web.Components.Layout.NavSection.Account;
+}

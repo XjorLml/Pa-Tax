@@ -1,0 +1,15 @@
+@* F18 (DESIGN Writes and One spinner; PRD D34): a button's label with its busy form beside it, as the prototype's
+   busyLabel. Both share one grid cell (.label-stack), so the button keeps its size; the one not showing is hidden and
+   aria-hidden. The chat panel sets IsBusy itself. A static form's button marked data-busy is made busy by the page
+   script just after the form is sent (D36), which swaps the two halves' aria-hidden. *@
+<span class="label-stack"><span aria-hidden="@(IsBusy ? "true" : null)">@ChildContent</span><span aria-hidden="@(IsBusy ? null : "true")"><span class="spin" aria-hidden="true"></span>@Busy</span></span>
+
+@code {
+    /// <summary>The idle label, with any icon.</summary>
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The words while busy, for example "Saving…".</summary>
+    [Parameter, EditorRequired] public string Busy { get; set; } = "";
+
+    [Parameter] public bool IsBusy { get; set; }
+}

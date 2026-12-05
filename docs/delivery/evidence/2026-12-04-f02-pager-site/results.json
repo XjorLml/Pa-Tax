@@ -1,0 +1,112 @@
+{
+  "base": "https://localhost:5302",
+  "browser": "Edge headless",
+  "results": [
+    {
+      "name": "Desktop p1: 1 2 … 9, 1 current, the range",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop p1: Previous dimmed, not a link, not focusable; Next links to ?page=2; words visible",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop p1: Previous at the left edge of the results, Next at the right",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop p1: no overflow",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop: pressing 2 (enhanced navigation) opens page 2, 1 2 3 … 9, Previous and Next unmoved",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop p5: 1 … 4 5 6 … 9, Accountants 25–30 of 54, unmoved",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop p9: 1 … 8 9, Next dimmed and not a link, Accountants 49–54 of 54, unmoved",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop: the numbers carry the sort (Highest rated, page 3)",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop: a service filter keeps its own pages (Payroll: 23 + seeded, page 2)",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop: one page of results has no pager",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Desktop dark p5: the current pill has a ring and a soft fill",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 390 p5: arrows and 1 … 5 … 9",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 390: every arrow and number is at least 44 × 44; the arrows are still named",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 390: no overflow",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 390 p1: 1 … 9, arrows unmoved",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 390 p2: 1 2 … 9, arrows unmoved",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 320 dark p5: 1 … 5 … 9, 44 px targets, no overflow",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "Phone 320 p8: 1 … 8 9, no overflow",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "760 px p5: the wide set, 1 … 4 5 6 … 9, with words, no overflow",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "759 px p5: the phone set, 1 … 5 … 9",
+      "pass": true,
+      "err": ""
+    },
+    {
+      "name": "No script errors",
+      "pass": true,
+      "err": ""
+    }
+  ],
+  "errors": []
+}

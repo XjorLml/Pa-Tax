@@ -1,0 +1,208 @@
+@page "/"
+@* F01 directory (PRD R01, R02; FT01–FT03, FT06, FT07). Static server rendering: no server connection, works without script. *@
+@inject DirectoryService Directory
+@inject NavigationManager Navigation
+
+@* Phone app bar and tab bar (prototype phoneShell, F02 BD10). *@
+<PhoneBar Brand="true" />
+<PhoneTabs Current="directory" />
+<SeoHead Title="Find an accountant · Tax Buddy"
+         Description="Browse accountants' experience and services, then contact the one you choose. Free to browse, no account needed."
+         CanonicalPath="@Display.DirectoryPath(query)" />
+
+@* The prototype's hero (heroHTML, Tax Buddy look; F02 BD10). Visitors get the eyebrow, heading, art and trustline;
+   signed-in users only "Find an accountant" (on phones that title is in the app bar, so it is for screen readers).
+   minmax(0, …) columns: without them the column grows to the search box's default width and the form overflows at 320 px. *@
+<section class="hero @(Visitor ? null : "signed-in")" aria-labelledby="page-title">
+    <div class="min-w-0">
+        @if (Visitor)
+        {
+            <span class="eyebrow">Independent accountants. Direct connections.</span>
+            <h1 id="page-title">Good numbers start with the right person.</h1>
+            <p class="hero-sub">Find an accountant who understands your business. Explore their work, compare services, and start a conversation.</p>
+        }
+        else
+        {
+            <h1 id="page-title" class="max-md:sr-only">Find an accountant</h1>
+        }
+    </div>
+    @if (Visitor)
+    {
+        <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M18 20h29c9 0 13 5 13 12v43c-5-4-10-6-17-6H18z" stroke="currentColor" stroke-width="2" />
+                <path d="M60 32c8-9 17-12 27-12v49c-10 0-19 2-27 6M27 33h17m-17 9h17m-17 9h17M70 37l9-4m-9 13 9-4m-9 13 9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M26 56A15 15 0 0 1 26 86H13A2 2 0 0 1 11 84V71A15 15 0 0 1 26 56Z" fill="currentColor" stroke="var(--hero-art)" stroke-width="3" />
+                <path d="M19.5 63.5h13a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-4.25v10.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V68H19.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1z" fill="var(--hero-art)" />
+            </svg>
+            <p>A little clarity.<br />A good conversation.</p>
+            <span>People behind the numbers</span>
+        </div>
+    }
+
+    @* SDD render modes / C03: a plain GET form. See the .dir-form notes in Styles/app.css for why source order matters. *@
+    <form method="get" action="/" role="search" class="dir-form md:rounded-xl md:border md:border-border md:bg-surface md:p-4" aria-label="Find an accountant">
+        @if (query.Sort == DirectorySort.Rating)
+        {
+            @* A new search keeps the chosen order. *@
+            <input type="hidden" name="sort" value="@DirectoryQuery.RatingSortValue" />
+        }
+        <div class="dir-search">
+            <label for="q" class="mb-2 block text-[13px] font-semibold">What can we help you with?</label>
+            <div class="relative">
+                <Icon Name="search" Size="18" Class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                <input id="q" name="q" type="search" value="@query.SearchText" maxlength="@DirectoryQuery.MaxSearchLength"
+                       placeholder="Search name, city or service" autocomplete="off"
+                       class="min-h-[50px] w-full rounded-[10px] border border-ctl bg-surface py-2 pl-10 pr-3 text-[16px] text-text placeholder:text-muted" />
+            </div>
+        </div>
+        <div class="dir-filter">
+            <label for="service" class="text-[13.5px] font-semibold">Service</label>
+            <select id="service" name="service" class="min-h-11 min-w-0 flex-1 rounded-[10px] border border-ctl bg-surface px-3 text-text">
+                <option value="" selected="@(query.Service is null)">All services</option>
+                @foreach (var service in TaxBuddy.Web.Domain.ServiceCatalog.All)
+                {
+                    <option value="@service" selected="@(query.Service == service)">@service</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary dir-submit">Search</button>
+        <div class="dir-chips mt-1 flex-wrap gap-1.5 max-md:hidden md:flex" role="group" aria-label="Filter by service">
+            <button type="submit" name="service" value="" class="chip" aria-pressed="@(query.Service is null ? "true" : "false")">All services</button>
+            @foreach (var service in TaxBuddy.Web.Domain.ServiceCatalog.All)
+            {
+                <button type="submit" name="service" value="@service" class="chip" aria-pressed="@(query.Service == service ? "true" : "false")">@service</button>
+            }
+        </div>
+    </form>
+    @if (Visitor)
+    {
+        <p class="trustline"><Icon Name="lock" Size="14" /><span>Free to browse. You only sign in when you send a message.</span></p>
+        @* Phones (prototype hero-actions "How it works" toggle): details/summary, so it works without script. *@
+        <details class="how-toggle md:hidden">
+            <summary class="btn btn-sm">How it works</summary>
+            <HowItWorksSteps />
+        </details>
+    }
+</section>
+
+<section aria-labelledby="results-heading">
+    <div class="directory-heading">
+        <h2 id="results-heading">Meet your next accountant</h2>
+        <p>Explore the experience, services and people behind each profile.</p>
+    </div>
+
+    @* F18 (D33, E2; prototype data-dir-results): the results region the page script dims while a sort or page link loads. *@
+    <div data-dir-results>
+        @if (failed)
+        {
+            <StateMessage IconName="alert" Title="We couldn't load the accountants" Text="That's a problem on our side, not yours. Please try again.">
+                <a class="btn btn-primary" href="@Display.DirectoryPath(query)">Try again</a>
+            </StateMessage>
+        }
+        else if (result is null)
+        {
+            @* Redirecting to the one-value address; nothing to show. *@
+        }
+        else if (result.DirectoryIsEmpty)
+        {
+            <StateMessage IconName="list" Title="No accountants listed yet" Text="When accountants publish their profiles, they appear here." />
+        }
+        else if (result.NoMatch)
+        {
+            <StateMessage IconName="search" Title="No matches" Text="@NoMatchText()">
+                <a class="btn" href="/">Clear search and filter</a>
+            </StateMessage>
+        }
+        else
+        {
+            @* Prototype resultsHTML meta row: the count, then the sort links, which carry the search and filter (C03). *@
+            <div class="meta-row">
+                <p>
+                    @MatchSummary()
+                    @if (result.Query.IsFiltered)
+                    {
+                        <a class="ml-1 font-semibold" href="@Display.DirectoryPath(DirectoryQuery.Default with { Sort = query.Sort })">Clear</a>
+                    }
+                </p>
+                <p class="sortctl" role="group" aria-label="Sort">
+                    Sort:
+                    <a class="sortlink" href="@Display.DirectoryPath(query with { Sort = DirectorySort.Name, Page = 1 })" aria-current="@(query.Sort == DirectorySort.Name ? "true" : null)">Name (A–Z)</a>
+                    <a class="sortlink" href="@Display.DirectoryPath(query with { Sort = DirectorySort.Rating, Page = 1 })" aria-current="@(query.Sort == DirectorySort.Rating ? "true" : null)">Highest rated</a>
+                </p>
+            </div>
+            <ul class="grid gap-4 md:grid-cols-2" aria-label="Accountants">
+                @foreach (var card in result.Cards)
+                {
+                    <AccountantCardItem Card="card" />
+                }
+            </ul>
+            <Pager Result="result" />
+        }
+    </div>
+</section>
+
+@if (Visitor)
+{
+    @* Prototype howHTML on wide screens, after the results, for visitors, with "Are you an accountant? See how listing
+       works" (HowItWorksSteps). *@
+    <section class="how max-md:hidden" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <HowItWorksSteps Row="true" />
+    </section>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? SearchText { get; set; }
+
+    [SupplyParameterFromQuery(Name = "service")] public string[]? Services { get; set; }
+
+    [SupplyParameterFromQuery(Name = "page")] public string? PageText { get; set; }
+
+    [SupplyParameterFromQuery(Name = "sort")] public string? SortText { get; set; }
+
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private DirectoryQuery query = DirectoryQuery.Default;
+
+    private bool Visitor => HttpContext?.User.Identity?.IsAuthenticated != true;
+    private DirectoryResult? result;
+    private bool failed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        query = DirectoryQuery.From(SearchText, Services, PageText, SortText);
+        if (Services is { Length: > 1 })
+        {
+            // A service button was pressed on a wide screen, so the address holds two service values.
+            // Send the browser to the one-value address so Back, reload and shared links stay clean (FT07).
+            Navigation.NavigateTo(Display.DirectoryPath(query), replace: true);
+            return;
+        }
+
+        try
+        {
+            result = await Directory.SearchAsync(query);
+            query = result.Query;
+        }
+        catch (DataUnavailableException)
+        {
+            failed = true;
+            ResponseStatus.Set(HttpContext, StatusCodes.Status503ServiceUnavailable);
+        }
+    }
+
+    private string MatchSummary()
+    {
+        var text = Display.AccountantCount(result!.MatchCount);
+        if (query.Service is { } service) text += $" for {service}";
+        if (query.SearchText is { } search) text += $" matching “{search}”";
+        return text;
+    }
+
+    private string NoMatchText()
+    {
+        var criteria = string.Join(" in ", new[] { query.SearchText is { } s ? $"“{s}”" : null, query.Service }.Where(c => c is not null));
+        return $"No listed accountant matches {criteria}. Try a shorter search or another service.";
+    }
+}

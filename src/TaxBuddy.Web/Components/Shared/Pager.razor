@@ -1,0 +1,48 @@
+@*
+    F02 BD18 (2026-12-04; prototype pagerHTML): numbered pages between Previous and Next, with the range under them.
+    Every number, Previous and Next is a plain link carrying the applied search, filter and sort (SDD navigation; C03),
+    so no script is needed. Previous and Next sit at the row's edges and keep their places on every page; on the first
+    and last page they're dimmed and aren't links. Until 2026-12-04 this was Previous, "Page 2 of 4" and Next.
+*@
+@if (Result.PageCount > 1)
+{
+    <nav class="pager" aria-label="Result pages">
+        <div class="pager-row">
+            @if (Result.Page > 1)
+            {
+                <a class="btn btn-sm pager-step" rel="prev" href="@Display.DirectoryPath(Result.Query, Result.Page - 1)"><Icon Name="back" Size="16" /><span class="pager-word">Previous</span></a>
+            }
+            else
+            {
+                <a class="btn btn-sm pager-step" role="link" aria-disabled="true"><Icon Name="back" Size="16" /><span class="pager-word">Previous</span></a>
+            }
+            <ul class="pager-list">
+                @foreach (var slot in PagerLayout.Slots(Result.Page, Result.PageCount))
+                {
+                    var fit = slot.Fit switch { PagerFit.Wide => "pg-wide", PagerFit.Narrow => "pg-narrow", _ => null };
+                    if (slot.Page is { } number)
+                    {
+                        <li class="@fit"><a class="pager-num" href="@Display.DirectoryPath(Result.Query, number)" aria-label="Page @number" aria-current="@(number == Result.Page ? "page" : null)">@number</a></li>
+                    }
+                    else
+                    {
+                        <li class="@(fit is null ? "pager-gap" : $"pager-gap {fit}")">…</li>
+                    }
+                }
+            </ul>
+            @if (Result.Page < Result.PageCount)
+            {
+                <a class="btn btn-sm pager-step" rel="next" href="@Display.DirectoryPath(Result.Query, Result.Page + 1)"><span class="pager-word">Next</span><Icon Name="chevron" Size="16" /></a>
+            }
+            else
+            {
+                <a class="btn btn-sm pager-step" role="link" aria-disabled="true"><span class="pager-word">Next</span><Icon Name="chevron" Size="16" /></a>
+            }
+        </div>
+        <p class="pager-range">@PagerLayout.Range(Result.Page, DirectoryService.PageSize, Result.Cards.Count, Result.MatchCount)</p>
+    </nav>
+}
+
+@code {
+    [Parameter, EditorRequired] public DirectoryResult Result { get; set; } = default!;
+}

@@ -1,0 +1,45 @@
+# Tax Buddy on an OCI Compute VM (ADR 012, ADR 013; steps in docs/RELEASE.md). HTTPS comes from the VM's shared
+# Caddy in deploy/proxy, which must be running first: it creates the taxbuddy-edge network this file joins.
+# Run from this folder:
+#   docker compose --profile migrate run --rm migrate   # apply database changes first
+#   VERSION=$(git rev-parse --short HEAD) docker compose up -d --build
+# Settings: .env.web (the app's secrets). Not committed; copy env.web.example and fill it in on the VM.
+name: taxbuddy
+
+services:
+  web:
+    build:
+      context: ../..
+      target: runtime
+      args:
+        VERSION: ${VERSION:-unknown}
+    image: taxbuddy-web:${VERSION:-latest}
+    env_file: .env.web
+    volumes:
+      - dpkeys:/keys
+    # Not published to the host, and on no network but taxbuddy-edge, which only Caddy shares: only Caddy reaches
+    # it, so the forwarded headers it trusts come from Caddy.
+    expose:
+      - "8080"
+    networks:
+      edge:
+        aliases:
+          - taxbuddy-web
+    restart: unless-stopped
+
+  # RELEASE step 3, run by hand before starting a new build: docker compose --profile migrate run --rm migrate
+  migrate:
+    build:
+      context: ../..
+      target: migrations
+    env_file: .env.web
+    profiles:
+      - migrate
+
+networks:
+  edge:
+    name: taxbuddy-edge
+    external: true
+
+volumes:
+  dpkeys:

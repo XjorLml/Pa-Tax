@@ -43,6 +43,16 @@ async function check(name, expression) {
 const click = selector => js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el) throw Error('Missing '+${JSON.stringify(selector)}); el.click(); })()`);
 const set = (selector, value, event = 'change') => js(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el) throw Error('Missing field'); el.value=${JSON.stringify(value)}; el.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true})); })()`);
 const textHas = text => `document.querySelector('#app').textContent.includes(${JSON.stringify(text)})`;
+// Choose a file in a file input, as a person would from the device's file chooser.
+async function chooseFile(selector, path) {
+  const r = await cdp('Runtime.evaluate', { expression: `document.querySelector(${JSON.stringify(selector)})` });
+  if (!r.result || !r.result.objectId) throw Error('Missing ' + selector);
+  await cdp('DOM.setFileInputFiles', { files: [path], objectId: r.result.objectId });
+  await delay(400);
+}
+// A synthetic 2 x 2 PNG for the profile picture checks; written to the artifact directory.
+const samplePicture = join(out, 'sample-picture.png');
+await writeFile(samplePicture, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGNkWPqfgYGBiQEMGBkY/gMACR0CA1rvOfsAAAAASUVORK5CYII=', 'base64'));
 async function route(hash) { await js(`location.hash=${JSON.stringify(hash)}`); await delay(100); }
 async function open(query = '', hash = '#/directory', width = 1440, height = 1100) {
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
@@ -90,14 +100,27 @@ try {
   await screenshot('directory-cards-desktop-light');
   await js(`document.querySelector('.page').scrollTop=0`);
   await check('Six initial cards', `document.querySelectorAll('.results .card').length===6`);
-  await click('[data-action="more"]');
-  await check('Paging adds remaining cards', `document.querySelectorAll('.results .card').length===8`);
+  // C03 (resolved 2026-11-12): the directory behaves like the planned static page with a plain GET form.
+  const address = `document.querySelector('[data-address]').textContent`;
+  await check('C03 directory is a submitted search form', `!!document.querySelector('form[data-dir-form][role="search"] button[type="submit"][data-action="dir-submit"]') && !document.querySelector('[data-action="more"], .sortctl select')`);
+  const firstPage = await js(`[...document.querySelectorAll('.results .card')].map(c=>c.dataset.fkey)`);
+  await click('[data-action="page"][data-val="2"]');
+  await check('Page link shows the remaining cards', `document.querySelectorAll('.results .card').length===2 && ${address}.endsWith('/?page=2')`);
+  await check('Pages never repeat or skip an accountant', `(() => { const all=${JSON.stringify(firstPage)}.concat([...document.querySelectorAll('.results .card')].map(c=>c.dataset.fkey)); return all.length===8 && new Set(all).size===8; })()`);
+  await js(`document.querySelector('.page').scrollTop=1e5`); await screenshot('directory-page2-desktop-light'); await js(`document.querySelector('.page').scrollTop=0`);
+  await click('[data-action="page"][data-val="1"]');
   await set('#q', 'zzzz-no-match', 'input');
+  await check('C03 typing alone does not filter', `document.querySelectorAll('.results .card').length===6 && !${textHas('No matches')}`);
+  await click('[data-action="dir-submit"]');
   await until(() => js(textHas('No matches')));
+  await check('Submitted search is in the address', `${address}.includes('?q=zzzz-no-match')`);
   await check('No match has recovery', `!!document.querySelector('[data-fkey="clear-all"]')`);
   await click('[data-fkey="clear-all"]');
   await click('[data-action="service"][data-val="Payroll"]');
   await check('Service filter is selected', `document.querySelector('[data-val="Payroll"]').getAttribute('aria-pressed')==='true' && [...document.querySelectorAll('.results .card')].every(c=>c.innerText.includes('Payroll'))`);
+  await click('[data-action="sort"][data-val="rating"]');
+  await check('Sort link keeps the filter and is in the address', `document.querySelector('[data-action="sort"][data-val="rating"]').getAttribute('aria-current')==='true' && ${address}.endsWith('/?service=Payroll&sort=rating')`);
+  await click('[data-action="sort"][data-val="name"]');
   await set('#sel-dir', 'empty'); await delay(800);
   await check('Empty directory distinct from no-match', textHas('No accountants listed yet'));
   await set('#sel-dir', 'error'); await delay(800);
@@ -125,7 +148,50 @@ try {
   await click('#net-on');
   await route('#/me'); await click('[data-action="toggle-email"]');
   await check('Email preference toggles', textHas('Email notifications: Off'));
+  // Profile picture (R24; F06 PP10): E is the current design. PP09's panel (A) is what the site shows without script.
+  await check('Picture design control starts on the current design', `document.querySelector('#sel-picture').value==='e' && document.querySelectorAll('#sel-picture option').length===5`);
+  await set('#sel-picture', 'a');
+  await check('Account avatar has a pencil and the picture panel starts closed', `!!document.querySelector('.me-card .avatar-edit .pencil') && document.querySelector('.me-card .avatar-edit').getAttribute('aria-label')==='Change profile picture' && !document.querySelector('#picture')`);
+  await click('[data-action="pic-open"]');
+  await check('Pencil opens the picture panel', `!!document.querySelector('#picture #picture-file') && ${textHas('Upload picture')} && !document.querySelector('[data-action="pic-remove"]')`);
+  await click('[data-action="pic-upload"]');
+  await check('Upload without a file asks for a photo', `${textHas('Choose a photo first.')} && document.querySelector('#picture .banner').getAttribute('role')==='alert'`);
+  await screenshot('account-picture-panel');
+  await click('[data-action="pic-close"]');
+  await check('Close hides the picture panel', `!document.querySelector('#picture') && !!document.querySelector('.me-card .avatar-edit')`);
+  // The designs not chosen (B, C, D), kept for comparison, and the current design E with a real file.
+  await set('#sel-picture', 'c'); await click('[data-action="pic-open"]');
+  await check('Option C: the pencil opens a small menu', `!!document.querySelector('.me-card .pic-menu [data-action="pic-pick"]') && document.querySelector('.avatar-edit').getAttribute('aria-expanded')==='true' && !document.querySelector('#picture')`);
+  await screenshot('account-picture-option-c');
+  await set('#sel-picture', 'd'); await click('[data-action="pic-open"]'); await delay(150);
+  await check('Option D: the pencil opens a separate picture page', `location.hash==='#/me/picture' && !!document.querySelector('.picture-page .avatar.xl') && ${textHas('Save picture')}`);
+  await screenshot('account-picture-option-d');
+  await set('#sel-picture', 'e');
+  await check('Option E: back on Account, with the hidden picker and no panel', `location.hash==='#/me' && !!document.querySelector('#pic-direct') && !document.querySelector('#picture') && !document.querySelector('.pic-menu')`);
+  await chooseFile('#pic-direct', samplePicture);
+  await check('Option E: a chosen photo is previewed and waits for Save', `!!document.querySelector('.me-card .avatar.has-picture img') && ${textHas('Preview. Not saved yet.')} && !!document.querySelector('[data-action="pic-save"]') && !document.querySelector('.sitebar .avatar.has-picture, .userlink .avatar.has-picture')`);
+  await screenshot('account-picture-option-e');
+  await click('[data-action="pic-save"]');
+  await check('Option E: Save keeps the picture and offers Remove', `${textHas('Picture updated.')} && !!document.querySelector('.me-card [data-action="pic-remove"]') && !document.querySelector('[data-action="pic-save"]')`);
+  await click('[data-action="pic-remove"]');
+  await check('Option E: Remove brings back the initials', `${textHas('Picture removed. Your initials are shown instead.')} && !document.querySelector('.me-card .avatar.has-picture')`);
+  await set('#sel-picture', 'b');
+  await check('Option B: the pencil with the hidden picker', `!!document.querySelector('#pic-direct') && !!document.querySelector('.me-card .avatar-edit')`);
+  await chooseFile('#pic-direct', samplePicture);
+  await check('Option B: a chosen photo is saved at once', `${textHas('Picture updated.')} && !!document.querySelector('.me-card .avatar.has-picture img') && !!document.querySelector('.me-card [data-action="pic-remove"]')`);
+  await screenshot('account-picture-option-b');
+  await click('[data-action="pic-remove"]');
+  await set('#sel-picture', 'a');
+  await check('Design A, the panel used without script, is still selectable', `document.querySelector('#sel-picture').value==='a' && !document.querySelector('#pic-direct') && !document.querySelector('#picture')`);
+  await click('[data-action="pic-open"]'); await chooseFile('#picture-file', samplePicture); await click('[data-action="pic-upload"]'); await delay(400);
+  await check('Current design A: upload shows the picture, the result and Remove', `${textHas('Picture updated.')} && !!document.querySelector('.me-card .avatar.has-picture img') && !!document.querySelector('#picture [data-action="pic-remove"]')`);
+  await screenshot('account-picture-option-a');
+  await click('[data-action="pic-remove"]'); await click('[data-action="pic-close"]');
+  await set('#sel-picture', 'e');
+  await check('Picture design returns to the current design E', `document.querySelector('#sel-picture').value==='e' && !!document.querySelector('#pic-direct') && !document.querySelector('#picture')`);
 
+  await open('device=desktop&role=client&theme=light&notes=0');
+  await check('C03 directory cards carry no per-user tag', `document.querySelectorAll('.results .card').length===6 && !document.querySelector('.results .tag.strong') && !document.querySelector('.results').textContent.includes('Chatting')`);
   await open('device=desktop&role=client&theme=light&notes=0', '#/review/a1');
   await click('[data-action="save-review"]');
   await check('Review requires stars', textHas('Choose a rating'));
@@ -141,9 +207,84 @@ try {
   await check('Blocked chat hides composer', `!document.querySelector('#composer') && !!document.querySelector('[data-action="unblock"]')`);
   await click('[data-action="unblock"]');
   await check('Unblock restores composer', `!!document.querySelector('#composer')`);
+
   await route('#/me/profile'); await set('#f-summary', 'Synthetic unsaved profile edit.', 'input'); await route('#/directory');
   await check('Unsaved profile guard', `!!document.querySelector('[data-action="dlg-keep"]')`);
   await click('[data-action="dlg-discard"]');
+
+  // Chat header, 2026-12-03 (F02 BD17): one More icon at the right of the conversation's header, with a menu that names
+  // each action (chosen that day, the default); the name links to the other person's page, which the menu also names.
+  // opt=chathead-current is the two icons shown before it. The query is in another order so the page reloads as the
+  // client: the same query with another hash only changes the hash.
+  await open('role=client&device=desktop&theme=light&notes=0', '#/thread/c1');
+  await check('Chat header: the name links to the profile; one More icon whose menu names View profile, Report and Block; none above the messages', `(() => { const h = document.querySelector('.pane-detail .pane-head'), m = h && h.querySelector('details.thread-menu'), s = m && m.querySelector('summary.icon-btn[aria-label="More actions for this chat"]');
+    const t = m ? [...m.querySelectorAll('.opt-more-menu > *')].map(e => e.textContent) : [];
+    return !!(s && s.querySelector('svg')) && h.lastElementChild === m && t[0] === 'View profile' && t[1] === 'Report conversation' && /^Block \\S/.test(t[2]) && !!m.querySelector('[data-action="block"].danger') && !!h.querySelector('h2 > a.title-link[href^="#/profile/"] > svg') && !h.querySelector('a.btn') && !document.querySelector('.thread-safety') && !document.querySelector('.pane-scroll [data-action="report"], .pane-scroll [data-action="block"]'); })()`);
+  await js(`document.querySelector('.thread-menu').open = true`); await click('.thread-menu [data-action="block"]');
+  await check('Chat header: Block from the menu asks first', `!!document.querySelector('[data-action="block-confirm"]')`);
+  await click('[data-action="block-confirm"]');
+  await check('Chat header: the menu offers Unblock while blocked; Unblock stays by the composer', `/Unblock \\S/.test(document.querySelector('.thread-menu .opt-more-menu').textContent) && !document.querySelector('.thread-menu [data-action="block"]') && !!document.querySelector('.footer [data-action="unblock"]')`);
+  await click('.footer [data-action="unblock"]');
+  await open('device=phone&role=client&theme=light&notes=0', '#/thread/c1', 320, 900);
+  await check('Chat header on a 320 px phone: Back, the name as a link, More, theme; View profile in the menu', `(() => { const bar = document.querySelector('.appbar'), h1 = bar.querySelector('h1');
+    return !bar.querySelector(':scope > a[aria-label="View profile"]') && !!h1.querySelector('a.title-link[href^="#/profile/"]') && !!bar.querySelector('.thread-menu .opt-more-menu a[href^="#/profile/"]') && bar.querySelectorAll(':scope > .icon-btn, :scope > details').length === 3 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 100; })()`);
+  await open('device=desktop&role=client&theme=light&notes=0', '#/compose/a2');
+  await check('Compose: the name links to the profile, with no View profile button', `!!document.querySelector('.pane-head h2 > a.title-link[href="#/profile/a2"]') && !document.querySelector('.pane-head a.btn')`);
+  // A client who has only chatted (2026-12-03, F17 CD09): the accountant opens their page from the chat.
+  await open('role=accountant&device=desktop&notes=0&theme=light', '#/thread/c5');
+  await check('Chat header, accountant: the name and "View client details" open their page for the client', `(() => { const h = document.querySelector('.pane-detail .pane-head'); const t = [...h.querySelectorAll('.thread-menu .opt-more-menu > *')].map(e => e.textContent);
+    return !!h.querySelector('h2 > a.title-link[href="#/clients/u-paolo"]') && t[0] === 'View client details' && !!h.querySelector('.thread-menu a[href="#/clients/u-paolo"]'); })()`);
+  await click('.pane-head a.title-link');
+  await check('Client page for a client who has only chatted: their details, the chat, no services yet, nothing to add', `(() => { const a = document.querySelector('.opt-about-client'); const t = document.querySelector('#app').textContent;
+    return !!a && a.textContent.includes('+63 900 000 0204') && a.textContent.includes('Tan Online Store') && t.includes('No services with Paolo yet.') && !!document.querySelector('a[href="#/thread/c5"]') && !document.querySelector('[data-action="ws-add-service"]'); })()`);
+  await route('#/thread/c5'); await js(`document.querySelector('.thread-menu').open = true`); await click('.thread-menu [data-action="block"]'); await click('[data-action="block-confirm"]');
+  await check('While blocked, the chat-only client\'s name is plain text and the menu has no page to open', `!document.querySelector('.pane-head a.title-link') && !document.querySelector('.thread-menu a[href^="#/clients/"]') && document.querySelector('.pane-head h2').textContent === 'Paolo Tan'`);
+  await route('#/clients/u-paolo');
+  await check('While blocked, the chat-only client\'s page is not available', `!document.querySelector('.opt-about-client') && document.querySelector('#app').textContent.includes('This workspace is not available')`);
+  await route('#/thread/c5'); await click('.footer [data-action="unblock"]');
+  await check('After Unblock, the name links to the client\'s page again', `!!document.querySelector('.pane-head a.title-link[href="#/clients/u-paolo"]')`);
+  await open('device=desktop&role=client&theme=light&notes=0&opt=chathead-current', '#/thread/c1');
+  await check('Chat header before: Report and Block icons after the name', `(() => { const h = document.querySelector('.pane-detail .pane-head'), s = h && h.querySelector('.thread-safety');
+    const r = s && s.querySelector('button.icon-btn[data-action="report"][aria-label="Report this conversation"][title]'), b = s && s.querySelector('button.icon-btn[data-action="block"][aria-label^="Block "][title]');
+    return !!(r && b && r.querySelector('svg') && b.querySelector('svg')) && h.lastElementChild === s && !document.querySelector('.thread-menu'); })()`);
+  await click('.pane-head [data-action="block"]'); await click('[data-action="block-confirm"]');
+  await check('Chat header before: Block leaves the header while blocked', `!document.querySelector('.pane-head [data-action="block"]') && !!document.querySelector('.pane-head [data-action="report"]') && !!document.querySelector('.footer [data-action="unblock"]')`);
+  await click('[data-action="unblock"]');
+  await open('device=phone&role=client&theme=light&notes=0&opt=chathead-current', '#/thread/c1', 320, 900);
+  await check('Chat header before, 320 px phone: Back, name, View profile, Report, Block, theme, no overflow', `(() => { const bar = document.querySelector('.appbar'), h1 = bar.querySelector('h1');
+    const order = [...bar.children].map(e => e.matches('h1') ? 'name' : e.getAttribute('aria-label') || (e.classList.contains('thread-safety') ? 'safety' : '')).join('|');
+    return /^Back\\|name\\|View profile\\|safety\\|Switch to/.test(order) && bar.querySelectorAll('.thread-safety .icon-btn').length === 2 && bar.scrollWidth <= bar.clientWidth && h1.clientWidth >= 40; })()`);
+
+  // Directory pages, 2026-12-04 (F02 BD18): numbered pages, the default. Previous and Next keep their places; at the ends
+  // they're dimmed and not links. pagesize=1 makes the 8 accountants 8 pages. opt=pager-current is the design before it.
+  const pagerShown = `[...document.querySelectorAll('nav.pager .pager-list > li')].filter(e => e.getClientRects().length).map(e => e.textContent).join(' ')`;
+  const stepLefts = `[...document.querySelectorAll('nav.pager .pager-step')].map(e => Math.round(e.getBoundingClientRect().left))`;
+  await open('role=client&device=desktop&theme=light&notes=0', '#/directory');
+  await check('Pager, page 1: numbers 1 and 2, 1 current, Previous dimmed and not a link, the range', `(() => { const n = document.querySelector('nav.pager.numbered'), s = n.querySelectorAll('.pager-step');
+    return ${pagerShown} === '1 2' && n.querySelector('[aria-current="page"]').getAttribute('aria-label') === 'Page 1' && !s[0].hasAttribute('href') && s[0].getAttribute('aria-disabled') === 'true' && s[1].getAttribute('rel') === 'next' && n.querySelector('.pager-range').textContent === 'Accountants 1–6 of 8'; })()`);
+  const lefts = await js(stepLefts);
+  await click('.pager-num[data-val="2"]');
+  await check('Pager, page 2: Previous and Next in the same places, Next dimmed, the range', `(() => { const s = document.querySelectorAll('nav.pager .pager-step');
+    return JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts))} && s[0].getAttribute('rel') === 'prev' && !s[1].hasAttribute('href') && document.querySelector('nav.pager [aria-current="page"]').textContent === '2' && document.querySelector('.pager-range').textContent === 'Accountants 7–8 of 8' && document.querySelector('[data-address]').textContent.endsWith('/?page=2'); })()`);
+  await open('role=client&device=desktop&theme=light&notes=0&pagesize=1&dirpage=4', '#/directory');
+  await check('Pager, 8 pages on page 4, desktop: 1 2 3 4 5 … 8', `${pagerShown} === '1 2 3 4 5 … 8' && document.querySelector('.pager-range').textContent === 'Accountant 4 of 8'`);
+  const lefts8 = await js(stepLefts);
+  await click('.pager-num[data-val="5"]');
+  await check('Pager, desktop: pressing 5 opens page 5, with 1 … 4 5 6 7 8 (one hidden page shows as its number)', `${pagerShown} === '1 … 4 5 6 7 8' && document.querySelector('nav.pager [aria-current="page"]').textContent === '5'`);
+  await click('.pager-num[data-val="1"]');
+  await check('Pager, desktop, page 1 of 8: 1 2 … 8, with Previous and Next where they were on page 4 though fewer numbers show', `${pagerShown} === '1 2 … 8' && JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(lefts8))}`);
+  await js(`document.querySelector('nav.pager').scrollIntoView({ block: 'center' })`); await screenshot('pager-desktop-light');
+  await open('role=client&device=phone&theme=dark&notes=0&pagesize=1&dirpage=4', '#/directory', 320, 900);
+  await check('Pager, 320 px phone: arrows, 1 … 4 … 8, 44 px targets, named arrows, no overflow', `(() => { const n = document.querySelector('nav.pager.numbered'), row = n.querySelector('.pager-row');
+    return ${pagerShown} === '1 … 4 … 8' && [...n.querySelectorAll('.pager-step, .pager-num')].filter(e => e.getClientRects().length).every(e => e.getBoundingClientRect().height >= 44 && e.getBoundingClientRect().width >= 44)
+      && [...n.querySelectorAll('.pager-step')].map(e => e.textContent).join() === 'Previous,Next' && row.scrollWidth <= row.clientWidth && row.getBoundingClientRect().right <= n.getBoundingClientRect().right + 1; })()`);
+  await layout('Pager on a 320 px phone');
+  await js(`document.querySelector('nav.pager').scrollIntoView({ block: 'center' })`); await screenshot('pager-phone-320-dark');
+  const leftsPhone = await js(stepLefts);
+  await click('.pager-num[data-val="1"]');
+  await check('Pager, 320 px phone, page 1 of 8: 1 … 8, with the arrows where they were on page 4', `${pagerShown} === '1 … 8' && JSON.stringify(${stepLefts}) === ${JSON.stringify(JSON.stringify(leftsPhone))}`);
+  await open('role=client&device=desktop&theme=light&notes=0&opt=pager-current', '#/directory');
+  await check('Pager before (opt=pager-current): Page 1 of 2 and Next, no numbers', `!document.querySelector('.pager-num') && document.querySelector('nav.pager').textContent === 'Page 1 of 2Next'`);
 
   for (const [device, width, theme] of [['desktop',1440,'dark'],['phone',390,'light'],['phone',390,'dark'],['phone',320,'light'],['desktop',700,'light']]) {
     const name = `${device}-${width}-${theme}`;
@@ -218,7 +359,11 @@ try {
   await check('Keyboard reaches visible skip link', `document.activeElement.classList.contains('skip-link') && getComputedStyle(document.activeElement).top==='8px'`);
   await click('.skip-link');
   await check('Skip link preserves route and focuses prototype', `document.activeElement.id==='device' && location.hash==='#/directory'`);
-  await check('Phone controls meet 44px target', `[...document.querySelectorAll('#app .btn,#app .chip,#app .tabbar a,#app .tabbar button,#app .sortctl select,#app .infolinks a')].every(e=>e.getBoundingClientRect().height>=44)`);
+  await check('Phone controls meet 44px target', `[...document.querySelectorAll('#app .btn,#app .chip,#app .tabbar a,#app .tabbar button,#app .sortlink,#app .pager a,#app .infolinks a')].every(e=>e.getBoundingClientRect().height>=44)`);
+  await set('#svc', 'Payroll');
+  await check('C03 phone service menu waits for Search', `document.querySelectorAll('.results .card').length===6 && !document.querySelector('[data-address]').textContent.includes('service=')`);
+  await click('.hero-search>[data-action="dir-submit"]');
+  await check('Phone Search applies the service menu', `document.querySelector('[data-address]').textContent.endsWith('/?service=Payroll') && [...document.querySelectorAll('.results .card')].every(c=>c.innerText.includes('Payroll'))`);
 
   // F03: private lists, request lifecycle, progress and generated service files.
   await open('device=desktop&notes=0&theme=light', '#/workspace');
@@ -329,6 +474,165 @@ try {
     await route('#/work/e1'); await layout(name+' service'); await screenshot(name+'-service');
     if(device==='phone') await check(name+' service touch targets', `[...document.querySelectorAll('.work-panel .btn,.work-field input,.work-field select,.work-field textarea,.work-task-status select,.work-task-name input')].every(e=>e.getBoundingClientRect().height>=44)`);
   }
+  // Client details on Account (the user's choice B of 2026-11-25; C05, not in the PRD): view, edit in place, a refused
+  // phone, save; the form on a phone; the accountant's page for the client shows them.
+  await open('device=desktop&role=client&theme=light&notes=0', '#/me');
+  await check('Client details: Account shows Your details with Edit details', `!!document.querySelector('.opt-cd-card [data-action="cd-edit"]')`);
+  await click('[data-action="cd-edit"]'); await delay(300);
+  await check('Client details: Edit details opens the form in place and moves focus to it', `!!document.querySelector('.opt-cd-card.editing #cd-name') && document.activeElement.id==='cd-h'`);
+  await set('#cd-phone', 'call me', 'input'); await click('[data-action="cd-save"]'); await delay(200);
+  await check('Client details: a phone with letters is refused', textHas('Enter a phone number using digits, spaces, + or -.'));
+  await set('#cd-phone', '+63 900 000 0299', 'input'); await click('[data-action="cd-save"]'); await delay(300);
+  await check('Client details: Save shows the new phone on the card', `!document.querySelector('.opt-cd-card.editing') && document.querySelector('.opt-cd-card').textContent.includes('+63 900 000 0299')`);
+  await layout('Client details on Account');
+  await open('device=phone&role=client&theme=dark&notes=0', '#/me/edit', 390, 900);
+  await layout('Client details form on a phone');
+  await check('Client details: form touch targets on a phone', `[...document.querySelectorAll('.opt-cd-card input,.opt-cd-card select,.opt-cd-card .btn')].every(e=>e.getBoundingClientRect().height>=44)`);
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/clients/u-maria');
+  await check('Client details: the accountant\'s page for Maria shows About Maria', `!!document.querySelector('.opt-about-client')`);
+  // My profile: the preview beside the form (the user's choice B of 2026-11-25). The directory card as last saved sits
+  // beside the form on wide desktop pages, and in a closed disclosure above the form on phones and narrow desktop pages.
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/me/profile');
+  await check('My profile: the directory card sits beside the form', `(() => { const a=document.querySelector('.editor-grid>aside.editor-preview'), f=document.querySelector('.editor-grid>.form');
+    return !!a && !!a.querySelector('.card') && getComputedStyle(a).display!=='none' && a.getBoundingClientRect().left>=f.getBoundingClientRect().right && getComputedStyle(document.querySelector('.editor-preview-mini')).display==='none'; })()`);
+  await set('#f-city', 'Synthetic Preview City', 'input');
+  await check('My profile: the card keeps what was last saved while typing', `!document.querySelector('.editor-preview .card').textContent.includes('Synthetic Preview City')`);
+  await click('[data-action="save-profile"]');
+  await until(() => js(`!!document.querySelector('.editor-preview .card') && document.querySelector('.editor-preview .card').textContent.includes('Synthetic Preview City')`));
+  await check('My profile: Save shows the new city on the card', `document.querySelector('.editor-preview .card').textContent.includes('Synthetic Preview City') && ${textHas('Saved. Your profile is listed in the directory.')}`);
+  await layout('My profile with the preview');
+  await open('device=desktop&role=accountant&theme=dark&notes=0', '#/me/profile', 700, 1000);
+  await check('My profile: on a narrow desktop page the card is a closed disclosure above the form', `(() => { const m=document.querySelector('.editor-preview-mini');
+    return getComputedStyle(m).display!=='none' && !m.open && getComputedStyle(document.querySelector('.editor-preview')).display==='none' && m.getBoundingClientRect().bottom<=document.querySelector('.editor-grid').getBoundingClientRect().top; })()`);
+  await layout('My profile on a 700 px desktop page');
+  await open('device=phone&role=newAccountant&theme=light&notes=0', '#/me/profile', 390, 900);
+  await click('.editor-preview-mini summary'); await delay(100);
+  await check('My profile: before listing, the phone preview says where the card will appear', `(() => { const m=document.querySelector('.editor-preview-mini');
+    return m.open && m.textContent.includes('Not listed yet') && !m.querySelector('.card') && !document.querySelector('.editor-preview') && m.querySelector('summary').getBoundingClientRect().height>=44; })()`);
+  await layout('My profile on a phone, not listed');
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=editor-current', '#/me/profile');
+  await check('My profile: opt=editor-current shows the one long form without a preview', `!document.querySelector('.editor-preview, .editor-preview-mini') && !!document.querySelector('.single-inner>.form')`);
+  // Accountant dashboard options (2026-11-26; archived the same day, kept working): A "Needs you" and B tiles at /dashboard, C an
+  // overview on Clients. The default has no dashboard. States: Andrea, busy (Elaine), new (Sam), listed with no clients
+  // (Francis) and a failed load; phones at 320 px with 44 px targets.
+  const dashTargets = sel => `[...document.querySelectorAll(${JSON.stringify(sel)})].every(e=>e.getBoundingClientRect().height>=44)`;
+  const navFirst = `document.querySelector('.sitenav a')`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/workspace');
+  await check('Dashboard: the default has no Dashboard item, and Clients is current', `!document.querySelector('.sitenav a[href="#/dashboard"]') && document.querySelector('.sitenav a[aria-current="page"]').getAttribute('href')==='#/workspace' && !document.querySelector('.dash-split')`);
+  await route('#/dashboard');
+  await check('Dashboard: without an option, /dashboard is not a page', textHas('We couldn\'t find that page'));
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=dash-a', '#/dashboard');
+  await check('Dashboard A: Dashboard is first in the site bar and current', `${navFirst}.getAttribute('href')==='#/dashboard' && ${navFirst}.getAttribute('aria-current')==='page'`);
+  await check('Dashboard A: Andrea\'s listing line and four things that need her', `${textHas('Listed in the directory')} && document.querySelectorAll('.dash-needs li').length===4 && !!document.querySelector('.dash-needs [data-action="ws-accept"][data-id="e2"]') && ${textHas('Jose Reyes is waiting for your reply')} && ${textHas('Maria Santos is waiting for your reply')} && ${textHas('Noel B. left 4 stars. No reply yet')}`);
+  await click('.dash-needs [data-action="ws-accept"][data-id="e2"]'); await delay(300);
+  await check('Dashboard A: an accepted request leaves the list and becomes work in progress', `document.querySelectorAll('.dash-needs li').length===3 && !document.querySelector('[data-action="ws-accept"][data-id="e2"]') && ${textHas('1 service in progress')}`);
+  await layout('Dashboard A, desktop');
+  await open('device=desktop&role=listedAccountant&theme=dark&notes=0&opt=dash-a', '#/dashboard');
+  await check('Dashboard A: listed with no clients is all caught up', `${textHas('You\'re all caught up. Nothing needs you right now. Clients find you in the directory')} && ${textHas('No services yet.')} && !document.querySelector('.dash-needs li')`);
+  await layout('Dashboard A, listed with no clients, dark');
+  await open('device=phone&role=newAccountant&theme=dark&notes=0&opt=dash-a', '#/dashboard', 320, 900);
+  await check('Dashboard A, phone: Dashboard takes the Accountants tab\'s place and is current', `(() => { const t=[...document.querySelectorAll('.tabbar a')]; return t.length===4 && t[0].getAttribute('href')==='#/dashboard' && t[0].getAttribute('aria-current')==='page' && !t.some(a=>a.getAttribute('href')==='#/directory'); })()`);
+  await check('Dashboard A, new accountant: creating the profile comes first', `(() => { const li=document.querySelector('.dash-needs li'); return li.textContent.includes('Your listing') && li.textContent.includes('Create your profile') && document.querySelectorAll('.dash-needs li').length===1 && ${textHas('1 of 6 details')}; })()`);
+  await check('Dashboard A, phone: 44 px touch targets', dashTargets('.dash .btn, .dash-links a, .tabbar a'));
+  await layout('Dashboard A, new accountant, 320 px');
+  await open('device=phone&role=busyAccountant&theme=light&notes=0&opt=dash-b', '#/dashboard', 320, 900);
+  await check('Dashboard B, busy: the tiles count 3 requests, 3 unread, 2 active services and a 4.0 rating', `(() => { const t=[...document.querySelectorAll('.dash-tile strong')].map(s=>s.textContent); return t.join(',')==='3,3,2,4.0'; })()`);
+  await check('Dashboard B, busy: five sections, three requests to answer and two reviews without a reply', `document.querySelectorAll('.dash-section').length===5 && document.querySelectorAll('.dash-requests [data-action="ws-accept"]').length===3 && ${textHas('Carl U., 5 stars')} && ${textHas('Bea R., 3 stars')}`);
+  await click('.dash-tile[data-target="dash-rev"]'); await delay(200);
+  await check('Dashboard B: a tile moves focus to its section', `document.activeElement && document.activeElement.id==='dash-rev'`);
+  await check('Dashboard B, phone: 44 px touch targets', dashTargets('.dash .btn, .dash-links a, .tabbar a, .dash-tile, a.dash-row'));
+  await layout('Dashboard B, busy, 320 px');
+  await open('device=desktop&role=busyAccountant&theme=dark&notes=0&opt=dash-b', '#/dashboard');
+  await check('Dashboard B, desktop: four tiles in one row', `(() => { const t=[...document.querySelectorAll('.dash-tile')].map(e=>Math.round(e.getBoundingClientRect().top)); return t.length===4 && new Set(t).size===1; })()`);
+  await layout('Dashboard B, busy, desktop dark');
+  await open('device=desktop&role=busyAccountant&theme=light&notes=0&opt=dash-c', '#/workspace');
+  await check('Dashboard C: Clients stays current, with no Dashboard item', `!document.querySelector('.sitenav a[href="#/dashboard"]') && document.querySelector('.sitenav a[aria-current="page"]').getAttribute('href')==='#/workspace'`);
+  await check('Dashboard C, busy: eight things need Elaine, beside her listing, services and reviews, then her clients', `document.querySelectorAll('.dash-split .dash-needs li').length===8 && document.querySelectorAll('.dash-side .dash-card').length===3 && !!document.querySelector('#dash-clients + .work-people') && !document.querySelector('.work-stats')`);
+  await layout('Dashboard C, busy, desktop');
+  await open('device=phone&role=busyAccountant&theme=dark&notes=0&opt=dash-c', '#/workspace', 320, 900);
+  await check('Dashboard C, phone: "Needs you" comes first and the tabs are unchanged', `document.querySelector('.dash-needs').getBoundingClientRect().top < document.querySelector('.dash-side').getBoundingClientRect().top && [...document.querySelectorAll('.tabbar a')].some(a=>a.getAttribute('href')==='#/directory') && document.querySelector('.tabbar a[aria-current="page"]').getAttribute('href')==='#/workspace'`);
+  await check('Dashboard C, phone: 44 px touch targets', dashTargets('.dash-split .btn, .tabbar a'));
+  await layout('Dashboard C, busy, 320 px');
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=dash-a&wsdata=error', '#/dashboard');
+  await check('Dashboard: a failed load says so, with Try again', `${textHas('We couldn\'t load your dashboard')} && !!document.querySelector('[data-action="ws-retry-load"]') && !document.querySelector('.dash-needs')`);
+  await click('[data-action="ws-retry-load"]'); await delay(200);
+  await check('Dashboard: Try again loads the dashboard', `!!document.querySelector('.dash-needs')`);
+  await open('device=phone&role=accountant&theme=light&notes=0&opt=dash-c&wsdata=error', '#/workspace', 320, 900);
+  await check('Dashboard C: a failed load keeps the Clients page\'s message', textHas('Could not load your workspace'));
+  // Page titles on the workspace pages (2026-11-26; proposals, not adopted): one title per page instead of a breadcrumb,
+  // a page-type heading, an eyebrow and a second title. The default keeps today's header.
+  const h1s = `[...document.querySelectorAll('#app h1')].map(h=>h.textContent.trim())`;
+  const crumbs = `[...document.querySelectorAll('#app .crumbs a, #app .heads-trail nav a')].map(a=>a.textContent.trim())`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/clients/u-maria');
+  await check('Page titles: the default keeps the breadcrumb, "Client services" and the eyebrow', `${h1s}.join()==='Client services' && !!document.querySelector('.work-intro .eyebrow') && ${textHas('Client services')}`);
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=heads-a', '#/workspace');
+  await check('Page titles A: Clients has one title, no breadcrumb, eyebrow or slogan', `${h1s}.join()==='Clients' && !document.querySelector('.crumbs, .eyebrow, .work-intro') && !${textHas('A clear view of your client work.')} && !!document.querySelector('.heads-sub')`);
+  await route('#/clients/u-maria');
+  await check('Page titles A: a client\'s page is titled with the name, under "Clients"', `${h1s}.join()==='Maria Santos' && ${crumbs}.join('/')==='Clients' && document.querySelector('.heads-sub').textContent.includes('Only this client and you')`);
+  await route('#/work/e1');
+  await check('Page titles A: a service sits under "Clients / Maria Santos", and its sentence says who can see it', `${h1s}.join()==='Bookkeeping' && ${crumbs}.join('/')==='Clients/Maria Santos' && !document.querySelector('.work-intro') && document.querySelector('.heads-sub').textContent==='Only Maria and you can see this work.'`);
+  await layout('Page titles A, service, desktop');
+  await open('device=desktop&role=client&theme=dark&notes=0&opt=heads-a', '#/request/a1');
+  await check('Page titles A: Request a service says its name once', `${h1s}.join()==='Request a service' && [...document.querySelectorAll('#app h1, #app h2')].filter(h=>h.textContent.includes('Request a service')).length===1`);
+  await open('device=phone&role=accountant&theme=light&notes=0&opt=heads-a', '#/work/e1', 320, 900);
+  await check('Page titles A, phone: the app bar names the service and Back goes to the client', `document.querySelector('#screen-title').textContent==='Bookkeeping' && document.querySelector('.appbar a[aria-label="Back"]').getAttribute('href')==='#/clients/u-maria' && !document.querySelector('.work-intro, .eyebrow')`);
+  await layout('Page titles A, service, 320 px');
+  await open('device=desktop&role=accountant&theme=dark&notes=0&opt=heads-b', '#/work/e1');
+  await check('Page titles B: Back to Maria Santos, the name and a privacy pill in one bar', `(() => { const b=document.querySelector('.heads-bar'); return !!b && b.querySelector('.heads-back').textContent.trim()==='Maria Santos' && b.querySelector('h1').textContent==='Bookkeeping' && b.querySelector('.heads-private').textContent.includes('Private to you and Maria') && !document.querySelector('.heads-sub, .work-intro, .crumbs'); })()`);
+  await layout('Page titles B, service, desktop dark');
+  await open('device=phone&role=client&theme=dark&notes=0&opt=heads-b', '#/work/e1', 320, 900);
+  await check('Page titles B, phone: the pill names the accountant', `document.querySelector('#screen-title').textContent==='Bookkeeping' && document.querySelector('.heads-row .heads-private').textContent.includes('Private to you and Andrea')`);
+  await layout('Page titles B, client service, 320 px');
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=heads-c', '#/work/e1');
+  await check('Page titles C: "Clients / Maria Santos / Bookkeeping" on one line, the name the h1', `(() => { const t=document.querySelector('.heads-trail'); const tops=[...t.querySelectorAll('nav a, h1')].map(e=>Math.round(e.getBoundingClientRect().bottom)); return ${crumbs}.join('/')==='Clients/Maria Santos' && t.querySelector('h1').textContent==='Bookkeeping' && Math.max(...tops)-Math.min(...tops)<=6; })()`);
+  await open('device=phone&role=accountant&theme=light&notes=0&opt=heads-c', '#/work/e1', 320, 900);
+  await check('Page titles C, phone: the pages above are 44 px links at the top', `[...document.querySelectorAll('.heads-phone-trail a')].map(a=>a.textContent).join('/')==='Clients/Maria Santos' && [...document.querySelectorAll('.heads-phone-trail a')].every(a=>a.getBoundingClientRect().height>=44)`);
+  await layout('Page titles C, service, 320 px');
+  // Loading and busy feedback (DESIGN; PRD D29, D33, D34; drawn 2026-12-04): the Response time control at Slow (2 s)
+  // and Quick (0.2 s). An indicator waits 300 ms and then stays at least 400 ms; a busy button shows at once.
+  const shownBar = `!!document.querySelector('.pagebar[role="status"]')`;
+  await open('speed=slow&theme=light&notes=0');
+  await check('Slow: the directory skeleton shows once its 300 ms are up', `!!document.querySelector('.skel[aria-busy="true"]:not([data-hidden])')`);
+  await until(() => js(`document.querySelectorAll('.results .card').length===6`), 6000);
+  await click('[data-action="sort"][data-val="rating"]');
+  await check('Slow: a sort shows nothing in its first 300 ms', `!document.querySelector('.pagebar') && !document.querySelector('.results.refreshing')`);
+  await delay(450);
+  await check('Slow: then the page-move bar runs and the old results dim, the address unchanged', `${shownBar} && !!document.querySelector('.results.refreshing[aria-busy="true"]') && !${address}.includes('sort=')`);
+  await screenshot('loading-slow-sort-desktop-light');
+  await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('sort=rating')`), 5000);
+  await check('Slow: the sorted results arrive in place, no longer dimmed', `!document.querySelector('.results.refreshing') && document.querySelectorAll('.results .card').length===6`);
+  await click('a[href="#/about"]'); await delay(450);
+  await check('Slow: a link keeps the old page and its address under the page-move bar', `${shownBar} && !!document.querySelector('.results') && !${address}.includes('about')`);
+  await until(() => js(`!document.querySelector('.pagebar') && ${address}.includes('about')`), 5000);
+  await layout('Slow: the page after a page move');
+
+  await open('speed=quick&theme=light&notes=0');
+  await until(() => js(`document.querySelectorAll('.results .card').length===6`));
+  await js(`window.__sawWait=false; new MutationObserver(()=>{ if(document.querySelector('.pagebar, .refreshing, .skel:not([data-hidden])')) window.__sawWait=true; }).observe(document.querySelector('#app'),{childList:true,subtree:true,attributes:true})`);
+  await click('[data-action="sort"][data-val="rating"]');
+  await until(() => js(`${address}.includes('sort=rating')`), 3000);
+  await click('a[href="#/about"]');
+  await until(() => js(`${address}.includes('about')`), 3000); await delay(200);
+  await check('Quick: answers under 300 ms show no bar, dimming or skeleton', `window.__sawWait===false`);
+
+  await open('speed=slow&role=accountant&theme=light&notes=0', '#/thread/c1');
+  await check('Slow: while the chat panel connects, Send and Block are disabled', `!!document.querySelector('[data-action="send"][disabled]') && [...document.querySelectorAll('[data-action="block"]')].every(b=>b.disabled)`);
+  await until(() => js(`[...document.querySelectorAll('[data-action="block"]')].every(b=>!b.disabled)`), 5000);
+  await click('[data-action="block"]');
+  const idleWidth = await js(`document.querySelector('[data-action="block-confirm"]').getBoundingClientRect().width`);
+  await click('[data-action="block-confirm"]');
+  await screenshot('loading-slow-blocking-desktop-light');
+  await check('Slow: Block shows "Blocking…" at once, keeps its width, and both buttons are disabled', `(() => { const b=document.querySelector('[data-action="block-confirm"]'); const k=document.querySelector('[data-action="dlg-keep"]'); return !!b && b.disabled && k.disabled && b.getAttribute('aria-busy')==='true' && b.innerText.trim()==='Blocking…' && Math.abs(b.getBoundingClientRect().width-${idleWidth})<1; })()`);
+  await until(() => js(`!!document.querySelector('.footer [data-action="unblock"]')`), 5000);
+  await click('.footer [data-action="unblock"]');
+  await check('Slow: Unblock shows "Unblocking…" at once and is disabled', `(() => { const b=document.querySelector('.footer [data-action="unblock"]'); return !!b && b.disabled && b.innerText.trim()==='Unblocking…'; })()`);
+  await until(() => js(`!!document.querySelector('#composer')`), 5000);
+  await route('#/chats'); await until(() => js(`[...document.querySelectorAll('[data-action="block"]')].every(b=>!b.disabled)`), 5000);
+  await click('#btn-push'); await delay(450);
+  await screenshot('loading-slow-chat-refresh-desktop-light');
+  await check('Slow: an incoming message dims the chat list under a refresh bar while it reloads', `!!document.querySelector('.refreshing-wrap[aria-busy="true"] .refreshbar[role="status"]') && !!document.querySelector('.refreshing .convs')`);
+  await until(() => js(`!document.querySelector('.refreshing')`), 5000);
+
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`PASS: ${results.length} prototype checks; ${version.Browser}`);
 } catch (e) {
