@@ -2,7 +2,7 @@
 
 **Authority:** publishing, deployment, and recovery procedure. [PRD](PRD.md) chooses the audience; [TEST-PLAN](delivery/TEST-PLAN.md) defines acceptance gates; [STATUS](delivery/STATUS.md) records actual readiness. Nothing here authorizes deploying or going public.
 
-State on 2026-11-11: no build, host or domain exists. The first audience is invited testers on a test site (PRD release scope).
+State on 2026-12-05: the test site runs at `https://taxbuddy.xjor.dev` on the OCI VM, built from `1ea67ec` ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)). No release decision for invited testers is recorded. On 2026-11-11 no build, host or domain existed. The first audience is invited testers on a test site (PRD release scope).
 
 ## Identity and environments
 
@@ -12,11 +12,11 @@ State on 2026-11-11: no build, host or domain exists. The first audience is invi
 | Environments | Local development, and one test site for invited testers. A separate production site is decided before public launch (PRD D11) |
 | Who can use the test site | Invited testers only; the mechanism is open (PRD D20) |
 | Version identity | Proposed: each deployment records its git commit, shown on a health or about page, so a tester's report can be tied to a build |
-| Hosting | Docker on one Oracle Cloud Infrastructure Compute VM in Singapore (`ap-singapore-1`), with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md), 2026-11-24, replacing Render). Caddy is shared by every project on the VM ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md), 2026-12-03). Files: [Dockerfile](../Dockerfile), [deploy/oci](../deploy/oci/compose.yaml) (the app) and [deploy/proxy](../deploy/proxy/compose.yaml) (the shared Caddy). Domain `xjor.dev`, registered and served by Cloudflare. Owner lumabanls |
-| Database | Supabase, with a separate project for the test site in the region closest to its users. The plan and backups are decided with the host |
-| Sign-in registrations | One Google app registration per environment, with that environment's redirect address `https://<site>/signin-google` ([ADR 006](adr/006-web-sign-in.md)). Microsoft sign-in is archived (2026-11-23): leave `Authentication:Microsoft:Enabled` unset and register nothing at Microsoft |
-| Email service and sender | Brevo; built in F14 (2026-11-23). Set up on 2026-12-04: a free Brevo account with `xjor.dev` authenticated (Brevo code, DKIM and DMARC records at Cloudflare), the sender "Tax Buddy" `taxbuddy@xjor.dev`, which Cloudflare Email Routing forwards to the owner, and a first real email sent from development ([evidence](delivery/evidence/2026-12-04-brevo-first-email.md)). For the deployed site: `Email__Brevo__ApiKey`, `Email__SenderAddress` and `Email__SiteAddress` in `.env.web` (step 8), and the VM's address on Brevo's authorized IPs. Without the key and sender a deployed site skips emails and logs event 1504 (G11) |
-| Release decision owner | lumabanls. No release decision recorded yet |
+| Hosting | Docker on one Oracle Cloud Infrastructure Compute VM in Singapore (`ap-singapore-1`), with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md), 2026-11-24, replacing Render). Caddy is shared by every project on the VM ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md), 2026-12-03). Files: [Dockerfile](../Dockerfile), [deploy/oci](../deploy/oci/compose.yaml) (the app) and [deploy/proxy](../deploy/proxy/compose.yaml) (the shared Caddy). Domain `xjor.dev`, registered and served by Cloudflare. Owner lumabanls. **The VM exists since 2026-12-05:**<br>- `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB (Always Free);<br>- Ubuntu 24.04 aarch64, a 100 GB boot volume, public IP `129.221.175.154`.<br>The account is Pay As You Go, held to the free allowances by a quota policy and a budget alert ([cost guard](#cost-guard-pay-as-you-go)) |
+| Database | Supabase, with a separate project for the test site in the region closest to its users. The test site's project was created in Singapore on 2026-12-05, on the Free plan. The plan and backups are decided with the host |
+| Sign-in registrations | One Google app registration per environment, with that environment's redirect address `https://<site>/signin-google` ([ADR 006](adr/006-web-sign-in.md)). The test site's own client was created on 2026-12-05, apart from the development one. Microsoft sign-in is archived (2026-11-23): leave `Authentication:Microsoft:Enabled` unset and register nothing at Microsoft |
+| Email service and sender | Brevo; built in F14 (2026-11-23). Set up on 2026-12-04: a free Brevo account with `xjor.dev` authenticated (Brevo code, DKIM and DMARC records at Cloudflare), the sender "Tax Buddy" `taxbuddy@xjor.dev`, which Cloudflare Email Routing forwards to the owner, and a first real email sent from development ([evidence](delivery/evidence/2026-12-04-brevo-first-email.md)). For the deployed site: `Email__Brevo__ApiKey`, `Email__SenderAddress` and `Email__SiteAddress` in `.env.web` (step 8), and the VM's address on Brevo's authorized IPs. Without the key and sender a deployed site skips emails and logs event 1504 (G11). The site's key and sender are in `.env.web` since 2026-12-05. Whether the VM's IP is on Brevo's authorized IPs isn't recorded, and no email has gone out from the site yet |
+| Release decision owner | lumabanls. The owner deployed `1ea67ec` to the test site on 2026-12-05. No release decision for invited testers is recorded (PRD D20) |
 
 There is no app package, store listing or code-signing certificate: nothing is installed on users' devices.
 
@@ -34,7 +34,12 @@ The [Dockerfile](../Dockerfile) has four stages:
 3. `migrations` holds that bundle.
 4. `runtime` (the default) runs the framework-dependent app on `mcr.microsoft.com/dotnet/aspnet:11.0.0` as a non-root user, on port 8080.
 
-On 2026-11-24 the image itself wasn't built, because the development PC has no Docker. The same publish (`SkipTailwind=true dotnet publish … -c Release`) and migration bundle were run locally, and the published files served `/health`, `/signin` and the styles with the container's settings ([evidence](delivery/evidence/2026-11-24-oci-docker.md)).
+On 2026-11-24 the image itself wasn't built, because the development PC has no Docker. The same publish (`SkipTailwind=true dotnet publish … -c Release`) and migration bundle were run locally, and the published files served `/health`, `/signin` and the styles with the container's settings ([evidence](delivery/evidence/2026-11-24-oci-docker.md)). The image was first built on 2026-12-05, on the VM:
+- `taxbuddy-web:1ea67ec`: arm64, 1.08 GB;
+- the migrations image: 480 MB;
+- Docker's build cache afterwards: 5 GB.
+
+([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md))
 
 ## Deployment
 
@@ -53,37 +58,45 @@ Host requirements, and how the OCI set-up ([ADR 012](adr/012-oci-compute-docker-
 
 ### The OCI VM (first time)
 
-The owner does these steps, in the OCI console and then over SSH. Details added on 2026-11-27, from what the owner met while creating the VM, and on 2026-11-28 for Docker.
+The owner does these steps, in the OCI console and then over SSH. Details added on 2026-11-27, from what the owner met while creating the VM, on 2026-11-28 for Docker, and on 2026-12-05 from the first deployment ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)).
 
 1. **Create the instance.** In the OCI console, in the home region Singapore, go to Compute → Instances → Create instance:
    - **Image:** Canonical Ubuntu 24.04, the aarch64 build. Not 20.04, which is past standard support, and not Oracle Linux: the commands below are Ubuntu's.
    - **Shape:** series Ampere, `VM.Standard.A1.Flex`, with 2 OCPUs and 12 GB. That is the whole Always Free Ampere allowance: Oracle's [Always Free page](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) gave "2 OCPUs and 12 GB of memory" on 2026-11-27. Forum posts say it was 4 and 24 until August 2026, so older guides overstate it. Anything above it isn't free. `VM.Standard.E2.1.Micro` (1 GB) is too small to build the image. Check that the shape shows "Always Free-eligible" and that the estimated cost is $0.
    - **Networking:** a public subnet, with "Automatically assign public IPv4 address" on. Seen 2026-11-27: with the form's "Create new virtual cloud network", the switch stayed greyed out. In that case, create the network first (Networking → Virtual cloud networks → Start VCN Wizard → "Create VCN with Internet Connectivity") and select it, or add the address after creation (below).
    - **SSH key:** your public key. If Oracle generates the pair, download the private key at once; it can't be downloaded later.
-   - **Boot volume:** the default, about 50 GB, is enough. A boot volume can be grown later but never shrunk. Always Free covers 200 GB of block storage in all.
+   - **Boot volume:** the default, about 50 GB, is enough. A boot volume can be grown later but never shrunk. Always Free covers 200 GB of block storage in all. The VM made on 2026-12-05 has 100 GB.
 
    **"Out of host capacity"** (seen 2026-11-27) means Oracle has no free Ampere host in Singapore at that moment. Singapore has one availability domain, and Always Free resources must be in the home region, so the only answer is to retry. Nothing is created or charged.
    - Retry at other times of day. To avoid refilling the form, click **Save as stack**, then retry with Resource Manager → Stacks → the stack → **Apply**. A failed Apply keeps the network it made, so the next one only retries the VM.
-   - A smaller shape (1 OCPU, 6 GB) fits more often. Resize it later with Stop → Edit → Shape → Start.
+   - A smaller shape (1 OCPU, 6 GB) fits more often, by forum reports. Resize it later with Stop → Edit → Shape → Start.
    - Once a stack has made the VM, don't **Apply** it again: that would undo console changes such as a resize. Never **Destroy** it: that deletes the VM.
+   - **What happened here** ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)):
+     - On the free-trial account, a script retried the launch with the OCI CLI every five or six minutes, outside the stack. Between 2026-12-03 and 2026-12-04 it was refused 205 times, at 1 OCPU and 6 GB as well.
+     - On 2026-12-05 the owner upgraded the account to Pay As You Go. Ten minutes later the script got the VM, at the full 2 OCPUs and 12 GB. That is one observation, not a rule. The upgrade costs nothing by itself, but see the [cost guard](#cost-guard-pay-as-you-go).
+     - The stack saved on 2026-11-27 had Ubuntu 20.04 and no public IP, so the VM was launched without it. The stack was deleted the same day.
 
    A stack saved while the public-IP switch was off makes the VM without a public address (its plan shows `assign_public_ip = "false"`). Add one afterwards: the instance → Attached VNICs → the VNIC → IPv4 Addresses → ⋮ → Edit → Ephemeral public IP.
 
-   **Idle reclamation.** Oracle may reclaim an Always Free instance that is idle for 7 days: CPU (95th percentile), network and, on Ampere, memory all under 20%. A quiet test site meets that. On 2026-11-27 Oracle's page didn't say whether Pay As You Go accounts are exempt. Upgrading is reported to help but isn't confirmed, and the choice is the owner's. Either way, add a budget alert (Billing → Budgets, about $1), so any charge sends an email.
-2. **Open ports 80 and 443 in OCI.** In the VCN's Default Security List (or a network security group), add ingress rules from `0.0.0.0/0` for TCP 80 and TCP 443. UDP 443 is optional (HTTP/3). SSH (22) is allowed already.
-3. **Open the same ports on the VM, before installing Docker.** Oracle's Ubuntu images ship with `iptables` rules that reject them. SSH in as `ubuntu`, find the `REJECT` line, and insert the rules above it (usually line 6):
+   **Idle reclamation.** Oracle may reclaim an Always Free instance that is idle for 7 days: CPU (95th percentile), network and, on Ampere, memory all under 20%. A quiet test site meets that. On 2026-11-27 Oracle's page didn't say whether Pay As You Go accounts are exempt. The account was upgraded on 2026-12-05, and that question is still unconfirmed. Either way, keep the budget alert of the [cost guard](#cost-guard-pay-as-you-go).
+2. **Open ports 80 and 443 in OCI.** In the VCN's Default Security List (or a network security group), add ingress rules from `0.0.0.0/0` for TCP 80 and TCP 443. UDP 443 is optional (HTTP/3). Without it, browsers stay on HTTP/2 even though Caddy offers HTTP/3. SSH (22) is allowed already. Done on 2026-11-28, for TCP only.
+3. **Open the same ports on the VM, before installing Docker.** Oracle's Ubuntu images ship with `iptables` rules that reject them. SSH in as `ubuntu` ([connecting](#connecting-to-the-vm)), find the `REJECT` line's number, and insert the rules at that number, which puts them above it.
+   - On the VM made on 2026-12-05 it was **line 5**. Older guides say 6.
+   - A rule inserted below the REJECT line has no effect.
 
    ```bash
-   sudo iptables -L INPUT --line-numbers
-   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+   sudo iptables -L INPUT --line-numbers    # note the REJECT line's number (5 here)
+   sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+   sudo iptables -I INPUT 5 -m state --state NEW -p tcp --dport 443 -j ACCEPT
    sudo netfilter-persistent save
+   sudo iptables -L INPUT --line-numbers    # 443 and 80 now sit above REJECT
    ```
 
    Save before Docker is installed. Docker adds its own rules when it starts, so saving afterwards stores them too, and they come back doubled at boot. Don't enable `ufw`, and don't flush the rules (`iptables -F`): the image relies on its preset rules, and SSH access can be lost. `ufw` wouldn't cover Docker's published ports anyway.
-4. **Install Docker Engine with the Compose plugin**, and add your user to the `docker` group. Docker's script works on Arm:
+4. **Install Docker Engine with the Compose plugin**, and add your user to the `docker` group. Docker's script works on Arm. Update the system first: the image can be weeks old. If `/var/run/reboot-required` exists afterwards, reboot before the first container starts (step 5 does it).
 
    ```bash
+   sudo apt update && sudo apt upgrade -y
    curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
    sudo usermod -aG docker $USER    # then log out and SSH in again
    ```
@@ -93,21 +106,73 @@ The owner does these steps, in the OCI console and then over SSH. Details added 
 
    ```bash
    echo '{ "log-driver": "local", "log-opts": { "max-size": "10m", "max-file": "5" } }' | sudo tee /etc/docker/daemon.json
-   sudo systemctl restart docker
+   sudo reboot                                   # or: sudo systemctl restart docker
+   docker info --format '{{.LoggingDriver}}'     # after reconnecting: prints local
    ```
 
-   That keeps about 50 MB per container. How long logs are kept is still open (PRD D14).
-6. **Clone the repository** on the VM, and check out the revision to release. The GitHub repository is public (checked 2026-11-27), so cloning needs no credentials, and anyone can read what is committed. The secrets live only in the two ignored files of the next step.
-7. **Point the domain at the VM** ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)). `xjor.dev` is registered at Cloudflare (2026-12-03). In Cloudflare, under the domain's DNS → Records, add an `A` record with name `*` and the VM's public IP as its content, with Proxy status **DNS only** (grey cloud). Never turn the proxy on: Cloudflare would then end HTTPS before Caddy, and the app would see Cloudflare's addresses instead of visitors'. This one record covers every project's subdomain, so later projects need no DNS change. Check it from any machine: `nslookup taxbuddy.xjor.dev` prints the VM's IP. If the VM is ever replaced and its IP changes, edit this record.
+   That keeps about 50 MB per container. How long logs are kept is still open (PRD D14). On 2026-12-05 the file was missing after the first try. Check the output, not just the command.
+6. **Clone the repository** on the VM, and check out the revision to release: `git clone https://github.com/XjorLml/Pa-Tax.git ~/Pa-Tax`. The GitHub repository is public (checked 2026-11-27), so cloning needs no credentials, and anyone can read what is committed. The secrets live only in the ignored `.env.web` of step 8.
+7. **Point the domain at the VM** ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)). `xjor.dev` is registered at Cloudflare (2026-12-03). In Cloudflare, under the domain's DNS → Records, add an `A` record with name `*` and the VM's public IP as its content, with Proxy status **DNS only** (grey cloud). Never turn the proxy on: Cloudflare would then end HTTPS before Caddy, and the app would see Cloudflare's addresses instead of visitors'. This one record covers every project's subdomain, so later projects need no DNS change. Check it from any machine: `nslookup taxbuddy.xjor.dev` prints the VM's IP. If the VM is ever replaced and its IP changes, edit this record. Added on 2026-12-05. A home network that uses NAT64 may also show an IPv6 address starting `64:ff9b::` for the name. Its resolver makes that from the A record, so there is nothing to remove.
 8. **Fill in the settings.** In `deploy/oci`, copy `env.web.example` to `.env.web`, fill it in, and run `chmod 600 .env.web`. For email, set `Email__SenderAddress=taxbuddy@xjor.dev` and a Brevo API key (`xkeysib-…`, not the SMTP key). A key made for the site, apart from the development one, can be revoked on its own. In Brevo, under Settings → Security → Authorized IPs, add the VM's public IP. Once Brevo has seen no new address for 30 days, it blocks calls from unknown ones.
-9. In Google Cloud, add `https://taxbuddy.xjor.dev/signin-google` to the OAuth client's redirect URIs. If Google asks, add `xjor.dev` to the consent screen's authorized domains. `Email__SiteAddress` is `https://taxbuddy.xjor.dev`. While the consent screen is in Testing mode, only the Google accounts listed as test users can sign in, so add each tester.
-10. The test site's Supabase project ([separate from development](#identity-and-environments)) needs the `profile-pictures` and `service-documents` buckets ([SETUP](SETUP.md#local-development)). Its connection string in `.env.web` uses the session pooler, in Npgsql keyword format, as in development.
-11. **Start the shared Caddy**, once: `cd deploy/proxy && docker compose up -d`. It holds ports 80 and 443 for every project on the VM. It also creates the `taxbuddy-edge` network that Tax Buddy's Compose file joins, so it must run before the first release: without it, Tax Buddy refuses to start with "network taxbuddy-edge declared as external, but could not be found". Caddy gets the certificate on the first visit to `https://taxbuddy.xjor.dev`, which needs step 7's DNS record. `docker compose logs caddy` shows whether it succeeded.
+   - **The connection string:** Supabase's Connect dialog gives a `postgresql://` URI by default, and the app rejects it. Choose its .NET type, or write it as `Host=<pooler host>;Port=5432;Database=postgres;Username=postgres.<project-id>;Password=<password>;SSL Mode=Require`. On 2026-12-05 the URI form was pasted first.
+   - **Quoting:** a value containing `$` or ` #` goes in single quotes. A database password of letters and digits needs no quoting.
+   - **Editing:** edit the file on the VM, in nano or through VS Code Remote-SSH ([connecting](#connecting-to-the-vm)). If an editor session is killed, nano leaves `.env.web.save` holding the settings, so delete it.
+   - **After a change:** run `docker compose up -d` to restart the app with the new values.
+9. In Google Cloud, create the **test site's own OAuth client**, apart from the development one: APIs & Services → Credentials → Create OAuth client ID → Web application, with the redirect URI `https://taxbuddy.xjor.dev/signin-google`. It was created on 2026-12-05. Its downloadable JSON file holds the secret, so delete it once the ID and secret are in `.env.web`. If Google asks, add `xjor.dev` to the consent screen's authorized domains. `Email__SiteAddress` is `https://taxbuddy.xjor.dev`. While the consent screen is in Testing mode, only the Google accounts listed as test users can sign in, so add each tester.
+10. **The test site's Supabase project** ([separate from development](#identity-and-environments)):
+    - **Region:** Southeast Asia (Singapore), beside the VM. A project's region can't be changed. One made in Sydney (`ap-southeast-2`) on 2026-12-05 had to be deleted and made again. The Free plan allows two active projects, so delete a wrong one before making another.
+    - **Security ([SDD](SDD.md#data-and-persistence-contracts)):** Supabase's Data API off, or pointed at an empty schema, and row-level security on every table. If the creation form offers automatic row-level security, switch it on. The development project has it: its `ensure_rls` trigger turns RLS on for each new table.
+    - **Open, 2026-12-05:** the new project had the Data API on and RLS off on all 19 tables. Fix both before testers use the site ([STATUS](delivery/STATUS.md#remaining-gates-and-decisions) G6).
+    - **Buckets:** `profile-pictures` and `service-documents`, both private ([SETUP](SETUP.md#local-development)).
+    - **Connection string:** the session pooler, in Npgsql keyword format (step 8).
+    - **Pausing:** the Free plan pauses a project after a week without activity, which takes the site down until it is resumed.
+11. **Start the shared Caddy**, once: `cd deploy/proxy && docker compose up -d`. Started on 2026-12-05; the certificate arrived 11 seconds later. It holds ports 80 and 443 for every project on the VM. It also creates the `taxbuddy-edge` network that Tax Buddy's Compose file joins, so it must run before the first release: without it, Tax Buddy refuses to start with "network taxbuddy-edge declared as external, but could not be found". Caddy gets the certificate on the first visit to `https://taxbuddy.xjor.dev`, which needs step 7's DNS record. `docker compose logs caddy` shows whether it succeeded.
+
+### Cost guard (Pay As You Go)
+
+Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)). The upgrade costs nothing by itself. Oracle authorizes about US$100 on the card (SGD 138.19 here) and reverses it, and the bank decides when that shows. Always Free resources stay free, but anything beyond them is billed automatically. Three guards keep the account at $0:
+
+1. **The quota policy `FreeTierOnly`** (Governance & Administration → Quota policies, in the tenancy). Oracle refuses anything past it instead of billing it:
+
+   ```
+   zero compute-core quotas in tenancy
+   set compute-core quota standard-a1-core-count to 2 in tenancy
+   set compute-core quota standard-e2-micro-core-count to 2 in tenancy
+   zero compute-memory quotas in tenancy
+   set compute-memory quota standard-a1-memory-count to 12 in tenancy
+   set block-storage quota total-storage-gb to 200 in tenancy
+   set block-storage quota backup-count to 5 in tenancy
+   ```
+
+   The VM uses the whole Ampere part, so a resize or a second Ampere VM is refused. The policy doesn't cover other services, such as load balancers and databases: check one is free before creating it. Change the policy only after checking Oracle's [Always Free page](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
+2. **A budget** (Billing → Budgets) on the root compartment: SGD 1 a month, with an email at 1% of actual spend. The owner created it on 2026-12-05. Oracle checks budgets once a day, and a budget only warns; it stops nothing.
+3. **Habits:**
+   - Create only shapes marked "Always Free-eligible".
+   - When terminating, tick "Permanently delete the attached boot volume". An unticked box left a 47 GB volume behind on 2026-11-28.
+   - Once a stack has made what it should, delete it (Delete, never Destroy).
+   - Billing → Cost analysis shows any charge.
+
+### Connecting to the VM
+
+- **SSH:** `ssh -i ~/.ssh/taxbuddy-oci.key ubuntu@129.221.175.154`, or a host entry. The owner's sessions froze when left idle, because their home network drops quiet connections. A keepalive in `~/.ssh/config` stops that:
+
+  ```
+  Host taxbuddy
+      HostName 129.221.175.154
+      User ubuntu
+      IdentityFile ~/.ssh/taxbuddy-oci.key
+      ServerAliveInterval 30
+      ServerAliveCountMax 4
+  ```
+
+  Then `ssh taxbuddy`. To close a frozen session, press Enter, then type `~.`.
+- **VS Code:** Remote-SSH runs on Windows, so it reads `C:\Users\<you>\.ssh\config`, and the key must be there too. Use F1 → Remote-SSH: Connect to Host → `taxbuddy`, then open `/home/ubuntu/Pa-Tax`. Its terminal runs on the VM.
+- **Edit only `.env.web` on the VM.** Make code changes on the PC, push them, and pull them at release. Other edits on the VM would clash with `git pull`.
 
 ### Each release, on the VM
 
 ```bash
-cd deploy/oci
+cd ~/Pa-Tax/deploy/oci
 git pull
 docker compose --profile migrate run --rm --build migrate           # database changes first (step 3 below)
 VERSION=$(git rev-parse --short HEAD) docker compose up -d --build  # then the new build
@@ -139,8 +204,8 @@ Rules for running the [Compose set-up](../deploy/oci/compose.yaml) and the [shar
 - **Keep secrets off screen.** `docker compose config` and `docker inspect taxbuddy-web-1` print the values from `.env.web`, the database password included. Don't paste their output into chats, issues or evidence.
 - **Build on the VM.** An image is built for the processor of the machine that builds it. An image built on an amd64 PC fails on the Arm VM with "exec format error".
 - **Order each release:** the `migrate` run first, then `up -d --build` ([above](#each-release-on-the-vm)).
-- **Reboots:** `restart: unless-stopped` brings the app and Caddy back after a reboot. The exception is a container stopped by hand with `docker compose stop`.
-- **Disk:** each release adds an image tagged with its commit, plus build cache. Check with `docker system df`. `docker image ls taxbuddy-web` lists earlier releases, and `docker image prune -a` removes every image no container uses. Rolling back rebuilds from git, so old images aren't needed. `docker builder prune` clears the build cache.
+- **Reboots:** `restart: unless-stopped` brings the app and Caddy back after a reboot. The exception is a container stopped by hand with `docker compose stop`. Not yet tried with the containers running (2026-12-05).
+- **Disk:** each release adds an image tagged with its commit, plus build cache. Check with `docker system df`. After the first build (2026-12-05): 1.2 GB of images and 5 GB of build cache, 3.9 GB of it reclaimable, on a 96 GB disk. `docker image ls taxbuddy-web` lists earlier releases, and `docker image prune -a` removes every image no container uses. Rolling back rebuilds from git, so old images aren't needed. `docker builder prune` clears the build cache.
 - **Updates:**
   - Docker itself updates with `sudo apt upgrade`.
   - Caddy updates from `deploy/proxy` with `docker compose pull`, then `docker compose up -d`.

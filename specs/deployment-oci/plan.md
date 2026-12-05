@@ -13,6 +13,7 @@ Scenarios: [spec](spec.md). Tracking: [tasks](tasks.md).
 | `tests/TaxBuddy.Web.Tests/DeploymentTests.cs`; the factory's `settings` | DP01–DP03 without a database | DP01–DP03 |
 | ADR 012, ADR 007, PRD, SDD, RELEASE, SETUP, privacy text, STATUS | The decision and the steps | All |
 | ADR 013, PRD D01, SDD, RELEASE, STATUS (2026-12-03) | The shared proxy, the domain and the DNS step | DP06, DP08 |
+| RELEASE, STATUS, PRD D11, SETUP, notes in ADRs 012 and 013 (2026-12-05) | The first deployment: the VM's shape, the cost guard, connecting, and corrected steps (firewall line, connection-string format, Supabase region and security) | DP06, DP07 |
 
 ## Approach
 
@@ -20,4 +21,4 @@ Build on the VM, so the image matches its Arm processor without cross-building. 
 
 ## Verification
 
-The web tests and the full suite; the published files run locally with the container's settings; the migration bundle against the development database. Since 2026-12-03: both Compose files and the Caddyfile run under local Docker, with a stub app and Caddy's local certificates (DP08). The image build and the deployment wait for the VM.
+The web tests and the full suite; the published files run locally with the container's settings; the migration bundle against the development database. Since 2026-12-03: both Compose files and the Caddyfile run under local Docker, with a stub app and Caddy's local certificates (DP08). The image build and the deployment waited for the VM. They were done on 2026-12-05, on the VM itself ([evidence](../../docs/delivery/evidence/2026-12-05-oci-first-deployment.md)).

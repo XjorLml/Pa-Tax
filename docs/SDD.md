@@ -97,7 +97,7 @@ One table for the whole stack. The owner approved every choice in this table on 
 | Email | Brevo, called from a background service in the application | Decided 2026-11-11 (ADR 007) |
 | Background work | ASP.NET Core's built-in hosted services | Decided 2026-11-11 |
 | Tests | xUnit; `WebApplicationFactory` for integration tests; bUnit for components where useful | Decided 2026-11-11 |
-| Hosting | Docker on an Oracle Cloud Infrastructure Compute VM in Singapore, with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md)). One Caddy is shared by the VM's projects. The test site is `taxbuddy.xjor.dev` ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)) | Decided 2026-11-24, replacing Render (ADR 007); shared Caddy and test-site address 2026-12-03; the VM's shape is still to confirm |
+| Hosting | Docker on an Oracle Cloud Infrastructure Compute VM in Singapore, with Caddy for HTTPS ([ADR 012](adr/012-oci-compute-docker-host.md)). One Caddy is shared by the VM's projects. The test site is `taxbuddy.xjor.dev` ([ADR 013](adr/013-shared-proxy-xjordev-subdomains.md)) | Decided 2026-11-24, replacing Render (ADR 007); shared Caddy and test-site address 2026-12-03. The VM's shape was confirmed when it was created on 2026-12-05: `VM.Standard.A1.Flex`, 2 OCPUs, 12 GB |
 | Editor | VS Code with C# Dev Kit | Owner asked to use it, 2026-11-11 ([SETUP](SETUP.md#reproducibility-record)) |
 | CI | GitHub Actions, once the repository has a remote | Decided 2026-11-11 |
 

@@ -7,8 +7,18 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
 - [x] DP01–DP03 web tests; DP04 and DP05 run locally ([evidence](../../docs/delivery/evidence/2026-11-24-oci-docker.md)).
 - [x] 2026-12-03: one Caddy shared by the VM's projects (`deploy/proxy`) and the test site at `taxbuddy.xjor.dev` (ADR 013); PRD D01, SDD, RELEASE and STATUS updated; DP08 run locally ([evidence](../../docs/delivery/evidence/2026-12-03-shared-proxy-xjordev.md)).
 - [x] The owner registers the domain: `xjor.dev` at Cloudflare, 2026-12-03, in place of `xjordev.com`.
-- [ ] Add the `*` A record, set to DNS only, once the VM's IP is known (RELEASE step 7).
-- [ ] The owner creates the VM in Singapore, opens ports 80 and 443, installs Docker, and fills in `deploy/oci/.env.web` (RELEASE).
-- [ ] Add `https://taxbuddy.xjor.dev/signin-google` to the Google OAuth client.
-- [ ] Start the shared Caddy (RELEASE step 11). DP06: first `docker compose up -d --build` on the VM; DP07: the smoke test.
-- [ ] Later: rate limits (SDD), the invited-testers limit (D20), volume and database backups (D11), encrypted keys.
+- [x] 2026-12-05: the VM (`VM.Standard.A1.Flex`, 2 OCPUs, 12 GB), created by the agent's CLI retry script after the owner upgraded the account to Pay As You Go. The cost guard: the quota policy `FreeTierOnly` (agent, at the owner's request) and a budget alert (owner) ([RELEASE](../../docs/RELEASE.md#cost-guard-pay-as-you-go)).
+- [x] 2026-12-05: the `*` A record, set to DNS only (RELEASE step 7).
+- [x] 2026-12-05: the owner opened the ports, installed Docker, limited its logs, and filled in `deploy/oci/.env.web` (RELEASE).
+- [x] 2026-12-05: the test site's own Google OAuth client, with `https://taxbuddy.xjor.dev/signin-google`.
+- [x] 2026-12-05: the shared Caddy, the migrations and the first `docker compose up -d --build` on the VM. DP06 passes apart from live chat ([evidence](../../docs/delivery/evidence/2026-12-05-oci-first-deployment.md)).
+- [ ] DP07, the rest:
+  - a message between two accounts, live in both;
+  - its notification email (check that the VM's IP is on Brevo's authorized IPs);
+  - a service document.
+- [ ] The test site's Supabase project:
+  - turn its Data API off;
+  - switch row-level security on for every table, and for new ones, as the development project does (SDD; found 2026-12-05).
+- [ ] Reboot the VM with the containers running, and check that both come back.
+- [ ] Proposal, not decided: lower `Microsoft.EntityFrameworkCore.Database.Command` to Warning in production. One user made 1,130 log lines in 2 hours (D14).
+- [ ] Later: rate limits (SDD), the invited-testers limit (D20), volume and database backups (D11), encrypted keys, and a paid Supabase plan before testers rely on the site (SDD).
