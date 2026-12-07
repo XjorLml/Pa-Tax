@@ -2,6 +2,7 @@
 @* F01 directory (PRD R01, R02; FT01–FT03, FT06, FT07). Static server rendering: no server connection, works without script. *@
 @inject DirectoryService Directory
 @inject NavigationManager Navigation
+@inject RequestLimits Limits
 
 @* Phone app bar and tab bar (prototype phoneShell, F02 BD10). *@
 <PhoneBar Brand="true" />
@@ -94,7 +95,15 @@
 
     @* F18 (D33, E2; prototype data-dir-results): the results region the page script dims while a sort or page link loads. *@
     <div data-dir-results>
-        @if (failed)
+        @if (tooMany)
+        {
+            @* F19 (SDD abuse limits): this address is past its limit, so nothing was searched. No prototype state; the
+               prototype's stateHTML, worded as the chat's "You're sending messages quickly" (F07 CH09). *@
+            <StateMessage IconName="info" Title="You're searching quickly" Text="Wait a moment and try again.">
+                <a class="btn btn-primary" href="@Display.DirectoryPath(query)">Try again</a>
+            </StateMessage>
+        }
+        else if (failed)
         {
             <StateMessage IconName="alert" Title="We couldn't load the accountants" Text="That's a problem on our side, not yours. Please try again.">
                 <a class="btn btn-primary" href="@Display.DirectoryPath(query)">Try again</a>
@@ -168,6 +177,7 @@
     private bool Visitor => HttpContext?.User.Identity?.IsAuthenticated != true;
     private DirectoryResult? result;
     private bool failed;
+    private bool tooMany;
 
     protected override async Task OnInitializedAsync()
     {
@@ -177,6 +187,13 @@
             // A service button was pressed on a wide screen, so the address holds two service values.
             // Send the browser to the one-value address so Back, reload and shared links stay clean (FT07).
             Navigation.NavigateTo(Display.DirectoryPath(query), replace: true);
+            return;
+        }
+
+        if (!Limits.AllowsDirectory(HttpContext))
+        {
+            tooMany = true;
+            ResponseStatus.Set(HttpContext, StatusCodes.Status429TooManyRequests);
             return;
         }
 

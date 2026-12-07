@@ -19,7 +19,7 @@
 | Schema changes | EF Core migrations in source control; never edit an applied migration | Upgrade tests from the previous schema (TP04) |
 | Error recovery | Separate loading, empty, error and "not available" states; keep the user's input. How each looks: [DESIGN](DESIGN.md#loading-and-busy-feedback) | Controlled read, write and start-up failures |
 | Diagnostics | Log event IDs, categories, duration and correlation IDs. Never log message text, email addresses, contact details or tokens | Review each logged field; test failure paths |
-| Security | HTTPS and HSTS, secure cookies, rate limits, capped input sizes, secrets outside the repository | Inspect production configuration (TP12) |
+| Security | HTTPS and HSTS, secure cookies, rate limits, capped input sizes, secrets outside the repository | Inspect production configuration (TP12). Rate limits: `RequestLimitTests` and TP29 (F19); a new limited address gets its own test there |
 | UI and locale | Follow DESIGN tokens, semantic HTML, labels and focus order. Format times through the one Asia/Manila helper | Browser accessibility and layout checks (TP06) |
 | Verification | Combine unit tests, data tests on the real provider, integration tests and browser checks | Evidence includes revision, environment, date, attribution, result |
 | Documentation | Update the owning contract and link it from specs; preserve attributed history | Link/anchor checks and final diff review |

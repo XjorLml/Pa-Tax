@@ -76,6 +76,9 @@ else
 // F04: Google sign-in and accounts (ADR 006).
 builder.AddTaxBuddyAccounts();
 
+// F19 (SDD abuse limits): directory requests and sign-in steps, counted per network address in this server's memory.
+builder.Services.AddSingleton<RequestLimits>();
+
 // F14: new-message emails (R08): queued with each message, sent by a background worker through Brevo or, in development,
 // written to artifacts/emails.
 builder.AddTaxBuddyEmail();
@@ -131,6 +134,9 @@ if (!app.Configuration.GetValue<bool>("Seo:AllowIndexing"))
         await next(context);
     });
 }
+
+// F19: before authentication, because the provider's return address is answered there, not by an endpoint.
+app.UseProviderReturnLimit();
 
 app.UseAuthentication();
 app.UseAuthorization();

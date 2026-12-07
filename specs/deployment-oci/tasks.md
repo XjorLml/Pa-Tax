@@ -21,4 +21,4 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
   - switch row-level security on for every table, and for new ones, as the development project does (SDD; found 2026-12-05).
 - [ ] Reboot the VM with the containers running, and check that both come back.
 - [ ] Proposal, not decided: lower `Microsoft.EntityFrameworkCore.Database.Command` to Warning in production. One user made 1,130 log lines in 2 hours (D14).
-- [ ] Later: rate limits (SDD), the invited-testers limit (D20), volume and database backups (D11), encrypted keys, and a paid Supabase plan before testers rely on the site (SDD).
+- [ ] Later: rate limits (SDD; built 2026-12-07 as [F19](../request-limits/spec.md), still to be deployed), the invited-testers limit (D20), volume and database backups (D11), encrypted keys, and a paid Supabase plan before testers rely on the site (SDD).

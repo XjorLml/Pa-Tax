@@ -27,7 +27,7 @@ In scope:
 - the release steps.
 
 Not in scope:
-- rate limits on sign-in and directory search (SDD; a separate change);
+- rate limits on sign-in and directory search (SDD; a separate change: built on 2026-12-07 as [F19](../request-limits/spec.md), not deployed yet);
 - how the test site is limited to invited testers (D20);
 - backups of the VM's volumes (D11);
 - Tax Buddy's own domain (D01). The test site uses a subdomain of the owner's domain (ADR 013).

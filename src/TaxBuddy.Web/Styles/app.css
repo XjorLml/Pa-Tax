@@ -3805,6 +3805,13 @@ main:has(> .panes) {
     margin-top: 14px;
   }
 
+  /* The prototype's class name "inline" is also a Tailwind utility (display: inline), and utilities win over this layer.
+     Until 2026-12-07 the sign-in banners lost their box for it: the icon sat alone above the words (found in F19).
+     An important declaration in this layer wins over the utility. */
+  .banner.inline:not([hidden]) {
+    display: flex !important;
+  }
+
   /* Directory heading and results line (taxbuddy.css .directory-heading). */
   .directory-heading {
     margin: 8px 0 16px;

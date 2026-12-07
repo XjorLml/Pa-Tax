@@ -24,11 +24,19 @@ else
         <h2>Welcome to Tax Buddy</h2>
         <p>@Lead</p>
 
-        @if (Error == "failed")
+        @if (Error == AccountEndpoints.FailedError)
         {
             <div class="banner danger inline" role="alert">
                 <Icon Name="alert" Size="18" />
                 <div>We couldn't sign you in with @Providers. Please try again.</div>
+            </div>
+        }
+        else if (Error == AccountEndpoints.WaitError)
+        {
+            @* F19 (SDD abuse limits): this address is past its sign-in limit. No prototype state; the prototype's banner. *@
+            <div class="banner warn inline" role="alert">
+                <Icon Name="info" Size="18" />
+                <div>Too many sign-in attempts. Wait a moment and try again.</div>
             </div>
         }
 
