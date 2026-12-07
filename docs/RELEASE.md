@@ -79,7 +79,7 @@ The owner does these steps, in the OCI console and then over SSH. Details added 
    A stack saved while the public-IP switch was off makes the VM without a public address (its plan shows `assign_public_ip = "false"`). Add one afterwards: the instance → Attached VNICs → the VNIC → IPv4 Addresses → ⋮ → Edit → Ephemeral public IP.
 
    **Idle reclamation.** Oracle may reclaim an Always Free instance that is idle for 7 days: CPU (95th percentile), network and, on Ampere, memory all under 20%. A quiet test site meets that. On 2026-11-27 Oracle's page didn't say whether Pay As You Go accounts are exempt. The account was upgraded on 2026-12-05, and that question is still unconfirmed. Either way, keep the budget alert of the [cost guard](#cost-guard-pay-as-you-go).
-2. **Open ports 80 and 443 in OCI.** In the VCN's Default Security List (or a network security group), add ingress rules from `0.0.0.0/0` for TCP 80 and TCP 443. UDP 443 is optional (HTTP/3). Without it, browsers stay on HTTP/2 even though Caddy offers HTTP/3. SSH (22) is allowed already. Done on 2026-11-28, for TCP only.
+2. **Open ports 80 and 443 in OCI.** In the VCN's Default Security List (or a network security group), add ingress rules from `0.0.0.0/0` for TCP 80 and TCP 443. UDP 443 is optional (HTTP/3). Without it, browsers stay on HTTP/2 even though Caddy offers HTTP/3. SSH (22) is allowed already, from anywhere. Done on 2026-11-28, for TCP only. Since 2026-12-07 SSH is allowed only from the owner's home address ([who can reach SSH](#connecting-to-the-vm)).
 3. **Open the same ports on the VM, before installing Docker.** Oracle's Ubuntu images ship with `iptables` rules that reject them. SSH in as `ubuntu` ([connecting](#connecting-to-the-vm)), find the `REJECT` line's number, and insert the rules at that number, which puts them above it.
    - On the VM made on 2026-12-05 it was **line 5**. Older guides say 6.
    - A rule inserted below the REJECT line has no effect.
@@ -166,6 +166,16 @@ Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026
   ```
 
   Then `ssh taxbuddy`. To close a frozen session, press Enter, then type `~.`.
+- **Who can reach SSH:** only the owner's home address, through one ingress rule for TCP 22 from that address with `/32`, in the Default Security List. The address isn't written here because the repository is public.
+  - **Why:** password logins are off and only the key works. Even so, from 2026-12-05 to 2026-12-07 the VM logged 4,055 failed logins from 57 addresses, all background scanning.
+  - **Done on 2026-12-07:** the owner changed the rule from `0.0.0.0/0`. The agent then read the rules with the OCI CLI:
+    - port 22 is open only to that address;
+    - the VM's network card has no network security groups;
+    - SSH from the owner's address still works, and the site still answers;
+    - the last failed login was logged 7 minutes after the change, none in the 7 minutes after that.
+  - **If the home address changes,** SSH and VS Code time out, but the site keeps working. Sign in to the OCI Console, which isn't affected. Go to Networking → Virtual cloud networks → `taxbuddy-vcn` → Security Lists → Default Security List, and edit the TCP 22 rule to the new address with `/32`. A browser search for "what is my IP" shows the address. The change applies within seconds.
+  - **From another network,** such as a phone hotspot, add a second rule for that address, and remove it afterwards.
+  - Leave the rules for TCP 80 and 443 at `0.0.0.0/0`, because visitors need them.
 - **VS Code:** Remote-SSH runs on Windows, so it reads `C:\Users\<you>\.ssh\config`, and the key must be there too. Use F1 → Remote-SSH: Connect to Host → `taxbuddy`, then open `/home/ubuntu/Pa-Tax`. Its terminal runs on the VM.
 - **Edit only `.env.web` on the VM.** Make code changes on the PC, push them, and pull them at release. Other edits on the VM would clash with `git pull`.
 
