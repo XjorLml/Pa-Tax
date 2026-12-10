@@ -154,15 +154,154 @@ function setOffline(offline) {
     });
 }
 
+
+// The profile editor (prototype editorParts): while typing, the listing checklist, its meter and the summary's count
+// follow the fields, and the last save's result clears. "I work here now" turns its end month off. Leaving with unsaved
+// changes asks first: the prototype's "Discard your changes?" for links inside the site, the browser's own question
+// for a reload or another site. Without script the page still works; the checklist changes after a save.
+let editorDirty = false;
+const editorForm = () => document.querySelector("form[data-editor]");
+
+function editorSteps(form) {
+    const value = id => (document.getElementById(id)?.value ?? "").trim() !== "";
+    return {
+        "f-name": value("f-name"),
+        "f-title": value("f-title"),
+        "f-summary": value("f-summary"),
+        "f-email": value("f-email"),
+        "f-consent": !!document.getElementById("f-consent")?.checked,
+        service: [...form.querySelectorAll('select[id^="f-svc-"][id$="-name"]')].some(s => s.value !== ""),
+    };
+}
+
+function updateEditor() {
+    const form = editorForm();
+    const list = document.querySelector("[data-checklist]");
+    if (!form || !list) return;
+    const steps = editorSteps(form);
+    const items = [...list.querySelectorAll("[data-step]")];
+    let done = 0;
+    for (const li of items) {
+        const key = li.dataset.step;
+        const ok = key in steps ? steps[key] : steps.service;
+        li.classList.toggle("done", ok);
+        if (ok) done++;
+    }
+    const text = list.querySelector("[data-checklist-text]");
+    if (text) {
+        if (done === items.length) {
+            text.textContent = list.dataset.listed === "true" ? "Everything needed to be listed is filled in." : "Everything is filled in. Save to be listed.";
+        } else {
+            text.innerHTML = "";
+            const strong = document.createElement("strong");
+            strong.textContent = `${done} of ${items.length}`;
+            text.append(strong, " details needed to be listed");
+        }
+    }
+    const meter = list.querySelector("[data-meter]");
+    if (meter && items.length) meter.style.width = `${Math.floor(done * 100 / items.length)}%`;
+    const count = document.querySelector("#f-summary-hint [data-count]");
+    const summary = document.getElementById("f-summary");
+    if (count && summary) count.textContent = summary.value.length.toLocaleString("en-US");
+}
+
+function setEndMonth(box) {
+    const end = box.closest(".row")?.querySelector('input[id$="-end"]');
+    if (!end) return;
+    end.disabled = box.checked;
+    if (box.checked) end.value = "";
+}
+
+export function setupEditor() {
+    editorDirty = false;
+    const form = editorForm();
+    if (!form) return;
+    form.querySelectorAll("input[data-current]").forEach(setEndMonth);
+}
+
+function onEditorInput(e) {
+    const form = e.target.closest?.("form[data-editor]");
+    if (!form) return;
+    editorDirty = true;
+    if (e.target.matches?.("input[data-current]")) setEndMonth(e.target);
+    const status = form.querySelector(".save-status");
+    if (status && status.textContent) { status.textContent = ""; status.className = "save-status"; }
+    updateEditor();
+}
+
+function askToDiscard(go) {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay center";
+    overlay.innerHTML = '<div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-text">' +
+        '<h2 id="discard-title">Discard your changes?</h2><p id="discard-text">Your profile edits haven\'t been saved.</p>' +
+        '<div class="actions"><button type="button" class="btn" data-keep>Keep editing</button>' +
+        '<button type="button" class="btn btn-danger" data-discard>Discard</button></div></div>';
+    const back = document.activeElement;
+    const close = () => { overlay.remove(); document.removeEventListener("keydown", onKey, true); back?.focus?.(); };
+    const onKey = e => { if (e.key === "Escape") { e.preventDefault(); close(); } };
+    overlay.querySelector("[data-keep]").addEventListener("click", close);
+    overlay.querySelector("[data-discard]").addEventListener("click", () => { editorDirty = false; overlay.remove(); document.removeEventListener("keydown", onKey, true); go(); });
+    document.addEventListener("keydown", onKey, true);
+    document.body.append(overlay);
+    overlay.querySelector("[data-keep]").focus();
+}
+
+function guardEditorLink(e) {
+    if (!editorDirty || !editorForm() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest?.("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname && url.hash) return; // "Add: …" links on this page
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    askToDiscard(() => { location.href = url.href; });
+}
+
+// The theme toggle is a plain form, so the page loads again. The prototype keeps focus on the toggle, so the button
+// that is shown after the load gets it back.
+const THEME_FOCUS = "taxbuddy-theme-focus";
+
+function restoreThemeFocus() {
+    try {
+        if (sessionStorage.getItem(THEME_FOCUS) !== "1") return;
+        sessionStorage.removeItem(THEME_FOCUS);
+    } catch { return; }
+    const button = [...document.querySelectorAll(".theme-toggle button")].find(b => b.getClientRects().length > 0);
+    button?.focus();
+}
+
 export function afterWebStarted(blazor) {
+    restoreThemeFocus();
+    document.addEventListener("submit", e => {
+        if (!e.target.matches?.(".theme-toggle")) return;
+        try { sessionStorage.setItem(THEME_FOCUS, "1"); } catch { }
+    }, true);
     setupPicture();
+    setupEditor();
     // Moving between pages replaces the page's content without a full load.
-    blazor.addEventListener("enhancedload", () => setupPicture());
+    blazor.addEventListener("enhancedload", () => { setupPicture(); setupEditor(); restoreThemeFocus(); });
+
+    document.addEventListener("input", onEditorInput);
+    document.addEventListener("change", onEditorInput);
+    document.addEventListener("click", guardEditorLink, true);
+    document.addEventListener("submit", e => { if (e.target.matches?.("form[data-editor]")) editorDirty = false; }, true);
+    window.addEventListener("beforeunload", e => { if (editorDirty && editorForm()) e.preventDefault(); });
 
     document.addEventListener("click", e => {
         const link = e.target.closest?.("a[href]");
         pressed = link ? { url: new URL(link.href, location.href), at: performance.now() } : null;
     }, true);
+    // Links inside the chat panes load the whole page (data-enhance-nav="false"). The prototype shows the page-move bar
+    // for them too (BD19 "open a chat"), so it shows here after the same 300 ms, until the next page replaces this one.
+    document.addEventListener("click", e => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest?.('[data-enhance-nav="false"] a[href]');
+        if (!link || link.target || link.hasAttribute("download")) return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+        startMove();
+    });
+    window.addEventListener("pageshow", e => { if (e.persisted) endMove(); });
     blazor.addEventListener("enhancednavigationstart", startMove);
     blazor.addEventListener("enhancednavigationend", endMove);
 

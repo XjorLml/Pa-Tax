@@ -11,5 +11,5 @@
 
     private int count;
 
-    protected override async Task OnInitializedAsync() => count = await Unread.CountAsync(HttpContext?.User);
+    protected override async Task OnInitializedAsync() => count = await Unread.CountAsync(HttpContext);
 }

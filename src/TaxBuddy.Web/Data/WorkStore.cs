@@ -92,15 +92,16 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
         Run(async db =>
         {
             var engagements = await db.ServiceEngagements.AsNoTracking().Include(e => e.Tasks)
-                .Where(e => e.AccountantAccountId == accountantId).ToListAsync(cancellationToken);
+                .Where(e => e.AccountantAccountId == accountantId).OrderBy(e => e.CreatedAt).ThenBy(e => e.Id).ToListAsync(cancellationToken);
+            // Prototype listHTML: clients in the order of their first service, each with its services' names.
             var clientIds = engagements.Select(e => e.ClientAccountId).Distinct().ToList();
             var names = await db.Users.AsNoTracking().Where(u => clientIds.Contains(u.Id))
                 .ToDictionaryAsync(u => u.Id, u => u.DisplayName, cancellationToken);
             var clients = clientIds
                 .Select(id => new AccountantClientEntry(id, names.GetValueOrDefault(id, "Client"),
                     engagements.Count(e => e.ClientAccountId == id),
-                    engagements.Count(e => e.ClientAccountId == id && e.Phase == ServicePhase.Requested)))
-                .OrderByDescending(c => c.Requests).ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.ClientId)
+                    engagements.Count(e => e.ClientAccountId == id && e.Phase == ServicePhase.Requested),
+                    engagements.Where(e => e.ClientAccountId == id).Select(e => e.ServiceName).ToList()))
                 .ToList();
             return new AccountantWorkspaceView(clients,
                 engagements.Count(e => e.Phase == ServicePhase.Active && !e.IsCompleted),
@@ -130,8 +131,8 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             if (engagements.Any(e => e.Phase == ServicePhase.Active)
                 && await AccountantAsync(db.AccountantProfiles.Where(p => p.OwnerAccountId == accountantId), cancellationToken) is { } profile)
             {
-                var open = engagements.Where(e => e.Phase != ServicePhase.Declined).Select(e => e.ServiceName).ToHashSet();
-                canAdd.AddRange(profile.Services.Where(s => !open.Contains(s)));
+                // Prototype clientHTML lists every offered service; one already open goes to its workspace ("existing").
+                canAdd.AddRange(profile.Services);
             }
 
             var documents = await DocumentCountsAsync(db, engagements, cancellationToken);

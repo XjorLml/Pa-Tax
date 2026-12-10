@@ -15,9 +15,16 @@
 
 @if (loadFailed)
 {
-    <StateMessage IconName="alert" HeadingLevel="1" Title="We couldn't open the review form" Text="That's a problem on our side, not yours. Please try again.">
-        <a class="btn btn-primary" href="@Path">Try again</a>
-    </StateMessage>
+    @* DESIGN: every state of the review page sits in the "Write a review" panel, under "Back to profile". *@
+    <div class="narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="@ProfilePath">Back to profile</a></nav>
+        <div class="panel titled">
+            <h1 id="page-title" tabindex="-1">Write a review</h1>
+            <StateMessage IconName="alert" Title="We couldn't open the review form" Text="That's a problem on our side, not yours. Please try again.">
+                <a class="btn btn-primary" href="@Path">Try again</a>
+            </StateMessage>
+        </div>
+    </div>
 }
 else if (view is not null)
 {

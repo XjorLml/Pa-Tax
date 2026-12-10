@@ -6,15 +6,19 @@
    emails turn off at once, without signing in, and can be turned back on here. Signed in without a link, it shows the
    setting with a switch. The address is shown only to the signed-in owner, since a forwarded link shouldn't reveal it. *@
 
-<SeoHead Title="Email notifications · Tax Buddy" Description="Turn Tax Buddy's new-message emails on or off." CanonicalPath="/email/off" />
+<SeoHead Title="Emails turned off · Tax Buddy" Description="Turn Tax Buddy's new-message emails on or off." CanonicalPath="/email/off" />
 <PhoneBar Title="Emails turned off" Back="/" />
-<DeskTitle Title="Email notifications" />
 
-<div class="single-inner">
+@* The prototype's infoPage('email-off'): a narrow panel titled "Emails turned off" holding the state, like the error
+   page. On phones the title is in the app bar. A visitor without a link can't be told their setting, so the title asks
+   them to sign in (recorded in DESIGN). *@
+<div class="narrow">
+<article class="panel prose info-state" aria-labelledby="page-title">
+    <h1 id="page-title" tabindex="-1">Emails turned off</h1>
     @if (account is null)
     {
         <StateMessage IconName="mail" Title="@(T is null ? "Sign in to change this setting" : "This link doesn't work any more")"
-                      Text="You can turn new-message emails on or off in Account.">
+                      Text="@(T is null ? "You can turn new-message emails on or off in Account." : "Sign in to change this setting.")">
             <a class="btn btn-primary" href="@AccountEndpoints.SignInPageAddress("/account")">Sign in</a>
         </StateMessage>
     }
@@ -33,6 +37,7 @@
             </form>
         </StateMessage>
     }
+</article>
 </div>
 
 @code {

@@ -1,0 +1,32 @@
+@using System.Security.Claims
+@using TaxBuddy.Web.Account
+@using TaxBuddy.Web.Services
+@inject NavigationManager Navigation
+@* The prototype's toast (index.html .toast): a dark line at the bottom of the window that fades after 4 seconds, here
+   for the results that land on another page (Services/Notice). It's drawn by the server, so it works without script;
+   the fade is CSS. *@
+
+@if (text is not null)
+{
+    <div class="toast" role="status">@text</div>
+}
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState>? Authentication { get; set; }
+
+    private string? text;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(new Uri(Navigation.Uri).Query);
+        var key = query.TryGetValue(Notice.Parameter, out var value) ? value.ToString() : null;
+        if (key is null)
+        {
+            text = null;
+            return;
+        }
+
+        var user = Authentication is null ? null : (await Authentication).User;
+        text = Notice.Text(key, user?.FindFirstValue(TaxBuddyClaimsFactory.DisplayNameClaim));
+    }
+}

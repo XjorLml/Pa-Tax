@@ -1,6 +1,5 @@
 ﻿@page "/Error"
 @attribute [TaxBuddy.Web.Account.TermsNotRequired]
-@using System.Diagnostics
 @* PRD R18: an error page with a support code and a way back. Never shows exception details. *@
 
 <PhoneBar Title="Something went wrong" Back="/" />
@@ -34,6 +33,7 @@
 
     protected override void OnInitialized()
     {
-        RequestId ??= Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+        // The prototype's short code ("7F3K-21"), the start of the trace ID; the same code is logged with the error.
+        RequestId ??= TaxBuddy.Web.Services.SupportCode.For(HttpContext);
     }
 }

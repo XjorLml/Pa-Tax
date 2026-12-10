@@ -17,7 +17,7 @@ The site explains itself: About, Help and contact, and For accountants, reachabl
 - **About** names the operator and contact email (`LegalText`).
 - **For accountants** offers "Create your profile" (sign in, then the editor) to visitors, "Go to my profile" to accountants, and a one-role note to signed-in clients.
 
-**Exclusions:** the "emails off" page (R08) and Help answers about service work (F03) and emails (R08).
+**Exclusions:** the "emails off" page (R08) and Help answers about service work (F03) and emails (R08). (As of 2026-11-23 these were added: the emails-off page in F14, and the Help answers with F03 and F14. Since 2026-12-08 the emails-off page uses the info-panel layout, "Emails turned off"; For accountants shows its benefits in three columns from 760 px; the error page has a short support code; see [DESIGN, 2026-12-08](../../docs/DESIGN.md#prototype-alignment-2026-12-08).)
 
 ## Acceptance scenarios
 

@@ -74,6 +74,19 @@ After a [comparison](../../docs/delivery/evidence/2026-11-24-prototype-site-comp
 | CS24 / BR18, D31 (2026-12-03) | On a client's page, the accountant sends "Add service" twice for the last service they offer that the client doesn't have | One service. The first post opens it with "Service added.", the second with "This service already has a workspace." Before, the second got an empty HTTP 400, because the page no longer drew the form | Web test (`RepeatedPostTests`) |
 | CS25 / BR18, D31 (2026-12-03) | The uploader sends "Remove document" twice | Removed once, with one history line. The first post shows "Document removed.", the second the documents as they are. Before, the second got an empty HTTP 400, because the page no longer drew the confirm step | Web test (`ServiceDocumentsTests`) |
 
+## Prototype alignment (2026-12-08)
+
+The user asked to "apply all missing from prototype to the site". These scenarios follow the prototype's `service-workspace.js` default screens. Presentation and the full list: [DESIGN](../../docs/DESIGN.md#prototype-alignment-2026-12-08).
+
+| ID / requirement | Given / when | Observable result in the application | Verification |
+|---|---|---|---|
+| CS26 / R19 | An accountant opens Clients | Clients appear in the order of their first service. Each shows "N services · N awaiting acceptance" and a line with its services' names. An empty list says "A client appears here after they request one of your services. Saving your profile alone does not share their details." | Web test (CS02 flow) |
+| CS27 / R20 | A client opens My accountants | A saved accountant has a ghost "Remove saved" at the panel's top right, named for the accountant. An accountant who isn't saved shows a "Service history" pill instead. A removal says "Removed from your saved list. Existing service work remains accessible." | Web test (repeated remove) |
+| CS28 / R21 | A client with no conversation opens a service; an accountant opens a request | The client sees "Message accountant". The accountant sees "Accept request" and "Decline request". A declined service shows only its "Declined" pill, with no separate panel | Web test |
+| CS29 / R22, BR16 | The accountant saves the checklist with nothing changed; the checklist reaches 30 tasks; a service has no tasks | "No checklist changes to save." (a repeat of a real save still says "Checklist progress saved.", CS22). At 30 tasks the add form gives way to "This checklist has 30 tasks, the most it can hold.". With no tasks: "No tasks yet. Progress starts after the accountant adds a checklist." | Web test (no change); the cap and empty text by code review |
+| CS30 / R19–R21 | The data can't be loaded on any workspace page; a visitor opens one on a phone | "Could not load your workspace" with Try again (HTTP 503). A visitor gets a back arrow to the directory and no tab bar. Request a service's sign-in state reads "Sign in to see your workspace", and its Back goes to the workspace | Code review; browser check pending |
+| CS31 / R21 | On a client's page, the accountant adds a service the client already has open | Every offered service is listed. Choosing an open one goes to it with "This service already has a workspace." | Code review (the existing "existing" path, CS24) |
+
 ## Decisions and evidence limits
 
 The private-save/request/accept model is confirmed. Other lifecycle, editing/completion and demo file policies remain proposals. Demo files: generated PDF/CSV/TXT, 5 MiB maximum simulated size; unsupported/oversize samples exist to exercise rejection. Actual storage provider, scanning, limits, retention, deletion and relationship termination must be decided before real documents are accepted. See [ADR 009](../../docs/adr/009-private-service-workspaces.md).

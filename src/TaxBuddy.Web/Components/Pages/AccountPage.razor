@@ -124,10 +124,6 @@
             <section class="details-card is-editing" id="details" aria-labelledby="details-heading">
                 <h2 id="details-heading">Edit your details</h2>
                 @SharedWithNote
-                @if (detailsFailed)
-                {
-                    <div class="banner danger" role="alert"><Icon Name="alert" Size="18" /><div>We couldn't save your details. Please try again.</div></div>
-                }
                 <form method="post" @formname="client-details" @onsubmit="SaveDetailsAsync" novalidate class="form">
                     <AntiforgeryToken />
                     <fieldset>
@@ -163,6 +159,11 @@
                         @Field("details-industry", ClientDetailsRules.Fields.Industry, "Industry", DetailsForm.Industry, placeholder: "e.g. Food and drink")
                     </fieldset>
                     <p class="note"><Icon Name="info" Size="18" /><span>Don't add your TIN or other ID numbers here. Give them privately when an accountant asks for them.</span></p>
+                    @if (detailsFailed)
+                    {
+                        @* The prototype's status line under the note. A static form fails on the server, not offline. *@
+                        <p class="save-status fail" role="alert">Not saved: we couldn't reach the server. Your changes are still here.</p>
+                    }
                     <div class="actions">
                         <button type="submit" class="btn btn-primary">Save details</button>
                         <a class="btn" href="/account#details">Cancel</a>
@@ -227,6 +228,16 @@
                     </div>
                 </li>
             }
+            else if (emailUnavailable)
+            {
+                @* The prototype always shows this row; when the setting can't be read it says so, as the profile row does. *@
+                <li>
+                    <div class="mi">
+                        <Icon Name="mail" />
+                        <span class="mi-main">Email notifications<small>Status unavailable right now</small></span>
+                    </div>
+                </li>
+            }
             <li>
                 <form method="post" action="@AccountEndpoints.SignOutPath">
                     <AntiforgeryToken />
@@ -246,7 +257,9 @@
         </ul>
     }
 
-    <nav class="infolinks" aria-label="About Tax Buddy">
+    @* The prototype's infoLinksHTML under the menus. The footer repeats them on every page (R16), so on wide screens,
+       where the footer is in view, these are left out, and the two lists have different names. *@
+    <nav class="infolinks" aria-label="Information pages">
         <a href="/about">About</a>
         <a href="/help">Help</a>
         <a href="/for-accountants">For accountants</a>
@@ -374,6 +387,7 @@
     private ListingStatus? status;
     private bool statusUnavailable;
     private EmailSetting? email;
+    private bool emailUnavailable;
 
     private string ProfileStatusText => statusUnavailable ? "Status unavailable right now"
         : status?.IsListed == true ? "Listed in the directory" : "Not listed yet";
@@ -398,7 +412,8 @@
             }
             catch (Exception ex) when (ex is System.Data.Common.DbException or TimeoutException or InvalidOperationException)
             {
-                email = null; // The row is left out when the database is down; the rest of Account still works.
+                email = null; // The row says the status can't be read, like the profile row; the rest of Account still works.
+                emailUnavailable = true;
             }
         }
         if (!isAccountant)

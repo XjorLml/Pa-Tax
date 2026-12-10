@@ -36,7 +36,15 @@
             else if (listFailed)
             {
                 <StateMessage IconName="alert" Title="We couldn't load your chats" Text="That's a problem on our side, not yours. Please try again.">
-                    <button type="button" class="btn" data-needs-connection disabled="@NotLive" @onclick="ReloadAsync">Try again</button>
+                    @if (AssignedRenderMode is null)
+                    {
+                        @* A static page (a not-available state) has no live panel, so Try again loads the page again. *@
+                        <a class="btn" href="@Navigation.Uri">Try again</a>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn" data-needs-connection disabled="@NotLive" @onclick="ReloadAsync">Try again</button>
+                    }
                 </StateMessage>
             }
             else if (conversations is { Count: 0 })
@@ -128,6 +136,9 @@
                         @* F02 BD17 (2026-12-03): the name links to the other person's page; the chevron says it can be pressed.
                            It replaces the View profile button, which is now in the More menu. *@
                         <a class="title-link" href="@href" title="@PeerLabel"><span>@PeerName</span><Icon Name="chevron" /></a>
+                        @* On phones this header is for screen readers only, and the app bar carries the link: the plain
+                           name keeps the heading without a tab stop no one can see. *@
+                        <span class="title-plain">@PeerName</span>
                     }
                     else
                     {
@@ -385,6 +396,7 @@
     private IJSObjectReference? module;
     private DotNetObjectReference<ChatPanes>? self;
     private int renderedCount = -1;
+    private int shownUnread = -1;
     private bool composerReady;
     private bool confirmingBlock;
     private bool focusDialog;
@@ -494,6 +506,18 @@
 
             focusDialog = focusMenu = false;
 
+            // The prototype's Chats count in the site bar and tab bar follows the list live; the static layout drew it
+            // when the page loaded, so the panel updates it here. The open conversation is read, so it isn't counted.
+            if (conversations is not null && !listFailed)
+            {
+                var unread = conversations.Where(c => c.Id != ConversationId).Sum(c => c.Unread);
+                if (unread != shownUnread)
+                {
+                    shownUnread = unread;
+                    await module.InvokeVoidAsync("unread", unread);
+                }
+            }
+
             var count = Messages.Count + pending.Count;
             if (count != renderedCount)
             {
@@ -546,7 +570,7 @@
                 var after = thread?.Messages.Count(m => !m.Mine) ?? 0;
                 if (before >= 0 && after > before)
                 {
-                    announcement = $"New message from {Display.FirstName(PeerName)}.";
+                    announcement = "New message."; // The prototype's announcement.
                 }
             }
             catch (Application.Directory.DataUnavailableException)
@@ -778,7 +802,7 @@
                 break;
             case SendOutcome.Failed:
                 message.Status = SendStatus.Failed;
-                announcement = "Not sent. Your message is shown with a Retry button.";
+                announcement = "Message not sent. You can retry."; // The prototype's announcement.
                 break;
             case SendOutcome.Blocked:
                 // Blocked meanwhile (F10): the text stays in the tab, and the panel shows the blocked note.

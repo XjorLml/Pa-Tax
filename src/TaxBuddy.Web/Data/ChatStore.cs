@@ -235,8 +235,9 @@ public sealed class ChatStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             return true;
         }, cancellationToken);
 
-    public Task<int> UnreadTotalAsync(Guid accountId, CancellationToken cancellationToken) =>
-        Run(db => db.Messages.CountAsync(m => m.SenderAccountId != accountId && db.Conversations.Any(c => c.Id == m.ConversationId
+    public Task<int> UnreadTotalAsync(Guid accountId, Guid? exceptConversationId, CancellationToken cancellationToken) =>
+        Run(db => db.Messages.CountAsync(m => m.SenderAccountId != accountId && m.ConversationId != exceptConversationId
+            && db.Conversations.Any(c => c.Id == m.ConversationId
             && ((c.ClientAccountId == accountId && (c.ClientReadAt == null || m.SentAt > c.ClientReadAt))
                 || (c.AccountantAccountId == accountId && (c.AccountantReadAt == null || m.SentAt > c.AccountantReadAt)))),
             cancellationToken), cancellationToken);

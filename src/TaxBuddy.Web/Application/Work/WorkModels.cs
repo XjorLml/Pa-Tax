@@ -22,7 +22,7 @@ public sealed record ClientWorkspaceView(IReadOnlyList<ClientAccountantEntry> Ac
 }
 
 /// <summary>A row of the accountant's "Clients": requesting or engaged clients only (R19).</summary>
-public sealed record AccountantClientEntry(Guid ClientId, string Name, int Services, int Requests);
+public sealed record AccountantClientEntry(Guid ClientId, string Name, int Services, int Requests, IReadOnlyList<string> ServiceNames);
 
 public sealed record AccountantWorkspaceView(IReadOnlyList<AccountantClientEntry> Clients, int InProgress, int NewRequests);
 

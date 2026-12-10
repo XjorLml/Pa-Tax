@@ -55,10 +55,16 @@
 
 <SectionOutlet SectionName="@PhoneTabs.Section" />
 
+<NoticeToast />
+
+@* Blazor's crash bar on interactive pages (it shows this element by its id). The prototype has none; it uses the
+   prototype's danger banner, fixed to the bottom of the window. *@
 <div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+    <div class="banner danger" role="alert">
+        <Icon Name="alert" Size="18" />
+        <div>Something went wrong on this page. <a href="." class="reload">Reload the page</a></div>
+        <button type="button" class="dismiss" aria-label="Dismiss">&times;</button>
+    </div>
 </div>
 
 @code {

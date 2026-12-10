@@ -191,7 +191,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var values = HiddenFields(tab.Html, "Reports go to the Tax Buddy team");
         values["Form.Reason"] = "FakeOrMisleading";
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, address, () => new FormUrlEncodedContent(values)), $"/accountants/{profile}?reported=profile");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, address, () => new FormUrlEncodedContent(values)), $"/accountants/{profile}?notice=report-sent");
         await using var db = app.Schema.CreateContext();
         Assert.Equal(1, await db.Reports.CountAsync(r => r.ReporterAccountId == client.Id && r.ProfileId == profile));
     }
@@ -206,7 +206,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var tab = await OpenAsync(client.Session, address);
         var values = HiddenFields(tab.Html, "Reports go to the Tax Buddy team");
         values["Form.Reason"] = "FakeOrMisleading";
-        await AssertBothGoAsync([await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values))], $"/accountants/{profile}?reported=profile");
+        await AssertBothGoAsync([await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values))], $"/accountants/{profile}?notice=report-sent");
 
         values["Form.Reason"] = "SpamOrScam";
         var other = await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values));
@@ -225,7 +225,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var tab = await OpenAsync(client.Session, $"/accountants/{profile}");
 
         await AssertBothGoAsync(await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "work-profile-actions"))),
-            $"/accountants/{profile}?saved=added");
+            $"/accountants/{profile}?notice=added");
         await using var db = app.Schema.CreateContext();
         Assert.Equal(1, await db.SavedAccountants.CountAsync(s => s.ClientAccountId == client.Id));
     }
@@ -237,10 +237,10 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var client = await RegisterAsync(AccountRole.Client, "Olive Reyes");
         var added = await OpenAsync(client.Session, $"/accountants/{profile}");
         await AssertBothGoAsync([await SendAsync(added.Cookies, HttpMethod.Post, WorkEndpoints.SavedPath, new FormUrlEncodedContent(HiddenFields(added.Html, "work-profile-actions")))],
-            $"/accountants/{profile}?saved=added");
+            $"/accountants/{profile}?notice=added");
         var tab = await OpenAsync(client.Session, "/workspace");
 
-        var answers = await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "No services requested yet.")));
+        var answers = await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "work-accountants")));
 
         var first = await AnswerAsync(answers[0]);
         Assert.StartsWith("/workspace", first);

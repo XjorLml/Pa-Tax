@@ -30,6 +30,8 @@ builder.Services.AddDbContextFactory<TaxBuddyDbContext>((services, options) =>
     options.UseNpgsql(services.GetRequiredService<IConfiguration>().GetConnectionString("TaxBuddy")));
 
 builder.Services.AddSingleton<IClock, SystemClock>();
+// PRD R18: the error page's short support code is logged beside the error.
+builder.Services.AddExceptionHandler<TaxBuddy.Web.Services.SupportCodeLogger>();
 builder.Services.AddScoped<IDirectoryStore, DirectoryStore>();
 builder.Services.AddScoped<DirectoryService>();
 builder.Services.AddScoped<IProfileStore, ProfileStore>();

@@ -40,14 +40,18 @@ public static class WorkEndpoints
             }
 
             var outcome = await work.SaveAsync(ChatDisplay.ViewerOf(context.User), new AccountantId(id), on == "true");
+            var back = LocalAddress.OrHome(returnUrl);
             if (outcome == WorkOutcome.NotAllowed)
             {
-                return Results.BadRequest();
+                // The prototype ignores the press (for example, a profile unlisted since the page was drawn); going back
+                // shows the page as it is now, instead of a bare error.
+                return Results.LocalRedirect(back);
             }
 
-            var back = LocalAddress.OrHome(returnUrl);
-            var result = outcome == WorkOutcome.Failed ? "failed" : on == "true" ? "added" : "removed";
-            return Results.LocalRedirect(back + (back.Contains('?') ? "&" : "?") + "saved=" + result);
+            // "Added" is the prototype's toast, wherever the page scrolled to; a failure or a removal is a line on the page.
+            return outcome == WorkOutcome.Failed || on == "false"
+                ? Results.LocalRedirect(back + (back.Contains('?') ? "&" : "?") + "saved=" + (outcome == WorkOutcome.Failed ? "failed" : "removed"))
+                : Results.LocalRedirect(Notice.Add(back, Notice.AccountantAdded));
         });
 
         endpoints.MapPost("/work/{id:guid}/files", async (Guid id, HttpContext context, IAntiforgery antiforgery, ServiceDocuments documents) =>

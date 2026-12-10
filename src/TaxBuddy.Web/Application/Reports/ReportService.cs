@@ -1,3 +1,4 @@
+using TaxBuddy.Web.Services;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 using TaxBuddy.Web.Application.Chat;
@@ -159,8 +160,9 @@ public sealed class ReportService(IReportStore store, IClock clock, ILogger<Repo
     /// <summary>Where a sent report goes back to, with the thanks line: the profile, the review or the chat.</summary>
     private static string ThanksPath(ReportTarget target) => target.Kind switch
     {
-        ReportKind.Profile => $"/accountants/{target.ProfileId}?reported=profile",
-        ReportKind.Review => $"/accountants/{target.ProfileId}?reported=review#review-{target.TargetId:D}",
+        // The prototype's toast, seen wherever the page opens (Services/Notice); the chat keeps its own line.
+        ReportKind.Profile => $"/accountants/{target.ProfileId}?{Notice.Parameter}={Notice.ReportSent}",
+        ReportKind.Review => $"/accountants/{target.ProfileId}?{Notice.Parameter}={Notice.ReportSent}#review-{target.TargetId:D}",
         _ => $"/chats/{target.TargetId:D}?reported=1",
     };
 }

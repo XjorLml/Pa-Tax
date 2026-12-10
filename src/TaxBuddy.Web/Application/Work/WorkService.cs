@@ -87,7 +87,7 @@ public sealed class WorkService(IWorkStore store, IClock clock)
 
             if (serviceName is null || !accountant.Services.Contains(serviceName))
             {
-                return new WorkResult(WorkOutcome.Invalid, Problem: "Choose a service this accountant offers.");
+                return new WorkResult(WorkOutcome.Invalid, Problem: "Choose a service offered by this accountant.");
             }
 
             var now = clock.UtcNow;

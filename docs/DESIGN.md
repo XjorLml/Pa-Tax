@@ -145,11 +145,111 @@ This table says which states each screen has. How a loading, busy or failed stat
 | Account deletion (R09) | Confirm, deleting, failed, deleted | Two-step confirmation that names what will be removed. Failure keeps the user signed in. **Built in F12 (2026-11-23)** from the prototype's `deleteHTML`: a red "Delete account" item in a separate Account menu; "Delete your account?" with the list for the role and the chats note; then "Are you sure?" with "Delete my account". The list names "Your profile picture and email notifications for this account." as in the prototype; until 2026-11-24 it left out the email part, while R08 wasn't built. Recorded deviations: static steps (`?step=confirm`); and a "Your account was deleted" state on the page instead of the prototype's toast on the directory, because static pages have no toasts. In chats the other person sees "Deleted user" and "This client/accountant deleted their account. You can still read this conversation, but you can't reply." |
 | Ratings and reviews (R13, R14) | No reviews, some reviews, can review, cannot review (with the reason), writing, saved, replying | Stars always come with a number and a count, never stars alone. The review form explains what will be public. An accountant's own profile shows Reply on each review. **Built in F09 (2026-11-17)** from `reviewsHTML`, `reviewPageHTML`, `ratingLine` and the sort links. **Deviations:** the star picker is real radio inputs drawn as the prototype's star buttons (stars up to the checked one light up through CSS), so it works without script. Toasts become a status line in the Reviews section after the redirect. Reply and Edit reply are links that open the box (`?reply=`), and Cancel is a link. "Report this review" came with R15 (F10). No sample reviews in the development seed |
 | Portfolio highlights (R12) | None, some, editing | Shown as cards on the profile and as a count on directory cards. The editor warns against naming clients. **Built in F08** (2026-11-17) from the prototype's `portfolioFieldset`, `.pf` section and card fact: the section sits between Services and Experience and is left out when there are none; "What you did" is a one-line field, as in the prototype |
-| Report and block (R15) | Choose a reason, sent, cancelled; blocked by me, blocked by them | Report sits on profiles, reviews and chats. Block asks for confirmation and can be undone. **Built in F10 (2026-11-18)** from the prototype's report dialog, `REPORT_REASONS`, `thread-tools` (since 2026-12-03 the More menu, below), block dialog and notes. **Deviations:** reporting is a page (`/report/{kind}/{id}`) rather than a dialog, so it works without script. The reasons are real radio inputs drawn as the prototype's chips. The toast becomes a "Thanks. Your report was sent to the Tax Buddy team." line where the reporter returns. The blocked client's review page ("You can't review {first}", BR19), the profile line "You can't review {first}.", the report page's item name, "own content" and "already reported" states, and the block failure lines have no prototype counterpart. "Blocked…" and "Unblocked." show as a line (BD11). New tokens from the prototype: `--on-danger`, `--overlay`. **Since 2026-12-03 ([F02 BD17](../specs/brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17), chosen and built):** the chat's Report and Block are in one More menu at the right edge of the conversation's header, in the app bar on phones, instead of the row of links above the messages (`thread-tools`). The menu says "View profile" (a client) or "View client details" (an accountant), "Report conversation" and "Block {first}" in red ("Unblock {first}" while blocked). The conversation's name, with a chevron, links to the same page, so there's no View profile button or icon, in a thread or a new chat. An accountant's link goes to their page for the client, which since 2026-12-03 also opens for a client who has only chatted, with "No services with {first} yet" ([F17 CD09](../specs/client-details/spec.md#acceptance-scenarios)). "Blocked…", "Unblocked." and the chat's thanks line now sit above the message box. The prototype's two-icon version is kept as "Before" on the options page (`opt=chathead-current`); not chosen. New token from the prototype: `--elev-hover` |
-| Information pages (R16–R18) | Privacy, terms, about, help, for accountants, emails off, not found, error | Linked from the footer on wide screens and from the home and account pages on phones. **About, Help and contact, For accountants: built in F13 (2026-11-23)** from the prototype's `infoPage`. They're linked from the footer and Account, and visitors see "For accountants" in the site bar from 900 px. Recorded deviations: Help keeps only questions about built features (until 2026-11-23 no service work or email questions; since then the prototype's service, documents and email questions, the documents answer with the decided policy; the providers the site offers, so Google only while Microsoft is archived), and About names the real operator where the prototype keeps example contact details. For accountants tells a signed-in client that an account has one role. The "emails off" page waits for R08. **Legal pages, prototype 2026-11-21 (D10):** a long-document layout made up of the draft note, a version line, a "The short version" box, a "Contents" list (two columns on wide screens, one on phones) and numbered `h2` sections in the 24 px section style. Tables (the cookie table) stack into labelled rows on phones. The contents links jump to the section heading; on the site they become plain `#` anchors. The prototype shows a summary of each section. **Site, F11 (2026-11-21):** the same layout with the full owner-approved text from [docs/legal](legal/drafting-notes.md), without the blocks for unbuilt features. It has three tables (purposes, providers and cookies), all stacking on phones, and contents links of the form `/terms#terms-3`, because a bare `#` link would resolve against the base address |
+| Report and block (R15) | Choose a reason, sent, cancelled; blocked by me, blocked by them | Report sits on profiles, reviews and chats. Block asks for confirmation and can be undone. **Built in F10 (2026-11-18)** from the prototype's report dialog, `REPORT_REASONS`, `thread-tools` (since 2026-12-03 the More menu, below), block dialog and notes. **Deviations:** reporting is a page (`/report/{kind}/{id}`) rather than a dialog, so it works without script. The reasons are real radio inputs drawn as the prototype's chips. The toast becomes a "Thanks. Your report was sent to the Tax Buddy team." line where the reporter returns; since 2026-12-08 it is the site's toast on the profile (profile and review reports, [below](#prototype-alignment-2026-12-08)), and the chat keeps its line above the message box. The blocked client's review page ("You can't review {first}", BR19), the profile line "You can't review {first}.", the report page's item name, "own content" and "already reported" states, and the block failure lines have no prototype counterpart. "Blocked…" and "Unblocked." show as a line (BD11). New tokens from the prototype: `--on-danger`, `--overlay`. **Since 2026-12-03 ([F02 BD17](../specs/brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17), chosen and built):** the chat's Report and Block are in one More menu at the right edge of the conversation's header, in the app bar on phones, instead of the row of links above the messages (`thread-tools`). The menu says "View profile" (a client) or "View client details" (an accountant), "Report conversation" and "Block {first}" in red ("Unblock {first}" while blocked). The conversation's name, with a chevron, links to the same page, so there's no View profile button or icon, in a thread or a new chat. An accountant's link goes to their page for the client, which since 2026-12-03 also opens for a client who has only chatted, with "No services with {first} yet" ([F17 CD09](../specs/client-details/spec.md#acceptance-scenarios)). "Blocked…", "Unblocked." and the chat's thanks line now sit above the message box. The prototype's two-icon version is kept as "Before" on the options page (`opt=chathead-current`); not chosen. New token from the prototype: `--elev-hover` |
+| Information pages (R16–R18) | Privacy, terms, about, help, for accountants, emails off, not found, error | Linked from the footer on wide screens and from the home and account pages on phones. **About, Help and contact, For accountants: built in F13 (2026-11-23)** from the prototype's `infoPage`. They're linked from the footer and Account, and visitors see "For accountants" in the site bar from 900 px. Recorded deviations: Help keeps only questions about built features (until 2026-11-23 no service work or email questions; since then the prototype's service, documents and email questions, the documents answer with the decided policy; the providers the site offers, so Google only while Microsoft is archived), and About names the real operator where the prototype keeps example contact details. For accountants tells a signed-in client that an account has one role. The emails-off page (R08, F14) has used the prototype's info-panel layout, "Emails turned off", since 2026-12-08; a visitor without a valid link sees "Sign in to change this setting" there instead (recorded deviation: the prototype has no visitor state). **Legal pages, prototype 2026-11-21 (D10):** a long-document layout made up of the draft note, a version line, a "The short version" box, a "Contents" list (two columns on wide screens, one on phones) and numbered `h2` sections in the 24 px section style. Tables (the cookie table) stack into labelled rows on phones. The contents links jump to the section heading; on the site they become plain `#` anchors. The prototype shows a summary of each section. **Site, F11 (2026-11-21):** the same layout with the full owner-approved text from [docs/legal](legal/drafting-notes.md), without the blocks for unbuilt features. It has three tables (purposes, providers and cookies), all stacking on phones, and contents links of the form `/terms#terms-3`, because a bare `#` link would resolve against the base address |
 | Legal and privacy prompts (D10, 2026-11-21) | Shown always; agree page: ready, not ticked (error), failed save | Decided by the user in a question session. The prototype has them first, and the site has them since F11 (2026-11-21). **Agreeing again (R16):** prototype `agreeHTML`, site `/account/agree`. It shows "We've updated our terms", the date, the same box as registration, Continue and Sign out. Recorded deviation: on the site, Sign out is a second form under Continue, not beside it, because forms can't nest. **Registration:** "I agree to the Terms of use and have read the Privacy policy." **Chat:** a one-line hint with a lock icon above the message box, "Don't share TINs, tax returns or ID numbers in chat.", tied to the box with `aria-describedby`. **Profile editor:** the professional title hint says to use only titles you hold and not to add licence or ID numbers. **Profile:** the "doesn't check licences" note adds "check a CPA's licence with the PRC". **Report page:** "review them by hand within 10 working days" (D22). **Deleted accounts (D07):** the other person sees "Deleted user" and "You can still read this conversation, but you can't reply"; the deletion page names what is removed and that chats stay |
 
 Link business rules to the PRD instead of redefining them. Keep keyboard focus where the user was when a list updates. On phones, the on-screen keyboard must not hide the chat send button.
+
+### Prototype alignment, 2026-12-08
+
+At the user's request "apply all missing from prototype to the site", four read-only audits compared the prototype's default screens with the site, page by page and per user. The `opt=` alternatives and the `options.html` proposals were left out. They found 85 differences: missing states, bugs, stale text and wording. The site was changed toward the prototype wherever the prototype doesn't conflict with a decided rule. The rest is listed at the end of this section, either as a recorded deviation or for the owner. [Evidence](delivery/evidence/2026-12-08-prototype-alignment.md).
+
+**Toasts on the site (new).** The prototype confirms several actions with a toast on the page the action ends on. Until now the site either showed a line on that page or nothing. Now an action that ends with a redirect adds `?notice=<key>` to the address, and the layout's `NoticeToast` shows the prototype's line once. It appears in the prototype's `.toast` style, bottom centre (above the tab bar on phones), with `role="status"`, and fades after 4 seconds; with reduced motion it doesn't animate. The address holds only the key, never text or personal data. No cookie is used, so the Privacy Policy's cookie table doesn't change. The keys and their lines:
+
+- `signed-in`: "Signed in as {name}."
+- `new-accountant`: "Signed in. Create your profile so clients can find you."
+- `new-accountant-chat`: "Accountants can't start chats. Create your profile…"
+- `signed-out`: "Signed out."
+- `emails-on`, `emails-off`: "Email notifications are on/off."
+- `agreed`: "Thanks. You can carry on."
+- `added`: "Accountant added to your private list." This replaces the profile's `?saved=added` line.
+- `report-sent`: "Thanks. Your report was sent to the Tax Buddy team." This is for profile and review reports. It replaces the profile's thanks line, and "Report this profile" stays in its row, as in the prototype.
+
+Results shown on the same page keep their status lines: saved, review posted, a service's done lines, and the chat's report thanks. Those deviations stand.
+
+**Built, by area:**
+
+- **Sign-in and account:**
+  - A new client returns to where they started, or to the directory. A new accountant goes to the profile editor with the matching toast (GS01).
+  - The role step's Back returns to where sign-in began.
+  - The updated-terms page has the desktop heading band.
+  - A failed details save shows "Not saved: we couldn't reach the server. Your changes are still here." under the TIN note, instead of a banner.
+  - When the email setting can't be read, the row shows "Status unavailable right now".
+  - The delete failure says nothing was removed and the user is still signed in.
+  - The info links appear once: on phones only, labelled "Information pages".
+- **Profile editor:**
+  - The not-an-accountant and load-failure states have the "My profile" heading band.
+  - The page script updates the listing checklist, the meter, the summary count and the current-role end month as the accountant types, as the prototype does.
+  - Leaving with unsaved changes asks "Discard your changes?" ("Keep editing" or a red "Discard"). The browser's own prompt covers closing the tab.
+  - Without script, the form works as before.
+- **Information pages:**
+  - For accountants shows its benefits in three columns from 760 px.
+  - The error page's support code is short (`XXXX-XX`, the first six characters of the trace ID). It is logged with the error type (event 1801), so the team can find the error.
+  - The crash bar uses the red banner, with "Reload the page" and a close button.
+- **Directory and profile:**
+  - The results are a polite live region, "Accountant search results".
+  - An empty directory offers visitors "I'm an accountant".
+  - "Clear search and filter" keeps the sort.
+  - Cards lift on hover (`--elev-hover`).
+  - On phones the profile's action bar is sticky, and the add hint is hidden.
+  - From 760 px the add panel has the prototype's spacing.
+  - Adding an unlisted accountant now returns to the page with the error instead of an empty 400.
+  - A review page that fails to load keeps its panel and "Back to profile".
+- **Chats and shell:**
+  - The Chats count leaves out the conversation that's open, and updates live while a chat page is open.
+  - On phones, the conversation's name in the header is plain text where the app bar already links it.
+  - Announcements are "New message." and "Message not sent. You can retry.".
+  - The connection banner adds "Send it again when you're back online.".
+  - Links in the chat panes start the page-move bar.
+  - A static list error's Try again is a link that works.
+  - The theme switch keeps keyboard focus after the page reloads.
+  - The notification email says "Open conversation" and "Turn off these emails", in the muted colour.
+- **Client services:**
+  - Visitors and load failures get a back arrow and no tab bar on phones. A visitor's arrow goes to the directory; a load failure's goes to the workspace.
+  - Load failures say "Could not load your workspace" with Try again, on every workspace page.
+  - Request a service: the sign-in state reads "Sign in to see your workspace", Back goes to the workspace, and errors follow the button.
+  - The Clients list:
+    - orders clients by their first service;
+    - shows "N services · N awaiting acceptance" and a line of service names;
+    - lifts on hover;
+    - when empty, says "A client appears here after they request one of your services. Saving your profile alone does not share their details.".
+  - My accountants: "Remove saved" is at the panel's top right (above). A removal says "Removed from your saved list. Existing service work remains accessible.".
+  - Add a service lists every offered service. One already open goes to its workspace with "This service already has a workspace.".
+  - The service page:
+    - offers "Message accountant" to a client with no chat;
+    - names its buttons "Accept request" and "Decline request";
+    - has no separate declined panel (the status pill says "Declined");
+    - shows the client's task statuses as neutral pills, and reads "Status for {task}" to screen readers;
+    - shows errors after their buttons;
+    - says "No checklist changes to save." when nothing changed;
+    - says "No tasks yet. Progress starts after the accountant adds a checklist." for an empty checklist;
+    - at 30 tasks, replaces the add-task form with "This checklist has 30 tasks, the most it can hold.";
+    - rounds the percentage half up, as `Math.round` does.
+  - The About card's heading keeps its size inside a request panel, and the intro has 24 px above it from 760 px.
+
+**Kept, as recorded deviations:**
+
+- The visitor's emails-off title.
+- Help keeps its built-feature answers, without the prototype's "proposed" wording.
+- The site-only states: the report page's extra states, block failures, the blocked client's review page, and the banner's extra states.
+- The text stays in the box while it sends (R10).
+- Send is disabled while offline ([F18 LF07](../specs/loading-feedback/spec.md)).
+- The sign-in return.
+- Heading levels follow the page outline.
+- Request a service is hidden for an accountant without an account.
+- An unlisted accountant shows "Accountant no longer listed" with "Existing service work stays private." (D24 is open).
+- The note wording on Add a service: the prototype's "Proposed:" is placeholder copy.
+- The service status lines.
+- A full service's document limit.
+
+**For the owner:** these conflict with a decided rule or need a decision, so they weren't changed. They are listed in STATUS.
+
+- **Chat:** the prototype clears the box when Send is pressed; R10 and this document keep the text until the message is sent. It also shows the last 200 messages; the site shows all of them.
+- **Profile:** the prototype puts experience newest first; the site keeps the order entered, and changing it needs a migration.
+- **Error page:** PRD R18, SDD and [Failures](#failures) promise Try again. The prototype's error page has none; the site keeps it.
+- **For accountants:** the cost wording against Terms §5.
+- **D24:** what an unlisted accountant's name shows.
 
 ## Loading and busy feedback
 
@@ -281,7 +381,7 @@ Planning labels, as in [Stack and component mapping](#stack-and-component-mappin
 - A task's status is a menu of the four statuses, without the prototype's extra checkbox, so it works without script as one form field.
 - A stale save shows "Saved now: …" beside the kept choice.
 - Service cards said "Waiting for the accountant", "Not taken on" or "Shared service work" instead of a document count until stage 2; since stage 2 they show the count, as in the prototype.
-- "Remove from my list" is a button on each saved accountant in My accountants.
+- "Remove from my list" was a button at the foot of each saved accountant in My accountants. Since 2026-12-08 it is the prototype's ghost "Remove saved" at the panel's top right, its name including the accountant's ("Remove saved accountant Nina Ocampo"); a panel for an accountant who isn't saved shows a "Service history" pill there instead.
 - Unavailable pages answer 404 with the same "This workspace is not available" message. Since 2026-11-24 that includes Request a service opened by an accountant or for an unknown or unlisted profile; until then it said "This isn't available / Only clients can request services…" with HTTP 200. A visitor at a malformed workspace address is asked to sign in first.
 
 **Aligned with the prototype on 2026-11-24** (after a [comparison](delivery/evidence/2026-11-24-prototype-site-comparison.md)):

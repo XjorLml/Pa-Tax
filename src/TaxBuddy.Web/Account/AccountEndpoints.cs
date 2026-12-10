@@ -127,7 +127,7 @@ public static class AccountEndpoints
         endpoints.MapPost(SignOutPath, async ([FromForm] string? returnUrl, SignInManager<TaxBuddyUser> signIn) =>
         {
             await signIn.SignOutAsync();
-            return Results.LocalRedirect("/");
+            return Results.LocalRedirect(Notice.Add("/", Notice.SignedOut));
         });
 
         return endpoints;

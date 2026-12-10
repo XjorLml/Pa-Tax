@@ -19,15 +19,22 @@
 
 @if (!isAccountant)
 {
-    <StateMessage IconName="user" HeadingLevel="1" Title="Only accountants have a public profile" Text="You're signed in as a client.">
-        <a class="btn" href="/account">Back to account</a>
-    </StateMessage>
+    @* The prototype's editorParts: titled "My profile", with the state under the title. *@
+    <DeskTitle Title="My profile" />
+    <div class="single-inner">
+        <StateMessage IconName="user" Title="Only accountants have a public profile" Text="You're signed in as a client.">
+            <a class="btn" href="/account">Back to account</a>
+        </StateMessage>
+    </div>
 }
 else if (loadFailed)
 {
-    <StateMessage IconName="alert" HeadingLevel="1" Title="We couldn't load your profile" Text="Please try again in a moment.">
-        <a class="btn btn-primary" href="/account/profile">Try again</a>
-    </StateMessage>
+    <DeskTitle Title="My profile" />
+    <div class="single-inner">
+        <StateMessage IconName="alert" Title="We couldn't load your profile" Text="Please try again in a moment.">
+            <a class="btn btn-primary" href="/account/profile">Try again</a>
+        </StateMessage>
+    </div>
 }
 else if (Form is not null) @* Null only during the render Blazor makes while the profile is still loading. *@
 {
@@ -50,8 +57,10 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
                     }
                 </p>
 
-                <div class="checklist">
-                    <p>
+                @* The prototype updates this checklist while typing; the page script does that here (data-step), and
+                   without script it changes after a save. Each step carries both of its looks; the class picks one. *@
+                <div class="checklist" data-checklist data-listed="@(IsListed ? "true" : "false")">
+                    <p data-checklist-text>
                         @if (done == steps.Count)
                         {
                             @(IsListed ? "Everything needed to be listed is filled in." : "Everything is filled in. Save to be listed.")
@@ -61,18 +70,14 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
                             <strong>@done of @steps.Count</strong> @(" details needed to be listed")
                         }
                     </p>
-                    <div class="meter" aria-hidden="true"><span style="width: @(done * 100 / steps.Count)%"></span></div>
+                    <div class="meter" aria-hidden="true"><span data-meter style="width: @(done * 100 / steps.Count)%"></span></div>
                     <ul>
                         @foreach (var step in steps)
                         {
-                            if (step.Done)
-                            {
-                                <li class="done"><Icon Name="check" Size="16" /><span>@step.Label<span class="sr-only"> (done)</span></span></li>
-                            }
-                            else
-                            {
-                                <li><Icon Name="plus" Size="16" /><a href="#@step.TargetId">Add: @(char.ToLowerInvariant(step.Label[0]) + step.Label[1..])</a></li>
-                            }
+                            <li class="@(step.Done ? "done" : null)" data-step="@step.TargetId">
+                                <span class="step-done"><Icon Name="check" Size="16" /><span>@step.Label<span class="sr-only"> (done)</span></span></span>
+                                <span class="step-todo"><Icon Name="plus" Size="16" /><a href="#@step.TargetId">Add: @(char.ToLowerInvariant(step.Label[0]) + step.Label[1..])</a></span>
+                            </li>
                         }
                     </ul>
                 </div>
@@ -99,7 +104,7 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
                     </div>
                 }
 
-                <form method="post" @formname="profile" @onsubmit="HandleAsync" novalidate>
+                <form method="post" @formname="profile" @onsubmit="HandleAsync" novalidate data-editor>
                     <AntiforgeryToken />
                     @* Enter in a text field presses the first submit button: make that Save, not "Remove". *@
                     <button type="submit" name="command" value="save" class="sr-only" tabindex="-1" aria-hidden="true">Save</button>
@@ -127,7 +132,7 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
                             <label for="f-summary">Career summary <span class="req">(needed to be listed)</span></label>
                             <textarea id="f-summary" name="Form.Summary" rows="5" aria-invalid="@Invalid("Summary")"
                                       aria-describedby="@DescribedBy("Summary", "f-summary-hint")">@Form.Summary</textarea>
-                            <span class="hint" id="f-summary-hint">@((Form.Summary ?? "").Length.ToString("N0", CultureInfo.InvariantCulture)) / @ProfileLimits.Summary.ToString("N0", CultureInfo.InvariantCulture) characters. The first lines appear in the directory.</span>
+                            <span class="hint" id="f-summary-hint"><span data-count>@((Form.Summary ?? "").Length.ToString("N0", CultureInfo.InvariantCulture))</span> / @ProfileLimits.Summary.ToString("N0", CultureInfo.InvariantCulture) characters. The first lines appear in the directory.</span>
                             @ErrorFor("Summary")
                         </div>
                     </fieldset>
@@ -153,7 +158,7 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
                                     @Field($"Experience[{i}].End", "End month", row.Current ? "" : row.End, null, type: "month", placeholder: "YYYY-MM")
                                 </div>
                                 <label class="check">
-                                    <input type="checkbox" name="Form.Experience[@i].Current" value="true" checked="@row.Current" />
+                                    <input type="checkbox" name="Form.Experience[@i].Current" value="true" checked="@row.Current" data-current />
                                     I work here now
                                 </label>
                             </div>
@@ -284,7 +289,7 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
     private bool IsListed => status?.IsListed == true;
 
     /// <summary>The prototype's title: "Create your profile" until the profile is listed.</summary>
-    private string PageTitle => IsListed ? "My profile" : "Create your profile";
+    private string PageTitle => !isAccountant || loadFailed || IsListed ? "My profile" : "Create your profile";
 
     private string SaveStatusClass => saveFailed ? "fail" : justSaved ? "ok" : "";
 

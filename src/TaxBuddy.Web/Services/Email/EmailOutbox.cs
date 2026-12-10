@@ -100,12 +100,12 @@ public sealed class EmailOutbox(
         var from = FirstName(senderName);
         var subject = $"New message from {from} on Tax Buddy";
         var text = $"Hi {hi},\n\n{from} sent you a message on Tax Buddy. To keep your conversation private, it isn't included here.\n\n" +
-                   $"Open the conversation: {conversationLink}\n\n" +
-                   $"You're getting this because email notifications are on. Turn them off: {turnOffLink}\n";
+                   $"Open conversation: {conversationLink}\n\n" +
+                   $"You're getting this because email notifications are on. Turn off these emails: {turnOffLink}\n";
         var e = (Func<string, string>)WebUtility.HtmlEncode;
         var html = $"<p>Hi {e(hi)},</p><p>{e(from)} sent you a message on Tax Buddy. To keep your conversation private, it isn't included here.</p>" +
-                   $"<p><a href=\"{e(conversationLink)}\">Open the conversation</a></p>" +
-                   $"<p style=\"color:#566075;font-size:13px\">You're getting this because email notifications are on. <a href=\"{e(turnOffLink)}\">Turn them off</a>.</p>";
+                   $"<p><a href=\"{e(conversationLink)}\">Open conversation</a></p>" +
+                   $"<p style=\"color:#556259;font-size:13px\">You're getting this because email notifications are on. <a href=\"{e(turnOffLink)}\">Turn off these emails</a>.</p>";
         return new EmailMessage(to, subject, text, html);
     }
 

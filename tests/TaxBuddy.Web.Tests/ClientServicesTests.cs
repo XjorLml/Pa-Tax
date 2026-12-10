@@ -25,7 +25,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         Assert.Contains(">Add accountant</button>", page);
         Assert.Contains($"href=\"/accountants/{profile}/request-service\">Request a service</a>", page);
         var add = HiddenFields(page, "work-profile-actions");
-        Assert.Equal($"/accountants/{profile}?saved=added", Target(await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add))));
+        Assert.Equal($"/accountants/{profile}?notice=added", Target(await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add))));
         await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add)); // Twice: still one.
 
         Assert.Contains("Added · My accountants", await client.Client.GetHtmlAsync($"/accountants/{profile}"));
@@ -54,10 +54,12 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         Assert.Contains("Awaiting acceptance", asClient);
         Assert.Contains("Your accountant has not accepted this request yet.", asClient);
         Assert.DoesNotContain("Accept request", asClient);
+        Assert.Contains(">Message accountant</a>", asClient); // No chat yet (prototype chatLink).
 
         var clients = await accountant.Client.GetHtmlAsync("/workspace");
         Assert.Contains("Olive Reyes", clients);
-        Assert.Contains("1 service · 1 awaiting your response", clients);
+        Assert.Contains("1 service · 1 awaiting acceptance", clients);
+        Assert.Contains("<span>Bookkeeping</span>", clients); // The line of service names (prototype listHTML).
 
         var asAccountant = await accountant.Client.GetHtmlAsync($"/work/{service}");
         var accepted = await accountant.Client.PostAsync($"/work/{service}", new FormUrlEncodedContent(HiddenFields(asAccountant, "Review this request")));
@@ -80,10 +82,11 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
     {
         var (accountant, client, service) = await RequestAsync("Tax filing");
         var page = await accountant.Client.GetHtmlAsync($"/work/{service}");
+        Assert.Contains(">Decline request</button>", page);
         Assert.Equal($"/work/{service}?done=declined", Target(await accountant.Client.PostAsync($"/work/{service}",
             new FormUrlEncodedContent(HiddenFields(page, ">Accept request</button>")))));
 
-        Assert.Contains("The accountant declined this request.", await client.Client.GetHtmlAsync($"/work/{service}"));
+        Assert.Contains(">Declined</span>", await client.Client.GetHtmlAsync($"/work/{service}")); // The status badge only (prototype detailHTML).
 
         var again = await SendRequestAsync(client, accountant.ProfileId!.Value, "Tax filing");
         Assert.StartsWith("/work/", again);
@@ -101,6 +104,8 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
 
         var page = await accountant.Client.GetHtmlAsync($"/work/{service}");
         var fields = HiddenFields(page, "Service checklist");
+        Assert.Equal($"/work/{service}?done=unchanged", Target(await accountant.Client.PostAsync($"/work/{service}", new FormUrlEncodedContent(fields))));
+        Assert.Contains("No checklist changes to save.", await accountant.Client.GetHtmlAsync($"/work/{service}?done=unchanged"));
         fields["Statuses.Tasks[0].Status"] = nameof(ServiceTaskStatus.Completed);
         fields["Statuses.Tasks[1].Status"] = nameof(ServiceTaskStatus.WaitingForClient);
         fields["Statuses.Tasks[2].Status"] = nameof(ServiceTaskStatus.NotStarted);

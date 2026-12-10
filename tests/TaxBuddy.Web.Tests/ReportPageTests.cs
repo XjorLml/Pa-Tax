@@ -56,8 +56,8 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         Assert.Contains("Fake reviews?</textarea>", missingHtml);
 
         var sent = await PostReportAsync(client, $"/report/profile/{profile}", form, ("Form.Reason", "FakeOrMisleading"), ("Form.Details", "Fake reviews?"));
-        Assert.Equal($"/accountants/{profile}?reported=profile", Target(sent));
-        Assert.Contains("Thanks. Your report was sent to the Tax Buddy team.", await client.GetHtmlAsync($"/accountants/{profile}?reported=profile"));
+        Assert.Equal($"/accountants/{profile}?notice=report-sent", Target(sent));
+        Assert.Contains("Thanks. Your report was sent to the Tax Buddy team.", await client.GetHtmlAsync($"/accountants/{profile}?notice=report-sent"));
         await using (var db = app.Schema.CreateContext())
         {
             var stored = await db.Reports.SingleAsync(r => r.ReporterAccountId == clientId);
@@ -121,7 +121,7 @@ public sealed class ReportPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         Assert.Contains("Olive R.'s review of Nina Ocampo", form);
 
         var sent = await PostReportAsync(accountant, $"/report/review/{reviewId:D}", form, ("Form.Reason", "AbusiveOrHarassing"));
-        Assert.Equal($"/accountants/{profile}?reported=review", Target(sent)); // Then #review-…, which the browser keeps.
+        Assert.Equal($"/accountants/{profile}?notice=report-sent", Target(sent)); // Then #review-…, which the browser keeps.
     }
 
     [DatabaseFact]

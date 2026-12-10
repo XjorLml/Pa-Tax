@@ -947,7 +947,9 @@
     border-radius: var(--r-lg);
   }
 
-  .about-client h3 {
+  /* Also inside a service request's .work-panel, whose h3 rule comes later (prototype .opt-about-client h3). */
+  .about-client h3,
+  .work-panel .about-client h3 {
     margin: 0;
     font-size: 18px;
   }
@@ -960,7 +962,8 @@
     background: var(--app-bg);
   }
 
-  .about-client.is-compact h3 { font-size: 15px; }
+  .about-client.is-compact h3,
+  .work-panel .about-client.is-compact h3 { font-size: 15px; }
 
   .menu {
     margin: 0 0 14px;
@@ -1078,6 +1081,12 @@
   .single-inner > .infolinks {
     justify-content: center;
     margin-top: 22px;
+  }
+
+  @media (min-width: 47.5rem) {
+    .single-inner > .infolinks {
+      display: none;
+    }
   }
 
   .page-title {
@@ -1247,6 +1256,19 @@
 
   .checklist li.done svg {
     color: var(--ok);
+  }
+
+  /* Each step holds both looks (done, and "Add: …"); the page script switches the class while typing. */
+  .checklist .step-done,
+  .checklist .step-todo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checklist li.done .step-todo,
+  .checklist li:not(.done) .step-done {
+    display: none;
   }
 
   .err-summary {
@@ -1658,6 +1680,7 @@
 
   .work-person:hover {
     border-color: var(--link);
+    box-shadow: var(--elev-hover);
   }
 
   .work-person > div {
@@ -1671,9 +1694,15 @@
   }
 
   .work-person p {
-    margin: 0;
+    margin: 0 0 4px;
     color: var(--muted);
     font-size: 13px;
+  }
+
+  .work-person div > span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
   }
 
   .work-accountants {
@@ -2009,11 +2038,29 @@
     margin: 0;
   }
 
+  /* Prototype: 18 px and 16 px on desktop, 12 px on phones, where the hint is left out of the bar. */
+  @media (min-width: 47.5rem) {
+    .work-profile-actions {
+      margin-top: 18px;
+      padding-top: 16px;
+    }
+  }
+
+  @media (max-width: 47.4375rem) {
+    .work-profile-actions .cta-hint {
+      display: none;
+    }
+  }
+
   .work-request {
     border-left: 3px solid var(--primary);
   }
 
   @media (min-width: 47.5rem) {
+    .work-intro {
+      margin-top: 24px;
+    }
+
     .work-intro h2 {
       font-size: 36px;
     }
@@ -2109,6 +2156,13 @@
   .benefits span {
     color: var(--muted);
     font-size: 14px;
+  }
+
+  /* Prototype: three columns on desktop, one on phones. */
+  @media (min-width: 47.5rem) {
+    .benefits {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* The site bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
@@ -2278,6 +2332,11 @@
   .card:hover,
   .card:focus-within {
     border-color: var(--primary);
+  }
+
+  /* Prototype a.card:hover: the card lifts with the hover shadow. */
+  .card:hover {
+    box-shadow: var(--elev-hover);
   }
 
   @media (min-width: 47.5rem) {
@@ -2525,20 +2584,18 @@
     border: 1px solid var(--border);
   }
 
-  /* Phones: the prototype keeps the Message action in a bar under the content (phoneShell footer). */
+  /* Phones: the prototype keeps the Message action in a bar under the content (phoneShell footer), which never covers
+     the page. Sticky at the end of the page's main area: it stays at the bottom of the window while reading, and at the
+     end it takes its own place, so the last section and the footer's links are never under it. Full width: it reaches
+     past the container's 16 px sides and the main area's 24 px bottom padding. */
   .phone-cta {
-    position: fixed;
-    right: 0;
+    position: sticky;
     bottom: 0;
-    left: 0;
     z-index: 20;
+    margin: 16px -16px -24px;
     padding: 10px 16px;
     background: var(--surface);
     border-top: 1px solid var(--border);
-  }
-
-  body:has(.phone-cta) {
-    padding-bottom: 72px;
   }
 
   .aside-cta {
@@ -3764,10 +3821,6 @@ main:has(> .panes) {
     gap: 12px;
   }
 
-  .info-state .state {
-    padding-bottom: 8px;
-  }
-
   /* Phones: info pages, the error and not-found pages and the review page have no panel, and their title is in the app
      bar (prototype phoneScreen), so the page's h1 is for screen readers only. */
   @media (max-width: 47.4375rem) {
@@ -3918,10 +3971,6 @@ main:has(> .panes) {
 
   .phone-cta .note {
     margin: 0;
-  }
-
-  body:has(.phone-cta) {
-    padding-bottom: 104px;
   }
 
   /* Phones: no profile card, and Contact is a plain section (profileBodyHTML phone branch). */
@@ -4125,5 +4174,64 @@ main:has(> .panes) {
     opacity: .3;
     pointer-events: none;
     transition: opacity .15s;
+  }
+}
+
+/* The prototype's toast (index.html .toast), for results that land on another page (NoticeToast, Services/Notice): a
+   dark line above the phone tab bar, or near the bottom on wide screens. It fades after 4 seconds, as the prototype's
+   timer does, without script. */
+@layer components {
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    z-index: 55;
+    max-width: calc(100% - 32px);
+    padding: 10px 16px;
+    font-size: 13.5px;
+    color: var(--surface);
+    background: var(--text);
+    border-radius: var(--r-md);
+    box-shadow: var(--elev-hover);
+    transform: translateX(-50%);
+    animation: toast-out 0.3s ease 4s forwards;
+    pointer-events: none;
+  }
+
+  @media (min-width: 47.5rem) {
+    .toast {
+      bottom: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      animation-duration: 1ms;
+    }
+  }
+
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/* Chat: on phones the conversation's own header is for screen readers only and the app bar carries the name link, so
+   the header shows the plain name instead of a link no one can see (no hidden tab stop). */
+@layer components {
+  .pane-detail .pane-head .title-plain {
+    display: none;
+  }
+
+  @media (max-width: 47.4375rem) {
+    .pane-detail .pane-head .title-link {
+      display: none;
+    }
+
+    .pane-detail .pane-head .title-plain {
+      display: inline;
+    }
   }
 }

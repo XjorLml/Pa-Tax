@@ -45,8 +45,8 @@ public sealed class EmailTests
 
         Assert.Equal("New message from Olive on Tax Buddy", email.Subject);
         Assert.Contains("Hi Nina,", email.Text);
-        Assert.Contains("Open the conversation: https://site/chats/1", email.Text);
-        Assert.Contains("Turn them off: https://site/email/off?t=x&y", email.Text);
+        Assert.Contains("Open conversation: https://site/chats/1", email.Text);
+        Assert.Contains("Turn off these emails: https://site/email/off?t=x&y", email.Text);
         Assert.Contains("href=\"https://site/email/off?t=x&amp;y\"", email.Html); // Encoded in HTML.
     }
 

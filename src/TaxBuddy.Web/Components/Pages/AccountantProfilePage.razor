@@ -137,10 +137,6 @@ else if (profile is not null)
                 {
                     <p class="save-status ok" role="status">@saved</p>
                 }
-                else if (Reported == "review")
-                {
-                    <p class="save-status ok" role="status">@ReportThanks</p>
-                }
                 <div class="rev-head">
                     <div class="rev-sum">
                         @if (reviews.Rating.Average is { } summaryAverage)
@@ -294,16 +290,10 @@ else if (profile is not null)
             <p class="note"><Icon Name="info" Size="18" /><span>Accountants write their own profiles. Tax Buddy doesn't check licences or qualifications, so read the reviews, ask about credentials in your chat, and check a CPA's licence with the PRC.</span></p>
             @if (!reviews.IsOwner)
             {
-                @* F10 (prototype profileBodyHTML report-row): everyone but the owner; a visitor signs in on the report page. *@
+                @* F10 (prototype profileBodyHTML report-row): everyone but the owner; a visitor signs in on the report page.
+                   The thanks after a report is the layout's toast (?notice=report-sent), as in the prototype. *@
                 <p class="report-row">
-                    @if (Reported == "profile")
-                    {
-                        <span class="save-status ok" role="status">@ReportThanks</span>
-                    }
-                    else
-                    {
-                        <a class="linkbtn" href="@($"/report/profile/{profile.Id}")">Report this profile</a>
-                    }
+                    <a class="linkbtn" href="@($"/report/profile/{profile.Id}")">Report this profile</a>
                 </p>
             }
         </aside>
@@ -325,11 +315,6 @@ else if (profile is not null)
 
     /// <summary>What was just saved, after the redirect: the prototype's toast as a status line.</summary>
     [SupplyParameterFromQuery(Name = "saved")] public string? Saved { get; set; }
-
-    /// <summary>After a report (F10): "profile" or "review", for the thanks line.</summary>
-    [SupplyParameterFromQuery(Name = "reported")] public string? Reported { get; set; }
-
-    private const string ReportThanks = "Thanks. Your report was sent to the Tax Buddy team.";
 
     private AccountantProfileView? profile;
     private ProfileReviews reviews = ProfileReviews.Empty;
@@ -398,7 +383,6 @@ else if (profile is not null)
         "review-updated" => "Your review was updated.",
         "review-deleted" => "Your review was deleted.",
         "reply" => "Your reply was posted.",
-        "added" => "Accountant added to your private list.",
         _ => null,
     };
 

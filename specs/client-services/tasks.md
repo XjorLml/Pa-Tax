@@ -18,6 +18,7 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
 - [x] Prototype alignment: frame, current item, red failure line, history times, 404 for Request a service (CS14–CS17, 2026-11-24; [evidence](../../docs/delivery/evidence/2026-11-24-prototype-alignment-fixes.md)).
 - [x] "Add task" and the shared note store a repeated post once (CS18–CS20, PRD D31, 2026-11-25; [evidence](../../docs/delivery/evidence/2026-11-25-d31-repeat-guards.md)).
 - [x] A repeated Accept, Decline, checklist save or upload shows its usual result, and an older copy of the upload form with another file stores it (CS21–CS23, 2026-11-25; [evidence](../../docs/delivery/evidence/2026-11-25-d31-repeat-guards.md#follow-up-accept-decline-the-checklist-and-uploads)).
+- [x] Prototype alignment of 2026-12-08: the Clients list, My accountants, the service page, the request page and the failure states (CS26–CS31; [evidence](../../docs/delivery/evidence/2026-12-08-prototype-alignment.md)). The web tests were updated but not yet run against the database (unreachable that day).
 - [ ] Upload and download a real file through the site (needs `Supabase:Url` and `Supabase:SecretKey` in user-secrets; no automated check reaches Supabase).
 - [ ] Owner decisions: the per-service count (working value 50), quotas, and the privacy impact assessment before real documents (legal issue 2.10).
 - [ ] The signed-in workspace pages seen in a browser at phone and desktop widths.

@@ -9,7 +9,8 @@
 
 <SeoHead Title="Updated terms · Tax Buddy" Description="The Terms of use and the Privacy policy have changed." CanonicalPath="/account/agree" />
 <PhoneBar Title="Updated terms" />
-<h1 class="sr-only" tabindex="-1">Updated terms</h1>
+@* The prototype shows this page's heading band on desktop (only sign-in hides its band). *@
+<DeskTitle Title="Updated terms" />
 
 <div class="center-col">
     <h2>We've updated our terms</h2>
@@ -91,7 +92,7 @@
         switch (await Accounts.AgreeToCurrentAsync())
         {
             case AgreementOutcome.Agreed:
-                Navigation.NavigateTo(returnUrl);
+                Navigation.NavigateTo(TaxBuddy.Web.Services.Notice.Add(returnUrl, TaxBuddy.Web.Services.Notice.Agreed));
                 break;
             case AgreementOutcome.NotSignedIn:
                 Navigation.NavigateTo(AccountEndpoints.SignInPageAddress(TermsAgreement.AgreePageAddress(returnUrl)));

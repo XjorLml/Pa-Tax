@@ -84,7 +84,7 @@ public sealed class ReportServiceTests(SchemaFixture fixture) : IClassFixture<Sc
 
         var sent = await Reports().SendAsync(client, ReportKind.Profile, profile.Value, Abusive);
         Assert.Equal(ReportOutcome.Sent, sent.Outcome);
-        Assert.Equal($"/accountants/{profile}?reported=profile", sent.ReturnPath);
+        Assert.Equal($"/accountants/{profile}?notice=report-sent", sent.ReturnPath);
 
         await using var db = fixture.Schema.CreateContext();
         var stored = await db.Reports.SingleAsync(r => r.ReporterAccountId == client.AccountId);

@@ -94,7 +94,7 @@
     </div>
 
     @* F18 (D33, E2; prototype data-dir-results): the results region the page script dims while a sort or page link loads. *@
-    <div data-dir-results>
+    <div data-dir-results role="region" aria-label="Accountant search results" aria-live="polite" aria-atomic="false">
         @if (tooMany)
         {
             @* F19 (SDD abuse limits): this address is past its limit, so nothing was searched. No prototype state; the
@@ -115,12 +115,14 @@
         }
         else if (result.DirectoryIsEmpty)
         {
-            <StateMessage IconName="list" Title="No accountants listed yet" Text="When accountants publish their profiles, they appear here." />
+            <StateMessage IconName="list" Title="No accountants listed yet" Text="When accountants publish their profiles, they appear here."
+                          ChildContent="@(Visitor ? ForAccountantsButton : null)" />
         }
         else if (result.NoMatch)
         {
             <StateMessage IconName="search" Title="No matches" Text="@NoMatchText()">
-                <a class="btn" href="/">Clear search and filter</a>
+                @* The prototype clears the search and the service, and keeps the sort. *@
+                <a class="btn" href="@Display.DirectoryPath(DirectoryQuery.Default with { Sort = query.Sort })">Clear search and filter</a>
             </StateMessage>
         }
         else
@@ -173,6 +175,9 @@
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
 
     private DirectoryQuery query = DirectoryQuery.Default;
+
+    /// <summary>The prototype's empty directory offers visitors the For accountants page.</summary>
+    private static readonly RenderFragment ForAccountantsButton = @<a class="btn" href="/for-accountants">I'm an accountant</a>;
 
     private bool Visitor => HttpContext?.User.Identity?.IsAuthenticated != true;
     private DirectoryResult? result;

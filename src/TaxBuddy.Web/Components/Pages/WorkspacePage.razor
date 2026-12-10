@@ -9,8 +9,12 @@
    accountants and their services. An accountant sees "Clients": only clients with requests or work. Static. *@
 
 <SeoHead Title="@($"{Title} · Tax Buddy")" Description="Your private Tax Buddy workspace." CanonicalPath="/workspace" />
-<PhoneBar Title="@Title" />
-<PhoneTabs Current="workspace" />
+@* Prototype api.page: a visitor gets Back to the directory and no tab bar; a load failure gets Back to the workspace. *@
+<PhoneBar Title="@Title" Back="@(viewer is null ? "/" : failed ? "/workspace" : null)" />
+@if (viewer is not null && !failed)
+{
+    <PhoneTabs Current="workspace" />
+}
 <WorkFrame Title="@Title" Accountant="@WorkService.IsAccountant(viewer)" IsList="true">
     @if (viewer is null)
     {
@@ -34,7 +38,7 @@
         </div>
         @if (a.Clients.Count == 0)
         {
-            <StateMessage IconName="user" Title="No clients yet" Text="Clients appear here when they request a service from your profile." />
+            <StateMessage IconName="user" Title="No clients yet" Text="A client appears here after they request one of your services. Saving your profile alone does not share their details." />
         }
         else
         {
@@ -46,7 +50,8 @@
                             <Avatar Name="@c.Name" />
                             <div>
                                 <h3>@c.Name</h3>
-                                <p>@c.Services @(c.Services == 1 ? "service" : "services") · @c.Requests awaiting your response</p>
+                                <p>@c.Services @(c.Services == 1 ? "service" : "services") · @c.Requests awaiting acceptance</p>
+                                <span>@string.Join(" · ", c.ServiceNames)</span>
                             </div>
                             <Icon Name="chevron" Size="18" />
                         </a>
@@ -90,6 +95,22 @@
                                 <h3>@if (entry.Listed && entry.ProfileId is { } pid) { <a href="/accountants/@pid.Value">@entry.Name</a> } else { @entry.Name }</h3>
                                 <p class="muted small">@(entry.Listed ? entry.Title : "Existing service work stays private.")</p>
                             </div>
+                            @* Prototype accPanel: Remove sits at the top right of a saved accountant; otherwise the panel is
+                               the client's service history. *@
+                            @if (entry.Saved && entry.ProfileId is { } savedId)
+                            {
+                                <form method="post" action="@WorkEndpoints.SavedPath">
+                                    <AntiforgeryToken />
+                                    <input type="hidden" name="profileId" value="@savedId.Value" />
+                                    <input type="hidden" name="on" value="false" />
+                                    <input type="hidden" name="returnUrl" value="/workspace" />
+                                    <button type="submit" class="btn btn-ghost btn-sm">Remove saved<span class="sr-only"> accountant @entry.Name</span></button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="work-status">Service history</span>
+                            }
                         </div>
                         @if (entry.Services.Count == 0)
                         {
@@ -117,16 +138,6 @@
                             {
                                 <a class="btn btn-sm" href="/chats/new/@messageId.Value">Message accountant</a>
                             }
-                            @if (entry.Saved && entry.ProfileId is { } savedId)
-                            {
-                                <form method="post" action="@WorkEndpoints.SavedPath">
-                                    <AntiforgeryToken />
-                                    <input type="hidden" name="profileId" value="@savedId.Value" />
-                                    <input type="hidden" name="on" value="false" />
-                                    <input type="hidden" name="returnUrl" value="/workspace" />
-                                    <button type="submit" class="btn btn-ghost btn-sm">Remove from my list</button>
-                                </form>
-                            }
                         </div>
                     </section>
                 }
@@ -149,7 +160,7 @@
 
     private string? SavedText => Saved switch
     {
-        "removed" => "Removed from your list. Existing service work stays here.",
+        "removed" => "Removed from your saved list. Existing service work remains accessible.",
         _ => null,
     };
 
