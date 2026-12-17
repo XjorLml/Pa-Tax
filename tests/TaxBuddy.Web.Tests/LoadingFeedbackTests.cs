@@ -27,7 +27,7 @@ public sealed class LoadingFeedbackTests(EmptyAppFixture app) : IClassFixture<Em
         }
 
         // LF02: the directory marks the region the script dims while a sort or page link loads.
-        Assert.Matches("""<div data-dir-results(="")?>""", await app.Factory.CreateHttpsClient().GetHtmlAsync("/"));
+        Assert.Matches("""<div data-dir-results(="")? role="region"[^>]*>""", await app.Factory.CreateHttpsClient().GetHtmlAsync("/"));
     }
 
     [DatabaseFact]

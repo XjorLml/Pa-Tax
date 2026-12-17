@@ -73,11 +73,12 @@
             return;
         }
 
-        // Agreed in another browser: renew this session and carry on.
+        // Agreed in another browser, or this form's post sent twice (LP15, D31): renew this session and carry on. A repeat
+        // answers as the first post did, with its notice, since the browser shows only the last answer.
         if (!TermsAgreement.HasAgreedToCurrent(user) && await Accounts.HasAgreedToCurrentAsync())
         {
             await Accounts.AgreeToCurrentAsync();
-            Navigation.NavigateTo(returnUrl);
+            Navigation.NavigateTo(Form.Agree ? TaxBuddy.Web.Services.Notice.Add(returnUrl, TaxBuddy.Web.Services.Notice.Agreed) : returnUrl);
         }
     }
 

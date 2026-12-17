@@ -13,7 +13,7 @@ namespace TaxBuddy.Web.Tests;
 public sealed partial class ProfileEditorTests(EmptyAppFixture app) : IClassFixture<EmptyAppFixture>
 {
     private const string Editor = "/account/profile";
-    private const string FormMarker = """<div class="checklist">""";
+    private const string FormMarker = """<div class="checklist" data-checklist""";
 
     [DatabaseFact]
     public async Task A_complete_profile_is_saved_listed_and_shown_publicly()
@@ -243,7 +243,7 @@ public sealed partial class ProfileEditorTests(EmptyAppFixture app) : IClassFixt
 
         var registered = await client.PostAsync("/register", new FormUrlEncodedContent(fields));
 
-        Assert.Equal(Editor, Target(registered));
+        Assert.Equal(Editor + "?notice=new-accountant", Target(registered));
         Assert.Matches(MyProfileLink(), await (await client.GetAsync("/account")).ReadHtmlAsync());
     }
 

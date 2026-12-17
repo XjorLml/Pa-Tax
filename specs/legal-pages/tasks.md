@@ -22,6 +22,7 @@ Scope and scenarios: [spec](spec.md). Sequence: [plan](plan.md).
 - [x] Tests for LP01–LP14 pass, with the whole suite.
 - [x] Release build with 0 warnings.
 - [x] Documentation and prototype checkers pass.
+- [x] LP15: a repeated Continue on `/account/agree` keeps its notice (2026-12-17; [evidence](../../docs/delivery/evidence/2026-12-17-stale-web-tests.md)).
 
 ## Browser verification
 

@@ -394,11 +394,19 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
     [DatabaseFact]
     public async Task An_accountant_adds_a_service_for_a_client_they_already_serve()
     {
-        var (accountant, client, _) = await AcceptedAsync("Bookkeeping");
+        var (accountant, client, open) = await AcceptedAsync("Bookkeeping");
+
+        // CS31: every offered service is listed; choosing one already open goes to its workspace.
+        var first = await accountant.Client.GetHtmlAsync($"/clients/{client.Id}");
+        Assert.Contains("<option value=\"Bookkeeping\"", first);
+        var again = HiddenFields(first, "Add a service for this client");
+        again["Form.Service"] = "Bookkeeping";
+        var existing = await accountant.Client.PostAsync($"/clients/{client.Id}", new FormUrlEncodedContent(again));
+        Assert.Equal($"/work/{open}?done=existing", Target(existing));
+        Assert.Contains("This service already has a workspace.", await accountant.Client.GetHtmlAsync(Target(existing)!));
 
         var page = await accountant.Client.GetHtmlAsync($"/clients/{client.Id}");
         Assert.Contains("Add a service for this client", page);
-        Assert.DoesNotContain("<option value=\"Bookkeeping\"", page); // Already open.
         var fields = HiddenFields(page, "Add a service for this client");
         fields["Form.Service"] = "Payroll";
         var added = await accountant.Client.PostAsync($"/clients/{client.Id}", new FormUrlEncodedContent(fields));

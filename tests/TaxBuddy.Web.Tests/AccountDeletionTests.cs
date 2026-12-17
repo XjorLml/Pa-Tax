@@ -207,7 +207,7 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         var html = await response.ReadHtmlAsync();
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("We couldn't delete your account, so nothing was removed. You're still signed in. Please try again.", html);
+        Assert.Contains("Couldn't delete your account, so nothing was removed. You're still signed in. Please try again.", html);
         Assert.DoesNotContain(Cookies(response), c => c.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
     }
 
@@ -262,14 +262,7 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         var client = app.Factory.CreateHttpsClient();
         var key = Guid.NewGuid().ToString("N");
         var email = $"{key}@example.test";
-        Assert.Equal(HttpStatusCode.NoContent, (await client.GetAsync(TestExternalSignIn.Address(key, email, name))).StatusCode);
-        await client.GetAsync(AccountEndpoints.CallbackPath + "?returnUrl=%2Fterms");
-        var page = await client.GetHtmlAsync(AccountEndpoints.RegisterPageAddress("/terms"));
-        var fields = HiddenFields(page, "How will you use Tax Buddy?");
-        fields["Form.Role"] = AccountRoles.ValueOf(role);
-        fields["Form.Agree"] = "true";
-        Assert.Equal(TaxBuddy.Web.Components.Pages.RegisterPage.AfterRegistration(role, "/terms"),
-            Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
+        await TestAccounts.RegisterAsync(client, role, name, email, key: key);
         await using var db = app.Schema.CreateContext();
         return new Person(client, (await db.Users.SingleAsync(u => u.Email == email)).Id, key, email, name);
     }
