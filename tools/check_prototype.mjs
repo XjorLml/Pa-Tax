@@ -298,6 +298,7 @@ try {
   }
   for (const look of ['taxbuddy','modern','ledger','neighbourly','clear']) {
     await open(`device=desktop&theme=light&look=${look}&notes=0`);
+    await until(() => js(`document.querySelectorAll('.results .card').length===6`), 5000).catch(() => {}); // the directory loads on a timer
     await check(`${look} comparison direction`, `document.querySelectorAll('.results .card').length===6`);
   }
   await open('device=desktop&theme=light&notes=0');
@@ -323,16 +324,17 @@ try {
   }
 
   // BD08: palette options for the Tax Buddy look. Since 2026-12-16 (BD21) they belong to Paper & Forest, the design before
-  // Resibo (identity=forest), whose logo is the inline copy in its tokens, because the logo files are Resibo's colours.
+  // Resibo (identity=forest), whose logo is the inline copy in its tokens, because the logo files are another identity's
+  // colours (Resibo's, then Signal's since BD24). Since BD24 the desktop logo is the symbol at the top of the rail.
   const token = name => `getComputedStyle(document.querySelector('#device')).getPropertyValue('--${name}').trim()`;
   await open('device=desktop&theme=light&notes=0&identity=forest&palette=not-a-palette');
-  await check('Paper & Forest has the forest palette and the token-coloured logo', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !document.querySelector('#sel-palette').disabled && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo')`);
+  await check('Paper & Forest has the forest palette and the token-coloured logo', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !document.querySelector('#sel-palette').disabled && !!document.querySelector('.rail svg.brand-symbol.brand-inline') && !document.querySelector('.rail img.brand-symbol')`);
   const forestPrimary = await js(token('primary'));
   const paletteContrast = {};
   for (const palette of ['ink','lagoon','plum','marigold']) {
     for (const theme of ['light','dark']) {
       await open(`device=desktop&theme=${theme}&notes=0&identity=forest&palette=${palette}`);
-      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
+      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.rail svg.brand-symbol.brand-inline') && !document.querySelector('.rail img.brand-symbol') && getComputedStyle(document.querySelector('.rail .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
       const contrast = await js(contrastJS);
       paletteContrast[`${palette}-${theme}`] = contrast;
       results.push({name:`${palette} ${theme}: 17 semantic contrast pairs`,pass:contrast.every(r=>r.pass)});
@@ -348,9 +350,9 @@ try {
   await writeFile(join(out, 'contrast-palettes.json'), JSON.stringify(paletteContrast,null,2));
   await open('device=desktop&theme=light&notes=0&identity=forest&palette=ink');
   await set('#sel-palette', 'plum');
-  await check('Palette control switches the palette in place', `document.querySelector('#device').dataset.palette==='plum' && !!document.querySelector('.sitebar svg.brand-inline')`);
+  await check('Palette control switches the palette in place', `document.querySelector('#device').dataset.palette==='plum' && !!document.querySelector('.rail svg.brand-inline')`);
   await set('#sel-palette', 'forest');
-  await check('Palette control returns to Paper & Forest', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.sitebar svg.brand-inline')`);
+  await check('Palette control returns to Paper & Forest', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.rail svg.brand-inline')`);
   await open('device=desktop&theme=light&notes=0&look=modern&palette=ink');
   await check('Palette options do not affect earlier looks', `document.querySelector('#sel-palette').disabled && !document.querySelector('#app .brand-inline') && document.querySelectorAll('.results .card').length===6`);
   await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
@@ -390,39 +392,93 @@ try {
   // panels with one border and no shadow; no mascot, highlighter, torn edge, stamp or carbon shadows. The same day the owner
   // dropped the eyebrow and chose the title "Find an independent accountant.", with no balanced wrapping. BD21's Resibo stays
   // below as identity=resibo, for comparison with B and C.
-  await check('Default identity is Resibo, quiet, with the logo files and no mascot', `document.querySelector('#device').dataset.identity==='quiet' && document.querySelector('#sel-identity').value==='quiet' && document.querySelector('#sel-palette').disabled && !!document.querySelector('.sitebar img.brand-logo') && !document.querySelector('#app .brand-inline') && !document.querySelector('.hero-art') && ${noMascot}`);
+  // F02 BD24 (2026-12-17): Signal is the default and uses the logo files; Quiet (below) now draws the inline logo.
+  await check('Default identity is Signal, with the logo files and no mascot', `document.querySelector('#device').dataset.identity==='signal' && document.querySelector('#sel-identity').value==='signal' && document.querySelector('#sel-palette').disabled && !!document.querySelector('.rail img.brand-symbol') && !document.querySelector('#app .brand-inline') && !document.querySelector('.hero-art') && ${noMascot}`);
   const quietPlainJS = `(() => { const el=s=>document.querySelector(s), cs=s=>getComputedStyle(el(s)), hero=cs('#app .hero'), after=getComputedStyle(el('#app .hero'),'::after'), h1=el('#app .hero h1'), h1s=getComputedStyle(h1), panel=cs('#app .hero .hero-search');
       const flat=s=>[...document.querySelectorAll(s)].every(e=>getComputedStyle(e).boxShadow==='none');
       return !document.querySelector('#app .hl') && hero.boxShadow==='none' && hero.filter==='none' && (after.content==='none'||after.content==='normal') && hero.borderTopWidth==='1px' && hero.borderTopStyle==='solid'
         && !el('#app .hero .eyebrow') && flat('#app .results .card') && flat('#app .btn.primary') && panel.borderTopStyle==='none' && panel.backgroundColor==='rgba(0, 0, 0, 0)'
-        && h1.textContent==='Find an independent accountant.' && h1s.maxWidth==='none' && !h1.querySelector('span') && !/balance/.test(h1s.textWrap + ' ' + h1s.textWrapStyle) && getComputedStyle(el('#app .sitebar')).borderBottomStyle!=='dashed'; })()`;
+        && h1.textContent==='Find an independent accountant.' && h1s.maxWidth==='none' && !h1.querySelector('span') && !/balance/.test(h1s.textWrap + ' ' + h1s.textWrapStyle); })()`;
   const quietContrast = {};
   for (const theme of ['light','dark']) {
-    await open(`device=desktop&theme=${theme}&notes=0`);
+    await open(`device=desktop&theme=${theme}&notes=0&identity=quiet`);
     await check(`quiet ${theme}: plain panels with one border, no shadow, highlighter, torn edge, eyebrow or mascot; a plain title without balanced wrapping`, quietPlainJS);
     const contrast = await js(contrastJS), extra = await js(identityContrastJS('quiet'));
     quietContrast[theme] = { semantic: contrast, identity: extra };
     results.push({name:`quiet ${theme}: 17 semantic and ${extra.length} identity contrast pairs`,pass:contrast.every(r=>r.pass) && extra.every(r=>r.pass)});
     if (contrast.some(r=>!r.pass) || extra.some(r=>!r.pass)) throw new Error(`Contrast failure: quiet ${theme} ` + JSON.stringify(contrast.concat(extra).filter(r=>!r.pass)));
     await layout(`quiet ${theme} desktop directory`); await screenshot(`quiet-directory-desktop-${theme}`);
-    await open(`device=desktop&theme=${theme}&notes=0`, '#/signin');
+    await open(`device=desktop&theme=${theme}&notes=0&identity=quiet`, '#/signin');
     await check(`quiet ${theme}: sign-in shows the app symbol, no mascot, and keeps its heading`, `!!document.querySelector('.signin-col .appdot') && ${noMascot} && ${textHas('Welcome to Tax Buddy')}`);
     await layout(`quiet ${theme} sign-in`); await screenshot(`quiet-signin-desktop-${theme}`);
     for (const w of [390, 320]) {
-      await open(`device=phone&theme=${theme}&notes=0`, '#/directory', w, 1100);
-      await check(`quiet ${theme} ${w} px: phone directory has no mascot, highlighter or eyebrow, and the plain title`, `${noMascot} && !document.querySelector('#app .hl') && !document.querySelector('#app .hero .eyebrow') && document.querySelector('#hero-t')?.textContent==='Find an independent accountant.' && !!document.querySelector('.appbar .brand img')`);
+      await open(`device=phone&theme=${theme}&notes=0&identity=quiet`, '#/directory', w, 1100);
+      await check(`quiet ${theme} ${w} px: phone directory has no mascot, highlighter or eyebrow, and the plain title`, `${noMascot} && !document.querySelector('#app .hl') && !document.querySelector('#app .hero .eyebrow') && document.querySelector('#hero-t')?.textContent==='Find an independent accountant.' && !!document.querySelector('.appbar .brand svg.brand-inline')`);
       await layout(`quiet ${theme} ${w} px phone directory`); await screenshot(`quiet-directory-phone-${w}-${theme}`);
     }
   }
   await writeFile(join(out, 'contrast-quiet.json'), JSON.stringify(quietContrast,null,2));
+  // F02 BD24 (2026-12-17): Signal. The page on a framed panel with 32 px corners, 24 px cards, ink pill buttons; the rail
+  // (an icon with its label per item, the ink disc on the current one) and the top bar on desktop; the floating tab bar
+  // with a sliding ink pill on phones; content rises in after a move, and nothing moves with reduced motion.
+  const signalJS = `(() => { const el=s=>document.querySelector(s), cs=s=>getComputedStyle(el(s)), tok=n=>getComputedStyle(el('#device')).getPropertyValue('--'+n).trim();
+      const rgb=h=>'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ')+')', card=cs('#app .results .card'), btn=cs('#app .btn.primary');
+      return cs('#app .shell.has-rail').backgroundColor===rgb(tok('frame')) && cs('#app .shell-panel').borderTopLeftRadius==='32px' && cs('#app .shell-panel').backgroundColor===rgb(tok('app-bg'))
+        && card.borderTopLeftRadius==='24px' && btn.backgroundColor===rgb(tok('pill')) && btn.color===rgb(tok('on-pill')) && parseFloat(btn.borderTopLeftRadius)>=999
+        && !!el('.topbar .theme-toggle') && !!el('.topbar .btn.primary') && !document.querySelector('#app .sitebar'); })()`;
+  const signalContrast = {};
+  for (const theme of ['light','dark']) {
+    await open(`device=desktop&theme=${theme}&notes=0`);
+    await check(`Signal ${theme}: framed panel, 24 px cards, ink pill buttons, the rail and the top bar`, signalJS);
+    const contrast = await js(contrastJS), extra = await js(identityContrastJS('signal'));
+    signalContrast[theme] = { semantic: contrast, identity: extra };
+    results.push({name:`Signal ${theme}: 17 semantic and ${extra.length} identity contrast pairs`,pass:contrast.every(r=>r.pass) && extra.every(r=>r.pass)});
+    if (contrast.some(r=>!r.pass) || extra.some(r=>!r.pass)) throw new Error(`Contrast failure: Signal ${theme} ` + JSON.stringify(contrast.concat(extra).filter(r=>!r.pass)));
+    await layout(`Signal ${theme} desktop directory`); await screenshot(`signal-directory-desktop-${theme}`);
+    for (const w of [390, 320]) {
+      await open(`device=phone&theme=${theme}&notes=0`, '#/directory', w, 1100);
+      await check(`Signal ${theme} ${w} px: the logo file in the app bar, the plain title, no mascot`, `${noMascot} && document.querySelector('#hero-t')?.textContent==='Find an independent accountant.' && !!document.querySelector('.appbar .brand img')`);
+      await layout(`Signal ${theme} ${w} px phone directory`); await screenshot(`signal-directory-phone-${w}-${theme}`);
+    }
+  }
+  await writeFile(join(out, 'contrast-signal.json'), JSON.stringify(signalContrast,null,2));
+  const railJS = (labels, href) => `(() => { const a=[...document.querySelectorAll('.railnav a')], cur=a.filter(x=>x.getAttribute('aria-current')==='page'), disc=document.querySelector('.rail-disc');
+      const ok=a.map(x=>x.querySelector('.rail-label').textContent).join(',')===${JSON.stringify(labels)} && a.every(x=>x.textContent.includes(x.querySelector('.rail-label').textContent));
+      if (${JSON.stringify(href)}==='') return ok && cur.length===0 && getComputedStyle(disc).opacity==='0';
+      const d=disc.getBoundingClientRect(), i=cur[0].querySelector('.rail-ico').getBoundingClientRect();
+      return ok && cur.length===1 && cur[0].getAttribute('href')===${JSON.stringify(href)} && getComputedStyle(disc).opacity==='1' && Math.abs(d.top-i.top)<1.5 && Math.abs(d.left-i.left)<1.5; })()`;
+  await open('device=desktop&theme=light&notes=0', '#/directory');
+  await check('Signal rail, visitor: Accountants and Chats with labels; Accountants current under the disc', railJS('Accountants,Chats', '#/directory'));
+  await route('#/privacy');
+  await check('Signal rail: no current item and no disc on an information page', railJS('Accountants,Chats', ''));
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace');
+  await check('Signal rail, client: Accountants, Chats, My accountants; My accountants current', railJS('Accountants,Chats,My accountants', '#/workspace'));
+  await open('device=desktop&role=accountant&theme=dark&notes=0', '#/directory');
+  await route('#/chats'); await delay(100);
+  await check('Signal rail, accountant: after a move the disc slides and the content rises in', `document.querySelector('.main').classList.contains('enter') && document.querySelector('.rail-disc').getAnimations().length===1 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='tb-rise'`);
+  await delay(700);
+  await check('Signal rail, accountant: Dashboard first, then Accountants, Chats, Clients; the disc rests on Chats', railJS('Dashboard,Accountants,Chats,Clients', '#/chats'));
+  await layout('Signal rail, accountant, dark');
+  await open('device=phone&role=accountant&theme=light&notes=0', '#/dashboard', 390, 900);
+  await route('#/chats'); await delay(100);
+  await check('Signal phone: one floating pill; the ink pill slides to the current tab', `(() => { const bar=document.querySelector('.tabbar'), s=getComputedStyle(bar), pill=document.querySelector('.tab-pill').getBoundingClientRect(), cur=document.querySelector('.tabbar a[aria-current="page"]').getBoundingClientRect();
+      return parseFloat(s.borderTopLeftRadius)>=999 && s.marginLeft==='10px' && cur.width>0 && document.querySelector('.tab-pill').getAnimations().length===1; })()`);
+  await delay(600);
+  await check('Signal phone: the pill sits on the current tab after the slide', `(() => { const pill=document.querySelector('.tab-pill').getBoundingClientRect(), cur=document.querySelector('.tabbar a[aria-current="page"]').getBoundingClientRect(); return Math.abs(pill.left-cur.left)<1.5 && Math.abs(pill.width-cur.width)<1.5; })()`);
+  await check('Signal phone: 44 px tabs', `[...document.querySelectorAll('.tabbar a, .tabbar button')].every(e=>e.getBoundingClientRect().height>=44)`);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name:'prefers-reduced-motion', value:'reduce' }] });
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory');
+  await route('#/chats'); await delay(100);
+  await check('Signal with reduced motion: nothing slides or rises', `document.querySelector('.rail-disc').getAnimations().length===0 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='none'`);
+  await cdp('Emulation.setEmulatedMedia', { features: [] });
   await open('device=desktop&theme=light&notes=0&dir=empty');
   await until(() => js(`!!document.querySelector('#app .state')`), 5000);
-  await check('quiet: the empty directory keeps its icon and words, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('No accountants listed yet')}`);
+  await check('Signal (default): the empty directory keeps its icon and words, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('No accountants listed yet')}`);
   await open('device=desktop&theme=dark&notes=0&dir=error');
   await until(() => js(`!!document.querySelector('#app .state')`), 5000);
-  await check('quiet: the failed directory keeps its icon, words and retry, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('couldn\'t load the accountants')} && !!document.querySelector('[data-action="retry-dir"]')`);
+  await check('Signal (default): the failed directory keeps its icon, words and retry, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('couldn\'t load the accountants')} && !!document.querySelector('[data-action="retry-dir"]')`);
   await open('device=phone&theme=light&notes=0', '#/error', 390, 1100);
-  await check('quiet: the error page keeps its icon, words and support code, with no mascot', `${noMascot} && ${textHas('7F3K-21')}`);
+  await check('Signal (default): the error page keeps its icon, words and support code, with no mascot', `${noMascot} && ${textHas('7F3K-21')}`);
   // unslop audit fixes (2026-12-17, plans/001-008; the owner chose the chevron and no inner frames): layers keep a shadow,
   // phone targets are 44 px, buttons scale to 0.96 when pressed, paragraphs wrap pretty, icons replace typed glyphs.
   const big = sel => `(() => { const els=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getClientRects().length); return els.length>0 && els.every(e=>{ const r=e.getBoundingClientRect(); return r.width>=44 && r.height>=44; }); })()`;
@@ -430,7 +486,7 @@ try {
   for (const theme of ['light','dark']) {
     await open(`device=desktop&role=client&theme=${theme}&notes=0`, '#/thread/c1');
     await js(`document.querySelector('.thread-menu').open = true`);
-    await check(`unslop ${theme}: the chat's More menu is a layer with a shadow`, `getComputedStyle(document.querySelector('.thread-menu .opt-more-menu')).boxShadow.includes('30px')`);
+    await check(`unslop ${theme}: the chat's More menu is a layer with a shadow`, `getComputedStyle(document.querySelector('.thread-menu .opt-more-menu')).boxShadow!=='none'`);
   }
   await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
   await check('unslop: the phone logo link is at least 44 x 44 px', big('.appbar .brand'));
@@ -439,9 +495,11 @@ try {
   await check('unslop: the chevron turns down when How it works is open', `document.querySelector('[data-action="toggle-how"]').getAttribute('aria-expanded')==='true' && getComputedStyle(document.querySelector('[data-action="toggle-how"] .ic')).transform==='matrix(0, 1, -1, 0, 0, 0)'`);
   await check('unslop: paragraphs wrap pretty, headings do not balance', `(s=>(s.textWrap||s.textWrapStyle||'').includes('pretty'))(getComputedStyle(document.querySelector('#app p'))) && !/balance/.test(getComputedStyle(document.querySelector('#app h1')).textWrap||'')`);
   { const r = await js(`(() => { const b=document.querySelector('#app .btn'); b.scrollIntoView({block:'center'}); const q=b.getBoundingClientRect(); return {x:q.x+q.width/2, y:q.y+q.height/2}; })()`);
-    const press = async () => { await cdp('Input.dispatchMouseEvent', { type:'mousePressed', x:r.x, y:r.y, button:'left', clickCount:1 }); await delay(300);
-      const t = await js(`getComputedStyle(document.querySelector('#app .btn')).transform`); await cdp('Input.dispatchMouseEvent', { type:'mouseReleased', x:r.x, y:r.y, button:'left', clickCount:1 }); await delay(200); return t; };
-    const pressed = await press();
+    // Polls up to 1 s for the exact end value: a busy machine can start the 140 ms transition late.
+    const press = async (want) => { await cdp('Input.dispatchMouseEvent', { type:'mousePressed', x:r.x, y:r.y, button:'left', clickCount:1 }); let t;
+      for (let i = 0; i < 10; i++) { await delay(100); t = await js(`getComputedStyle(document.querySelector('#app .btn')).transform`); if (want && t === want) break; }
+      await cdp('Input.dispatchMouseEvent', { type:'mouseReleased', x:r.x, y:r.y, button:'left', clickCount:1 }); await delay(200); return t; };
+    const pressed = await press('matrix(0.96, 0, 0, 0.96, 0, 0)');
     await cdp('Emulation.setEmulatedMedia', { features: [{ name:'prefers-reduced-motion', value:'reduce' }] });
     const still = await press();
     await cdp('Emulation.setEmulatedMedia', { features: [] });
@@ -463,14 +521,14 @@ try {
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/work/e2');
   await check('unslop: the request\'s About-client has one rule above it, not a second box', `(s=>s.borderLeftWidth==='0px' && s.borderTopWidth==='1px' && s.backgroundColor==='rgba(0, 0, 0, 0)')(getComputedStyle(document.querySelector('.work-request .opt-about-client.compact')))`);
   { const files = await Promise.all(['taxbuddy-logo-light.svg','taxbuddy-logo-dark.svg','taxbuddy-icon.svg','taxbuddy-icon-dark.svg','favicon.svg'].map(f => readFile(join(root, 'prototypes/assets', f), 'utf8')));
-    const ok = files.every(t => /#3B3486|#BDB5FF/.test(t) && !/#245C46|#B7D8A4/.test(t));
-    results.push({ name: 'The logo files are in Resibo indigo, with no forest left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours'); }
+    const ok = files.every(t => /#157A3B|#2BC864/.test(t) && !/#245C46|#B7D8A4|#3B3486|#BDB5FF/.test(t));
+    results.push({ name: 'The logo files are in Signal green (BD24), with no forest or Resibo indigo left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours'); }
   const identityContrast = {};
   for (const id of ['resibo','kaya','kalasag']) {
     for (const theme of ['light','dark']) {
       await open(`device=desktop&theme=${theme}&notes=0&identity=${id}`);
-      const logoOK = id === 'resibo' ? `!!document.querySelector('.sitebar img.brand-logo') && !document.querySelector('#app .brand-inline')` : `!!document.querySelector('.sitebar svg.brand-logo.brand-inline') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none'`;
-      await check(`${id} ${theme}: identity applied with its logo (files for Resibo, else token-coloured), Palette off`, `document.querySelector('#device').dataset.identity==='${id}' && document.querySelector('#sel-identity').value==='${id}' && document.querySelector('#sel-palette').disabled && ${logoOK} && document.querySelectorAll('.results .card').length===6`);
+      const logoOK = `!!document.querySelector('.rail svg.brand-symbol.brand-inline') && getComputedStyle(document.querySelector('.rail .lg-bg')).fill!=='none'`;
+      await check(`${id} ${theme}: identity applied with its token-coloured logo, Palette off`, `document.querySelector('#device').dataset.identity==='${id}' && document.querySelector('#sel-identity').value==='${id}' && document.querySelector('#sel-palette').disabled && ${logoOK} && document.querySelectorAll('.results .card').length===6`);
       await check(`${id} ${theme}: hero mascot is decorative and the hero keeps its words`, `!!document.querySelector('.hero-mascot img.mascot') && ${mascotOK} && !document.querySelector('.hero-art') && !!document.querySelector('.hero h1 span.hl') && document.querySelector('.hero h1').innerText.trim().length>10`);
       const contrast = await js(contrastJS), extra = await js(identityContrastJS(id));
       identityContrast[`${id}-${theme}`] = { semantic: contrast, identity: extra };
@@ -482,7 +540,7 @@ try {
       await check(`${id} ${theme}: sign-in shows the greeting mascot and keeps its heading`, `!!document.querySelector('.signin-col img.signin-mascot') && ${mascotOK} && !document.querySelector('.signin-col .appdot') && ${textHas('Welcome to Tax Buddy')}`);
       await layout(`${id} ${theme} sign-in`); await screenshot(`identity-${id}-signin-desktop-${theme}`);
       await open(`device=phone&theme=${theme}&notes=0&identity=${id}`, '#/directory', 390, 1100);
-      await check(`${id} ${theme}: phone header uses its icon and the hero mascot`, `!!document.querySelector(${JSON.stringify(id === 'resibo' ? '.appbar .brand img' : '.appbar .brand svg.brand-inline')}) && !!document.querySelector('.hero-mascot img.mascot') && ${mascotOK}`);
+      await check(`${id} ${theme}: phone header uses its icon and the hero mascot`, `!!document.querySelector('.appbar .brand svg.brand-inline') && !!document.querySelector('.hero-mascot img.mascot') && ${mascotOK}`);
       await layout(`${id} ${theme} phone directory`); await screenshot(`identity-${id}-directory-phone-390-${theme}`);
     }
     await open(`device=phone&theme=light&notes=0&identity=${id}`, '#/directory', 320, 900);
@@ -513,7 +571,7 @@ try {
   await set('#sel-identity', 'kalasag');
   await check('Identity control switches the direction in place', `document.querySelector('#device').dataset.identity==='kalasag' && !!document.querySelector('.hero-mascot img[src*="kalasag/"]')`);
   await set('#sel-identity', 'forest');
-  await check('Identity control returns to Paper & Forest, the design before', `document.querySelector('#device').dataset.identity==='forest' && ${noMascot} && !!document.querySelector('.sitebar svg.brand-inline') && !!document.querySelector('.hero-art') && !document.querySelector('#sel-palette').disabled`);
+  await check('Identity control returns to Paper & Forest, the design before', `document.querySelector('#device').dataset.identity==='forest' && ${noMascot} && !!document.querySelector('.rail svg.brand-inline') && !!document.querySelector('.hero-art') && !document.querySelector('#sel-palette').disabled`);
   await open('device=desktop&theme=light&notes=0&look=modern&identity=resibo');
   await check('Identity directions do not affect earlier looks', `document.querySelector('#sel-identity').disabled && document.querySelector('#device').dataset.identity==='forest' && ${noMascot}`);
 
@@ -624,6 +682,8 @@ try {
     await open(`device=${device}&theme=${theme}&role=${role}&notes=0`,'#/workspace',width,1100);
     await layout(name+' list'); await screenshot(name+'-list');
     await route('#/work/e1'); await layout(name+' service'); await screenshot(name+'-service');
+    // Sizes are measured once the entrance (BD24) has played: mid-rise a 44 px button reads 43.9999.
+    await until(() => js(`!document.getAnimations().some(a => a.animationName === 'tb-rise' && a.playState === 'running')`), 3000);
     if(device==='phone') await check(name+' service touch targets', `[...document.querySelectorAll('.work-panel .btn,.work-field input,.work-field select,.work-field textarea,.work-task-status select,.work-task-name input')].every(e=>e.getBoundingClientRect().height>=44)`);
   }
   // Client details on Account (the user's choice B of 2026-11-25; C05, not in the PRD): view, edit in place, a refused
@@ -665,16 +725,18 @@ try {
   await open('device=desktop&role=accountant&theme=light&notes=0&opt=editor-current', '#/me/profile');
   await check('My profile: opt=editor-current shows the one long form without a preview', `!document.querySelector('.editor-preview, .editor-preview-mini') && !!document.querySelector('.single-inner>.form')`);
   // Accountant dashboard options (2026-11-26; archived the same day, kept working): A "Needs you" and B tiles at /dashboard, C an
-  // overview on Clients. The default has no dashboard. States: Andrea, busy (Elaine), new (Sam), listed with no clients
+  // overview on Clients. Since 2026-12-17 (PRD D38, F20) option B is the default; opt=dash-current shows the site before. States: Andrea, busy (Elaine), new (Sam), listed with no clients
   // (Francis) and a failed load; phones at 320 px with 44 px targets.
   const dashTargets = sel => `[...document.querySelectorAll(${JSON.stringify(sel)})].every(e=>e.getBoundingClientRect().height>=44)`;
-  const navFirst = `document.querySelector('.sitenav a')`;
+  const navFirst = `document.querySelector('.railnav a')`;
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/workspace');
-  await check('Dashboard: the default has no Dashboard item, and Clients is current', `!document.querySelector('.sitenav a[href="#/dashboard"]') && document.querySelector('.sitenav a[aria-current="page"]').getAttribute('href')==='#/workspace' && !document.querySelector('.dash-split')`);
+  await check('Dashboard: by default (B) Dashboard is first in the rail, and Clients is current on Clients', `${navFirst}.getAttribute('href')==='#/dashboard' && document.querySelector('.railnav a[aria-current="page"]').getAttribute('href')==='#/workspace' && !document.querySelector('.dash-split')`);
   await route('#/dashboard');
-  await check('Dashboard: without an option, /dashboard is not a page', textHas('We couldn\'t find that page'));
+  await check('Dashboard: by default /dashboard shows the tiles', `document.querySelectorAll('.dash-tile').length===4`);
+  await open('device=desktop&role=accountant&theme=light&notes=0&opt=dash-current', '#/dashboard');
+  await check('Dashboard: with opt=dash-current, /dashboard is not a page', textHas('We couldn\'t find that page'));
   await open('device=desktop&role=accountant&theme=light&notes=0&opt=dash-a', '#/dashboard');
-  await check('Dashboard A: Dashboard is first in the site bar and current', `${navFirst}.getAttribute('href')==='#/dashboard' && ${navFirst}.getAttribute('aria-current')==='page'`);
+  await check('Dashboard A: Dashboard is first in the rail and current', `${navFirst}.getAttribute('href')==='#/dashboard' && ${navFirst}.getAttribute('aria-current')==='page'`);
   await check('Dashboard A: Andrea\'s listing line and four things that need her', `${textHas('Listed in the directory')} && document.querySelectorAll('.dash-needs li').length===4 && !!document.querySelector('.dash-needs [data-action="ws-accept"][data-id="e2"]') && ${textHas('Jose Reyes is waiting for your reply')} && ${textHas('Maria Santos is waiting for your reply')} && ${textHas('Noel B. left 4 stars. No reply yet')}`);
   await click('.dash-needs [data-action="ws-accept"][data-id="e2"]'); await delay(300);
   await check('Dashboard A: an accepted request leaves the list and becomes work in progress', `document.querySelectorAll('.dash-needs li').length===3 && !document.querySelector('[data-action="ws-accept"][data-id="e2"]') && ${textHas('1 service in progress')}`);
@@ -698,7 +760,7 @@ try {
   await check('Dashboard B, desktop: four tiles in one row', `(() => { const t=[...document.querySelectorAll('.dash-tile')].map(e=>Math.round(e.getBoundingClientRect().top)); return t.length===4 && new Set(t).size===1; })()`);
   await layout('Dashboard B, busy, desktop dark');
   await open('device=desktop&role=busyAccountant&theme=light&notes=0&opt=dash-c', '#/workspace');
-  await check('Dashboard C: Clients stays current, with no Dashboard item', `!document.querySelector('.sitenav a[href="#/dashboard"]') && document.querySelector('.sitenav a[aria-current="page"]').getAttribute('href')==='#/workspace'`);
+  await check('Dashboard C: Clients stays current, with no Dashboard item', `!document.querySelector('.railnav a[href="#/dashboard"]') && document.querySelector('.railnav a[aria-current="page"]').getAttribute('href')==='#/workspace'`);
   await check('Dashboard C, busy: eight things need Elaine, beside her listing, services and reviews, then her clients', `document.querySelectorAll('.dash-split .dash-needs li').length===8 && document.querySelectorAll('.dash-side .dash-card').length===3 && !!document.querySelector('#dash-clients + .work-people') && !document.querySelector('.work-stats')`);
   await layout('Dashboard C, busy, desktop');
   await open('device=phone&role=busyAccountant&theme=dark&notes=0&opt=dash-c', '#/workspace', 320, 900);

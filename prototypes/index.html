@@ -570,7 +570,7 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
       <select id="sel-palette"><option value="forest">Paper &amp; Forest (current)</option><option value="ink">Ink &amp; Ledger Blue (option)</option><option value="lagoon">Lagoon Teal (option)</option><option value="plum">Plum &amp; Blush (option)</option><option value="marigold">Marigold &amp; Charcoal (option)</option></select>
     </label>
     <label class="pctl">Identity
-      <select id="sel-identity"><option value="quiet">Resibo, quiet (chosen 2026-12-17)</option><option value="resibo">A · Resibo, Linaw the tarsier (2026-12-16, toned down)</option><option value="forest">Paper &amp; Forest (before 2026-12-16)</option><option value="kaya">B · Kaya Natin, Bitbit the ant (not chosen)</option><option value="kalasag">C · Kalasag, Kupkop the pangolin (not chosen)</option></select>
+      <select id="sel-identity"><option value="signal">Signal, charcoal and green (chosen 2026-12-17)</option><option value="quiet">Resibo, quiet (2026-12-17, before Signal)</option><option value="resibo">A · Resibo, Linaw the tarsier (2026-12-16, toned down)</option><option value="forest">Paper &amp; Forest (before 2026-12-16)</option><option value="kaya">B · Kaya Natin, Bitbit the ant (not chosen)</option><option value="kalasag">C · Kalasag, Kupkop the pangolin (not chosen)</option></select>
     </label>
     <label class="pctl">Signed in as
       <select id="sel-role">
@@ -774,7 +774,7 @@ const PERSONAS = {
 
 /* ---------- State ---------- */
 const S = {
-  device: window.innerWidth >= 900 ? 'desktop' : 'phone', theme: 'system', look: 'taxbuddy', palette: 'forest', identity: 'quiet', online: true, notes: true, howOpen: false,
+  device: window.innerWidth >= 900 ? 'desktop' : 'phone', theme: 'system', look: 'taxbuddy', palette: 'forest', identity: 'signal', online: true, notes: true, howOpen: false,
   dirScenario: 'normal', sendScenario: 'ok',
   /* Loading and busy feedback (2026-12-04): speed is the Response time control; waiting holds the indicators on screen
      (page, dir, chats); chatLive is false while the chat panel connects; busy names a button whose action is running. */
@@ -800,7 +800,7 @@ const S = {
      with a menu, the default. opt=chathead-current is the design before it, Report and Block as two icons.
      Directory pages (2026-12-04): pager, numbered pages (A), the default at the user's request ("add option a to the
      prototype"). opt=pager-current is the design before it: Previous, "Page 2 of 4" and Next. */
-  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'current', heads: 'current', chathead: 'a', pager: 'a' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
+  opt: { directory: 'current', profile: 'current', chats: 'current', myacc: 'current', details: 'b', editor: 'b', achats: 'current', clients: 'current', work: 'current', dash: 'b', heads: 'current', chathead: 'a', pager: 'a' }, chatFilter: 'all', cd: null, pic: { open: false, file: null, pending: null, menu: false, msg: null, ok: false }, toast: null, dialog: null, review: null, replyTo: null, replyDraft: '', report: null, blockTarget: null,
   route: null, routeChanged: false, guardTarget: null, focusSel: null
 };
 const qs = new URLSearchParams(location.search);
@@ -821,9 +821,16 @@ if (PALETTES[qs.get('palette')]) S.palette = qs.get('palette');
    is the default and the site follows it, with Resibo's colours and none of its devices or its mascot. 'resibo' keeps
    the BD21 look for comparison; 'forest' is the design before it (Paper & Forest, with the palette options); B and C
    stay for comparison, not chosen.
+   Later the same day the owner moved to 'signal' (F02 BD24): charcoal and green on a framed panel with 24 px cards
+   and pill buttons, modelled on the Trelio demo (ideas only); it is the default and the site follows it. 'quiet'
+   stays for comparison.
    Styles: identity-directions/identity.css; mascots: identity-directions/<id>/<pose>.svg. */
 const IDENTITIES = {
   forest: { name: 'Paper & Forest (before 2026-12-16)' },
+  signal: { name: 'Signal',
+    idea: 'charcoal and signal green: the page on one framed panel, 24 px cards without borders, ink pill buttons, green links and focus, a soft shadow on cards in light and none in dark. Quicksand stays.',
+    heroLine: 'Find an independent accountant.',
+    heroSub: 'Compare independent accountants by service and experience. Message the one who fits when you\'re ready.' },
   quiet: { name: 'Resibo, quiet',
     idea: 'simple, clean and professional: Resibo\'s receipt-paper surfaces and carbon-indigo ink on plain panels with one quiet border, no shadow and radii from the tokens. No mascot, no highlighter, no torn edge, no stamp, no carbon shadows. Quicksand stays.',
     /* No eyebrow and a plain one-sentence title: the owner's choice of 2026-12-17 (BD22). */
@@ -1139,10 +1146,10 @@ function statusbarHTML() {
 /* Brand marks. The current palette uses the SVG files; a palette option draws the same paths inline so they take its tokens. */
 const identityOn = () => S.look === 'taxbuddy' && S.identity !== 'forest';
 /* The quiet identity (F02 BD22) has no mascot; the BD20 directions keep theirs for comparison. */
-const mascotOn = () => identityOn() && S.identity !== 'quiet';
-/* The logo files are Resibo's colours since 2026-12-16 (F02 BD21); every other identity and palette uses the inline copy,
-   coloured by its tokens. */
-const altPalette = () => S.look === 'taxbuddy' && S.identity !== 'resibo' && S.identity !== 'quiet';
+const mascotOn = () => identityOn() && S.identity !== 'quiet' && S.identity !== 'signal';
+/* The logo files are Signal's colours since 2026-12-17 (F02 BD24; Resibo's from 2026-12-16, BD21); every other
+   identity and palette uses the inline copy, coloured by its tokens. */
+const altPalette = () => S.look === 'taxbuddy' && S.identity !== 'signal';
 /* An identity with its own typeface sets the wordmark in that face, as a proposal only; if one is chosen, the
    wordmark is drawn as outlines like the current one (F02 BD20). */
 const wordmarkSVG = () => {
@@ -2342,11 +2349,15 @@ function tabbarHTML(r) {
   const u = totalUnread();
   const cur = { directory:'directory', chats:'chats', me:'me', workspace:'workspace', client:'workspace', work:'workspace', request:'workspace', dashboard:'dashboard' }[r.name];
   const tab = (k, h, ic, l, extra) => '<a href="' + h + '" data-fkey="tab-' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '>' + icon(ic, 22) + '<span>' + l + '</span>' + (extra || '') + '</a>';
-  const third = S.me ? tab('me', '#/me', 'user', 'Account')
-    : '<button data-action="start-signin" data-next="#/me" data-fkey="tab-signin">' + icon('user', 22) + '<span>Sign in</span></button>';
   /* Dashboard options A and B: Dashboard takes the Accountants tab's place for accountants; five tabs don't fit 320 px. */
-  return '<nav class="tabbar" aria-label="Main">' + (dashNav() ? tab('dashboard', '#/dashboard', 'home', 'Dashboard') : tab('directory', '#/directory', 'search', 'Accountants')) +
-    tab('chats', '#/chats', 'chat', 'Chats', u ? '<span class="badge">' + u + '<span class="sr-only"> unread</span></span>' : '') + (S.me ? tab('workspace','#/workspace','list',S.me.role === 'accountant' ? 'Clients' : 'My accountants') : '') + third + '</nav>';
+  const tabs = [dashNav() ? ['dashboard', tab('dashboard', '#/dashboard', 'home', 'Dashboard')] : ['directory', tab('directory', '#/directory', 'search', 'Accountants')],
+    ['chats', tab('chats', '#/chats', 'chat', 'Chats', u ? '<span class="badge">' + u + '<span class="sr-only"> unread</span></span>' : '')],
+    S.me && ['workspace', tab('workspace', '#/workspace', 'list', S.me.role === 'accountant' ? 'Clients' : 'My accountants')],
+    S.me ? ['me', tab('me', '#/me', 'user', 'Account')]
+      : ['signin', '<button data-action="start-signin" data-next="#/me" data-fkey="tab-signin">' + icon('user', 22) + '<span>Sign in</span></button>']].filter(Boolean);
+  /* F02 BD24 (2026-12-17): one floating pill; the current tab is an ink pill that slides between tabs (render()). */
+  const i = tabs.findIndex(t => t[0] === cur);
+  return '<nav class="tabbar" aria-label="Main" style="--n:' + tabs.length + (i >= 0 ? ';--i:' + i : '') + '"><span class="tab-pill" aria-hidden="true"></span>' + tabs.map(t => t[1]).join('') + '</nav>';
 }
 function phoneScreen(r) {
   if (['workspace','client','work','request'].includes(r.name)) return W.page(r);
@@ -2450,20 +2461,28 @@ function headsHTML(r) {
   if (o === 'c') return '<div class="heads-trail">' + (links.length ? '<nav aria-label="Breadcrumb">' + links.map(l => l + '<span aria-hidden="true">/</span>').join('') + '</nav>' : '') + h1 + '</div>';
   return (links.length ? '<nav class="crumbs" aria-label="Breadcrumb">' + links.join('<span aria-hidden="true">/</span>') + '</nav>' : '') + h1;
 }
+/* F02 BD24 (2026-12-17): the rail and the top bar in a framed panel, for every identity. Items: Dashboard for accountants
+   (option B), Accountants, Chats, then Clients or My accountants when signed in; each an icon with its label. The ink
+   disc sits behind the current item's icon; render() slides it from the previous item. Account and the theme switch
+   are in the top bar. */
 function desktopShell(r) {
   const main = desktopMain(r);
   const cur = { details:'me', directory:'directory', profile:'directory', compose:'chats', thread:'chats', chats:'chats', me:'me', editor:'me', delete:'me', workspace:'workspace', client:'workspace', work:'workspace', request:'workspace', dashboard:'dashboard' }[r.name];
   const u = totalUnread();
-  const link = (k, h, l, extra) => '<a href="' + h + '"' + (cur === k ? ' aria-current="page"' : '') + '>' + l + (extra || '') + '</a>';
+  const items = [dashNav() && ['dashboard', '#/dashboard', 'home', 'Dashboard'], ['directory', '#/directory', 'search', 'Accountants'],
+    ['chats', '#/chats', 'chat', 'Chats', u ? '<span class="badge">' + u + '<span class="sr-only"> unread</span></span>' : ''],
+    S.me && ['workspace', '#/workspace', 'list', S.me.role === 'accountant' ? 'Clients' : 'My accountants']].filter(Boolean);
+  const i = items.findIndex(it => it[0] === cur);
   const user = S.me
     ? '<a class="userlink" href="#/me"' + (cur === 'me' ? ' aria-current="page"' : '') + '>' + meAvatarHTML('sm') + '<span>' + esc(S.me.name) + '</span></a>'
     : '<a class="btn ghost sm" href="#/for-accountants">For accountants</a>' +
       '<button class="btn primary sm" data-action="start-signin" data-next="#/directory" data-fkey="nav-signin">Sign in</button>';
-  return '<div class="shell"><header class="sitebar"><a class="brand" href="#/directory" aria-label="Tax Buddy home">' + brandLogoHTML() + '</a>' +
-    '<nav class="sitenav" aria-label="Main">' + (dashNav() ? link('dashboard', '#/dashboard', 'Dashboard') : '') + link('directory', '#/directory', 'Find an accountant') +
-    link('chats', '#/chats', 'Chats', u ? '<span class="badge">' + u + '<span class="sr-only"> unread</span></span>' : '') + (S.me ? link('workspace','#/workspace',S.me.role === 'accountant' ? 'Clients' : 'My accountants') : '') + '</nav>' +
-    '<div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
-    '<div class="main">' + offlineBanner() + main + '</div></div>';
+  const rail = '<aside class="rail"><a class="rail-logo" href="#/directory" aria-label="Tax Buddy home">' + brandSymbolHTML() + '</a>' +
+    '<nav class="railnav" aria-label="Main"' + (i >= 0 ? ' style="--i:' + i + '"' : '') + '><span class="rail-disc" aria-hidden="true"></span>' +
+    items.map(([k, h, ic, l, extra]) => '<a href="' + h + '" data-fkey="rail-' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '><span class="rail-ico">' + icon(ic, 20) + (extra || '') + '</span><span class="rail-label">' + l + '</span></a>').join('') +
+    '</nav></aside>';
+  return '<div class="shell has-rail"><div class="shell-panel">' + rail + '<div class="shell-col"><header class="topbar"><div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
+    '<div class="main">' + offlineBanner() + main + '</div></div></div></div>';
 }
 function overlaysHTML() {
   let o = '';
@@ -2542,9 +2561,9 @@ const NOTES = {
     refs: [['R09', 'Account deletion on the site.'], ['BR06', 'Two-step confirmation. Profile, sign-in and notification settings are removed.']],
     open: [['D07', 'Decided 2026-11-21: chats stay with the other person, shown as from “Deleted user”; a client\'s reviews, or an accountant\'s profile with its reviews and replies, are removed.'], ['D14', 'Decided 2026-11-21: accounts unused for 2 years are deleted after a warning email. Service documents follow D27.']],
     tries: [['Go offline, then delete', 'offline'], ['As an accountant', 'role', '', 'accountant']] },
-  dash: { title: 'Accountant dashboard (archived design options A and B)',
+  dash: { title: 'Accountant dashboard (option B, chosen 2026-12-17; F20)',
     refs: [['R05, BR01', 'The listing: listed or not, and what the six-item checklist still needs.'], ['R19–R23, BR14–BR18', 'Service requests with the service page\'s Accept and Decline, and services by status with their last update.'], ['R07', 'Unread conversations, and clients who wrote last and wait for a reply.'], ['R13, R14', 'The rating, and reviews without the accountant\'s reply.']],
-    open: [['Archived', 'Archived on 2026-11-26 at the user\'s request; no option chosen. Kept for reference.'], ['Scope', 'Proposed 2026-11-26, not in the PRD: a new page and navigation item, and sign-in would land here when there is no page to return to. Only data the site already has; profile views, earnings and reply times would need a PRD decision.'], ['Clients options', 'Option C puts the same overview at the top of Clients instead, and would settle the Clients options A–C.']],
+    open: [['D38', 'Chosen by the owner on 2026-12-17: option B, built on the site as F20 (PRD R26). It was archived on 2026-11-26; options A and C stay as history. On the site, Accept and Decline post to the service page\'s own forms and land there.'], ['Archived', 'Archived on 2026-11-26 at the user\'s request, until D38.'], ['Scope', 'Proposed 2026-11-26, not in the PRD: a new page and navigation item, and sign-in would land here when there is no page to return to. Only data the site already has; profile views, earnings and reply times would need a PRD decision.'], ['Clients options', 'Option C puts the same overview at the top of Clients instead, and would settle the Clients options A–C.']],
     tries: [['As a busy accountant', 'role', '', 'busyAccountant'], ['As a new accountant', 'role', '', 'newAccountant'], ['Listed, no clients', 'role', '', 'listedAccountant'], ['As Andrea', 'role', '', 'accountant'], ['Go offline', 'offline']] }
 };
 function notesHTML() {
@@ -2555,7 +2574,8 @@ function notesHTML() {
   return '<h2>Screen notes: ' + esc(n.title) + '</h2><p class="muted small">IDs refer to docs/PRD.md, the ADRs and feature specs, including specs/client-services.</p>' +
     '<h3>Look</h3><p class="small"><strong>' + esc(L.name) + '</strong>: ' + esc(L.mood) + '. Tax Buddy is the current direction; earlier alternatives remain in the Look control. See prototypes/DESIGN-DIRECTIONS.md.</p>' +
     (S.look !== 'taxbuddy' ? '' : identityOn() ? '<h3>Identity</h3><p class="small"><strong>' + esc(IDENTITIES[S.identity].name) + '</strong>' + (IDENTITIES[S.identity].mascot ? ', with ' + esc(IDENTITIES[S.identity].mascot) : '') + ': ' + esc(IDENTITIES[S.identity].idea) +
-      (S.identity === 'quiet' ? ' Chosen by the owner on 2026-12-17 (F02 BD22) and built on the site; the hero has no eyebrow, a plain title and BD21\'s subtitle.'
+      (S.identity === 'signal' ? ' Chosen by the owner on 2026-12-17 (F02 BD24) and built on the site, with the rail, the floating tab bar and the motion. Modelled on the Trelio demo: ideas only, nothing copied.'
+        : S.identity === 'quiet' ? ' Chosen by the owner on 2026-12-17 (F02 BD22), then replaced the same day by Signal (BD24). Kept for comparison.'
         : S.identity === 'resibo' ? ' Chosen by the owner on 2026-12-16 (F02 BD21), then toned down on 2026-12-17 (BD22: see Resibo, quiet). Kept for comparison.' : ' A proposal of 2026-12-16 (F02 BD20), not chosen: the owner chose A · Resibo. The hero\'s eyebrow, title and subtitle are sample wording.') +
       ' Compare the three in identity-directions/index.html.</p>' : '<h3>Identity</h3><p class="small"><strong>Paper & Forest</strong>: the design before 2026-12-16, kept for comparison. The owner chose A · Resibo in its place (F02 BD21).</p>') +
     (S.look === 'taxbuddy' && !identityOn() ? '<h3>Palette</h3><p class="small"><strong>' + esc(PALETTES[S.palette]) + '</strong>: ' + (S.palette === 'forest' ? 'the palette of the design before 2026-12-16.' : 'a colour proposal of 2026-11-12, not chosen.') + '</p>' : '') +
@@ -2586,7 +2606,9 @@ function render() {
   deviceEl.dataset.palette = identityOn() ? 'forest' : S.palette;
   deviceEl.dataset.identity = S.look === 'taxbuddy' ? S.identity : 'forest';
   stageEl.classList.toggle('desk', S.device === 'desktop');
+  const entering = S.routeChanged, before = navIndexes();
   app.innerHTML = buildApp();
+  if (entering) motionAfterMove(before);
   notesEl.hidden = !S.notes;
   if (S.notes) notesEl.innerHTML = notesHTML();
   syncToolbar();
@@ -2604,6 +2626,26 @@ function render() {
   lastOverlay = ok; S.routeChanged = false; S.focusSel = null;
   const r = parseRoute();
   if ((r.name === 'directory' || (r.name === 'profile' && S.device === 'desktop')) && S.dir.status === 'idle') startDirLoad();
+}
+/* F02 BD24 motion. The page is rebuilt on every render, so the slide is replayed from the old index with the Web
+   Animations API; on the site the elements stay and a CSS transition does it. Content rises in only on a route change.
+   With reduced motion nothing moves (the CSS rules are inside prefers-reduced-motion: no-preference). */
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const navIndex = el => el && el.style.getPropertyValue('--i') !== '' ? +el.style.getPropertyValue('--i') : null;
+const navIndexes = () => ({ rail: navIndex(app.querySelector('.railnav')), tab: navIndex(app.querySelector('.tabbar')) });
+function motionAfterMove(before) {
+  const scope = app.querySelector('.main, .content');
+  if (scope) scope.classList.add('enter');
+  if (!motionOK()) return;
+  const slide = (navSel, markSel, prev, axis) => {
+    const nav = app.querySelector(navSel), mark = nav && nav.querySelector(markSel), now = navIndex(nav);
+    if (!mark || prev == null || now == null || prev === now) return;
+    const to = getComputedStyle(mark).transform;
+    const from = axis === 'y' ? 'translateY(' + prev * parseFloat(getComputedStyle(nav).getPropertyValue('--rail-step')) + 'px)' : 'translateX(' + prev * 100 + '%)';
+    mark.animate([{ transform: from }, { transform: to }], { duration: 450, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  };
+  slide('.railnav', '.rail-disc', before.rail, 'y');
+  slide('.tabbar', '.tab-pill', before.tab, 'x');
 }
 /* Simulates requesting the static directory with a new address: applied values change, and the
    form shows what was submitted. Unsubmitted text is not kept across this "page load", as in a browser. */
@@ -2966,9 +3008,16 @@ const ACTIONS = {
   'pic-cancel': () => { S.pic = picBlank(); render(); focusKey('pic-open'); },
   'pic-remove': () => { S.me.picture = null; picDone('Picture removed. Your initials are shown instead.'); },
   'sign-out': () => { S.me = null; S.editor = null; S.emailNote = null; go('#/directory'); toast('Signed out.'); },
-  'toggle-theme': () => {
-    S.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    $id('sel-theme').value = S.theme; applyTheme(); S.focusSel = '.theme-toggle'; render();
+  'toggle-theme': (b) => {
+    const flip = () => { S.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      $id('sel-theme').value = S.theme; applyTheme(); S.focusSel = '.theme-toggle'; render(); };
+    /* F02 BD24: a circle from the button, where the browser has view transitions and motion is allowed. */
+    if (!document.startViewTransition || !motionOK() || !b) { flip(); return; }
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(flip).ready.then(() => document.documentElement.animate(
+      { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+      { duration: 500, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   },
   'agree-continue': () => {
     const a = S.agreeAgain || (S.agreeAgain = { agree: false, error: '' });

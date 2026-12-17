@@ -22,7 +22,7 @@ Double-click `index.html`, keeping `taxbuddy.css`, `service-workspace.js` and th
 - the frame (phone browser or desktop browser);
 - the look (Tax Buddy, or the earlier Modern, Ledger, Neighbourly and Clear directions);
 - the palette of the Tax Buddy look under Paper & Forest: Paper & Forest, chosen by the user on 2026-11-13, or four proposals added on 2026-11-12 for comparison, kept as history ([DESIGN-DIRECTIONS](DESIGN-DIRECTIONS.md#palette-options));
-- the identity of the Tax Buddy look: A · Resibo, chosen by the owner on 2026-12-16 and the default; Paper & Forest, the design before; or B and C, the proposals not chosen ([identity directions](#identity-directions)). Palette applies only under Paper & Forest;
+- the identity of the Tax Buddy look: Signal, chosen by the owner on 2026-12-17 and the default; Resibo, quiet and A · Resibo, the designs before it; Paper & Forest, the design before; or B and C, the proposals not chosen ([identity directions](#identity-directions)). Palette applies only under Paper & Forest;
 - who is signed in (visitor, client, accountant, or a new accountant);
 - the picture design: how the pencil on the Account avatar changes the profile picture. E (pick, preview, save) is the current design, chosen by the owner on 2026-11-19; A is what the site shows without script; B, C and D were not chosen and are kept for comparison ([F06](../specs/profile-pictures/spec.md#picture-design-options-2026-11-19));
 - the workspace navigation: "Breadcrumb only" is the current design. "Side list" is a proposal of 2026-11-24, not adopted. Its parts:
@@ -45,7 +45,7 @@ Optional URL settings, useful for sharing a specific state:
 | `device` | `desktop`, `phone` (default follows initial window width) |
 | `look` | `taxbuddy` (default), `modern`, `ledger`, `neighbourly`, `clear` |
 | `palette` | `forest` (default), `ink`, `lagoon`, `plum`, `marigold`; applies to the `taxbuddy` look with `identity=forest` only |
-| `identity` | `quiet` (default, "Resibo, quiet", chosen 2026-12-17), `resibo` (A · Resibo with Linaw, chosen 2026-12-16 and toned down on 2026-12-17), `forest` (Paper & Forest, the design before; `current` until 2026-12-16), `kaya`, `kalasag` (not chosen); for the `taxbuddy` look only |
+| `identity` | `signal` (default, "Signal, charcoal and green", chosen 2026-12-17), `quiet` ("Resibo, quiet", chosen earlier on 2026-12-17), `resibo` (A · Resibo with Linaw, chosen 2026-12-16 and toned down on 2026-12-17), `forest` (Paper & Forest, the design before; `current` until 2026-12-16), `kaya`, `kalasag` (not chosen); for the `taxbuddy` look only |
 | `dir` | `empty` or `error` shows the directory's empty or failed state; `slow` keeps it loading (default `normal`) |
 | `role` | `client`, `accountant`, `newAccountant` (default is a visitor) |
 | `picture` | `e` (default, current), `a` (used without script), `b`, `c`, `d` (not chosen) |
@@ -66,10 +66,13 @@ On 2026-12-16 the user said the site looked generic and asked for an identity: p
 
 On 2026-12-17 the owner asked for a simple, clean and professional look and toned A down ([F02 BD22](../specs/brand-design-refresh/spec.md#resibo-quiet-2026-12-17-bd22)). The default is now `quiet`, "Resibo, quiet": Resibo's colours and logo files on plain panels with one border, an introduction with no eyebrow and the title "Find an independent accountant.", with no mascot, highlighter, torn edge, stamp, dashed rules or offset shadows. `resibo` keeps A as it was on 2026-12-16, Linaw included, as history and for comparison.
 
+Later on 2026-12-17 the owner moved to `signal`, "Signal, charcoal and green" ([F02 BD24](../specs/brand-design-refresh/spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24)), modelled on the Trelio demo's dashboard (ideas only; its licence allows no copying). It is the default: charcoal ink and green, 24 px cards, pill buttons with the ink pill as the main button, and the logo files recoloured to ink and green. Every identity now has the same shell: on desktop a framed panel with a rail (the symbol, then the items as icons with labels, the current one on a sliding ink disc) and a top bar; on phones a floating pill tab bar. After a move between pages the content rises in; the theme switch reveals the new theme as a circle. With reduced motion nothing moves.
+
 | | Mascot | Typeface | `identity` |
 |---|---|---|---|
 | A · Resibo ("receipt"), chosen 2026-12-16, toned down 2026-12-17 | Linaw, a Philippine tarsier | Quicksand (kept) | `resibo` |
-| Resibo, quiet, **chosen 2026-12-17** | none | Quicksand | `quiet` (default) |
+| Resibo, quiet, chosen 2026-12-17, before Signal | none | Quicksand | `quiet` |
+| Signal, **chosen 2026-12-17** | none | Quicksand | `signal` (default) |
 | B · Kaya Natin ("we can do this"), not chosen | Bitbit, an ant | Rubik | `kaya` |
 | C · Kalasag ("shield"), not chosen | Kupkop, a Philippine pangolin | Bricolage Grotesque | `kalasag` |
 
@@ -78,7 +81,7 @@ On 2026-12-17 the owner asked for a simple, clean and professional look and tone
   - It replaces the art box in the visitor's directory introduction, the app symbol at sign-in, and the icon in empty, failed and success states.
   - It never appears in chats, workspace content, the editor, legal pages or accountant cards and profiles.
   - It is a decorative image, and each state keeps its words.
-- **What else changes:** only the introduction's eyebrow, heading and the line under it. With Resibo and quiet the logo comes from the logo files, which are in Resibo indigo since 2026-12-16; B and C use the token-coloured inline logo.
+- **What else changes:** only the introduction's eyebrow, heading and the line under it. With Signal the logo comes from the logo files, in ink and green since 2026-12-17 (BD24); the other identities, quiet and Resibo included, use the token-coloured inline logo.
 - **Files:**
   - `identity-directions/identity.css`, linked after `taxbuddy.css`;
   - the mascots and their generator;
@@ -230,7 +233,9 @@ Not drawn: the blocking dialog, which no screen in scope needs.
 
 ## Accountant dashboard options
 
-**Archived on 2026-11-26.** The same day the user said "archive dashboard design in the prototype for now", and no option was chosen.
+**Option B chosen on 2026-12-17** (PRD D38, [F20](../specs/accountant-dashboard/spec.md)): it is the default (`dash=b`) and the accountant's first rail item and tab; the site builds it at `/dashboard`. A and C stay as history, with `opt=dash-a|c`.
+
+**Archived on 2026-11-26 (history).** The same day the user said "archive dashboard design in the prototype for now", and no option was chosen.
 - On [options.html](options.html), the Dashboard left the accountant's steps, which are back to four. It's listed under **Archived** in the header, with a note saying so.
 - Every option, state and check still works, from there or with `opt=dash-a|b|c`.
 - The two extra accountants (Francis Lim, Elaine Navarro) stay under **Signed in as**.

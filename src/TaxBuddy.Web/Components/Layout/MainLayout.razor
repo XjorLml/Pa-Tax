@@ -11,47 +11,41 @@
 
 <a href="#main" class="skip-link">Skip to main content</a>
 
-<header class="sitebar">
-    @* The prototype's bar runs the full width with 32 px sides (taxbuddy.css .sitebar); the content below keeps 1040 px. *@
-    <div class="sitebar-inner">
-        <a href="/" aria-label="Tax Buddy home"><BrandLogo /></a>
-        <nav class="sitenav" aria-label="Main">
-            @* F03: Clients for accountants, My accountants for clients (prototype desktopShell). The current item follows the
-               prototype's map (NavSection): profiles count as the directory, service requests and work as the workspace. *@
-            <a href="/" class="@Active(NavSection.Directory)" aria-current="@Current(NavSection.Directory)">Find an accountant</a>
-            <a href="/chats" class="@Active(NavSection.Chats)" aria-current="@Current(NavSection.Chats)">Chats<UnreadBadge /></a>
-            <AuthorizeView>
-                <Authorized>
-                    <a href="/workspace" class="@Active(NavSection.Workspace)" aria-current="@Current(NavSection.Workspace)">@(context.User.IsInRole("accountant") ? "Clients" : "My accountants")</a>
-                </Authorized>
-            </AuthorizeView>
-        </nav>
-        <SiteUser />
+@* F02 BD24 (2026-12-17, prototype desktopShell): from 760 px the page sits on one framed panel, with the rail (the
+   symbol and the items; SiteRail) beside a column holding the top bar (the account or Sign in, and the theme switch),
+   the page and the footer. On phones the panel is the plain page, with the app bar and the floating tab bar. *@
+<div class="shell">
+    <div class="shell-panel">
+        <SiteRail Current="@Section" />
+        <div class="shell-col">
+            <header class="topbar"><SiteUser /></header>
+
+            <SectionOutlet SectionName="@PhoneBar.Section" />
+            <SectionOutlet SectionName="@DeskTitle.Section" />
+
+            @* "enter" plays the content's entrance (BD24); the page script replays it after an enhanced navigation. *@
+            <main id="main" tabindex="-1" class="page-container flex-1 py-6 md:py-8 enter">
+                @Body
+            </main>
+
+            <footer class="sitefoot">
+                <div class="page-container sitefoot-inner">
+                    <BrandLogo />
+                    @* PRD D09 proposal: Tax Buddy does not verify accountants. Wording still needs review. *@
+                    <span class="sitefoot-note">Accountants write their own profiles. Tax Buddy doesn't check licences or qualifications.</span>
+                    @* PRD R16, R17: the information and legal pages are reachable from every page (prototype infoLinksHTML). *@
+                    <nav class="infolinks" aria-label="About Tax Buddy">
+                        <a href="/about">About</a>
+                        <a href="/help">Help</a>
+                        <a href="/for-accountants">For accountants</a>
+                        <a href="/privacy">Privacy</a>
+                        <a href="/terms">Terms</a>
+                    </nav>
+                </div>
+            </footer>
+        </div>
     </div>
-</header>
-
-<SectionOutlet SectionName="@PhoneBar.Section" />
-<SectionOutlet SectionName="@DeskTitle.Section" />
-
-<main id="main" tabindex="-1" class="page-container flex-1 py-6 md:py-8">
-    @Body
-</main>
-
-<footer class="sitefoot">
-    <div class="page-container sitefoot-inner">
-        <BrandLogo />
-        @* PRD D09 proposal: Tax Buddy does not verify accountants. Wording still needs review. *@
-        <span class="sitefoot-note">Accountants write their own profiles. Tax Buddy doesn't check licences or qualifications.</span>
-        @* PRD R16, R17: the information and legal pages are reachable from every page (prototype infoLinksHTML). *@
-        <nav class="infolinks" aria-label="About Tax Buddy">
-            <a href="/about">About</a>
-            <a href="/help">Help</a>
-            <a href="/for-accountants">For accountants</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-        </nav>
-    </div>
-</footer>
+</div>
 
 <SectionOutlet SectionName="@PhoneTabs.Section" />
 
@@ -69,8 +63,4 @@
 
 @code {
     private string? Section => NavSection.Of(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0]);
-
-    private string? Active(string section) => Section == section ? "active" : null;
-
-    private string? Current(string section) => Section == section ? "page" : null;
 }

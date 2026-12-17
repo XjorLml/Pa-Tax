@@ -13,9 +13,12 @@
 }
 
 /*
-  Semantic tokens: DESIGN "Tax Buddy palette" (A · Resibo, chosen 2026-12-16, F02 BD21, and quiet since BD22,
-  2026-12-17; Paper & Forest until then).
+  Semantic tokens: DESIGN "Tax Buddy palette". Signal, charcoal and green, since F02 BD24 (2026-12-17; modelled on the
+  Trelio demo, ideas only, Tax Buddy's own values checked for contrast); A · Resibo from BD21 (2026-12-16), quiet in
+  BD22, and Paper & Forest before that.
   Pages use these roles only; Tailwind's default colour palette is switched off below.
+  --primary is green: links, focus and accents. --pill and --on-pill are the main button and the rail's disc: ink in
+  light, near-white in dark. --frame is the desktop page's frame around the panel.
 
   Theme (F02 BD09): <html data-theme="light|dark"> is written by the server from the theme switch's cookie. Without it
   (System) the browser setting decides. The dark values appear twice, once per way of choosing dark; keep the two blocks
@@ -23,102 +26,120 @@
 */
 :root {
   color-scheme: light;
-  --app-bg: #F3EDE1;
-  --surface: #FFFDF8;
-  --surface-2: #EFE8DA;
-  --text: #1E1B3A;
-  --muted: #5B5772;
-  --primary: #3B3486;
+  --frame: #CFD1CD;
+  --app-bg: #EDEEEC;
+  --surface: #FCFCFB;
+  --surface-2: #F2F3F1;
+  --text: #141614;
+  --muted: #575E57;
+  --primary: #157A3B;
   --on-primary: #FFFFFF;
-  --primary-soft: #ECE9F8;
-  --on-soft: #2C2668;
-  --border: #E2DACB;
-  --ctl: #8A8499;
+  --primary-soft: #E1F3E7;
+  --on-soft: #0F5A2B;
+  --pill: #141614;
+  --on-pill: #F6F7F5;
+  --border: rgba(10, 14, 10, .09);
+  --ctl: #767D76;
   --danger: #B3261E;
-  --danger-soft: #FCEAE8;
+  --danger-soft: #FBE9E7;
   --on-danger: #FFFFFF;
-  --overlay: rgba(24, 20, 56, .5);
-  --warn: #8A4A12;
-  --warn-soft: #FCEBD9;
-  --hero: #FFFDF8;
+  --overlay: rgba(10, 14, 10, .45);
+  --warn: #8A5A00;
+  --warn-soft: #FBF0D6;
+  --hero: #FCFCFB;
   /* F02 BD10: from the prototype's Tax Buddy look. */
-  --primary-strong: #2C2668;
-  --ok: #2D6A3E;
-  --ok-soft: #E3F1E5;
-  --t1: #ECE9F8;
-  --t2: #FCE3EC;
-  --t3: #F3EAD6;
-  --r-sm: 6px;
-  --r-md: 6px;
-  --r-lg: 8px;
+  --primary-strong: #0F6630;
+  --ok: #1D7A45;
+  --ok-soft: #E2F3E8;
+  --t1: #DDECD9;
+  --t2: #F5E2D3;
+  --t3: #DCE6F2;
+  /* BD24: 12 px fields and small panels, 24 px cards and panels; buttons are pills (the button rules). */
+  --r-sm: 12px;
+  --r-md: 12px;
+  --r-lg: 24px;
+  --r-panel: 32px;
   --r-pill: 999px;
-  --r-avatar: 14px;
-  --elev: none;
-  --elev-hover: none;
-  /* Only for layers above the page: the sheet, the toast and the chat's More menu (prototype --shadow; unslop KR-5). */
-  --shadow: 0 10px 30px rgba(20, 24, 28, .18);
+  --r-avatar: 999px;
+  /* BD24: one soft shadow on cards in light, none in dark. */
+  --elev: 0 1px 2px rgba(10, 20, 12, .05), 0 14px 30px -22px rgba(10, 20, 12, .32);
+  --elev-hover: 0 1px 2px rgba(10, 20, 12, .06), 0 18px 36px -22px rgba(10, 20, 12, .42);
+  /* Layers above the page: the sheet, the toast, menus and the phone tab bar (prototype --shadow; unslop KR-5). */
+  --shadow: 0 2px 6px rgba(10, 20, 12, .08), 0 30px 60px -24px rgba(10, 20, 12, .4);
+  /* BD24 motion: one easing for the disc, the tab pill and the entrances. */
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
 /* dark-tokens: system */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --app-bg: #14122A;
-    --surface: #1C1A36;
-    --surface-2: #27244A;
-    --text: #EEEBFA;
-    --muted: #B5B0CF;
-    --primary: #BDB5FF;
-    --on-primary: #1A1640;
-    --primary-soft: #2E2A5A;
-    --on-soft: #DCD8FF;
-    --border: #38345E;
-    --ctl: #807AA6;
-    --danger: #FFB4A9;
-    --danger-soft: #40251F;
-    --on-danger: #3A0D09;
-    --overlay: rgba(0, 0, 0, .65);
-    --warn: #F5BE8A;
-    --warn-soft: #3F2A18;
-    --hero: #1C1A36;
-    --primary-strong: #D3CDFF;
-    --ok: #A8D8A8;
-    --ok-soft: #20362A;
-    --t1: #2E2A5A;
-    --t2: #47243C;
-    --t3: #3A3222;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    --frame: #4B4C4D;
+    --app-bg: #0A0A0A;
+    --surface: #262626;
+    --surface-2: #303030;
+    --text: #F5F5F4;
+    --muted: #ADADAB;
+    --primary: #2BC864;
+    --on-primary: #0B0D0B;
+    --primary-soft: #1F3A29;
+    --on-soft: #BDF1CF;
+    --pill: #F6F6F4;
+    --on-pill: #0B0B0B;
+    --border: rgba(255, 255, 255, .08);
+    --ctl: #8C8C8A;
+    --danger: #FF8F86;
+    --danger-soft: #3D2321;
+    --on-danger: #2A0B08;
+    --overlay: rgba(0, 0, 0, .6);
+    --warn: #F6C35B;
+    --warn-soft: #3A3020;
+    --hero: #262626;
+    --primary-strong: #52D583;
+    --ok: #6FE3A0;
+    --ok-soft: #1F3A29;
+    --t1: #2C4232;
+    --t2: #4A372B;
+    --t3: #2B3A4C;
+    --elev: none;
+    --elev-hover: none;
+    --shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 34px 70px -26px rgba(0, 0, 0, .9);
   }
 }
 
 /* dark-tokens: chosen */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-bg: #14122A;
-  --surface: #1C1A36;
-  --surface-2: #27244A;
-  --text: #EEEBFA;
-  --muted: #B5B0CF;
-  --primary: #BDB5FF;
-  --on-primary: #1A1640;
-  --primary-soft: #2E2A5A;
-  --on-soft: #DCD8FF;
-  --border: #38345E;
-  --ctl: #807AA6;
-  --danger: #FFB4A9;
-  --danger-soft: #40251F;
-  --on-danger: #3A0D09;
-  --overlay: rgba(0, 0, 0, .65);
-  --warn: #F5BE8A;
-  --warn-soft: #3F2A18;
-  --hero: #1C1A36;
-  --primary-strong: #D3CDFF;
-  --ok: #A8D8A8;
-  --ok-soft: #20362A;
-  --t1: #2E2A5A;
-  --t2: #47243C;
-  --t3: #3A3222;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  --frame: #4B4C4D;
+  --app-bg: #0A0A0A;
+  --surface: #262626;
+  --surface-2: #303030;
+  --text: #F5F5F4;
+  --muted: #ADADAB;
+  --primary: #2BC864;
+  --on-primary: #0B0D0B;
+  --primary-soft: #1F3A29;
+  --on-soft: #BDF1CF;
+  --pill: #F6F6F4;
+  --on-pill: #0B0B0B;
+  --border: rgba(255, 255, 255, .08);
+  --ctl: #8C8C8A;
+  --danger: #FF8F86;
+  --danger-soft: #3D2321;
+  --on-danger: #2A0B08;
+  --overlay: rgba(0, 0, 0, .6);
+  --warn: #F6C35B;
+  --warn-soft: #3A3020;
+  --hero: #262626;
+  --primary-strong: #52D583;
+  --ok: #6FE3A0;
+  --ok-soft: #1F3A29;
+  --t1: #2C4232;
+  --t2: #4A372B;
+  --t3: #2B3A4C;
+  --elev: none;
+  --elev-hover: none;
+  --shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 34px 70px -26px rgba(0, 0, 0, .9);
 }
 
 /* Tailwind's dark: variant follows the same choice, so a future dark: class can't disagree with the tokens. */
@@ -263,7 +284,7 @@
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid var(--ctl);
-    border-radius: 8px;
+    border-radius: var(--r-pill);
     background: var(--surface);
     color: var(--text);
     font-size: 13px;
@@ -290,15 +311,16 @@
     transform: scale(0.96);
   }
 
+  /* BD24 (prototype Signal .btn.primary): the main button is the ink pill, near-white in dark. */
   .btn-primary {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
+    border-color: var(--pill);
+    background: var(--pill);
+    color: var(--on-pill);
   }
 
   .btn-primary:hover {
-    border-color: var(--primary-strong);
-    background: var(--primary-strong);
+    border-color: var(--pill);
+    background: color-mix(in srgb, var(--pill) 82%, var(--surface));
   }
 
   /*
@@ -341,49 +363,185 @@
     flex: none;
   }
 
-  /* Site bar (desktopShell). Hidden on phones, where the app bar and tab bar take over (phoneShell). */
-  .sitebar {
-    display: none;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* The prototype's bar runs the full width with 32 px sides (taxbuddy.css .sitebar). */
-  .sitebar-inner {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    min-height: 76px;
-    padding-inline: 32px;
-  }
-
-  .sitenav {
+  /*
+    Site shell (F02 BD24, prototype desktopShell and taxbuddy.css BD24). From 760 px the page sits on one panel with
+    rounded corners inside a frame: the rail (the symbol, then the items, each an icon with its label) beside a column
+    with the top bar, the page and the footer. The rail stays in view while the page scrolls. On phones the panel is
+    the plain page, with the app bar and the floating tab bar.
+  */
+  .shell,
+  .shell-panel,
+  .shell-col {
     display: flex;
     flex: 1;
-    gap: 4px;
-    align-self: stretch;
+    flex-direction: column;
+    min-width: 0;
   }
 
-  .sitenav a {
+  .rail,
+  .topbar {
+    display: none;
+  }
+
+  @media (min-width: 47.5rem) {
+    html,
+    body {
+      background: var(--frame);
+    }
+
+    .shell {
+      padding: 12px;
+    }
+
+    /* clip, not hidden: the panel's corners cut the footer without becoming a scroller, so the rail can stick. */
+    .shell-panel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      overflow: clip;
+      border-radius: var(--r-panel);
+      background: var(--app-bg);
+    }
+
+    .rail {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: start;
+      gap: 20px;
+      padding: 20px 4px 20px 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 76px;
+      padding: 16px 28px 4px 12px;
+    }
+  }
+
+  .rail-logo {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+
+  /* The step is an item's height plus the gap: the disc moves by whole steps (--i, written by the server). */
+  .railnav {
+    --rail-step: 86px;
+    position: relative;
     display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 44px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .railnav a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 0 14px;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-    color: var(--text);
-    font-size: 13px;
+    gap: 4px;
+    width: 80px;
+    height: 84px;
+    padding-top: 4px;
+    border-radius: 28px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
     text-decoration: none;
   }
 
-  .sitenav a:hover {
+  .rail-ico {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition: background-color .15s, color .15s;
+  }
+
+  .railnav a:hover .rail-ico {
     background: var(--surface-2);
   }
 
-  .sitenav a.active {
-    border-bottom-color: var(--primary);
-    color: var(--primary);
+  .railnav a[aria-current="page"] {
+    color: var(--text);
     font-weight: 700;
+  }
+
+  .railnav a[aria-current="page"] .rail-ico {
+    background: transparent;
+    color: var(--on-pill);
+  }
+
+  .rail-ico .badge {
+    position: absolute;
+    top: -2px;
+    right: -8px;
+  }
+
+  /* The ink disc under the current item. It slides when an enhanced navigation changes --i in place. */
+  .rail-disc {
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 24px);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--pill);
+    opacity: 0;
+    transform: translateY(calc(var(--i, 0) * var(--rail-step)));
+    transition: transform .45s var(--ease), opacity .2s;
+    pointer-events: none;
+  }
+
+  .railnav[style] .rail-disc {
+    opacity: 1;
+  }
+
+  .topbar .siteuser {
+    gap: 10px;
+  }
+
+  .topbar .userlink {
+    min-height: 48px;
+    padding: 4px 16px 4px 4px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .topbar .userlink:hover {
+    background: var(--surface-2);
+  }
+
+  .topbar .userlink[aria-current="page"] {
+    box-shadow: inset 0 0 0 2px var(--primary);
+  }
+
+  .topbar .theme-toggle .icon-btn {
+    width: 48px;
+    height: 48px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .topbar .theme-toggle .icon-btn:hover {
+    background: var(--surface-2);
   }
 
   .siteuser {
@@ -406,12 +564,6 @@
   .userlink:hover,
   .userlink.active {
     background: var(--surface-2);
-  }
-
-  @media (min-width: 47.5rem) {
-    .sitebar {
-      display: block;
-    }
   }
 
   /* Phone app bar and tab bar (phoneShell). */
@@ -455,39 +607,61 @@
     background: var(--surface-2);
   }
 
+  /* BD24: the tab bar floats as one pill; the current tab sits on an ink pill that slides when --i changes in place. */
   .tabbar {
     position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
     z-index: 20;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    padding: 6px;
+    border-radius: var(--r-pill);
     background: var(--surface);
-    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
 
   .tabbar a {
+    z-index: 1;
     display: flex;
-    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 60px;
+    min-height: 54px;
+    border-radius: var(--r-pill);
     color: var(--muted);
     font-size: 11px;
     text-decoration: none;
   }
 
   .tabbar a[aria-current="page"] {
-    box-shadow: inset 0 3px 0 var(--primary);
-    color: var(--primary);
+    color: var(--on-pill);
     font-weight: 700;
   }
 
-  /* Leave room for the fixed tab bar. */
+  .tab-pill {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / var(--n, 4));
+    border-radius: var(--r-pill);
+    background: var(--pill);
+    opacity: 0;
+    transform: translateX(calc(var(--i, 0) * 100%));
+    transition: transform .45s var(--ease), opacity .2s;
+    pointer-events: none;
+  }
+
+  .tabbar[style*="--i"] .tab-pill {
+    opacity: 1;
+  }
+
+  /* Leave room for the floating tab bar. */
   body:has(.tabbar) {
-    padding-bottom: 61px;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
   }
 
   @media (min-width: 47.5rem) {
@@ -1661,13 +1835,15 @@
 
   .work-stat {
     padding: 12px 10px;
-    border-radius: var(--r-md);
-    background: var(--primary-soft);
-    color: var(--on-soft);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--elev);
   }
 
   .work-stat > span {
     display: block;
+    color: var(--muted);
     font-size: 12px;
     font-weight: 600;
   }
@@ -1680,6 +1856,7 @@
 
   .work-stat small {
     display: none;
+    color: var(--muted);
     font-size: 11px;
   }
 
@@ -1710,7 +1887,7 @@
   }
 
   .work-person:hover {
-    border-color: var(--link);
+    border-color: var(--primary);
     box-shadow: var(--elev-hover);
   }
 
@@ -2194,7 +2371,7 @@
     }
   }
 
-  /* The site bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
+  /* The top bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
   @media (max-width: 56.25rem) {
     .siteuser-foracc {
       display: none;
@@ -4276,6 +4453,246 @@ main:has(> .panes) {
 
     .pane-detail .pane-head .title-plain {
       display: inline;
+    }
+  }
+}
+
+@layer components {
+  /* F20 accountant dashboard (prototype dashB; taxbuddy.css .dash-*, .opt-count): number tiles that jump to their
+     section, then the listing, requests, services, messages and reviews as work panels. Phones first; from 760 px the
+     prototype's desktop sizes, and the four tiles in one row from 860 px. */
+  .dash-sub {
+    max-width: 760px;
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .dash-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 20px;
+  }
+
+  a.dash-tile {
+    border: 1px solid transparent;
+    text-decoration: none;
+  }
+
+  a.dash-tile:hover {
+    border-color: var(--primary);
+  }
+
+  /* Other pages hide a tile's line on phones; here it says what each number counts (prototype phone). */
+  .dash-tiles .work-stat small {
+    display: block;
+  }
+
+  .dash-section h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+  }
+
+  .dash-listing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    max-width: 760px;
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+
+  .dash-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dash-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .dash-meter .meter {
+    width: 96px;
+    margin: 0;
+  }
+
+  .dash-section .work-quiet {
+    margin: 0;
+  }
+
+  .dash-section .dash-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 8px;
+    font-size: 15px;
+  }
+
+  .dash-section .dash-group:first-of-type {
+    margin-top: 0;
+  }
+
+  .opt-count {
+    min-width: 20px;
+    padding: 1px 7px;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .dash-rows {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dash-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-height: 56px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  a.dash-row:hover {
+    border-color: var(--primary);
+  }
+
+  .dash-row-text {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .dash-row-text strong {
+    display: block;
+    font-size: 14.5px;
+  }
+
+  .dash-row-text small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* Accept, Decline and View request: a line of their own on phones (prototype phone). */
+  .dash-row .actions {
+    flex-basis: 100%;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .dash-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
+
+  .dash-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 47.5rem) {
+    .workspace.dash .work-page-title {
+      margin-top: 28px;
+    }
+
+    .dash-sub {
+      margin-top: 6px;
+    }
+
+    .dash-section h2 {
+      font-size: 22px;
+    }
+
+    .dash-row-text {
+      min-width: 160px;
+    }
+
+    .dash-row .actions {
+      flex-basis: auto;
+    }
+  }
+
+  @media (min-width: 53.75rem) {
+    .dash-tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+@layer components {
+  /*
+    F02 BD24 motion (prototype taxbuddy.css "Motion (BD24)"; the owner's choice of 2026-12-17, an exception to unslop
+    KR-15): the page's content rises in on every page load, and the page script replays it after an enhanced move to
+    another page. Cards and tiles follow 60 ms apart, all in by 300 ms. The navigation, the bars and the footer don't
+    move. backwards, not both: once played, no transform is left behind to trap fixed overlays inside the page.
+  */
+  @keyframes tb-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #main.enter > *,
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > * {
+      animation: tb-rise .6s var(--ease) backwards;
+    }
+
+    #main.enter > :nth-child(2),
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+
+    #main.enter > :nth-child(3),
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3) {
+      animation-delay: 120ms;
+    }
+
+    #main.enter > :nth-child(4),
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4) {
+      animation-delay: 180ms;
+    }
+
+    #main.enter > :nth-child(5),
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5) {
+      animation-delay: 240ms;
+    }
+
+    #main.enter > :nth-child(n+6),
+    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6) {
+      animation-delay: 300ms;
+    }
+
+    /* The theme switch reveals the new theme as a circle from the switch (page script); the browser's own cross-fade
+       is turned off so only the circle shows. */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
   }
 }

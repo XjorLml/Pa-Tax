@@ -1,0 +1,224 @@
+@page "/dashboard"
+@using TaxBuddy.Web.Account
+@using TaxBuddy.Web.Application.Work
+@using TaxBuddy.Web.Components.Chat
+@using TaxBuddy.Web.Domain
+@inject DashboardService Dashboard
+@inject IClock Clock
+@* F20 (PRD R26, D38): the accountant dashboard, prototype dashB (tiles and sections) with existing data only. Static: read
+   once per request, no circuit. Recorded deviation: the prototype answers a request in place; here Accept and Decline post
+   to the service page's own named forms (/work/{id}, _handler accept or decline), so its checks and repeat protection
+   (D31) apply and the browser lands there with "Request accepted." or "Request declined.". *@
+
+<SeoHead Title="Dashboard · Tax Buddy" Description="What needs you today on Tax Buddy, and how your listing is doing." CanonicalPath="/dashboard" />
+@* Prototype phoneScreen dashboard: the tab bar in every state, no back arrow. *@
+<PhoneBar Title="Dashboard" />
+<PhoneTabs Current="@NavSection.Dashboard" />
+<div class="workspace dash">
+    <h1 id="page-title" tabindex="-1" class="work-page-title">Dashboard</h1>
+    @if (viewer is null)
+    {
+        <StateMessage IconName="lock" Title="Sign in to see your dashboard" Text="Requests, messages and your listing are private.">
+            <a class="btn btn-primary" href="@AccountEndpoints.SignInPageAddress("/dashboard")">Sign in</a>
+        </StateMessage>
+    }
+    else if (!WorkService.IsAccountant(viewer))
+    {
+        <StateMessage IconName="user" Title="The dashboard is for accountants" Text="Your accountants and services are under My accountants.">
+            <a class="btn" href="/workspace">My accountants</a>
+        </StateMessage>
+    }
+    else if (view is not { } d)
+    {
+        <StateMessage IconName="alert" Title="We couldn't load your dashboard" Text="Try again. Nothing has changed.">
+            <a class="btn btn-primary" href="/dashboard">Try again</a>
+        </StateMessage>
+    }
+    else
+    {
+        var percent = (int)Math.Round(d.StepsDone * 100.0 / d.Steps.Count, MidpointRounding.AwayFromZero);
+        var profilePath = d.ProfileId is { } pid ? Display.ProfilePath(pid) : null;
+        <p class="dash-sub">What needs you today, and how your listing is doing.</p>
+        <div class="work-stats dash-tiles">
+            <a class="work-stat dash-tile" href="#dash-req"><span>New requests</span><strong>@d.Requests.Count</strong><small>Waiting for your answer</small></a>
+            <a class="work-stat dash-tile" href="#dash-msg"><span>Unread messages</span><strong>@d.Unread</strong><small>@d.ToReply.Count @(d.ToReply.Count == 1 ? "chat waits" : "chats wait") for a reply</small></a>
+            <a class="work-stat dash-tile" href="#dash-svc"><span>Active services</span><strong>@d.Active</strong><small>@d.WaitingForClient.Count waiting for the client</small></a>
+            <a class="work-stat dash-tile" href="#dash-rev"><span>Rating</span><strong>@(d.Rating.Average is { } average ? Display.Rating(average) : "–")</strong><small>@(d.Rating.Count > 0 ? $"{Plural(d.Unreplied.Count, "review", "reviews")} without a reply" : "No reviews yet")</small></a>
+        </div>
+
+        <section class="work-panel dash-section" aria-labelledby="dash-list">
+            <h2 id="dash-list" tabindex="-1">Your listing</h2>
+            <p class="dash-listing">
+                @if (d.Listed)
+                {
+                    <span class="pill ok"><Icon Name="check" Size="14" /> Listed in the directory</span>
+                    <span class="dash-rating"><RatingLine Rating="@d.Rating" /></span>
+                    <a href="@profilePath">View public profile</a>
+                }
+                else
+                {
+                    <span class="pill warn"><Icon Name="alert" Size="14" /> Not listed yet</span>
+                    <span class="dash-meter"><span class="meter" aria-hidden="true"><span style="width: @(percent)%"></span></span>@d.StepsDone of @d.Steps.Count details</span>
+                    <a class="btn btn-sm" href="/account/profile">@(d.ProfileId is null ? "Create your profile" : "Finish your profile")</a>
+                }
+            </p>
+            @if (!d.Listed)
+            {
+                <div class="meter" aria-hidden="true"><span style="width: @(percent)%"></span></div>
+                <p class="work-quiet">Still needed: @string.Join(", ", d.Steps.Where(s => !s.Done).Select(s => s.Name)).</p>
+            }
+        </section>
+
+        <section class="work-panel dash-section" aria-labelledby="dash-req">
+            <h2 id="dash-req" tabindex="-1">New requests</h2>
+            @if (d.Requests.Count == 0)
+            {
+                <p class="work-quiet">No new requests. They appear here when a client requests one of your services.</p>
+            }
+            else
+            {
+                <ul class="dash-rows dash-requests">
+                    @foreach (var s in d.Requests)
+                    {
+                        var who = $" {s.ServiceName} for {s.ClientName}";
+                        <li>
+                            <div class="dash-row">
+                                <Avatar Name="@s.ClientName" Size="sm" />
+                                <span class="dash-row-text"><strong>@s.ClientName</strong><small>Requested @s.ServiceName · @When(s.LastUpdate)</small></span>
+                                <div class="actions">
+                                    <form method="post" action="/work/@s.Id"><AntiforgeryToken /><input type="hidden" name="_handler" value="accept" /><button type="submit" class="btn btn-primary btn-sm">Accept<span class="sr-only">@who</span></button></form>
+                                    <form method="post" action="/work/@s.Id"><AntiforgeryToken /><input type="hidden" name="_handler" value="decline" /><button type="submit" class="btn btn-sm">Decline<span class="sr-only">@who</span></button></form>
+                                    <a class="btn btn-ghost btn-sm" href="/work/@s.Id">View request<span class="sr-only"> from @s.ClientName</span></a>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="work-panel dash-section" aria-labelledby="dash-svc">
+            <h2 id="dash-svc" tabindex="-1">Services</h2>
+            @if (d.HasServices)
+            {
+                @Group("Waiting for the client", d.WaitingForClient)
+                @Group("In progress", d.InProgress)
+                @Group("Completed", d.Completed)
+            }
+            else
+            {
+                <p class="work-quiet">No services yet.</p>
+            }
+            <p class="dash-links"><a href="/workspace">All clients and services</a></p>
+        </section>
+
+        <section class="work-panel dash-section" aria-labelledby="dash-msg">
+            <h2 id="dash-msg" tabindex="-1">Messages</h2>
+            @if (d.ToReply.Count == 0)
+            {
+                <p class="work-quiet">No one is waiting for a reply.</p>
+            }
+            else
+            {
+                <ul class="dash-rows">
+                    @foreach (var c in d.ToReply)
+                    {
+                        @Row(ChatDisplay.ThreadPath(c.Id), c.PeerName, c.PeerPicture, c.PeerName, $"Waiting for your reply · {When(c.LastAt)}", c.Unread)
+                    }
+                </ul>
+            }
+            <p class="dash-links"><a href="/chats">Open Chats</a></p>
+        </section>
+
+        <section class="work-panel dash-section" aria-labelledby="dash-rev">
+            <h2 id="dash-rev" tabindex="-1">Reviews</h2>
+            @if (d.Rating.Count > 0)
+            {
+                <p class="dash-rating"><RatingLine Rating="@d.Rating" /></p>
+            }
+            @if (d.Unreplied.Count > 0)
+            {
+                <ul class="dash-rows">
+                    @foreach (var r in d.Unreplied)
+                    {
+                        @Row(profilePath!, r.ReviewerName, null, $"{r.ReviewerName}, {Plural(r.Stars, "star", "stars")}", $"No reply yet · {When(r.At)}")
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="work-quiet">@(d.Rating.Count > 0 ? "Every review has your reply." : "No reviews yet. Clients you have replied to in chat can review you.")</p>
+            }
+            @if (d.Listed)
+            {
+                <p class="dash-links"><a href="@profilePath">Reply on your profile</a></p>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    /// <summary>Services shown per group before "All clients and services" (prototype dashB).</summary>
+    private const int RowsPerGroup = 3;
+
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private TaxBuddy.Web.Application.Chat.ChatViewer? viewer;
+    private DashboardView? view;
+
+    protected override async Task OnInitializedAsync()
+    {
+        viewer = ChatDisplay.ViewerOf(HttpContext?.User);
+        if (!WorkService.IsAccountant(viewer))
+        {
+            return;
+        }
+
+        try
+        {
+            view = await Dashboard.LoadAsync(viewer, HttpContext?.User.FindFirst(TaxBuddyClaimsFactory.DisplayNameClaim)?.Value);
+        }
+        catch (DataUnavailableException)
+        {
+            HttpContext!.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        }
+    }
+
+    private static string Plural(int n, string one, string many) => $"{n} {(n == 1 ? one : many)}";
+
+    private string When(DateTimeOffset? at) => at is { } instant ? ChatDisplay.Short(instant, Clock.UtcNow) : "";
+
+    /// <summary>Prototype dashRow: a whole-row link with the avatar, a title, a line below it, an unread count and a chevron.</summary>
+    private RenderFragment Row(string href, string name, string? picture, string title, string meta, int unread = 0) =>
+        @<li>
+            <a class="dash-row" href="@href">
+                <Avatar Name="@name" Picture="@picture" Size="sm" />
+                <span class="dash-row-text"><strong>@title</strong><small>@meta</small></span>
+                @if (unread > 0)
+                {
+                    <span class="badge">@unread<span class="sr-only"> unread</span></span>
+                }
+                <Icon Name="chevron" Size="16" />
+            </a>
+        </li>;
+
+    /// <summary>Prototype dashB group: the heading with its count, then up to three services or "None.".</summary>
+    private RenderFragment Group(string label, IReadOnlyList<AccountantServiceRow> services) =>
+        @<text>
+            <h3 class="dash-group">@label <span class="opt-count">@services.Count</span></h3>
+            @if (services.Count == 0)
+            {
+                <p class="work-quiet">None.</p>
+            }
+            else
+            {
+                <ul class="dash-rows">
+                    @foreach (var s in services.Take(RowsPerGroup))
+                    {
+                        @Row($"/work/{s.Id}", s.ClientName, null, s.ServiceName,
+                            $"{s.ClientName} · {(s.LastUpdate is { } last ? $"last update {When(last)}" : "no updates yet")} · {s.Done} of {s.Total} tasks")
+                    }
+                </ul>
+            }
+        </text>;
+}

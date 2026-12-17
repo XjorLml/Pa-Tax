@@ -1,0 +1,38 @@
+@using TaxBuddy.Web.Components.Layout
+@* F02 BD24 (2026-12-17): the desktop rail (prototype desktopShell): the symbol, then one pill group of items, each an
+   icon with its label. The current item's icon sits on the ink disc. The server writes the current item's index as --i
+   and the stylesheet moves the disc by whole steps: after Blazor's enhanced navigation the rail stays in the page and
+   only --i changes, so the disc slides; a full page load draws it in place. Hidden on phones, where the tab bar is. *@
+<aside class="rail">
+    <a class="rail-logo" href="/" aria-label="Tax Buddy home"><BrandIcon Size="40" /></a>
+    <AuthorizeView>
+        <Authorized>@Nav(NavSection.RailItems(true, context.User.IsInRole("accountant")), context.User.IsInRole("accountant"))</Authorized>
+        <NotAuthorized>@Nav(NavSection.RailItems(false, false), false)</NotAuthorized>
+    </AuthorizeView>
+</aside>
+
+@code {
+    /// <summary>The current page's item (NavSection), or null for none.</summary>
+    [Parameter] public string? Current { get; set; }
+
+    private RenderFragment Nav(string[] items, bool accountant) =>
+        @<nav class="railnav" aria-label="Main" style="@(Array.IndexOf(items, Current) is var i and >= 0 ? $"--i:{i}" : null)">
+            <span class="rail-disc" aria-hidden="true"></span>
+            @foreach (var item in items)
+            {
+                var (href, icon, label) = Link(item, accountant);
+                <a href="@href" aria-current="@(item == Current ? "page" : null)">
+                    <span class="rail-ico"><Icon Name="@icon" Size="20" />@if (item == NavSection.Chats) { <UnreadBadge /> }</span>
+                    <span class="rail-label">@label</span>
+                </a>
+            }
+        </nav>;
+
+    private static (string Href, string Icon, string Label) Link(string item, bool accountant) => item switch
+    {
+        NavSection.Dashboard => ("/dashboard", "home", "Dashboard"),
+        NavSection.Chats => ("/chats", "chat", "Chats"),
+        NavSection.Workspace => ("/workspace", "list", accountant ? "Clients" : "My accountants"),
+        _ => ("/", "search", "Accountants"),
+    };
+}

@@ -55,7 +55,7 @@ public sealed class InformationPagesTests : IDisposable
     }
 
     [Fact]
-    public async Task Every_page_links_to_the_information_pages_and_visitors_see_For_accountants_in_the_site_bar()
+    public async Task Every_page_links_to_the_information_pages_and_visitors_see_For_accountants_in_the_top_bar()
     {
         var html = await (await factory.CreateHttpsClient().GetAsync("/no-such-page")).ReadHtmlAsync();
 
@@ -65,8 +65,8 @@ public sealed class InformationPagesTests : IDisposable
             Assert.Matches($"""<a href="{href}"[^>]*>{text}</a>""", footer); // The layout's scoped CSS adds an attribute.
         }
 
-        var siteBar = html[html.IndexOf("<header class=\"sitebar\"", StringComparison.Ordinal)..];
-        Assert.Contains("""<a class="btn btn-ghost btn-sm siteuser-foracc" href="/for-accountants">For accountants</a>""", siteBar[..siteBar.IndexOf("</header>", StringComparison.Ordinal)]);
+        var topBar = html[html.IndexOf("<header class=\"topbar\"", StringComparison.Ordinal)..];
+        Assert.Contains("""<a class="btn btn-ghost btn-sm siteuser-foracc" href="/for-accountants">For accountants</a>""", topBar[..topBar.IndexOf("</header>", StringComparison.Ordinal)]);
     }
 
     public void Dispose() => factory.Dispose();

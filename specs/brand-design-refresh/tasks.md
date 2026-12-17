@@ -128,3 +128,18 @@ unslop audit fixes, 2026-12-17 (BD23):
 - [x] Release build, tests, measurements and screenshots of the running site ([evidence](../../docs/delivery/evidence/2026-12-17-f02-unslop-fixes.md)).
 - [x] Update DESIGN, STATUS, the index and the tools README.
 - [ ] Owner walkthrough (G9).
+
+Signal look, rail navigation and motion, 2026-12-17 (BD24):
+
+- [x] Review the Trelio demo twice (stylesheet and script; then screenshots), and ask the owner the four scope questions. Answers recorded in the [spec](spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24).
+- [x] Prototype: the `signal` identity as the default (tokens in light and dark, shapes); the rail and top bar on desktop; the floating tab bar; the motion; dashboard option B on for accountants.
+- [x] Prototype checker: the new default, contrast in both themes, the rail and tab bar, reduced motion.
+- [x] Recolour the logo files and favicon; copy them to the site.
+- [x] Site: Signal tokens in `:root` and both dark blocks (kept identical); the shapes section in `Styles/app.css`.
+- [x] Site: `SiteRail`, the top bar and the panel in `MainLayout`; `NavSection.Dashboard` and the item index; the floating `PhoneTabs` with its pill.
+- [x] Site: the entrances, the disc and pill slide, and the theme reveal in the page script, all off with reduced motion.
+- [x] Tests: nav markup (items per role, one `aria-current`, labels), the dark-block test, and any assertion on the old site bar.
+- [x] Release build, the test suite and screenshots of the running site ([evidence](../../docs/delivery/evidence/2026-12-17-f02-f20-signal-dashboard.md)).
+- [ ] The unslop audit after: not run. The exceptions to KR-15 (entrances on first render) and DEC-4 (the card shadow in light) are recorded in DESIGN.
+- [x] Update DESIGN (Visual system rows, palette, shell), the prototype README, STATUS and the index.
+- [ ] Owner walkthrough (G9).

@@ -754,3 +754,56 @@ a.dash-row:hover { border-color:var(--link); }
 .heads-phone-trail { margin:0 0 8px; }
 .heads-phone-trail a { display:inline-flex; align-items:center; min-height:44px; }
 .device.phone .heads-sub { font-size:13.5px; }
+
+/* =====================================================================================================
+   F02 BD24 (2026-12-17): the shell for every identity. On desktop the page sits on one framed panel with the rail
+   (the symbol and the items, an icon with its label) and a top bar (the account or Sign in, then the theme switch).
+   On phones the tab bar floats as one pill. Colours come from the tokens; --frame, --pill and --on-pill fall back
+   for identities that have none. Then Signal's motion, all inside prefers-reduced-motion: no-preference.
+   ===================================================================================================== */
+.device { --ease:cubic-bezier(.22, 1, .36, 1); }
+.shell.has-rail { padding:12px; background:var(--frame, var(--surface-2)); }
+.shell-panel { display:grid; grid-template-columns:auto minmax(0, 1fr); flex:1; min-width:0; min-height:0; overflow:hidden; border-radius:32px; background:var(--app-bg); }
+.shell-col { display:flex; flex-direction:column; min-width:0; min-height:0; }
+.rail { display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px 4px 20px 16px; }
+.rail-logo { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; }
+.rail-logo .brand-symbol { width:40px; height:40px; }
+/* The step is an item's height plus the gap: the disc moves by whole steps. */
+.railnav { --rail-step:86px; position:relative; display:flex; flex-direction:column; gap:2px; padding:6px; border-radius:44px; background:var(--surface); box-shadow:var(--elev); }
+.railnav a { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:4px; width:80px; height:84px; padding-top:4px; border-radius:28px;
+  color:var(--muted); font-size:11.5px; font-weight:600; line-height:1.15; text-align:center; text-decoration:none; }
+.rail-ico { position:relative; display:grid; flex:none; place-items:center; width:48px; height:48px; border-radius:50%; transition:background-color var(--dur), color var(--dur); }
+.railnav a:hover .rail-ico { background:var(--surface-2); }
+.railnav a[aria-current="page"] { color:var(--text); font-weight:700; }
+.railnav a[aria-current="page"] .rail-ico { background:transparent; color:var(--on-pill, var(--on-primary)); }
+.rail-ico .badge { position:absolute; top:-2px; right:-8px; }
+.rail-disc { position:absolute; top:10px; left:calc(50% - 24px); width:48px; height:48px; border-radius:50%; background:var(--pill, var(--primary));
+  transform:translateY(calc(var(--i, 0) * var(--rail-step))); opacity:0; pointer-events:none; }
+.railnav[style] .rail-disc { opacity:1; }
+.topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
+.topbar .siteuser { gap:10px; }
+.topbar .userlink { min-height:48px; padding:4px 16px 4px 4px; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--elev); }
+.topbar .userlink[aria-current="page"] { box-shadow:inset 0 0 0 2px var(--primary); }
+.topbar .theme-toggle { width:48px; height:48px; background:var(--surface); box-shadow:var(--elev); }
+/* Phones: one floating pill; the current tab is an ink pill. */
+.device.phone .tabbar { position:relative; display:grid; grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); margin:0 10px 10px; padding:6px;
+  border:0; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--shadow); }
+.device.phone .tabbar a, .device.phone .tabbar button { z-index:1; min-height:54px; border-radius:var(--r-pill); }
+.device.phone .tabbar a[aria-current="page"] { color:var(--on-pill, var(--on-primary)); box-shadow:none; }
+.tab-pill { position:absolute; top:6px; bottom:6px; left:6px; width:calc((100% - 12px) / var(--n, 4)); border-radius:var(--r-pill); background:var(--pill, var(--primary));
+  transform:translateX(calc(var(--i, 0) * 100%)); opacity:0; pointer-events:none; }
+.tabbar[style*="--i"] .tab-pill { opacity:1; }
+
+/* Motion (BD24): content rises in after a move between pages; cards and tiles follow 60 ms apart, all in by 300 ms.
+   The navigation, the bars and the footer don't move. */
+@keyframes tb-rise { from { opacity:0; transform:translateY(16px); } }
+@media (prefers-reduced-motion:no-preference) {
+  .rail-disc, .tab-pill { transition:opacity .2s; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > *,
+  .content.enter > * { animation:tb-rise .6s var(--ease) both; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2), .content.enter > :nth-child(2) { animation-delay:60ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3), .content.enter > :nth-child(3) { animation-delay:120ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4), .content.enter > :nth-child(4) { animation-delay:180ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5), .content.enter > :nth-child(5) { animation-delay:240ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6), .content.enter > :nth-child(n+6) { animation-delay:300ms; }
+}

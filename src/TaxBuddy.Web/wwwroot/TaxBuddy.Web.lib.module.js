@@ -270,16 +270,64 @@ function restoreThemeFocus() {
     button?.focus();
 }
 
+// F02 BD24 (prototype 'toggle-theme'): where the browser has view transitions and motion is allowed, the new theme is
+// revealed as a circle growing from the switch, without a page load. The choice is posted to the same endpoint, which
+// sets the cookie; if that fails the form is sent the plain way.
+const motionOK = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function revealTheme(e) {
+    const form = e.target;
+    const button = e.submitter;
+    if (!document.startViewTransition || !motionOK() || !button?.value) return false;
+    e.preventDefault();
+    const sendPlain = () => {
+        try { sessionStorage.setItem(THEME_FOCUS, "1"); } catch { }
+        const input = Object.assign(document.createElement("input"), { type: "hidden", name: button.name, value: button.value });
+        form.append(input);
+        form.submit();
+    };
+    fetch(form.action, { method: "POST", body: new FormData(form, button), redirect: "manual" })
+        .then(response => {
+            if (response.type !== "opaqueredirect" && !response.ok) { sendPlain(); return; }
+            const box = button.getBoundingClientRect();
+            const x = box.left + box.width / 2;
+            const y = box.top + box.height / 2;
+            const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            const change = document.startViewTransition(() => { document.documentElement.dataset.theme = button.value; });
+            change.ready.then(() => document.documentElement.animate(
+                { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+                { duration: 500, easing: "cubic-bezier(.65, 0, .35, 1)", pseudoElement: "::view-transition-new(root)" }));
+            // The pressed button is hidden in the new theme; its partner takes focus, as after a plain load.
+            change.updateCallbackDone.then(() => [...form.querySelectorAll("button")].find(b => b !== button)?.focus());
+        })
+        .catch(sendPlain);
+    return true;
+}
+
+// F02 BD24: the content's entrance (app.css "BD24 motion") plays on every page load. An enhanced move patches the
+// layout's main element in place, so the entrance is replayed here, only when the move reached another page.
+let shownPath = location.pathname;
+
+function replayEntrance() {
+    if (location.pathname === shownPath) return;
+    shownPath = location.pathname;
+    const main = document.getElementById("main");
+    if (!main) return;
+    main.classList.remove("enter");
+    void main.offsetWidth; // a reflow between the two, so the animations start again
+    main.classList.add("enter");
+}
+
 export function afterWebStarted(blazor) {
     restoreThemeFocus();
     document.addEventListener("submit", e => {
-        if (!e.target.matches?.(".theme-toggle")) return;
+        if (!e.target.matches?.(".theme-toggle") || revealTheme(e)) return;
         try { sessionStorage.setItem(THEME_FOCUS, "1"); } catch { }
     }, true);
     setupPicture();
     setupEditor();
     // Moving between pages replaces the page's content without a full load.
-    blazor.addEventListener("enhancedload", () => { setupPicture(); setupEditor(); restoreThemeFocus(); });
+    blazor.addEventListener("enhancedload", () => { setupPicture(); setupEditor(); restoreThemeFocus(); replayEntrance(); });
 
     document.addEventListener("input", onEditorInput);
     document.addEventListener("change", onEditorInput);

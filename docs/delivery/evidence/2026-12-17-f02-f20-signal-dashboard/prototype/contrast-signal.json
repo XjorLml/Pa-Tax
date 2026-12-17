@@ -1,0 +1,540 @@
+{
+  "light": {
+    "semantic": [
+      {
+        "fg": "text",
+        "bg": "surface",
+        "ratio": 17.717034046048994,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "text",
+        "bg": "app-bg",
+        "ratio": 15.626013226490937,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "surface",
+        "ratio": 6.5065410319230566,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "app-bg",
+        "ratio": 5.738618323997011,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "hero",
+        "ratio": 6.5065410319230566,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "hero-art",
+        "ratio": 6.000681944959995,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "link",
+        "bg": "surface",
+        "ratio": 5.273790799362274,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-primary",
+        "bg": "primary",
+        "ratio": 5.413972004894186,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-primary",
+        "bg": "primary-strong",
+        "ratio": 7.086119627517941,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-soft",
+        "bg": "primary-soft",
+        "ratio": 7.219260914070175,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "danger",
+        "bg": "danger-soft",
+        "ratio": 5.575100830576307,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "warn",
+        "bg": "warn-soft",
+        "ratio": 5.231797606704867,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "surface",
+        "ratio": 4.119795320817055,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "app-bg",
+        "ratio": 3.6335639479046438,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "hero",
+        "ratio": 4.119795320817055,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 5.273790799362274,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "focus",
+        "bg": "hero",
+        "ratio": 5.273790799362274,
+        "minimum": 3,
+        "pass": true
+      }
+    ],
+    "identity": [
+      {
+        "where": "page",
+        "fg": "on-accent",
+        "bg": "accent",
+        "ratio": 5.41,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "ok",
+        "bg": "ok-soft",
+        "ratio": 4.65,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "on-danger",
+        "bg": "danger",
+        "ratio": 6.54,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t1",
+        "ratio": 14.79,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t2",
+        "ratio": 14.47,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t3",
+        "ratio": 14.42,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "surface-2",
+        "ratio": 16.34,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "muted",
+        "bg": "surface-2",
+        "ratio": 6,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "text",
+        "bg": "hero",
+        "ratio": 17.72,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "muted",
+        "bg": "hero",
+        "ratio": 6.51,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "link",
+        "bg": "hero",
+        "ratio": 5.27,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "ctl",
+        "bg": "hero",
+        "ratio": 4.12,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "focus",
+        "bg": "hero",
+        "ratio": 5.27,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "text",
+        "bg": "surface",
+        "ratio": 17.72,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "muted",
+        "bg": "surface",
+        "ratio": 6.51,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "link",
+        "bg": "surface",
+        "ratio": 5.27,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "ctl",
+        "bg": "surface",
+        "ratio": 4.12,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 5.27,
+        "minimum": 3,
+        "pass": true
+      }
+    ]
+  },
+  "dark": {
+    "semantic": [
+      {
+        "fg": "text",
+        "bg": "surface",
+        "ratio": 13.872250131735552,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "text",
+        "bg": "app-bg",
+        "ratio": 18.148101610693203,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "surface",
+        "ratio": 6.732496640207118,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "app-bg",
+        "ratio": 8.807657875243578,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "hero",
+        "ratio": 6.732496640207118,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "hero-art",
+        "ratio": 5.871481882519619,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "link",
+        "bg": "surface",
+        "ratio": 6.88103485664921,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-primary",
+        "bg": "primary",
+        "ratio": 8.868818712465954,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-primary",
+        "bg": "primary-strong",
+        "ratio": 10.406724232559919,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "on-soft",
+        "bg": "primary-soft",
+        "ratio": 9.818256447383954,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "danger",
+        "bg": "danger-soft",
+        "ratio": 6.520585402869602,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "warn",
+        "bg": "warn-soft",
+        "ratio": 7.930588383225221,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "surface",
+        "ratio": 4.492005417056689,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "app-bg",
+        "ratio": 5.876578779244517,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "ctl",
+        "bg": "hero",
+        "ratio": 4.492005417056689,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 6.88103485664921,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "fg": "focus",
+        "bg": "hero",
+        "ratio": 6.88103485664921,
+        "minimum": 3,
+        "pass": true
+      }
+    ],
+    "identity": [
+      {
+        "where": "page",
+        "fg": "on-accent",
+        "bg": "accent",
+        "ratio": 8.87,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "ok",
+        "bg": "ok-soft",
+        "ratio": 7.77,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "on-danger",
+        "bg": "danger",
+        "ratio": 8.28,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t1",
+        "ratio": 9.96,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t2",
+        "ratio": 10.28,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "t3",
+        "ratio": 10.62,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "text",
+        "bg": "surface-2",
+        "ratio": 12.1,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "page",
+        "fg": "muted",
+        "bg": "surface-2",
+        "ratio": 5.87,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "text",
+        "bg": "hero",
+        "ratio": 13.87,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "muted",
+        "bg": "hero",
+        "ratio": 6.73,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "link",
+        "bg": "hero",
+        "ratio": 6.88,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "ctl",
+        "bg": "hero",
+        "ratio": 4.49,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "hero",
+        "fg": "focus",
+        "bg": "hero",
+        "ratio": 6.88,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "text",
+        "bg": "surface",
+        "ratio": 13.87,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "muted",
+        "bg": "surface",
+        "ratio": 6.73,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "link",
+        "bg": "surface",
+        "ratio": 6.88,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "ctl",
+        "bg": "surface",
+        "ratio": 4.49,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "where": "search panel",
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 6.88,
+        "minimum": 3,
+        "pass": true
+      }
+    ]
+  }
+}

@@ -108,6 +108,30 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
                 engagements.Count(e => e.Phase == ServicePhase.Requested));
         }, cancellationToken);
 
+    public Task<IReadOnlyList<AccountantServiceRow>> AccountantServicesAsync(Guid accountantId, CancellationToken cancellationToken) =>
+        Run<IReadOnlyList<AccountantServiceRow>>(async db =>
+        {
+            // One statement: the client's name and the latest history line as subqueries, the task statuses joined.
+            var rows = await db.ServiceEngagements.AsNoTracking()
+                .Where(e => e.AccountantAccountId == accountantId && e.Phase != ServicePhase.Declined)
+                .Select(e => new
+                {
+                    e.Id,
+                    Client = db.Users.Where(u => u.Id == e.ClientAccountId).Select(u => u.DisplayName).FirstOrDefault(),
+                    e.ServiceName,
+                    e.Phase,
+                    Last = db.ServiceUpdates.Where(u => u.EngagementId == e.Id).Max(u => (DateTimeOffset?)u.CreatedAt),
+                    Tasks = e.Tasks.Select(t => t.Status).ToList(),
+                })
+                .ToListAsync(cancellationToken);
+            // Prototype accountantServices: the latest update first.
+            return rows
+                .Select(r => new AccountantServiceRow(r.Id, r.Client ?? "Client", r.ServiceName, r.Phase, ServiceEngagement.StatusOf(r.Phase, r.Tasks),
+                    r.Last, r.Tasks.Count(s => s == ServiceTaskStatus.Completed), r.Tasks.Count))
+                .OrderByDescending(r => r.LastUpdate).ThenBy(r => r.Id)
+                .ToList();
+        }, cancellationToken);
+
     public Task<ClientServicesView?> ClientServicesAsync(Guid accountantId, Guid clientId, CancellationToken cancellationToken) =>
         Run(async db =>
         {

@@ -144,14 +144,17 @@ public sealed class ServiceEngagement
     public (int Done, int Total) Progress => (tasks.Count(t => t.Status == ServiceTaskStatus.Completed), tasks.Count);
 
     /// <summary>The prototype's one-word summary of a service (status badge).</summary>
-    public string StatusText => Phase switch
+    public string StatusText => StatusOf(Phase, tasks.Select(t => t.Status).ToList());
+
+    /// <summary>The status badge from the phase and the tasks' statuses, also for services read without their tasks (F20).</summary>
+    public static string StatusOf(ServicePhase phase, IReadOnlyCollection<ServiceTaskStatus> tasks) => phase switch
     {
         ServicePhase.Requested => "Awaiting acceptance",
         ServicePhase.Declined => "Declined",
         _ when tasks.Count == 0 => "Not started",
-        _ when tasks.All(t => t.Status == ServiceTaskStatus.Completed) => "Completed",
-        _ when tasks.Any(t => t.Status == ServiceTaskStatus.WaitingForClient) => "Waiting for client",
-        _ when tasks.Any(t => t.Status != ServiceTaskStatus.NotStarted) => "In progress",
+        _ when tasks.All(t => t == ServiceTaskStatus.Completed) => "Completed",
+        _ when tasks.Any(t => t == ServiceTaskStatus.WaitingForClient) => "Waiting for client",
+        _ when tasks.Any(t => t != ServiceTaskStatus.NotStarted) => "In progress",
         _ => "Not started",
     };
 

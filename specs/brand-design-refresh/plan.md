@@ -77,4 +77,36 @@ unslop audit fixes, 2026-12-17 ([BD23](spec.md#unslop-audit-fixes-2026-12-17-bd2
 - **Prototype first,** then `Styles/app.css` through the tokens; the two dark blocks stay identical.
 - **Verification:** the prototype checker with new checks, the Release build, the tests, and measurements and screenshots of the running site, including signed-in pages saved by the tests.
 
+Signal look, rail navigation and motion, 2026-12-17 ([BD24](spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24)):
+
+- **Prototype first:**
+  - The `signal` token block and shape rules go in a new section of `identity-directions/identity.css`, scoped to `.device[data-identity="signal"]` as the other identities are.
+  - The shell changes in `index.html`:
+    - `desktopShell` gets the rail and the top bar;
+    - `tabbarHTML` gets the pill and its index;
+    - `dashNav()` is on for accountants by default (`S.opt.dash = 'b'`).
+  - The motion goes in `taxbuddy.css` under `@media (prefers-reduced-motion: no-preference)`. The prototype renders by replacing `innerHTML`, so its disc can't slide from the old position. It is drawn in its final place, and the slide is shown on the site.
+  - The checker in `tools/` is updated for the new default.
+- **Site tokens:**
+  - `:root` and the two dark blocks take Signal's values, plus `--frame`, `--pill`, `--on-pill` and `--ease`. The radii and `--elev` change.
+  - The two dark blocks stay identical (`ThemeSwitchTests`).
+- **Site shell:**
+  - `MainLayout` replaces the site bar with a `SiteRail` (the symbol, the items and the disc) and a top bar holding `SiteUser`. The panel wraps the rail, the top bar, the outlets, `main` and the footer.
+  - `NavSection` gains `Dashboard`, and one helper gives an item's index for the signed-in role. `MainLayout` and `PhoneTabs` both use it, so the rail and the tabs can't disagree.
+- **Site components:** one new section at the end of `Styles/app.css`, in `@layer components`, as BD21 did. It wins on order. The colour roles are the tokens' job; the section changes only:
+  - the shapes: the panel, cards, pills and the shadow in light;
+  - the `.btn-primary` ink pill;
+  - the rail, the top bar and the floating tab bar;
+  - the entrances.
+- **Site script:** `wwwroot/TaxBuddy.Web.lib.module.js`, the initializer every page already loads, gets two parts:
+  - It replays the entrances on Blazor's `enhancedload`.
+  - It sends the theme form in the background and runs the circle reveal. It does this only where `document.startViewTransition` exists and motion is allowed, and otherwise lets the form post.
+  - No library: the demo's GSAP is not used.
+- **Logo:** `logo-directions/generate.py` writes the recoloured files to `prototypes/assets`, as in BD12 and BD21, and they are copied to `wwwroot/images`.
+- **Verification:**
+  - the prototype checker;
+  - the Release build and the whole test suite on a local PostgreSQL 17.11, since the development database is unreachable (STATUS G6), with nav tests updated for the rail and the new labels;
+  - screenshots of the running site at 320, 390, 1024 and 1440 px, light and dark, with and without reduced motion;
+  - the unslop audit as a checklist, with KR-15 recorded as the owner's exception.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

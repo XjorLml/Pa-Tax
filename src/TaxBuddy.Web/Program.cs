@@ -63,6 +63,8 @@ builder.Services.AddScoped<ReportService>();
 // F03: client services (R19–R22): saved accountants, requests, checklists and shared notes.
 builder.Services.AddScoped<IWorkStore, WorkStore>();
 builder.Services.AddScoped<WorkService>();
+// F20 (R26): the accountant dashboard reads work, chats, reviews and the profile.
+builder.Services.AddScoped<DashboardService>();
 
 // F03 stage 2 (R23, D28): service documents in their own private Supabase Storage bucket; switched off when it isn't configured.
 builder.Services.AddScoped<ServiceDocuments>();

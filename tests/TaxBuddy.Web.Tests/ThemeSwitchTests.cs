@@ -23,12 +23,12 @@ public sealed partial class ThemeSwitchTests : IDisposable
         Assert.Matches("""<html lang="en">""", html);
         Assert.Contains("""name="returnUrl" value="/no-such-page?x=1" """.Trim(), html);
 
-        // BD14: in the site bar and in the phone app bar, never in the footer. Both buttons are drawn; CSS shows one.
+        // BD14: in the top bar (BD24) and in the phone app bar, never in the footer. Both buttons are drawn; CSS shows one.
         Assert.Equal(2, Regex.Matches(html, """<form method="post" action="/preferences/theme" class="theme-toggle">""").Count);
         Assert.Equal(2, Regex.Matches(html, """name="theme" value="dark" class="icon-btn theme-to-dark" aria-label="Switch to dark theme" """.Trim()).Count);
         Assert.Equal(2, Regex.Matches(html, """name="theme" value="light" class="icon-btn theme-to-light" aria-label="Switch to light theme" """.Trim()).Count);
-        var siteBar = html[html.IndexOf("<header class=\"sitebar\"", StringComparison.Ordinal)..];
-        Assert.Contains("theme-toggle", siteBar[..siteBar.IndexOf("</header>", StringComparison.Ordinal)]);
+        var topBar = html[html.IndexOf("<header class=\"topbar\"", StringComparison.Ordinal)..];
+        Assert.Contains("theme-toggle", topBar[..topBar.IndexOf("</header>", StringComparison.Ordinal)]);
         var appBar = html[html.IndexOf("<header class=\"appbar", StringComparison.Ordinal)..];
         Assert.Contains("theme-toggle", appBar[..appBar.IndexOf("</header>", StringComparison.Ordinal)]);
         var footer = html[html.IndexOf("<footer class=\"sitefoot\"", StringComparison.Ordinal)..];

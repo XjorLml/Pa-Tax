@@ -129,7 +129,7 @@
                     <a class="sortlink" href="@Display.DirectoryPath(query with { Sort = DirectorySort.Rating, Page = 1 })" aria-current="@(query.Sort == DirectorySort.Rating ? "true" : null)">Highest rated</a>
                 </p>
             </div>
-            <ul class="grid gap-4 md:grid-cols-2" aria-label="Accountants">
+            <ul class="cards grid gap-4 md:grid-cols-2" aria-label="Accountants">
                 @foreach (var card in result.Cards)
                 {
                     <AccountantCardItem Card="card" />

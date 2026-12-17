@@ -26,6 +26,13 @@ public sealed record AccountantClientEntry(Guid ClientId, string Name, int Servi
 
 public sealed record AccountantWorkspaceView(IReadOnlyList<AccountantClientEntry> Clients, int InProgress, int NewRequests);
 
+/// <summary>
+/// F20 (R26): one of the accountant's requested or accepted services on the dashboard, with its status badge, the time of
+/// its latest history line (prototype lastAt) and its completed and total tasks.
+/// </summary>
+public sealed record AccountantServiceRow(Guid Id, string ClientName, string ServiceName, ServicePhase Phase, string StatusText,
+    DateTimeOffset? LastUpdate, int Done, int Total);
+
 /// <summary>An accountant's view of one client's services, and the services they could add (D24 proposal).</summary>
 /// <summary>F03 client page; <paramref name="Details"/> is what the client shares with accountants they contact (F17, R25).</summary>
 public sealed record ClientServicesView(Guid ClientId, string ClientName, Guid? ConversationId, IReadOnlyList<ServiceCard> Services, IReadOnlyList<string> CanAdd, ClientDetails Details);
@@ -126,6 +133,9 @@ public interface IWorkStore
     Task<ClientWorkspaceView> ClientWorkspaceAsync(Guid clientId, CancellationToken cancellationToken);
 
     Task<AccountantWorkspaceView> AccountantWorkspaceAsync(Guid accountantId, CancellationToken cancellationToken);
+
+    /// <summary>F20 (R26): the accountant's requested and accepted services, latest update first, in one read. Declined ones are left out.</summary>
+    Task<IReadOnlyList<AccountantServiceRow>> AccountantServicesAsync(Guid accountantId, CancellationToken cancellationToken);
 
     /// <summary>Null when the accountant has no services with this client.</summary>
     Task<ClientServicesView?> ClientServicesAsync(Guid accountantId, Guid clientId, CancellationToken cancellationToken);

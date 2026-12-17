@@ -514,6 +514,80 @@ Each fix went into the prototype first, then into the site through the tokens.
 |---|---|---|---|
 | BD23 / owner decision 2026-12-17 | Open the prototype and the site at 390 and 1440 px, light and dark: the directory, For accountants, privacy, sign-in, a service workspace with tasks, a service request seen by the accountant, the review page, a profile with reviews, a chat with its More menu open, the report page, and a toast | The More menu, the toast and the sheet have a soft shadow; cards and panels don't. On phones the footer, legal contents, logo link and chips are at least 44 × 44 px. Buttons shrink to 0.96 while pressed, except with reduced motion. Paragraphs wrap `pretty`. No typed ✓ ○ ★ remain: tasks and stars are icons. The benefits sit flat and line up. The About-client has one rule, not a box. The phone How it works chevron turns down when open. Nothing overflows | Release build with 0 warnings. The dark-block tests pass, and the web tests show the same 133 known failures as BD22, none new. In a scratch copy with the stale sign-in assertion relaxed, the chat, client details, report, review, profile, directory and service tests pass. Prototype checker 494 of 494. Measurements and screenshots of the running site on a local PostgreSQL ([evidence](../../docs/delivery/evidence/2026-12-17-f02-unslop-fixes.md)). Not the owner walkthrough, real devices or screen readers |
 
+## Signal: charcoal and green, rail navigation and motion, 2026-12-17 (BD24)
+
+**Decided by the owner on 2026-12-17.** The owner asked the agent to explore the Trelio demo, a paid sales-CRM template by codeandchill.store at `demo.codeandchill.store/trelio/home`, and to "get ideas" for its dashboard theme, navigation and animation. The agent reviewed it twice: its stylesheet and script on the first pass, then screenshots in headless Chromium. The owner then said "migrate this app into this setup" and answered the agent's four questions:
+
+| Question | The owner's answer | Replaces |
+|---|---|---|
+| Look | "Trelio shape and palette": a framed rounded panel, 24 px cards without borders, pill buttons, and a charcoal-and-green palette of Tax Buddy's own values modelled on the demo. The logo is recoloured | BD22's plain panels (1 px border, no shadow, 6–8 px corners) and the Resibo colours of BD21 |
+| Desktop navigation | "Rail, icons with labels": a left rail in a pill group, with a short label under each icon and a disc that slides to the current item. A top bar holds the account link or Sign in, and the theme switch | The top site bar of BD10 and BD11 |
+| Motion | "Interaction + page-load entrances": the sliding disc, a circle reveal when the theme changes, and press feedback. On top of those, content rises into place when a page loads. All of it is CSS, so it works without script, and reduced motion turns it off | DESIGN's Motion row (BD23: pressed, loading and sending feedback only). It also overrides unslop's KR-15 ("no animation on first render") for page content |
+| Dashboard | "Also build the accountant dashboard": the prototype's archived option B, as [F20](../accountant-dashboard/spec.md) | The 2026-11-26 decision to archive it (STATUS) |
+
+**Provenance.** Only ideas were taken. The demo's licence says "All rights reserved. Licensed, not sold", so no code, CSS, image, font or text was copied from it. The colour values below are Tax Buddy's own, chosen to pass contrast. The demo's typeface, Urbanist, is not used: Quicksand stays, because the owner set it to match the logo in BD13 and none of these answers changed that.
+
+The name "Signal" is the agent's working label for this look (charcoal and signal green). The prototype's Identity control uses it, and DESIGN can rename it.
+
+- **Prototype (first):**
+  - A new identity, `signal`, becomes the default. It has its own token block for light and dark, and the shape rules in the next bullet.
+  - `quiet` (BD22), `resibo`, `forest` and BD20's B and C stay as history.
+  - The shell changes for every identity, since navigation isn't part of one identity: a rail on desktop and a floating tab bar on phones.
+  - Dashboard option B becomes the default for accountants.
+- **Shapes:**
+  - Desktop: the page sits in one panel with 32 px corners on a darker frame.
+  - Cards and panels have 24 px corners and no visible border (a faint 8 % line in the theme's ink). Small panels and fields have 12 px corners. Buttons and chips are pills.
+  - In light, cards get one soft shadow. In dark, they get none; the difference in surface colour separates them.
+  - Layers above the page (the sheet, the toast, the menu and the phone tab bar) keep `--shadow`.
+- **Colour roles:**
+  - The main button is an ink pill (`--pill` and `--on-pill`): near-black in light, near-white in dark. The rail's disc uses it too.
+  - Green is `--primary`: links, focus, the current item's accents, the unread badge and filled accents such as the chat's own messages.
+  - Success shares green's hue, so DESIGN's rule "no brand hue is shared with danger, warning or success" is dropped. Success states keep their icon and text, so colour is never the only signal.
+- **Navigation:**
+  - **Desktop, from 760 px:** a sticky rail on the left, with the symbol at the top and one pill group of items. Each item is an icon in a 48 px circle with a short label below it:
+    - for accountants: Dashboard, Accountants, Chats (with the unread badge), Clients;
+    - for clients: Accountants, Chats, My accountants;
+    - for visitors: Accountants, Chats.
+  - The current item's circle is the ink disc. The disc slides from the previous item when the page changes, and is hidden on pages with no current item.
+  - A top bar in the panel holds, on the right, the avatar and name linking to Account, or "For accountants" and Sign in, then the theme switch.
+  - The footer stays at the end of the panel.
+  - **Phones:**
+    - The app bar is unchanged.
+    - The tab bar floats 10 px from the edges and the bottom (above the safe area) as one pill. The current tab is an ink pill that slides between tabs.
+    - Accountants get Dashboard in place of Accountants, as in option B.
+  - **Unchanged:** the links' addresses, their accessible names (the visible label is in the name), `aria-current`, and which item is current (NavSection, plus Dashboard).
+- **Motion:**
+  - One easing token, `--ease` (`cubic-bezier(.22, 1, .36, 1)`).
+  - **The disc and the tab pill:** CSS moves them from a position index that the server writes (`--i`), over 450 ms. This needs no script. On Blazor's enhanced navigation the layout's elements stay in the page and only the index changes, so the move animates. A full page load starts in place.
+  - **Entrances:** the page's content blocks rise 16 px and fade in over 600 ms. Cards and tiles in a grid follow one another 60 ms apart; from the seventh on they arrive together, so nothing waits longer than 300 ms.
+    - The navigation, the top bar, the app bar and the footer don't move.
+    - A full page load plays the entrances from the server's markup. After an enhanced navigation, the page script replays them, because Blazor keeps the elements it can reuse.
+  - **Theme:**
+    - With script and a browser that has view transitions, pressing the theme switch posts the same form in the background. The new theme then spreads from the button as a growing circle over 500 ms.
+    - Without either, or with reduced motion, the plain form posts and the page reloads in the new theme, as before.
+  - **Press feedback (BD23):** unchanged, a scale of 0.96 over 140 ms.
+  - **Reduced motion:** the stylesheet's existing rule stops every animation and transition. The page script checks the same setting before the theme reveal.
+- **Wording:**
+  - The rail's directory label is "Accountants", as on the phone tabs, in place of "Find an accountant". The rail has room for one short word.
+  - Everything else is unchanged.
+- **Not changed:** routes, data, sign-in, the typeface, the footer links, the states' wording, the logo's shapes (only its colours change) and the email templates.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD24a / owner decision 2026-12-17 | Open the prototype with no settings and the site's directory, a profile, sign-in, Chats, the workspace, Account and the dashboard, at 320, 390, 1024 and 1440 px, light and dark | The Signal palette and shapes are shown: the framed panel on desktop, 24 px cards, ink pill buttons, green links and focus, and the recoloured logo. Text meets 4.5:1 and control edges 3:1 in both themes. Nothing overflows or hides behind the floating tab bar | Prototype checker; screenshots of the running site; contrast measured in the checker or the evidence |
+| BD24b / owner decision 2026-12-17 | On a desktop width, use the rail; on a phone width, use the tab bar; as a visitor, a client and an accountant | The items and their order match the Navigation bullet. Exactly one item has `aria-current="page"` on pages with a current item, and none elsewhere. Each item's accessible name includes its visible label. Keyboard focus shows on each item | Web tests on the rendered HTML; keyboard check in a browser |
+| BD24c / owner decision 2026-12-17 | Move between two pages through the rail or the tabs with motion allowed; then repeat with reduced motion | With motion, the disc or pill slides to the new item and the content rises in. With reduced motion, nothing moves, and pages show at once in their final state | Browser check with and without emulated reduced motion |
+| BD24d / owner decision 2026-12-17 | Press the theme switch with script, with script disabled, and with reduced motion | With script, the theme changes in place with a circle from the button, and the choice is stored. A reload keeps it. Without script, or with reduced motion, the form posts and the page reloads in the new theme. Keyboard focus stays on the switch | Browser check in each mode; the existing theme tests stay green |
+
+**Result, 2026-12-17 (agent-observed, [evidence](../../docs/delivery/evidence/2026-12-17-f02-f20-signal-dashboard.md)):** built in the prototype, then the site. The prototype checker passes 526 of 526, the web tests 241 of 241 and the unit tests 244 of 244. On the running site in Chromium: the directory, the dashboard, Clients, My accountants, a service request and Chats at 320 to 1440 px in both themes (a profile, sign-in and Account were not screenshotted); BD24b–d's slide, entrance, reveal and reduced motion as measured in the evidence. The switch without script was not retried; it is the unchanged form. Recorded deviations and limits:
+- the entrance is CSS, so it also plays when a form loads the page again (the site's forms are not enhanced);
+- cards keep a soft shadow in light, against BD23's "shadows only for layers" (unslop DEC-4), because the chosen shape has it;
+- the green primary shares its hue with success; success states keep their icon and words;
+- the entrance's `animation-fill-mode` is `backwards` on the site (the prototype uses `both`), so no transform stays behind to trap fixed overlays;
+- the site's rail sticks to the top while the page scrolls; the prototype's frame doesn't scroll, so it has no such case.
+
+Owner walkthrough pending (G9).
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

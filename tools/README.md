@@ -87,6 +87,16 @@ Since the unslop audit fixes of 2026-12-17 ([F02 BD23](../specs/brand-design-ref
 
 The run of 2026-12-17 passed 494 checks.
 
+Later on 2026-12-17 the default became `identity=signal`, "Signal, charcoal and green" ([F02 BD24](../specs/brand-design-refresh/spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24)). The quiet checks above now open with `identity=quiet`, and the logo-file check expects Signal's ink and green. For Signal it checks:
+- the frame, the panel's 32 px corners, 24 px cards, the ink pill button and the top bar's contents;
+- the 17 semantic contrast pairs and Signal's own, in light and dark, written to `contrast-signal.json`;
+- the rail for a visitor, a client and an accountant: the items and labels in order, one current item, the disc resting on it, and none on an information page;
+- after a move, the disc and the phone tab bar's pill slide, then rest on the new item, and the content rises in; with reduced motion nothing animates;
+- the floating tab bar on 390 and 320 px phones, with 44 px tabs;
+- dashboard option B as the default for accountants.
+
+Three checks wait for a state instead of a fixed delay, so a busy machine doesn't fail them: the pressed button (up to 1 s for exactly 0.96), the service page's touch targets (after the entrance has played) and the look comparison (until the six cards have loaded). The run of 2026-12-17 evening passed 526 checks.
+
 Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
 
 Since 2026-12-04 it checks the directory's numbered pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18), prototype only). It covers the numbers and the range, Previous and Next keeping their places, 8 pages (`pagesize=1`) on desktop and on a 320 px phone, and the design before it (`opt=pager-current`).
