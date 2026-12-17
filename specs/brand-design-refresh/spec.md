@@ -290,6 +290,230 @@ The user asked whether the site had the prototype's loading patterns. The agent'
 |---|---|---|---|
 | BD19 / DESIGN loading standard, D29, D33, D34 | Response time Slow: sort the directory, follow a link, open a chat, block and unblock, simulate an incoming message on Chats; then Quick | Nothing shows for the first 300 ms. Then the page-move bar, with the old page and address kept, and the dimmed results on a sort. The chat buttons are disabled while it connects. "Blocking…" keeps Block's width, with Cancel disabled. The chat list dims under a thin bar. With Quick, no bar, dimming or skeleton ever shows | Prototype checker, 12 checks for this ([evidence](../../docs/delivery/evidence/2026-12-04-prototype-loading-states.md)) |
 
+## Identity directions, 2026-12-16 (BD20)
+
+**Status: decided 2026-12-16.** The owner chose A · Resibo the same day: see [BD21](#resibo-applied-to-the-prototype-and-the-site-2026-12-16-bd21). B and C stay as proposals, not chosen. The rest of this section is the proposal as it was recorded before the choice.
+
+The user said: "provide new color theory, theme and design to make it playful but professional. provide a mascott a chibi of an animal that represents this app because my website looks so generic and ai slop so i want an identity". The agent wrote a brief from this. The user pasted the brief back as their request and approved the plan. The brief's rules:
+
+- presentation only, with no new features, pages or behaviour;
+- wording changes shown as samples and listed as proposals;
+- pages keep working without script, with no new motion;
+- assets local and openly licensed;
+- the mascot decorative, hidden from screen readers, with nothing communicated by the mascot alone;
+- the directions recorded as Proposed, with DESIGN's tables and `src/` unchanged.
+
+Baseline: commit `f932413`, with only an untracked `.claude/` folder.
+
+- **Diagnosis:** checked in the browser in phone and desktop frames, light and dark. Its findings:
+  - one hue at one strength;
+  - template devices: an uppercase eyebrow, a slogan headline, a filler art box, a lock trust line and a three-step "How it works", repeated in the workspace;
+  - every surface the same 1 px box;
+  - flat Quicksand 500;
+  - no character;
+  - grey icon-in-a-circle states;
+  - a stock dark mode;
+  - a lone sign-in card.
+
+  The full list is in [DESIGN-DIRECTIONS](../../prototypes/DESIGN-DIRECTIONS.md#identity-directions-proposed-2026-12-16).
+- **The three directions:** each has its own colour tokens (light and dark), one typeface, shapes, one signature device and a mascot.
+  - **A · Resibo:** carbon indigo on receipt paper, with a pink highlighter. Torn receipt edge, carbon-copy shadows and a rubber stamp. Quicksand stays. Mascot: Linaw, a Philippine tarsier.
+  - **B · Kaya Natin:** slate, an apricot sun block and a mango accent. Sticker outlines with solid shadows. Rubik. Mascot: Bitbit, an ant.
+  - **C · Kalasag:** a night-teal band with a scale pattern, cream sheets and sea glass. Layered sheets behind cards. Bricolage Grotesque. Mascot: Kupkop, a Philippine pangolin.
+- **Mascots:**
+  - Original SVG drawn in code by `prototypes/identity-directions/generate.py`.
+  - Each has five poses (main, greet, empty, success, apology) and a head that reads at 32 px.
+  - Each has a character brief for an illustrator.
+- **Where the mascot appears:**
+  - It replaces the art box in the visitor's directory introduction, the app symbol at sign-in, and the icon in states drawn by `stateHTML`:
+    - list and search icons show the empty pose;
+    - the alert icon shows the apology pose;
+    - the check icon shows the success pose;
+    - user and chat icons show the greeting when signed out, and the empty pose when signed in;
+    - the lock and connection icons keep their icon.
+  - It is kept out of chat threads, workspace content, the editor, legal pages, and accountant cards and profiles, so it never looks as if it vouches for an accountant.
+- **Wording:** only the introduction's eyebrow, heading and the line under it change in the prototype. The other lines are samples on the comparison page. Two first drafts were replaced before review, because they read as claims about the accountants, which Tax Buddy doesn't check: "who reads every receipt" and "in safe hands".
+- **Survey (not clearance, D01):** a public web survey changed three things before review:
+  - the carabao became the ant, because Lista has "Finn the Carabao";
+  - "Silip" became Linaw, because of its meaning, a film title and Tarsi's peeking tarsier;
+  - "Tong" became Kupkop, because *tong* is slang for bribe money.
+
+  It also moved colours away from nearby brands. The sources are in the [evidence](../../docs/delivery/evidence/2026-12-16-prototype-identity-directions.md).
+- **Critique before review:** a fresh agent, given only the brief and the screenshots, critiqued the three directions. Acting on it:
+  - all three mascots were redrawn in places (Kupkop's snout and arms, Bitbit's antennae, legs and empty pose, Linaw's success eyes and empty pose);
+  - B lost most of its outlines and shadows, so the stickers keep their weight;
+  - C's mascot got a pale moon on the band;
+  - A's dark highlighter became full-height pink under dark ink;
+  - A's eyebrow became "Independent accountants", because "Free to browse" repeated the trust line.
+
+  What it found and what changed are in the [evidence](../../docs/delivery/evidence/2026-12-16-prototype-identity-directions.md).
+- **Tension with BD13 (one typeface matching the logo):**
+  - A keeps Quicksand, so BD13 holds.
+  - B and C each keep one family, but a different one. In the prototype their wordmark is set in that face as inline SVG text, as a proposal only.
+  - If B or C is chosen, BD13 needs amending and the wordmark redrawing as outlines. The bubble-T symbol stays in every direction.
+- **Prototype:**
+  - The **Identity** control and the `identity` setting. Palette is disabled while an identity is on.
+  - A `dir=normal|slow|empty|error` setting for the directory's states.
+  - The helpers `IDENTITIES`, `identityOn`, `wordmarkSVG`, `mascotHTML` and `statePose` in `index.html`.
+  - The styles in `prototypes/identity-directions/identity.css`.
+  - The comparison page `prototypes/identity-directions/index.html`.
+- **Not changed:**
+  - DESIGN's tables, `src/`, the logo files and the favicon;
+  - the default prototype, which still shows Paper & Forest with the art box;
+  - motion, which stays limited to pressed, loading and sending feedback. Hover changes only colour and shadow.
+- **Recommendation (for the owner to decide):** A · Resibo. It is the only idea that comes from the work itself. It keeps the logo and BD13, and stands apart from Philippine finance brands and both TaxBuddys. The trade-offs are on the comparison page.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD20 / DESIGN, D01 (proposal) | Open the comparison page, or the prototype with Identity A, B or C, on the directory, sign-in, an empty state, an error, a workspace and a chat, phone and desktop, light and dark | Current stays the default. Each direction applies its tokens and token-coloured logo, and meets 4.5:1 for text and 3:1 for control edges, including its introduction's own pairs. The mascot shows only where listed, as a decorative image, and every state keeps its words. Nothing overflows at 1440, 700, 390 or 320 px | Prototype checker, 136 identity checks ([evidence](../../docs/delivery/evidence/2026-12-16-prototype-identity-directions.md)); screenshot review. Not user testing, screen readers, real devices or clearance |
+
+## Resibo applied to the prototype and the site, 2026-12-16 (BD21)
+
+**Superseded in part on 2026-12-17 by [BD22](#resibo-quiet-2026-12-17-bd22):** the owner kept Resibo's colours and logo files, removed Linaw and the devices (highlighter, torn edge, stamp, dashed rules, carbon shadows) from the site and from the prototype's default, and replaced the introduction's eyebrow and title. The record below is BD21 as built.
+
+The user said "go with Resibo and apply it to the site", then "continue". This chooses A · Resibo from [BD20](#identity-directions-2026-12-16-bd20) and authorizes applying it to the site. BD20's rules still hold:
+
+- presentation only, with no new features, pages or behaviour;
+- pages work without script, with no new motion;
+- assets are local and openly licensed;
+- Linaw is decorative and hidden from screen readers, and nothing is said by Linaw alone.
+
+Baseline: commit `f932413` with BD20's uncommitted work.
+
+- **Prototype:**
+  - A · Resibo is the default identity.
+  - The Identity control keeps "Paper & Forest (before 2026-12-16)" as the design before. Its setting is `identity=forest`, formerly `current`.
+  - B and C stay in the control, marked "not chosen".
+  - The Palette options apply only under Paper & Forest.
+  - With Resibo the logo comes from the logo files; with the others it is the token-coloured inline logo.
+- **Logo files and favicon:** the same shapes (BD12), recoloured to Resibo:
+  - forest `#245C46` to indigo `#3B3486`;
+  - ink `#1E332C` to `#1E1B3A`;
+  - the dark files' sage `#B7D8A4` to lavender `#BDB5FF` and `#EEF1E7` to `#EEEBFA`.
+
+  This applies in `prototypes/assets/` and `src/TaxBuddy.Web/wwwroot/images/`, which stay identical.
+- **Site tokens:** in `src/TaxBuddy.Web/Styles/app.css`, `:root` and both dark blocks take Resibo's values.
+  - New tokens: `--carbon`, `--carbon-strong`, `--hl`, `--on-hl` and `--rule`.
+  - Corners: `--r-md` is 6 px and `--r-lg` 8 px.
+  - `--elev` and `--elev-hover` are `none`: the carbon shadows replace the soft ones.
+  - DESIGN's palette table holds the values.
+- **Site components:** a new "F02 BD21" section at the end of the stylesheet ports `identity.css`'s Resibo rules and the shared mascot rules:
+  - carbon-copy shadows on cards, the profile, its side card, workspace panels and people;
+  - the introduction as a receipt with a torn edge. On wide screens the search sits on it under a dashed tear line, with no panel of its own;
+  - the pink highlighter under one word of the title;
+  - the stamp eyebrow and stamped workspace statuses;
+  - dashed rules and ringed step numbers;
+  - sign-in as a receipt on wide screens.
+
+  The art box's rules are removed. Utilities in the markup changed to match: the search panel's utilities are gone, and the search box, the service menu and the card link's focus outline have 6 px corners.
+- **Linaw on the site:**
+  - `Components/Shared/Mascot.razor` draws one pose as `<img alt="" aria-hidden="true">`, with its width and height set.
+  - The five poses are in `wwwroot/images/linaw/`, copied unchanged from `prototypes/identity-directions/resibo/`. A test keeps the two copies identical.
+  - **Directory introduction (visitors only):** Linaw holding a receipt replaces the art box. It is 220 px on wide screens; on phones it stands beside the subtitle, and under 340 px it is 84 px on the search panel.
+  - **Sign-in:** Linaw waving replaces the app symbol.
+  - **States (`StateMessage`):** the pose follows the icon, as the prototype's `statePose` does (`MascotPoses.ForStateIcon`). Other icons, such as the lock, keep their circle.
+  - **Kept out**, as in BD20: chat threads, workspace content, the editor, legal pages, and accountant cards and profiles.
+- **Wording:** only the introduction changes, to the prototype's Resibo lines:
+  - eyebrow "Independent accountants";
+  - title "Bring your receipts. Find your accountant.", with "receipts" highlighted;
+  - subtitle "Compare independent accountants by service and experience. Message the one who fits when you're ready."
+
+  The other samples on the comparison page are not adopted.
+- **Two corrections, made in the prototype first and then on the site:**
+  - The highlighted word is a `span`, not `mark`. It is emphasis by design, not a search match, and some screen readers announce `mark` as "highlighted" inside the title.
+  - On wide screens each How it works step is a padded slip. Before, the step number touched the shadowed box's edge.
+- **Not changed:** behaviour, routes, data, the typeface (Quicksand, so BD13 holds), and motion. Pressing the main button moves its shadow closer, with no animation.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD21 / DESIGN, BD20 decision | Open the site's directory as a visitor and signed in, sign-in, the not-found page and the directory's unavailable state, phone and desktop, light and dark; open the prototype with no settings | The prototype opens in Resibo with the logo files. The site matches it: Resibo tokens in light and both dark blocks, the receipt introduction with the new wording, and Linaw as a decorative image with `alt=""` and `aria-hidden="true"` in the visitor's introduction, at sign-in and in states, never on cards or profiles or for signed-in people in the introduction. Every state keeps its heading and text. Nothing overflows at 1440, 390 or 320 px | Release build; the test suite on a local PostgreSQL 17.11, where the 14 new `MascotTests` and the new assertions in `DirectoryPageTests` and `ProfilePageTests` pass, and the 133 failures are the same as on the committed baseline (stale `?notice=` redirects since 2026-12-08), so the new signed-in check in `SignInTests` didn't run; the prototype checker, 451 of 451; screenshots of the running site ([evidence](../../docs/delivery/evidence/2026-12-16-f02-resibo-site.md)). Not user testing, screen readers, real devices or clearance |
+
+## Resibo, quiet, 2026-12-17 (BD22)
+
+**Decided by the owner on 2026-12-17:** "Tax Buddy should look simple, clean and professional. Tone down the F02 BD21 'A · Resibo' identity into a quiet version, and remove the mascot from the site." The brief keeps the Resibo colour tokens, the recoloured logo and favicon, Quicksand and BD21's wording, and removes the mascot and the playful devices "from the site and from the prototype's default look", with "plain panels with one quiet border instead". BD20's identity-directions page and its mascot art stay in `prototypes/` as history. Presentation only; pages work without script; motion unchanged.
+
+Baseline: commit `f932413` with BD20's and BD21's uncommitted work.
+
+- **Prototype (first):**
+  - A new identity, `quiet` ("Resibo, quiet"), is the default. It takes Resibo's token block (light and dark, shared with `resibo`) and the logo files, and none of the shared identity rules, devices or mascots. A short "Resibo, quiet" section in `identity-directions/identity.css` gives the introduction the tokens' 8 px radius and one column, takes the search out of its own panel (space sets it apart), and lifts the title's 610 px width limit so the one-sentence title sits on one line on wide screens.
+  - `resibo` keeps BD21's look, with Linaw, for comparison with B and C and for the history page. Its label says it was toned down on 2026-12-17.
+  - `mascotOn()` decides where a mascot may show: every identity but `forest` and `quiet`.
+- **Site:**
+  - The "F02 BD21" section at the end of `Styles/app.css` is removed, so the plain components come back on Resibo's tokens: one 1 px border, no shadow (`--elev` stays `none`), radii from the tokens.
+  - The introduction, the directory cards, the profile's main panel and its side cards take `--r-lg` (8 px) in place of 20, 12, 12 and 10 px, as in the prototype's quiet section; the card link's focus outline follows (`after:rounded-[var(--r-lg)]`). The introduction has one column; on wide screens the search sits 24 px below the subtitle with no panel of its own.
+  - Found while checking the site, and fixed there: the site's generic `.row` rule (an editor row) also matched How it works (`ol.steps.row`) and drew a border and background around the three steps. The prototype doesn't have that frame. `.steps.row` now sets `border: 0; background: none`. This predates BD21.
+  - Tokens removed: `--carbon`, `--carbon-strong`, `--hl`, `--on-hl` and `--rule` (BD21 only), and `--hero-art` with `--color-hero-art` (unused since BD21 removed the art box). Both dark blocks stay identical.
+  - Linaw is removed: `Mascot.razor`, `MascotPose.cs`, `MascotTests.cs` and `wwwroot/images/linaw/`. `StateMessage` and the sign-in page are back to their `f932413` versions: the state's icon in its circle, and the app symbol at sign-in.
+  - The introduction has no eyebrow and its title has no width limit (see Wording). The eyebrow style itself stays for the workspace introduction.
+  - The new-message email's footer is `#5B5772`, Resibo's muted colour, in place of Paper & Forest's `#556259`.
+- **Wording, decided by the owner the same day:** "keep the sentence breaks and apply both wording proposals". The visitor's introduction has no eyebrow (it repeated the subtitle's "independent accountants") and the plainer title "Find an independent accountant." in place of "Bring your receipts. Find your accountant.". BD21's subtitle stays: "Compare independent accountants by service and experience. Message the one who fits when you're ready." The title is one sentence, so the per-sentence spans went with the old title; the decision on wrapping holds: no balanced wrapping. With BD21's 610 px limit the new title left "accountant." alone on a second line on wide screens, so the limit is lifted and the title sits on one line there; on phones it wraps naturally (two lines at 390 px, three at 320 px).
+- **Skills used as checklists** ([evidence](../../docs/delivery/evidence/2026-12-17-f02-quiet-resibo.md)):
+  - The unslop audit (canon `public-2026.11.06-1`), before and after. Its findings inside this change were fixed: carbon shadows (DEC-4), the gradient torn edge and highlighter (DEC-9), dashed rules and the search panel inside the introduction's panel (DEC-2, DEC-3), the stamp above the title (DEC-7, ST-5), and `text-wrap: balance` on the two-sentence title (KR-7). The rest are listed as proposals.
+  - ui-ux-pro-max (third-party; its scripts were read first and only its read-only checklists used). Its palettes, fonts and style presets were not used.
+  - Anthropic's frontend-design skill isn't installed in this environment, so it wasn't used.
+- **Conflict between the two skills, decided by the owner on 2026-12-17:** ui-ux-pro-max recommends balanced wrapping on short headings (`heading-line-balance`); unslop's KR-7 counts `text-wrap: balance` on a title of two sentences as a finding. Neither PRD, SDD nor DESIGN decided it, so the owner was asked, and chose KR-7: "keep the sentence breaks". No balanced wrapping.
+- **Not changed:** behaviour, routes, data, the typeface, motion, the logo files and favicon, BD20's identity-directions page and its mascot art.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD22 / owner decision 2026-12-17 | Open the prototype with no settings (directory, sign-in, the directory's empty and failed states, the error page), and the site's directory (results, empty, unavailable) and sign-in, at 320, 390 and 1440 px, light and dark | The prototype opens in "Resibo, quiet". Prototype and site show Resibo's colours and logo on plain panels with one border and no shadow, with no mascot, highlighter, torn edge, stamp or dashed rules; states show their icon and keep their words. The visitor's introduction has no eyebrow and the title "Find an independent accountant.", without balanced wrapping, on one line at 1440 px. Text meets 4.5:1 and control edges 3:1 in light and dark. Nothing overflows | Release build with 0 warnings; 242 unit tests pass; web tests on a local PostgreSQL 17.11, where the BD22 directory assertions and the dark-block test pass and the 133 failures are the known stale `?notice=` expectations, none new; the prototype checker, 480 of 480, with quiet contrast and plain-panel checks in light and dark; 24 screenshots of the running site with no overflow, mascot, highlighter or shadow; unslop before and after ([evidence](../../docs/delivery/evidence/2026-12-17-f02-quiet-resibo.md)). Not the owner walkthrough, signed-in pages in a browser, screen readers, real devices or user testing |
+
+## unslop audit fixes, 2026-12-17 (BD23)
+
+**Decided by the owner on 2026-12-17:** after the unslop audit of the site, whose eight fix plans are in [plans/](../../plans/README.md), the owner said "execute the plans, add the chevron, drop the inner frames". The two open choices both took route A:
+- the phone "How it works" toggle gets the icon set's chevron;
+- both nested frames lose their inner box: the For accountants benefits, and the service request's "About" the client.
+
+Presentation only. Pages work without script, and nothing changes in behaviour, routes or data.
+
+Baseline: commit `f932413` with BD20's to BD22's uncommitted work.
+
+Each fix went into the prototype first, then into the site through the tokens.
+
+- **Layers keep a shadow** (plan 001; unslop KR-5, DEC-4).
+  - A new site token, `--shadow`: `0 10px 30px` at 18 % ink in light, and 50 % black in both dark blocks. These are the prototype's values.
+  - It is used by the bottom sheet, the toast and the chat's More menu. The prototype's sheet and toast already used it; its More menu (`.opt-more-menu`) now does too.
+  - Cards and panels stay flat: `--elev` and `--elev-hover` stay `none`.
+  - Reading of BD22: the owner removed BD21's carbon shadows from panels, and these three are layers above the page, not panels. DESIGN's word "menus" in the no-shadow list was the agent's wording, so it was corrected.
+- **Phone touch targets of 44 px** (plan 002; KR-3):
+  - footer links have a 44 px minimum width;
+  - the legal contents links are 44 px tall;
+  - the app-bar logo link is 44 px tall;
+  - chips are 44 px tall on phones. The prototype's phone frame already had this; the site had not ported it.
+- **Press feedback** (plan 003; KR-10). Buttons, icon buttons and chips scale to 0.96 over 140 ms when pressed. With reduced motion they don't move.
+- **Paragraphs** (plan 004; KR-7). `text-wrap: pretty`. Headings keep BD22's normal wrapping.
+- **Icons in place of typed characters** (plan 005; ST-1, KR-11).
+  - ✓ ○ ★ are outside Quicksand's character set, so each device drew them in its own font.
+  - Task status now uses the set's `check` and a new `circle`, and the stars use a new `star`, filled. The icons were added in `Icon.razor` and the prototype's `ICONS`.
+  - Colours, labels and screen-reader text are unchanged.
+- **Benefits line up** (plan 006; ST-3). Each benefit starts at the top of its cell (`align-content: start`).
+- **Chevron on the phone How it works toggle** (plan 007, route A; J-12). It points right when closed and turns down when open.
+- **No box inside a box** (plan 008, route A; DEC-2, DEC-3).
+  - The benefits lose their border and tint.
+  - The compact About-client inside the service request has one rule above it, in place of a second box.
+  - Found while executing: without boxes, the benefits' 10 px gap left the three columns nearly touching. The gap is now 16 px between rows and 24 px between columns, from the spacing scale.
+- **Profile contact links on phones** (fixed after the plans; the owner: "fix it"; KR-3).
+  - Found while checking the plans on the running site: the email, phone and website links on an accountant's profile were 23 px tall on phones.
+  - Each contact row is now 44 px tall on phones, and its link fills that height.
+  - Site only: the site has linked these since F01, while the prototype shows them as text, so the prototype has no link to change. DESIGN's Profile row records the difference.
+  - Desktop stays 23 px, which is fine for a mouse.
+- **Prototype checker.** 14 new checks, 494 in all:
+  - the menu shadow in light and dark;
+  - the 44 px phone targets;
+  - the chevron, closed and open;
+  - paragraph wrapping;
+  - press feedback, with and without reduced motion;
+  - the benefits and the About-client without inner boxes;
+  - the stars, the picker and the task status as icons.
+- **Not changed:**
+  - desktop control sizes: the 36 px site-bar links and chips stay as a soft KR-3d note;
+  - the prototype's phone checkbox tick (`::after` "✓"), which the site doesn't have;
+  - the email templates.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD23 / owner decision 2026-12-17 | Open the prototype and the site at 390 and 1440 px, light and dark: the directory, For accountants, privacy, sign-in, a service workspace with tasks, a service request seen by the accountant, the review page, a profile with reviews, a chat with its More menu open, the report page, and a toast | The More menu, the toast and the sheet have a soft shadow; cards and panels don't. On phones the footer, legal contents, logo link and chips are at least 44 × 44 px. Buttons shrink to 0.96 while pressed, except with reduced motion. Paragraphs wrap `pretty`. No typed ✓ ○ ★ remain: tasks and stars are icons. The benefits sit flat and line up. The About-client has one rule, not a box. The phone How it works chevron turns down when open. Nothing overflows | Release build with 0 warnings. The dark-block tests pass, and the web tests show the same 133 known failures as BD22, none new. In a scratch copy with the stale sign-in assertion relaxed, the chat, client details, report, review, profile, directory and service tests pass. Prototype checker 494 of 494. Measurements and screenshots of the running site on a local PostgreSQL ([evidence](../../docs/delivery/evidence/2026-12-17-f02-unslop-fixes.md)). Not the owner walkthrough, real devices or screen readers |
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

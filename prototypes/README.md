@@ -21,7 +21,8 @@ All people, companies and contact details in it are synthetic.
 Double-click `index.html`, keeping `taxbuddy.css`, `service-workspace.js` and the `assets` folder beside it. Everything is local: no install, network or build. The initial frame follows the window width (desktop from 900 px), and can be overridden. The bar at the top is not part of the site. Its simulation controls start collapsed on small screens. It switches:
 - the frame (phone browser or desktop browser);
 - the look (Tax Buddy, or the earlier Modern, Ledger, Neighbourly and Clear directions);
-- the palette of the Tax Buddy look: Paper & Forest, chosen by the user on 2026-11-13, or four proposals added on 2026-11-12 for comparison, kept as history ([DESIGN-DIRECTIONS](DESIGN-DIRECTIONS.md#palette-options));
+- the palette of the Tax Buddy look under Paper & Forest: Paper & Forest, chosen by the user on 2026-11-13, or four proposals added on 2026-11-12 for comparison, kept as history ([DESIGN-DIRECTIONS](DESIGN-DIRECTIONS.md#palette-options));
+- the identity of the Tax Buddy look: A · Resibo, chosen by the owner on 2026-12-16 and the default; Paper & Forest, the design before; or B and C, the proposals not chosen ([identity directions](#identity-directions)). Palette applies only under Paper & Forest;
 - who is signed in (visitor, client, accountant, or a new accountant);
 - the picture design: how the pencil on the Account avatar changes the profile picture. E (pick, preview, save) is the current design, chosen by the owner on 2026-11-19; A is what the site shows without script; B, C and D were not chosen and are kept for comparison ([F06](../specs/profile-pictures/spec.md#picture-design-options-2026-11-19));
 - the workspace navigation: "Breadcrumb only" is the current design. "Side list" is a proposal of 2026-11-24, not adopted. Its parts:
@@ -43,12 +44,14 @@ Optional URL settings, useful for sharing a specific state:
 |---|---|
 | `device` | `desktop`, `phone` (default follows initial window width) |
 | `look` | `taxbuddy` (default), `modern`, `ledger`, `neighbourly`, `clear` |
-| `palette` | `forest` (default, current), `ink`, `lagoon`, `plum`, `marigold`; applies to the `taxbuddy` look only |
+| `palette` | `forest` (default), `ink`, `lagoon`, `plum`, `marigold`; applies to the `taxbuddy` look with `identity=forest` only |
+| `identity` | `quiet` (default, "Resibo, quiet", chosen 2026-12-17), `resibo` (A · Resibo with Linaw, chosen 2026-12-16 and toned down on 2026-12-17), `forest` (Paper & Forest, the design before; `current` until 2026-12-16), `kaya`, `kalasag` (not chosen); for the `taxbuddy` look only |
+| `dir` | `empty` or `error` shows the directory's empty or failed state; `slow` keeps it loading (default `normal`) |
 | `role` | `client`, `accountant`, `newAccountant` (default is a visitor) |
 | `picture` | `e` (default, current), `a` (used without script), `b`, `c`, `d` (not chosen) |
 | `wsnav` | `current` (default, breadcrumb only), `side` (side list, proposed 2026-11-24, not adopted) |
 | `opt` | A design option per page, for example `directory-a` or `directory-a,chats-b`. Client pages: `directory`, `profile`, `chats`, `myacc`, `details`. Accountant pages: `editor`, `achats`, `clients`, `work`. Options `a`, `b`, `c`. Left out, every page shows the current design; for `details` that's B, chosen on 2026-11-25. See the design options for [clients](#design-options-for-the-clients-flow) and [accountants](#design-options-for-the-accountants-flow) |
-| `embed` | `1` shows the simulated browser alone, without the bar or notes; used by `options.html` |
+| `embed` | `1` shows the simulated browser alone, without the bar or notes; used by `options.html` and `identity-directions/index.html` |
 | `theme` | `light`, `dark` (default follows the system) |
 | `offline` | `1` |
 | `speed` | `quick` or `slow` for the Response time control (default Usual) |
@@ -56,6 +59,33 @@ Optional URL settings, useful for sharing a specific state:
 | `notes` | `0` to hide the notes panel |
 
 Example: `index.html?device=desktop&look=taxbuddy&theme=dark&role=accountant#/chats`.
+
+## Identity directions
+
+On 2026-12-16 the user said the site looked generic and asked for an identity: playful but professional, with a chibi animal mascot ([F02 BD20](../specs/brand-design-refresh/spec.md#identity-directions-2026-12-16-bd20)). Three directions were proposed. The owner chose **A · Resibo** the same day, and it is now the prototype's default and the site's design ([F02 BD21](../specs/brand-design-refresh/spec.md#resibo-applied-to-the-prototype-and-the-site-2026-12-16-bd21)). B and C stay as proposals, not chosen. With `identity=forest` the prototype shows Paper & Forest, the design before.
+
+On 2026-12-17 the owner asked for a simple, clean and professional look and toned A down ([F02 BD22](../specs/brand-design-refresh/spec.md#resibo-quiet-2026-12-17-bd22)). The default is now `quiet`, "Resibo, quiet": Resibo's colours and logo files on plain panels with one border, an introduction with no eyebrow and the title "Find an independent accountant.", with no mascot, highlighter, torn edge, stamp, dashed rules or offset shadows. `resibo` keeps A as it was on 2026-12-16, Linaw included, as history and for comparison.
+
+| | Mascot | Typeface | `identity` |
+|---|---|---|---|
+| A · Resibo ("receipt"), chosen 2026-12-16, toned down 2026-12-17 | Linaw, a Philippine tarsier | Quicksand (kept) | `resibo` |
+| Resibo, quiet, **chosen 2026-12-17** | none | Quicksand | `quiet` (default) |
+| B · Kaya Natin ("we can do this"), not chosen | Bitbit, an ant | Rubik | `kaya` |
+| C · Kalasag ("shield"), not chosen | Kupkop, a Philippine pangolin | Bricolage Grotesque | `kalasag` |
+
+- **Comparing them:** [identity-directions/index.html](identity-directions/index.html) frames the design before (Paper & Forest), A, B and C side by side. The screens are the directory, sign-in, an empty state, an error, a service workspace and a chat, in phone or desktop and light or dark. Below the frames, each direction has its concept, colour jobs with measured contrast, type, mascot sheet, placement rules, copy samples and trade-offs, followed by the recommendation.
+- **Where the mascot appears** (`resibo`, `kaya` and `kalasag` only; never with `quiet` or `forest`):
+  - It replaces the art box in the visitor's directory introduction, the app symbol at sign-in, and the icon in empty, failed and success states.
+  - It never appears in chats, workspace content, the editor, legal pages or accountant cards and profiles.
+  - It is a decorative image, and each state keeps its words.
+- **What else changes:** only the introduction's eyebrow, heading and the line under it. With Resibo and quiet the logo comes from the logo files, which are in Resibo indigo since 2026-12-16; B and C use the token-coloured inline logo.
+- **Files:**
+  - `identity-directions/identity.css`, linked after `taxbuddy.css`;
+  - the mascots and their generator;
+  - the fonts and their licences;
+  - the character briefs.
+
+  See [the folder's README](identity-directions/README.md). The reasoning is in [DESIGN-DIRECTIONS](DESIGN-DIRECTIONS.md#identity-directions-proposed-2026-12-16).
 
 ## Design options for the client's flow
 

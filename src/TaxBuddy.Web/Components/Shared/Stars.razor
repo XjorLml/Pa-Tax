@@ -4,7 +4,7 @@
 <span class="stars" role="img" aria-label="@($"{Value.ToString("0.#", CultureInfo.InvariantCulture)} out of 5 stars")">
     @for (var i = 1; i <= 5; i++)
     {
-        <span class="@(i <= Filled ? "star on" : "star")" aria-hidden="true">★</span>
+        <span class="@(i <= Filled ? "star on" : "star")" aria-hidden="true"><Icon Name="star" Size="15" /></span>
     }
 </span>
 

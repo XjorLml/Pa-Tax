@@ -78,7 +78,7 @@ else if (view is not null)
                                 {
                                     var value = i.ToString(System.Globalization.CultureInfo.InvariantCulture);
                                     <input type="radio" id="@($"star-{i}")" name="Form.Stars" value="@value" checked="@(Form!.Stars == value)" />
-                                    <label for="@($"star-{i}")" class="starbtn"><span aria-hidden="true">★</span><span class="sr-only">@(i == 1 ? "1 star" : $"{i} stars")</span></label>
+                                    <label for="@($"star-{i}")" class="starbtn"><Icon Name="star" Size="24" /><span class="sr-only">@(i == 1 ? "1 star" : $"{i} stars")</span></label>
                                 }
                             </div>
                             @if (StarsError is { } starsError)

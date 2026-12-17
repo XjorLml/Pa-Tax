@@ -322,15 +322,16 @@ try {
     if (contrast.some(r=>!r.pass)) throw new Error('Contrast failure: '+theme);
   }
 
-  // BD08: palette options for the Tax Buddy look. Paper & Forest stays the default.
+  // BD08: palette options for the Tax Buddy look. Since 2026-12-16 (BD21) they belong to Paper & Forest, the design before
+  // Resibo (identity=forest), whose logo is the inline copy in its tokens, because the logo files are Resibo's colours.
   const token = name => `getComputedStyle(document.querySelector('#device')).getPropertyValue('--${name}').trim()`;
-  await open('device=desktop&theme=light&notes=0&palette=not-a-palette');
-  await check('Default palette is Paper & Forest with file logos', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !!document.querySelector('.sitebar img.brand-logo') && !document.querySelector('#app .brand-inline')`);
+  await open('device=desktop&theme=light&notes=0&identity=forest&palette=not-a-palette');
+  await check('Paper & Forest has the forest palette and the token-coloured logo', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !document.querySelector('#sel-palette').disabled && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo')`);
   const forestPrimary = await js(token('primary'));
   const paletteContrast = {};
   for (const palette of ['ink','lagoon','plum','marigold']) {
     for (const theme of ['light','dark']) {
-      await open(`device=desktop&theme=${theme}&notes=0&palette=${palette}`);
+      await open(`device=desktop&theme=${theme}&notes=0&identity=forest&palette=${palette}`);
       await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.sitebar svg.brand-logo.brand-inline') && !document.querySelector('.sitebar img.brand-logo') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
       const contrast = await js(contrastJS);
       paletteContrast[`${palette}-${theme}`] = contrast;
@@ -338,18 +339,18 @@ try {
       if (contrast.some(r=>!r.pass)) throw new Error(`Contrast failure: ${palette} ${theme}`);
       await screenshot(`palette-${palette}-${theme}`);
     }
-    await check(`${palette}: primary differs from the current palette`, `${token('primary')}!==${JSON.stringify(forestPrimary)}`);
-    await open(`device=phone&theme=light&notes=0&palette=${palette}`, '#/directory', 390, 1100);
+    await check(`${palette}: primary differs from Paper & Forest`, `${token('primary')}!==${JSON.stringify(forestPrimary)}`);
+    await open(`device=phone&theme=light&notes=0&identity=forest&palette=${palette}`, '#/directory', 390, 1100);
     await layout(`${palette} phone directory`);
     await check(`${palette}: phone header uses the token-coloured icon`, `!!document.querySelector('.appbar .brand svg.brand-inline')`);
     await screenshot(`palette-${palette}-phone-390-light`);
   }
   await writeFile(join(out, 'contrast-palettes.json'), JSON.stringify(paletteContrast,null,2));
-  await open('device=desktop&theme=light&notes=0&palette=ink');
+  await open('device=desktop&theme=light&notes=0&identity=forest&palette=ink');
   await set('#sel-palette', 'plum');
   await check('Palette control switches the palette in place', `document.querySelector('#device').dataset.palette==='plum' && !!document.querySelector('.sitebar svg.brand-inline')`);
   await set('#sel-palette', 'forest');
-  await check('Palette control returns to the current palette', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.sitebar img.brand-logo')`);
+  await check('Palette control returns to Paper & Forest', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.sitebar svg.brand-inline')`);
   await open('device=desktop&theme=light&notes=0&look=modern&palette=ink');
   await check('Palette options do not affect earlier looks', `document.querySelector('#sel-palette').disabled && !document.querySelector('#app .brand-inline') && document.querySelectorAll('.results .card').length===6`);
   await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
@@ -364,6 +365,157 @@ try {
   await check('C03 phone service menu waits for Search', `document.querySelectorAll('.results .card').length===6 && !document.querySelector('[data-address]').textContent.includes('service=')`);
   await click('.hero-search>[data-action="dir-submit"]');
   await check('Phone Search applies the service menu', `document.querySelector('[data-address]').textContent.endsWith('/?service=Payroll') && [...document.querySelectorAll('.results .card')].every(c=>c.innerText.includes('Payroll'))`);
+
+  // F02 BD20: identity directions (proposals, 2026-12-16). BD21: the owner chose A · Resibo the same day, so it is the
+  // default and uses the logo files (recoloured to its indigo); Paper & Forest (forest), B and C use the inline copy. Each direction is
+  // checked for its tokens, the hero's own pairs, layout, and where its decorative mascot may and may not appear.
+  const identityContrastJS = id => `(() => {
+      const rgb=c=>{c=c.trim(); if(c[0]==='#') return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); return c.match(/[\\d.]+/g).slice(0,3).map(Number);};
+      const lum=c=>{const v=rgb(c).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722;};
+      const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+      const tok=(el,n)=>getComputedStyle(el).getPropertyValue('--'+n).trim();
+      const dev=document.querySelector('#device'), hero=document.querySelector('#app .hero'), panel=document.querySelector('#app .hero .hero-search'), mark=document.querySelector('#app .hero span.hl');
+      const rows=[], add=(where,el,fg,bg,minimum)=>{const r=ratio(tok(el,fg),tok(el,bg));rows.push({where,fg,bg,ratio:+r.toFixed(2),minimum,pass:r>=minimum});};
+      [['on-accent','accent',4.5],['ok','ok-soft',4.5],['on-danger','danger',4.5],['text','t1',4.5],['text','t2',4.5],['text','t3',4.5],['text','surface-2',4.5],['muted','surface-2',4.5]].forEach(p=>add('page',dev,...p));
+      [['text','hero',4.5],['muted','hero',4.5],['link','hero',4.5],['ctl','hero',3],['focus','hero',3]].forEach(p=>add('hero',hero,...p));
+      [['text','surface',4.5],['muted','surface',4.5],['link','surface',4.5],['ctl','surface',3],['focus','surface',3]].forEach(p=>add('search panel',panel,...p));
+      const hlBg={resibo:tok(dev,'hl'),kaya:tok(dev,'surface'),kalasag:tok(hero,'hero'),quiet:''}[${JSON.stringify(id)}];
+      if (mark) { const r=ratio(getComputedStyle(mark).color,hlBg); rows.push({where:'hero',fg:'highlighted words',bg:'highlight',ratio:+r.toFixed(2),minimum:4.5,pass:r>=4.5}); }
+      return rows;
+    })()`;
+  const mascotOK = `[...document.querySelectorAll('#app .mascot')].every(m=>m.tagName==='IMG' && m.getAttribute('alt')==='' && m.getAttribute('aria-hidden')==='true' && m.complete && m.naturalWidth>0)`;
+  const noMascot = `!document.querySelector('#app .mascot')`;
+  await open('device=desktop&theme=light&notes=0&identity=not-an-identity');
+  // F02 BD22 (2026-12-17): the owner asked for a quiet Resibo, now the default: Resibo's tokens and logo files on plain
+  // panels with one border and no shadow; no mascot, highlighter, torn edge, stamp or carbon shadows. The same day the owner
+  // dropped the eyebrow and chose the title "Find an independent accountant.", with no balanced wrapping. BD21's Resibo stays
+  // below as identity=resibo, for comparison with B and C.
+  await check('Default identity is Resibo, quiet, with the logo files and no mascot', `document.querySelector('#device').dataset.identity==='quiet' && document.querySelector('#sel-identity').value==='quiet' && document.querySelector('#sel-palette').disabled && !!document.querySelector('.sitebar img.brand-logo') && !document.querySelector('#app .brand-inline') && !document.querySelector('.hero-art') && ${noMascot}`);
+  const quietPlainJS = `(() => { const el=s=>document.querySelector(s), cs=s=>getComputedStyle(el(s)), hero=cs('#app .hero'), after=getComputedStyle(el('#app .hero'),'::after'), h1=el('#app .hero h1'), h1s=getComputedStyle(h1), panel=cs('#app .hero .hero-search');
+      const flat=s=>[...document.querySelectorAll(s)].every(e=>getComputedStyle(e).boxShadow==='none');
+      return !document.querySelector('#app .hl') && hero.boxShadow==='none' && hero.filter==='none' && (after.content==='none'||after.content==='normal') && hero.borderTopWidth==='1px' && hero.borderTopStyle==='solid'
+        && !el('#app .hero .eyebrow') && flat('#app .results .card') && flat('#app .btn.primary') && panel.borderTopStyle==='none' && panel.backgroundColor==='rgba(0, 0, 0, 0)'
+        && h1.textContent==='Find an independent accountant.' && h1s.maxWidth==='none' && !h1.querySelector('span') && !/balance/.test(h1s.textWrap + ' ' + h1s.textWrapStyle) && getComputedStyle(el('#app .sitebar')).borderBottomStyle!=='dashed'; })()`;
+  const quietContrast = {};
+  for (const theme of ['light','dark']) {
+    await open(`device=desktop&theme=${theme}&notes=0`);
+    await check(`quiet ${theme}: plain panels with one border, no shadow, highlighter, torn edge, eyebrow or mascot; a plain title without balanced wrapping`, quietPlainJS);
+    const contrast = await js(contrastJS), extra = await js(identityContrastJS('quiet'));
+    quietContrast[theme] = { semantic: contrast, identity: extra };
+    results.push({name:`quiet ${theme}: 17 semantic and ${extra.length} identity contrast pairs`,pass:contrast.every(r=>r.pass) && extra.every(r=>r.pass)});
+    if (contrast.some(r=>!r.pass) || extra.some(r=>!r.pass)) throw new Error(`Contrast failure: quiet ${theme} ` + JSON.stringify(contrast.concat(extra).filter(r=>!r.pass)));
+    await layout(`quiet ${theme} desktop directory`); await screenshot(`quiet-directory-desktop-${theme}`);
+    await open(`device=desktop&theme=${theme}&notes=0`, '#/signin');
+    await check(`quiet ${theme}: sign-in shows the app symbol, no mascot, and keeps its heading`, `!!document.querySelector('.signin-col .appdot') && ${noMascot} && ${textHas('Welcome to Tax Buddy')}`);
+    await layout(`quiet ${theme} sign-in`); await screenshot(`quiet-signin-desktop-${theme}`);
+    for (const w of [390, 320]) {
+      await open(`device=phone&theme=${theme}&notes=0`, '#/directory', w, 1100);
+      await check(`quiet ${theme} ${w} px: phone directory has no mascot, highlighter or eyebrow, and the plain title`, `${noMascot} && !document.querySelector('#app .hl') && !document.querySelector('#app .hero .eyebrow') && document.querySelector('#hero-t')?.textContent==='Find an independent accountant.' && !!document.querySelector('.appbar .brand img')`);
+      await layout(`quiet ${theme} ${w} px phone directory`); await screenshot(`quiet-directory-phone-${w}-${theme}`);
+    }
+  }
+  await writeFile(join(out, 'contrast-quiet.json'), JSON.stringify(quietContrast,null,2));
+  await open('device=desktop&theme=light&notes=0&dir=empty');
+  await until(() => js(`!!document.querySelector('#app .state')`), 5000);
+  await check('quiet: the empty directory keeps its icon and words, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('No accountants listed yet')}`);
+  await open('device=desktop&theme=dark&notes=0&dir=error');
+  await until(() => js(`!!document.querySelector('#app .state')`), 5000);
+  await check('quiet: the failed directory keeps its icon, words and retry, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('couldn\'t load the accountants')} && !!document.querySelector('[data-action="retry-dir"]')`);
+  await open('device=phone&theme=light&notes=0', '#/error', 390, 1100);
+  await check('quiet: the error page keeps its icon, words and support code, with no mascot', `${noMascot} && ${textHas('7F3K-21')}`);
+  // unslop audit fixes (2026-12-17, plans/001-008; the owner chose the chevron and no inner frames): layers keep a shadow,
+  // phone targets are 44 px, buttons scale to 0.96 when pressed, paragraphs wrap pretty, icons replace typed glyphs.
+  const big = sel => `(() => { const els=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getClientRects().length); return els.length>0 && els.every(e=>{ const r=e.getBoundingClientRect(); return r.width>=44 && r.height>=44; }); })()`;
+  const noGlyphs = `!/[✓○★]/.test(document.querySelector('#app').innerText)`;
+  for (const theme of ['light','dark']) {
+    await open(`device=desktop&role=client&theme=${theme}&notes=0`, '#/thread/c1');
+    await js(`document.querySelector('.thread-menu').open = true`);
+    await check(`unslop ${theme}: the chat's More menu is a layer with a shadow`, `getComputedStyle(document.querySelector('.thread-menu .opt-more-menu')).boxShadow.includes('30px')`);
+  }
+  await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
+  await check('unslop: the phone logo link is at least 44 x 44 px', big('.appbar .brand'));
+  await check('unslop: the phone How it works toggle shows a closed chevron', `getComputedStyle(document.querySelector('[data-action="toggle-how"] .ic')).transform==='none'`);
+  await click('[data-action="toggle-how"]'); await delay(300);
+  await check('unslop: the chevron turns down when How it works is open', `document.querySelector('[data-action="toggle-how"]').getAttribute('aria-expanded')==='true' && getComputedStyle(document.querySelector('[data-action="toggle-how"] .ic')).transform==='matrix(0, 1, -1, 0, 0, 0)'`);
+  await check('unslop: paragraphs wrap pretty, headings do not balance', `(s=>(s.textWrap||s.textWrapStyle||'').includes('pretty'))(getComputedStyle(document.querySelector('#app p'))) && !/balance/.test(getComputedStyle(document.querySelector('#app h1')).textWrap||'')`);
+  { const r = await js(`(() => { const b=document.querySelector('#app .btn'); b.scrollIntoView({block:'center'}); const q=b.getBoundingClientRect(); return {x:q.x+q.width/2, y:q.y+q.height/2}; })()`);
+    const press = async () => { await cdp('Input.dispatchMouseEvent', { type:'mousePressed', x:r.x, y:r.y, button:'left', clickCount:1 }); await delay(300);
+      const t = await js(`getComputedStyle(document.querySelector('#app .btn')).transform`); await cdp('Input.dispatchMouseEvent', { type:'mouseReleased', x:r.x, y:r.y, button:'left', clickCount:1 }); await delay(200); return t; };
+    const pressed = await press();
+    await cdp('Emulation.setEmulatedMedia', { features: [{ name:'prefers-reduced-motion', value:'reduce' }] });
+    const still = await press();
+    await cdp('Emulation.setEmulatedMedia', { features: [] });
+    const ok = pressed === 'matrix(0.96, 0, 0, 0.96, 0, 0)' && still === 'none';
+    results.push({ name: 'unslop: a pressed button scales to 0.96, and not with reduced motion', pass: ok }); if (!ok) throw new Error(`Check failed: press feedback ${pressed} / ${still}`); }
+  await open('device=phone&role=client&theme=light&notes=0', '#/thread/c1', 390, 1100);
+  await click('[data-action="report"]'); await delay(300);
+  await check('unslop: the phone report reasons (chips) are at least 44 x 44 px', big('.reasons .chip'));
+  await open('device=phone&theme=light&notes=0', '#/privacy', 390, 1100);
+  await check('unslop: phone legal contents and footer links are at least 44 x 44 px', big('#app .legal-toc a') + ' && ' + big('#app .infolinks a'));
+  await open('device=desktop&theme=light&notes=0', '#/for-accountants');
+  await check('unslop: the benefits have no box inside the panel, and their titles line up', `(() => { const li=[...document.querySelectorAll('.benefits li')], s=getComputedStyle(li[0]), tops=[...document.querySelectorAll('.benefits strong')].map(e=>Math.round(e.getBoundingClientRect().top)); return li.length===3 && s.borderTopWidth==='0px' && s.backgroundColor==='rgba(0, 0, 0, 0)' && new Set(tops).size===1; })()`);
+  await open('device=desktop&role=client&theme=light&notes=0', '#/profile/a1');
+  await check('unslop: profile stars are icons, not typed characters', `document.querySelectorAll('.stars svg').length>=5 && ${noGlyphs}`);
+  await route('#/review/a1');
+  await check('unslop: the star picker uses icons', `document.querySelectorAll('.starbtn svg').length===5 && ${noGlyphs}`);
+  await route('#/work/e1');
+  await check('unslop: task status uses the check and circle icons', `document.querySelectorAll('.work-task-name svg').length>0 && ${noGlyphs}`);
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/work/e2');
+  await check('unslop: the request\'s About-client has one rule above it, not a second box', `(s=>s.borderLeftWidth==='0px' && s.borderTopWidth==='1px' && s.backgroundColor==='rgba(0, 0, 0, 0)')(getComputedStyle(document.querySelector('.work-request .opt-about-client.compact')))`);
+  { const files = await Promise.all(['taxbuddy-logo-light.svg','taxbuddy-logo-dark.svg','taxbuddy-icon.svg','taxbuddy-icon-dark.svg','favicon.svg'].map(f => readFile(join(root, 'prototypes/assets', f), 'utf8')));
+    const ok = files.every(t => /#3B3486|#BDB5FF/.test(t) && !/#245C46|#B7D8A4/.test(t));
+    results.push({ name: 'The logo files are in Resibo indigo, with no forest left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours'); }
+  const identityContrast = {};
+  for (const id of ['resibo','kaya','kalasag']) {
+    for (const theme of ['light','dark']) {
+      await open(`device=desktop&theme=${theme}&notes=0&identity=${id}`);
+      const logoOK = id === 'resibo' ? `!!document.querySelector('.sitebar img.brand-logo') && !document.querySelector('#app .brand-inline')` : `!!document.querySelector('.sitebar svg.brand-logo.brand-inline') && getComputedStyle(document.querySelector('.sitebar .lg-bg')).fill!=='none'`;
+      await check(`${id} ${theme}: identity applied with its logo (files for Resibo, else token-coloured), Palette off`, `document.querySelector('#device').dataset.identity==='${id}' && document.querySelector('#sel-identity').value==='${id}' && document.querySelector('#sel-palette').disabled && ${logoOK} && document.querySelectorAll('.results .card').length===6`);
+      await check(`${id} ${theme}: hero mascot is decorative and the hero keeps its words`, `!!document.querySelector('.hero-mascot img.mascot') && ${mascotOK} && !document.querySelector('.hero-art') && !!document.querySelector('.hero h1 span.hl') && document.querySelector('.hero h1').innerText.trim().length>10`);
+      const contrast = await js(contrastJS), extra = await js(identityContrastJS(id));
+      identityContrast[`${id}-${theme}`] = { semantic: contrast, identity: extra };
+      results.push({name:`${id} ${theme}: 17 semantic contrast pairs`,pass:contrast.every(r=>r.pass)});
+      results.push({name:`${id} ${theme}: ${extra.length} identity contrast pairs (accent, tints, hero, search panel, highlight)`,pass:extra.every(r=>r.pass)});
+      if (contrast.some(r=>!r.pass) || extra.some(r=>!r.pass)) throw new Error(`Contrast failure: ${id} ${theme} ` + JSON.stringify(contrast.concat(extra).filter(r=>!r.pass)));
+      await layout(`${id} ${theme} desktop directory`); await screenshot(`identity-${id}-directory-desktop-${theme}`);
+      await open(`device=desktop&theme=${theme}&notes=0&identity=${id}`, '#/signin');
+      await check(`${id} ${theme}: sign-in shows the greeting mascot and keeps its heading`, `!!document.querySelector('.signin-col img.signin-mascot') && ${mascotOK} && !document.querySelector('.signin-col .appdot') && ${textHas('Welcome to Tax Buddy')}`);
+      await layout(`${id} ${theme} sign-in`); await screenshot(`identity-${id}-signin-desktop-${theme}`);
+      await open(`device=phone&theme=${theme}&notes=0&identity=${id}`, '#/directory', 390, 1100);
+      await check(`${id} ${theme}: phone header uses its icon and the hero mascot`, `!!document.querySelector(${JSON.stringify(id === 'resibo' ? '.appbar .brand img' : '.appbar .brand svg.brand-inline')}) && !!document.querySelector('.hero-mascot img.mascot') && ${mascotOK}`);
+      await layout(`${id} ${theme} phone directory`); await screenshot(`identity-${id}-directory-phone-390-${theme}`);
+    }
+    await open(`device=phone&theme=light&notes=0&identity=${id}`, '#/directory', 320, 900);
+    await layout(`${id} 320 px phone directory`); await screenshot(`identity-${id}-directory-phone-320-light`);
+    await open(`device=desktop&theme=light&notes=0&identity=${id}`, '#/directory', 700, 900);
+    await layout(`${id} 700 px desktop directory`);
+    await open(`device=desktop&theme=light&notes=0&identity=${id}&dir=empty`);
+    await until(() => js(`!!document.querySelector('.state.has-mascot img.state-mascot') && document.querySelector('.state-mascot').complete`), 5000);
+    await check(`${id}: empty directory shows the empty pose with its words`, `!!document.querySelector('.state.has-mascot img.state-mascot[src$="/empty.svg"]') && ${mascotOK} && ${textHas('No accountants listed yet')}`);
+    await js(`document.querySelector('.state.has-mascot').scrollIntoView({block:'center'})`); await delay(100);
+    await screenshot(`identity-${id}-empty-desktop-light`);
+    await open(`device=desktop&theme=dark&notes=0&identity=${id}&dir=error`);
+    await until(() => js(`!!document.querySelector('.state.has-mascot img.state-mascot') && document.querySelector('.state-mascot').complete`), 5000);
+    await check(`${id}: failed directory shows the apology pose with its words and retry`, `!!document.querySelector('.state.has-mascot img.state-mascot[src$="/sorry.svg"]') && ${mascotOK} && ${textHas('couldn\'t load the accountants')} && !!document.querySelector('[data-action="retry-dir"]')`);
+    await open(`device=phone&theme=light&notes=0&identity=${id}`, '#/error', 390, 1100);
+    await check(`${id}: error page shows the apology pose with its words and support code`, `!!document.querySelector('.state.has-mascot img.state-mascot[src$="/sorry.svg"]') && ${mascotOK} && ${textHas('7F3K-21')}`);
+    await layout(`${id} phone error page`); await screenshot(`identity-${id}-error-phone-390-light`);
+    // The mascot stays out of people's own content: chats, service workspaces, the editor, legal pages and profiles.
+    for (const [q, hash, label] of [['role=client','#/thread/c1','chat thread'],['role=client','#/workspace','client workspace'],['role=accountant','#/workspace','accountant workspace'],
+      ['role=accountant','#/me/profile','profile editor'],['','#/privacy','privacy page'],['','#/terms','terms page'],['','#/profile/a1','accountant profile']]) {
+      await open(`device=desktop&theme=light&notes=0&identity=${id}&${q}`, hash);
+      await check(`${id}: no mascot on the ${label}`, noMascot);
+      if (label === 'chat thread' || label === 'client workspace') { await layout(`${id} ${label}`); await screenshot(`identity-${id}-${label.replace(' ','-')}-desktop-light`); }
+    }
+  }
+  await writeFile(join(out, 'contrast-identities.json'), JSON.stringify(identityContrast,null,2));
+  await open('device=desktop&theme=light&notes=0&identity=kaya');
+  await set('#sel-identity', 'kalasag');
+  await check('Identity control switches the direction in place', `document.querySelector('#device').dataset.identity==='kalasag' && !!document.querySelector('.hero-mascot img[src*="kalasag/"]')`);
+  await set('#sel-identity', 'forest');
+  await check('Identity control returns to Paper & Forest, the design before', `document.querySelector('#device').dataset.identity==='forest' && ${noMascot} && !!document.querySelector('.sitebar svg.brand-inline') && !!document.querySelector('.hero-art') && !document.querySelector('#sel-palette').disabled`);
+  await open('device=desktop&theme=light&notes=0&look=modern&identity=resibo');
+  await check('Identity directions do not affect earlier looks', `document.querySelector('#sel-identity').disabled && document.querySelector('#device').dataset.identity==='forest' && ${noMascot}`);
 
   // F03: private lists, request lifecycle, progress and generated service files.
   await open('device=desktop&notes=0&theme=light', '#/workspace');
@@ -640,7 +792,7 @@ try {
   if (ws?.readyState === WebSocket.OPEN) await screenshot('failure').catch(() => {});
 } finally {
   const sourceHashes = {};
-  for (const file of ['prototypes/index.html','prototypes/taxbuddy.css','prototypes/service-workspace.js','tools/check_prototype.mjs',
+  for (const file of ['prototypes/index.html','prototypes/taxbuddy.css','prototypes/identity-directions/identity.css','prototypes/service-workspace.js','tools/check_prototype.mjs',
     ...['taxbuddy-logo-light.svg','taxbuddy-logo-dark.svg','taxbuddy-icon.svg','taxbuddy-icon-dark.svg','favicon.svg'].map(f=>'prototypes/assets/'+f)]) {
     sourceHashes[file] = createHash('sha256').update(await readFile(join(root,file))).digest('hex');
   }

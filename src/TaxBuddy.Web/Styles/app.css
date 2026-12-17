@@ -13,7 +13,8 @@
 }
 
 /*
-  Semantic tokens: DESIGN "Tax Buddy palette" (Paper & Forest, chosen 2026-11-13).
+  Semantic tokens: DESIGN "Tax Buddy palette" (A · Resibo, chosen 2026-12-16, F02 BD21, and quiet since BD22,
+  2026-12-17; Paper & Forest until then).
   Pages use these roles only; Tailwind's default colour palette is switched off below.
 
   Theme (F02 BD09): <html data-theme="light|dark"> is written by the server from the theme switch's cookie. Without it
@@ -22,101 +23,102 @@
 */
 :root {
   color-scheme: light;
-  --app-bg: #F7F7F2;
-  --surface: #FFFFFF;
-  --surface-2: #ECEFE8;
-  --text: #1E332C;
-  --muted: #556259;
-  --primary: #245C46;
+  --app-bg: #F3EDE1;
+  --surface: #FFFDF8;
+  --surface-2: #EFE8DA;
+  --text: #1E1B3A;
+  --muted: #5B5772;
+  --primary: #3B3486;
   --on-primary: #FFFFFF;
-  --primary-soft: #E5EEE4;
-  --on-soft: #254C36;
-  --border: #D7DED4;
-  --ctl: #7C8B80;
-  --danger: #A32925;
-  --danger-soft: #FCEBE9;
+  --primary-soft: #ECE9F8;
+  --on-soft: #2C2668;
+  --border: #E2DACB;
+  --ctl: #8A8499;
+  --danger: #B3261E;
+  --danger-soft: #FCEAE8;
   --on-danger: #FFFFFF;
-  --overlay: rgba(20, 38, 29, .5);
-  --warn: #745010;
-  --warn-soft: #FAEED4;
-  --hero: #E9EDE1;
-  --hero-art: #D9E1CD;
+  --overlay: rgba(24, 20, 56, .5);
+  --warn: #8A4A12;
+  --warn-soft: #FCEBD9;
+  --hero: #FFFDF8;
   /* F02 BD10: from the prototype's Tax Buddy look. */
-  --primary-strong: #194735;
-  --ok: #245C46;
-  --ok-soft: #E5EEE4;
-  --t1: #E5EEE4;
-  --t2: #F3EBDC;
-  --t3: #E9EAF3;
+  --primary-strong: #2C2668;
+  --ok: #2D6A3E;
+  --ok-soft: #E3F1E5;
+  --t1: #ECE9F8;
+  --t2: #FCE3EC;
+  --t3: #F3EAD6;
   --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 18px;
+  --r-md: 6px;
+  --r-lg: 8px;
   --r-pill: 999px;
   --r-avatar: 14px;
-  --elev: 0 2px 4px rgba(25, 48, 41, .025);
-  --elev-hover: 0 6px 20px rgba(25, 48, 41, .09);
+  --elev: none;
+  --elev-hover: none;
+  /* Only for layers above the page: the sheet, the toast and the chat's More menu (prototype --shadow; unslop KR-5). */
+  --shadow: 0 10px 30px rgba(20, 24, 28, .18);
 }
 
 /* dark-tokens: system */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --app-bg: #111C18;
-    --surface: #192720;
-    --surface-2: #24352B;
-    --text: #EEF1E7;
-    --muted: #B3C0B3;
-    --primary: #B7D8A4;
-    --on-primary: #162D20;
-    --primary-soft: #2B402C;
-    --on-soft: #D8EACD;
-    --border: #3A4D3F;
-    --ctl: #7E9383;
+    --app-bg: #14122A;
+    --surface: #1C1A36;
+    --surface-2: #27244A;
+    --text: #EEEBFA;
+    --muted: #B5B0CF;
+    --primary: #BDB5FF;
+    --on-primary: #1A1640;
+    --primary-soft: #2E2A5A;
+    --on-soft: #DCD8FF;
+    --border: #38345E;
+    --ctl: #807AA6;
     --danger: #FFB4A9;
     --danger-soft: #40251F;
     --on-danger: #3A0D09;
     --overlay: rgba(0, 0, 0, .65);
-    --warn: #ECCC8D;
-    --warn-soft: #3D321C;
-    --hero: #223328;
-    --hero-art: #304631;
-    --primary-strong: #CBE8BA;
-    --ok: #B7D8A4;
-    --ok-soft: #2B402C;
-    --t1: #2B402C;
-    --t2: #3D3424;
-    --t3: #303344;
+    --warn: #F5BE8A;
+    --warn-soft: #3F2A18;
+    --hero: #1C1A36;
+    --primary-strong: #D3CDFF;
+    --ok: #A8D8A8;
+    --ok-soft: #20362A;
+    --t1: #2E2A5A;
+    --t2: #47243C;
+    --t3: #3A3222;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .5);
   }
 }
 
 /* dark-tokens: chosen */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-bg: #111C18;
-  --surface: #192720;
-  --surface-2: #24352B;
-  --text: #EEF1E7;
-  --muted: #B3C0B3;
-  --primary: #B7D8A4;
-  --on-primary: #162D20;
-  --primary-soft: #2B402C;
-  --on-soft: #D8EACD;
-  --border: #3A4D3F;
-  --ctl: #7E9383;
+  --app-bg: #14122A;
+  --surface: #1C1A36;
+  --surface-2: #27244A;
+  --text: #EEEBFA;
+  --muted: #B5B0CF;
+  --primary: #BDB5FF;
+  --on-primary: #1A1640;
+  --primary-soft: #2E2A5A;
+  --on-soft: #DCD8FF;
+  --border: #38345E;
+  --ctl: #807AA6;
   --danger: #FFB4A9;
   --danger-soft: #40251F;
   --on-danger: #3A0D09;
   --overlay: rgba(0, 0, 0, .65);
-  --warn: #ECCC8D;
-  --warn-soft: #3D321C;
-  --hero: #223328;
-  --hero-art: #304631;
-  --primary-strong: #CBE8BA;
-  --ok: #B7D8A4;
-  --ok-soft: #2B402C;
-  --t1: #2B402C;
-  --t2: #3D3424;
-  --t3: #303344;
+  --warn: #F5BE8A;
+  --warn-soft: #3F2A18;
+  --hero: #1C1A36;
+  --primary-strong: #D3CDFF;
+  --ok: #A8D8A8;
+  --ok-soft: #20362A;
+  --t1: #2E2A5A;
+  --t2: #47243C;
+  --t3: #3A3222;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 
 /* Tailwind's dark: variant follows the same choice, so a future dark: class can't disagree with the tokens. */
@@ -161,7 +163,6 @@
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-hero: var(--hero);
-  --color-hero-art: var(--hero-art);
   --color-primary-strong: var(--primary-strong);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
@@ -190,6 +191,11 @@
     line-height: 1.2;
   }
 
+  /* Paragraphs avoid a lone last word (prototype; unslop KR-7). Headings wrap normally (F02 BD22). */
+  p {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--primary);
   }
@@ -208,6 +214,12 @@
     *, *::before, *::after {
       transition: none !important;
       animation: none !important;
+    }
+
+    .btn:active,
+    .icon-btn:active,
+    .chip:active {
+      transform: none !important;
     }
   }
 }
@@ -263,6 +275,19 @@
   .btn:hover {
     border-color: var(--primary);
     background: var(--surface-2);
+  }
+
+  /* Press feedback (prototype; unslop KR-10; DESIGN Motion: pressed feedback). */
+  .btn,
+  .icon-btn,
+  .chip {
+    transition: transform 140ms ease-out;
+  }
+
+  .btn:not(:disabled):active,
+  .icon-btn:active,
+  .chip:not(:disabled):active {
+    transform: scale(0.96);
   }
 
   .btn-primary {
@@ -519,6 +544,8 @@
   .infolinks a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
   }
 
@@ -956,10 +983,14 @@
 
   .about-client p { margin: 0; }
 
+  /* Inside the request panel: one rule above it, not a second box (prototype; unslop DEC-2/DEC-3, the owner's choice of 2026-12-17). */
   .about-client.is-compact {
     margin: 12px 0;
-    padding: 12px 14px;
-    background: var(--app-bg);
+    padding: 12px 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
   }
 
   .about-client.is-compact h3,
@@ -1487,9 +1518,9 @@
 
   @media (max-width: 47.4375rem) {
     .legal-toc a {
-      display: inline-block;
-      min-height: 32px;
-      padding-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
   }
 
@@ -2136,9 +2167,10 @@
     margin: 4px 0 0;
   }
 
+  /* No box inside the page's panel: spacing separates the three benefits (prototype; unslop DEC-2/DEC-3, the owner's choice of 2026-12-17). */
   .benefits {
     display: grid;
-    gap: 10px;
+    gap: 16px 24px;
     margin: 16px 0;
     padding: 0;
     list-style: none;
@@ -2146,11 +2178,8 @@
 
   .benefits li {
     display: grid;
+    align-content: start;
     gap: 2px;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--app-bg);
   }
 
   .benefits span {
@@ -2215,19 +2244,20 @@
     margin-top: 8px;
   }
 
-  /* F02 BD10: directory hero (prototype heroHTML, Tax Buddy look). */
+  /* F02 BD10: directory hero (prototype heroHTML, Tax Buddy look). Since BD22 (2026-12-17) a plain panel with one border
+     and the tokens' radius, as the prototype's "Resibo, quiet". */
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0 32px;
     padding: 22px 16px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: var(--r-lg);
     background: var(--hero);
   }
 
+  /* No max-width (F02 BD22): the one-sentence title fits on one line on wide screens instead of leaving "accountant." alone. */
   .hero h1 {
-    max-width: 610px;
     margin: 0 0 14px;
     font-size: 31px;
     line-height: 1.08;
@@ -2250,8 +2280,8 @@
     text-transform: uppercase;
   }
 
-  .hero-art {
-    display: none;
+  .hero-intro {
+    min-width: 0;
   }
 
   .hero .dir-form {
@@ -2271,48 +2301,17 @@
 
   @media (min-width: 47.5rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) 210px;
       padding: 28px;
+    }
+
+    /* The search sits in the introduction's panel, set apart by space only (F02 BD22). */
+    .hero .dir-form {
+      margin-top: 24px;
     }
 
     .hero h1 {
       font-size: clamp(34px, 4vw, 46px);
       line-height: 1.06;
-    }
-
-    .hero-art {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: center;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 60px 60px 12px 12px;
-      background: var(--hero-art);
-      color: var(--text);
-      text-align: center;
-    }
-
-    .hero-art svg {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 10px;
-      color: var(--primary);
-    }
-
-    .hero-art p {
-      margin: 0;
-      font: 600 20px/1.2 var(--font-heading);
-      letter-spacing: -.02em;
-    }
-
-    .hero-art span {
-      display: block;
-      margin-top: 10px;
-      color: var(--muted);
-      font: 600 9px/1.5 var(--font-body);
-      letter-spacing: .1em;
-      text-transform: uppercase;
     }
   }
 
@@ -2324,7 +2323,7 @@
     flex-direction: column;
     padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     background: var(--surface);
     transition: border-color .15s;
   }
@@ -2454,7 +2453,7 @@
   .profile-main {
     padding: 20px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     background: var(--surface);
   }
 
@@ -2552,7 +2551,7 @@
     padding: 24px;
     border: 1px solid var(--border);
     border-top: 3px solid var(--primary);
-    border-radius: 10px;
+    border-radius: var(--r-lg);
     background: var(--surface);
     box-shadow: var(--elev);
   }
@@ -2576,6 +2575,24 @@
     align-items: center;
     gap: 10px;
     overflow-wrap: anywhere;
+  }
+
+  /* Phones: each contact row is 44 px tall and its email, phone or website link fills that height (unslop KR-3).
+     The site links these since F01; the prototype shows them as text. */
+  @media (max-width: 47.4375rem) {
+    .contact {
+      gap: 0;
+    }
+
+    .contact li {
+      min-height: 44px;
+    }
+
+    .contact a {
+      display: inline-flex;
+      align-self: stretch;
+      align-items: center;
+    }
   }
 
   .profile-aside .note {
@@ -3185,7 +3202,7 @@
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: var(--surface);
-    box-shadow: var(--elev-hover);
+    box-shadow: var(--shadow);
   }
 
   .thread-menu-list a,
@@ -3331,6 +3348,12 @@ main:has(> .panes) {
 
   .star.on {
     color: var(--primary);
+  }
+
+  /* Stars come from the icon set (unslop ST-1), filled to read as the solid star they replace. */
+  .stars svg,
+  .starbtn svg {
+    fill: currentColor;
   }
 
   .rating-link {
@@ -3703,6 +3726,14 @@ main:has(> .panes) {
     outline-offset: 2px;
   }
 
+  /* Prototype .device.phone .chip: phone controls are at least 44 px (unslop KR-3). */
+  @media (max-width: 47.4375rem) {
+    .chip,
+    .chip.reason {
+      min-height: 44px;
+    }
+  }
+
   .report-about {
     margin: 12px 0 0;
     font-weight: 600;
@@ -3756,7 +3787,7 @@ main:has(> .panes) {
     padding: 20px 20px 24px;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
     background: var(--surface);
-    box-shadow: var(--elev);
+    box-shadow: var(--shadow);
   }
 
   .sheet h2 {
@@ -3904,6 +3935,15 @@ main:has(> .panes) {
     display: none;
   }
 
+  /* The disclosure shows its state: the chevron turns down when open (prototype; unslop J-12, the owner's choice of 2026-12-17). */
+  .how-toggle > summary svg {
+    transition: transform 140ms ease-out;
+  }
+
+  .how-toggle[open] > summary svg {
+    transform: rotate(90deg);
+  }
+
   .steps {
     display: grid;
     gap: 10px;
@@ -3948,9 +3988,12 @@ main:has(> .panes) {
     line-height: 1.7;
   }
 
+  /* No frame (F02 BD22): the editor's generic .row rule would otherwise draw one, which the prototype doesn't have. */
   .steps.row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    border: 0;
+    background: none;
   }
 
   .how {
@@ -4051,6 +4094,7 @@ main:has(> .panes) {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
     color: var(--text);
     font: 700 25px/1 var(--font-heading);
     text-decoration: none;
@@ -4192,7 +4236,7 @@ main:has(> .panes) {
     color: var(--surface);
     background: var(--text);
     border-radius: var(--r-md);
-    box-shadow: var(--elev-hover);
+    box-shadow: var(--shadow);
     transform: translateX(-50%);
     animation: toast-out 0.3s ease 4s forwards;
     pointer-events: none;

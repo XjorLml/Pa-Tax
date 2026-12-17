@@ -71,3 +71,60 @@ One typeface, 2026-11-19 (BD13):
 - [x] Update DESIGN, SETUP, STATUS, the documentation index and the prototype and asset READMEs.
 - [x] Run the prototype checker, a Release build and the tests; review screenshots of both ([evidence](../../docs/delivery/evidence/2026-11-19-f02-typeface.md)).
 - [ ] Owner walkthrough of the typeface, including whether body text reads well at 15 px on a phone (G9).
+
+Identity directions, 2026-12-16 (BD20, proposed; A chosen the same day):
+
+- [x] Diagnose the current design in the browser: phone and desktop, light and dark.
+- [x] Run a public web survey of the names, animals and colours. As a result, drop the carabao and rename "Silip" and "Tong". This is not clearance.
+- [x] Draw three mascots as original SVG (`prototypes/identity-directions/generate.py`): five poses and a head each. Redraw any pose that reads as crude, off-model or clip art at any size.
+- [x] Add the Identity control, the `identity` and `dir` settings and `identity.css` to the prototype, with local, open-licence fonts.
+- [x] Build the comparison page, the character briefs and the folder README.
+- [x] Extend the prototype checker with identity checks, and run it ([evidence](../../docs/delivery/evidence/2026-12-16-prototype-identity-directions.md)).
+- [x] Get an independent critique of the screenshots, and act on it.
+- [x] Record the directions in this spec, DESIGN-DIRECTIONS, the prototype and tools READMEs, STATUS and the index.
+- [x] Owner chooses a direction, or none (G9): A · Resibo, 2026-12-16 (BD21).
+- [ ] Now that A is chosen:
+  - [x] update DESIGN's tables (BD21; BD13 holds, since Resibo keeps Quicksand);
+  - [ ] ~~commission the illustrator from the [character brief](../../prototypes/identity-directions/resibo/character-brief.md);~~ not needed since BD22 (no mascot on the site);
+  - [ ] search IPOPHL and WIPO for the name and the character;
+  - [x] plan the site's changes: done within F02 as BD21, at the owner's instruction to apply it to the site.
+
+Resibo applied to the prototype and the site, 2026-12-16 (BD21):
+
+- [x] Make Resibo the prototype's default; keep Paper & Forest as `identity=forest`, with Palette only under it; mark B and C "not chosen".
+- [x] Recolour the logo files and the favicon to Resibo, in `prototypes/assets` and the site's `wwwroot/images`.
+- [x] Update the prototype checker for the new default.
+- [x] Port Resibo's tokens to the site's `:root` and both dark blocks.
+- [x] Port Resibo's component rules to a new section of `Styles/app.css`; remove the art box's rules and the utilities that would override the port.
+- [x] Add `Mascot` and `MascotPose`; show Linaw in the visitor's introduction, at sign-in and in `StateMessage`; copy the five poses to `wwwroot/images/linaw`.
+- [x] Use the prototype's Resibo wording in the introduction.
+- [x] Make the highlighted word a `span` and pad the wide How it works steps, in the prototype and the site.
+- [x] Tests: `MascotTests`, and new assertions in `DirectoryPageTests`, `ProfilePageTests` and `SignInTests`.
+- [x] Release build, the test suite, the prototype checker and screenshots of the running site ([evidence](../../docs/delivery/evidence/2026-12-16-f02-resibo-site.md)).
+- [x] Update DESIGN, DESIGN-DIRECTIONS, the prototype, assets and tools READMEs, STATUS and the index.
+- [ ] ~~Owner walkthrough of the site in Resibo, including Linaw's placement on phones (G9).~~ Replaced by BD22's walkthrough.
+- [ ] ~~Screen-reader check that Linaw is silent and every state reads in full (TP06).~~ Not needed since BD22 removed Linaw from the site.
+
+Resibo, quiet, 2026-12-17 (BD22):
+
+- [x] Run the unslop audit before any edit; save the report with the evidence.
+- [x] Add the `quiet` identity as the prototype's default, with `mascotOn()`; keep `resibo`, B, C and `forest` for comparison.
+- [x] Prototype checker: the default is quiet, plain and without a mascot, in light and dark, at 1440, 390 and 320 px.
+- [x] Site: remove the BD21 section, the BD21-only tokens and `--hero-art`; introduction, cards, the profile and its side cards on `--r-lg`; no frame around How it works.
+- [x] Site: remove `Mascot`, `MascotPose`, `MascotTests` and `wwwroot/images/linaw`; `StateMessage` and sign-in back to `f932413`.
+- [x] Email footer colour `#5B5772`.
+- [x] Release build, the test suite, screenshots of the running site, and the unslop audit after ([evidence](../../docs/delivery/evidence/2026-12-17-f02-quiet-resibo.md)).
+- [x] Update DESIGN, DESIGN-DIRECTIONS, the prototype and tools READMEs, STATUS and the index.
+- [ ] Owner walkthrough of the quiet site (G9).
+- [x] Owner, 2026-12-17: "keep the sentence breaks and apply both wording proposals": no balanced wrapping (KR-7), no eyebrow, and the title "Find an independent accountant." on one line on wide screens, in the prototype, the checker, the site and its test.
+
+unslop audit fixes, 2026-12-17 (BD23):
+
+- [x] Audit the site with unslop and write the fix plans ([plans/](../../plans/README.md)).
+- [x] Owner, 2026-12-17: "execute the plans, add the chevron, drop the inner frames".
+- [x] Plans 001–008 in the prototype first, then the site: layer shadow, phone targets, press feedback, paragraph wrapping, icons, benefits, chevron, no inner frames.
+- [x] Prototype checker: 14 new checks.
+- [x] Owner, "fix it": the profile's contact links are 44 px tall on phones (site only; the prototype shows text).
+- [x] Release build, tests, measurements and screenshots of the running site ([evidence](../../docs/delivery/evidence/2026-12-17-f02-unslop-fixes.md)).
+- [x] Update DESIGN, STATUS, the index and the tools README.
+- [ ] Owner walkthrough (G9).

@@ -123,6 +123,7 @@
 .appdot.md { width:32px; height:32px; }
 .appdot.xl { width:64px; height:64px; }
 .appbar .brand { font-size:24px; }
+.device.phone .appbar .brand { min-height:44px; }
 .skip-link { position:fixed; top:-60px; left:16px; z-index:300; padding:12px 20px; background:var(--c-surface); color:var(--c-text); }
 .skip-link:focus { top:8px; }
 .directory-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:28px 0 16px; }
@@ -137,8 +138,8 @@
 .hero-search .search>.ic { top:auto; bottom:15px; transform:none; }
 .hero-search .search .clear { top:auto; bottom:1px; }
 .mobile-site-links { margin:28px 0 4px; padding-top:16px; border-top:1px solid var(--border); }
-.mobile-site-links .infolinks a { display:inline-flex; align-items:center; min-height:44px; }
-.device.phone .infolinks a { display:inline-flex; align-items:center; min-height:44px; }
+.mobile-site-links .infolinks a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+.device.phone .infolinks a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
 
 /* A quieter editorial identity: hierarchy comes from type, space and rules. */
 .device[data-look="taxbuddy"] .brand { font-family:var(--font-head); font-size:26px; font-weight:700; letter-spacing:-.02em; }
@@ -487,7 +488,8 @@
 .opt-more { position:relative; }
 .opt-more summary { list-style:none; cursor:pointer; }
 .opt-more summary::-webkit-details-marker { display:none; }
-.opt-more-menu { position:absolute; top:calc(100% + 6px); right:0; z-index:20; display:grid; min-width:160px; padding:6px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev-hover); }
+/* A menu is a layer above the page: the prototype's --shadow, as the sheet and toast (unslop KR-5, 2026-12-17). */
+.opt-more-menu { position:absolute; top:calc(100% + 6px); right:0; z-index:20; display:grid; min-width:160px; padding:6px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--shadow); }
 .opt-more-menu button { min-height:40px; padding:0 12px; border:0; border-radius:var(--r-sm); background:none; color:var(--text); font:inherit; font-size:13.5px; text-align:left; cursor:pointer; }
 .opt-more-menu button:hover { background:var(--surface-2); }
 /* Chat header A · One More menu (2026-12-03): an icon opens it, and each item has an icon and words. */
@@ -667,7 +669,8 @@
 .opt-about-client { margin:0 0 20px; padding:18px 20px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); }
 .opt-about-client h3 { margin:0; font-size:18px; }
 .opt-about-client p { margin:0; }
-.opt-about-client.compact { margin:12px 0; padding:12px 14px; background:var(--app-bg); }
+/* No box inside the request panel: one rule above it (unslop DEC-2/DEC-3, owner's choice of 2026-12-17). */
+.opt-about-client.compact { margin:12px 0; padding:12px 0 0; border:0; border-top:1px solid var(--border); border-radius:0; background:none; }
 .opt-about-client.compact h3 { font-size:15px; }
 .editor-preview .opt-about-client { margin:0; }
 

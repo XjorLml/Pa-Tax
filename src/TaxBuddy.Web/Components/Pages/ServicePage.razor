@@ -115,7 +115,7 @@
                                     var chosen = ChosenStatus(task);
                                     <li>
                                         <div class="work-task-name">
-                                            <span aria-hidden="true">@(task.Status == ServiceTaskStatus.Completed ? "✓" : "○")</span>
+                                            <Icon Name="@(task.Status == ServiceTaskStatus.Completed ? "check" : "circle")" Size="16" />
                                             <span>@task.Title</span>
                                         </div>
                                         <label class="work-task-status">
@@ -148,7 +148,7 @@
                             @foreach (var task in view.Tasks)
                             {
                                 <li>
-                                    <div class="work-task-name"><span aria-hidden="true">@(task.Status == ServiceTaskStatus.Completed ? "✓" : "○")</span><span>@task.Title</span></div>
+                                    <div class="work-task-name"><Icon Name="@(task.Status == ServiceTaskStatus.Completed ? "check" : "circle")" Size="16" /><span>@task.Title</span></div>
                                     @* Prototype checklistHTML: the client's task statuses are neutral pills. *@
                                     <span class="work-status">@WorkRules.Label(task.Status)</span>
                                 </li>

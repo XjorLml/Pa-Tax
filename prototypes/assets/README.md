@@ -9,17 +9,18 @@ Original code-native vector artwork created by the agent for this repository. No
 - 2026-11-18: the user chose a new logo from three proposals and asked for it across the app ([F02 BD12](../../specs/brand-design-refresh/spec.md#logo-replaced-2026-11-18-bd12)). The five files below were replaced under the same names; the logo canvas is now 258 × 48 units. The proposals and the generator are in [logo-directions](../logo-directions/README.md). Evidence dated before this change shows the earlier logo.
 - 2026-11-19: the user asked for one font style matching the logo. Quicksand was added in `fonts/` for the prototype's and the site's text ([F02 BD13](../../specs/brand-design-refresh/spec.md#one-typeface-2026-11-19-bd13)). The logo itself stays drawn paths and does not use the font.
 - 2026-11-19: the wordmark's strokes became filled outlines, and the directory's decorative illustration took the same bubble. A preliminary web survey of similar marks was made ([record](../../docs/delivery/evidence/2026-11-19-f02-logo-outlines-hero.md)); it is not clearance.
+- 2026-12-16: the owner chose the identity direction A · Resibo ([F02 BD21](../../specs/brand-design-refresh/spec.md#resibo-applied-to-the-prototype-and-the-site-2026-12-16-bd21)). The five files were recoloured from forest to Resibo's carbon indigo; the shapes are unchanged. Evidence dated before this change shows the forest colours.
 
 ## Files
 
 | Asset | Use |
 |---|---|
 | [Light logo](taxbuddy-logo-light.svg) | Full identity on white or warm paper |
-| [Dark logo](taxbuddy-logo-dark.svg) | Full identity on dark forest surfaces |
+| [Dark logo](taxbuddy-logo-dark.svg) | Full identity on dark surfaces |
 | [Icon](taxbuddy-icon.svg), [dark icon](taxbuddy-icon-dark.svg) | Phone app bar, sign-in, compact branding |
 | [Favicon](favicon.svg) | Simplified 16-unit browser icon |
 
-The symbol is a round speech bubble with one square corner, the speech tail, holding a solid T: a conversation with the T of Tax Buddy, which also recalls the rule of a bookkeeper's T-account. It is not a verification badge. The T is cut out of the bubble, so the surface behind shows through it. The wordmark is "Tax Buddy" in title case, drawn rather than typeset: "Tax" in ink `#1E332C` and "Buddy" in forest `#245C46`, or `#EEF1E7` and sage `#B7D8A4` on dark surfaces. Since 2026-11-19 its letters are filled outlines with no strokes. Each stroke of a letter is its own closed shape, so the shapes overlap; have them merged into single contours before print or a trademark filing.
+The symbol is a round speech bubble with one square corner, the speech tail, holding a solid T: a conversation with the T of Tax Buddy, which also recalls the rule of a bookkeeper's T-account. It is not a verification badge. The T is cut out of the bubble, so the surface behind shows through it. The wordmark is "Tax Buddy" in title case, drawn rather than typeset: "Tax" in ink `#1E1B3A` and "Buddy" in carbon indigo `#3B3486`, or `#EEEBFA` and lavender `#BDB5FF` on dark surfaces. The symbol is carbon indigo (`#BDB5FF` on dark surfaces). Until 2026-12-16 the colours were ink `#1E332C`, forest `#245C46`, `#EEF1E7` and sage `#B7D8A4`. Since 2026-11-19 its letters are filled outlines with no strokes. Each stroke of a letter is its own closed shape, so the shapes overlap; have them merged into single contours before print or a trademark filing.
 
 ## Usage
 

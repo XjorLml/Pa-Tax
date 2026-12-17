@@ -11,38 +11,25 @@
          Description="Browse accountants' experience and services, then contact the one you choose. Free to browse, no account needed."
          CanonicalPath="@Display.DirectoryPath(query)" />
 
-@* The prototype's hero (heroHTML, Tax Buddy look; F02 BD10). Visitors get the eyebrow, heading, art and trustline;
-   signed-in users only "Find an accountant" (on phones that title is in the app bar, so it is for screen readers).
+@* The prototype's hero (heroHTML, Tax Buddy look; F02 BD10; since BD22 "Resibo, quiet"). Visitors get the title (no eyebrow
+   and no balanced wrapping: the owner's choice of 2026-12-17), the subtitle and the trustline; signed-in users only "Find
+   an accountant" (on phones that title is in the app bar, so it is for screen readers).
    minmax(0, …) columns: without them the column grows to the search box's default width and the form overflows at 320 px. *@
 <section class="hero @(Visitor ? null : "signed-in")" aria-labelledby="page-title">
-    <div class="min-w-0">
+    <div class="hero-intro">
         @if (Visitor)
         {
-            <span class="eyebrow">Independent accountants. Direct connections.</span>
-            <h1 id="page-title">Good numbers start with the right person.</h1>
-            <p class="hero-sub">Find an accountant who understands your business. Explore their work, compare services, and start a conversation.</p>
+            <h1 id="page-title">Find an independent accountant.</h1>
+            <p class="hero-sub">Compare independent accountants by service and experience. Message the one who fits when you're ready.</p>
         }
         else
         {
             <h1 id="page-title" class="max-md:sr-only">Find an accountant</h1>
         }
     </div>
-    @if (Visitor)
-    {
-        <div class="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none">
-                <path d="M18 20h29c9 0 13 5 13 12v43c-5-4-10-6-17-6H18z" stroke="currentColor" stroke-width="2" />
-                <path d="M60 32c8-9 17-12 27-12v49c-10 0-19 2-27 6M27 33h17m-17 9h17m-17 9h17M70 37l9-4m-9 13 9-4m-9 13 9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                <path d="M26 56A15 15 0 0 1 26 86H13A2 2 0 0 1 11 84V71A15 15 0 0 1 26 56Z" fill="currentColor" stroke="var(--hero-art)" stroke-width="3" />
-                <path d="M19.5 63.5h13a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-4.25v10.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V68H19.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1z" fill="var(--hero-art)" />
-            </svg>
-            <p>A little clarity.<br />A good conversation.</p>
-            <span>People behind the numbers</span>
-        </div>
-    }
-
-    @* SDD render modes / C03: a plain GET form. See the .dir-form notes in Styles/app.css for why source order matters. *@
-    <form method="get" action="/" role="search" class="dir-form md:rounded-xl md:border md:border-border md:bg-surface md:p-4" aria-label="Find an accountant">
+    @* SDD render modes / C03: a plain GET form. See the .dir-form notes in Styles/app.css for why source order matters.
+       It has no panel of its own: space sets it apart in the introduction's panel (F02 BD22). *@
+    <form method="get" action="/" role="search" class="dir-form" aria-label="Find an accountant">
         @if (query.Sort == DirectorySort.Rating)
         {
             @* A new search keeps the chosen order. *@
@@ -54,12 +41,12 @@
                 <Icon Name="search" Size="18" Class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input id="q" name="q" type="search" value="@query.SearchText" maxlength="@DirectoryQuery.MaxSearchLength"
                        placeholder="Search name, city or service" autocomplete="off"
-                       class="min-h-[50px] w-full rounded-[10px] border border-ctl bg-surface py-2 pl-10 pr-3 text-[16px] text-text placeholder:text-muted" />
+                       class="min-h-[50px] w-full rounded-[6px] border border-ctl bg-surface py-2 pl-10 pr-3 text-[16px] text-text placeholder:text-muted" />
             </div>
         </div>
         <div class="dir-filter">
             <label for="service" class="text-[13.5px] font-semibold">Service</label>
-            <select id="service" name="service" class="min-h-11 min-w-0 flex-1 rounded-[10px] border border-ctl bg-surface px-3 text-text">
+            <select id="service" name="service" class="min-h-11 min-w-0 flex-1 rounded-[6px] border border-ctl bg-surface px-3 text-text">
                 <option value="" selected="@(query.Service is null)">All services</option>
                 @foreach (var service in TaxBuddy.Web.Domain.ServiceCatalog.All)
                 {
@@ -81,7 +68,7 @@
         <p class="trustline"><Icon Name="lock" Size="14" /><span>Free to browse. You only sign in when you send a message.</span></p>
         @* Phones (prototype hero-actions "How it works" toggle): details/summary, so it works without script. *@
         <details class="how-toggle md:hidden">
-            <summary class="btn btn-sm">How it works</summary>
+            <summary class="btn btn-sm">How it works<Icon Name="chevron" Size="16" /></summary>
             <HowItWorksSteps />
         </details>
     }

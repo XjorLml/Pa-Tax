@@ -36,6 +36,10 @@ public sealed class DirectoryPageTests(SeededAppFixture app) : IClassFixture<See
         const string forAccountants = """<p class="hero-foot">Are you an accountant? <a href="/for-accountants">See how listing works</a></p>""";
         Assert.Equal(2, html.Split(forAccountants).Length - 1);
         Assert.Matches("""<a href="/" class="active" aria-current="page"[^>]*>Find an accountant</a>""", html);
+        // F02 BD22 (Resibo, quiet): a plain title with no eyebrow, highlighter or mascot.
+        Assert.Contains("""<h1 id="page-title">Find an independent accountant.</h1>""", html);
+        Assert.DoesNotContain("eyebrow", html);
+        Assert.DoesNotContain("mascot", html);
     }
 
     [DatabaseFact]

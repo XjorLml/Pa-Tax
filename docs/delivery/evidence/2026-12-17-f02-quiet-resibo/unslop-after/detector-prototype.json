@@ -1,0 +1,2431 @@
+[
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 77,
+    "excerpt": "--app-bg:#F3EDE1; --surface:#FFFDF8; --surface-2:#EFE8DA;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 78,
+    "excerpt": "--text:#1E1B3A; --muted:#5B5772; --border:#E2DACB; --ctl:#8A8499;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 79,
+    "excerpt": "--primary:#3B3486; --primary-strong:#2C2668; --primary-edge:#3B3486; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 80,
+    "excerpt": "--link:#3B3486; --primary-soft:#ECE9F8; --on-soft:#2C2668;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 81,
+    "excerpt": "--t1:#ECE9F8; --t2:#FCE3EC; --t3:#F3EAD6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 82,
+    "excerpt": "--danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 83,
+    "excerpt": "--warn:#8A4A12; --warn-soft:#FCEBD9; --ok:#2D6A3E; --ok-soft:#E3F1E5;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 84,
+    "excerpt": "--focus:#3B3486; --overlay:rgba(24,20,56,.5);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 85,
+    "excerpt": "--hero:#FFFDF8; --hero-art:#F2ECDF; --accent:#FFB3CF; --on-accent:#1E1B3A; --rule:#B9B6D8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 86,
+    "excerpt": "--carbon:#D9D4F2; --carbon-strong:#B4ACE6; --hl:#FFB3CF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 87,
+    "excerpt": "--logo-mark:#3B3486; --logo-word:#1E1B3A; --logo-word2:#3B3486;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 93,
+    "excerpt": "--app-bg:#14122A; --surface:#1C1A36; --surface-2:#27244A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 94,
+    "excerpt": "--text:#EEEBFA; --muted:#B5B0CF; --border:#38345E; --ctl:#807AA6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 95,
+    "excerpt": "--primary:#BDB5FF; --primary-strong:#D3CDFF; --primary-edge:#BDB5FF; --on-primary:#1A1640;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 96,
+    "excerpt": "--link:#BDB5FF; --primary-soft:#2E2A5A; --on-soft:#DCD8FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 97,
+    "excerpt": "--t1:#2E2A5A; --t2:#47243C; --t3:#3A3222;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 98,
+    "excerpt": "--danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 99,
+    "excerpt": "--warn:#F5BE8A; --warn-soft:#3F2A18; --ok:#A8D8A8; --ok-soft:#20362A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 100,
+    "excerpt": "--focus:#BDB5FF; --overlay:rgba(0,0,0,.65);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 101,
+    "excerpt": "--hero:#1C1A36; --hero-art:#27244A; --accent:#FF8DB8; --on-accent:#1E1B3A; --rule:#4A4680;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 102,
+    "excerpt": "--carbon:#3A3478; --carbon-strong:#5048A8; --hl:#FF8DB8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 103,
+    "excerpt": "--logo-mark:#BDB5FF; --logo-word:#EEEBFA; --logo-word2:#BDB5FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 159,
+    "excerpt": "--app-bg:#FFF8EF; --surface:#FFFFFF; --surface-2:#F6EBDD;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 160,
+    "excerpt": "--text:#262B33; --muted:#555A63; --border:#EADBC8; --ctl:#77726B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 161,
+    "excerpt": "--primary:#2F3B4A; --primary-strong:#1F2833; --primary-edge:#2F3B4A; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 162,
+    "excerpt": "--link:#2F3B4A; --primary-soft:#FFE3C7; --on-soft:#5A2E0E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 163,
+    "excerpt": "--t1:#FFE3C7; --t2:#E3E8EE; --t3:#FFF0B8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 164,
+    "excerpt": "--danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 165,
+    "excerpt": "--warn:#7A4A00; --warn-soft:#FFF0C9; --ok:#2E6B3A; --ok-soft:#E2F0E1;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 166,
+    "excerpt": "--focus:#2F3B4A; --overlay:rgba(38,43,51,.5);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 167,
+    "excerpt": "--hero:#FFD2A6; --hero-art:#FFCC99; --accent:#FFC23D; --on-accent:#262B33; --rule:#E8B98A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 168,
+    "excerpt": "--stk-b:#262B33; --stk-s:#262B33; --sun:#FFC23D;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 169,
+    "excerpt": "--logo-mark:#C8613A; --logo-word:#262B33; --logo-word2:#2F3B4A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 174,
+    "excerpt": "--app-bg:#16191E; --surface:#1F232A; --surface-2:#2A2F37;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 175,
+    "excerpt": "--text:#F5F0E8; --muted:#BDB6AB; --border:#3C424C; --ctl:#8C8F96;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 176,
+    "excerpt": "--primary:#FFC98F; --primary-strong:#FFD9AE; --primary-edge:#FFC98F; --on-primary:#2A1A08;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 177,
+    "excerpt": "--link:#FFC98F; --primary-soft:#3B2B1C; --on-soft:#FFE0BF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 178,
+    "excerpt": "--t1:#3B2B1C; --t2:#2C3542; --t3:#3B341A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 179,
+    "excerpt": "--danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 180,
+    "excerpt": "--warn:#F2CB6B; --warn-soft:#3A3019; --ok:#A6D7A0; --ok-soft:#213426;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 181,
+    "excerpt": "--focus:#FFC98F; --overlay:rgba(0,0,0,.65);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 182,
+    "excerpt": "--hero:#28313D; --hero-art:#34404F; --accent:#FFC23D; --on-accent:#262B33; --rule:#5C4A36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 183,
+    "excerpt": "--stk-b:#5A616D; --stk-s:#5C4330; --sun:#E0A52A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 184,
+    "excerpt": "--logo-mark:#FF9F6E; --logo-word:#F5F0E8; --logo-word2:#FFC98F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 236,
+    "excerpt": "--app-bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#ECE7DC;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 237,
+    "excerpt": "--text:#15323A; --muted:#4F6166; --border:#D9D3C6; --ctl:#78898B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 238,
+    "excerpt": "--primary:#0F4C57; --primary-strong:#0A3942; --primary-edge:#0F4C57; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 239,
+    "excerpt": "--link:#0F5864; --primary-soft:#DDEDEA; --on-soft:#0A3942;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 240,
+    "excerpt": "--t1:#DDEDEA; --t2:#EEE6D4; --t3:#E4EAD8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 241,
+    "excerpt": "--danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 242,
+    "excerpt": "--warn:#7A4D0A; --warn-soft:#F8ECD2; --ok:#2F6B21; --ok-soft:#E4EFDC;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 243,
+    "excerpt": "--focus:#0F4C57; --overlay:rgba(10,40,46,.55);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 244,
+    "excerpt": "--hero:#DDEDEA; --hero-art:#F6F3EC; --accent:#8ED3C2; --on-accent:#0A3942; --rule:#BCCFCB;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 245,
+    "excerpt": "--band:#0F3F48; --band-text:#F6F1E4; --band-muted:#BCD3D2; --band-link:#9FE0D0; --band-ctl:#86A9AB; --band-hl:#9FE0D0;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 246,
+    "excerpt": "--sheet:#ECE7DC; --moon:#F6F1E4;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 247,
+    "excerpt": "--logo-mark:#0F4C57; --logo-word:#15323A; --logo-word2:#0F4C57;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 254,
+    "excerpt": "--app-bg:#0C1A1E; --surface:#132429; --surface-2:#1C3137;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 255,
+    "excerpt": "--text:#EAF1EE; --muted:#A9BDBB; --border:#2C454B; --ctl:#6F8F92;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 256,
+    "excerpt": "--primary:#8ED3C2; --primary-strong:#AEE2D5; --primary-edge:#8ED3C2; --on-primary:#08302A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 257,
+    "excerpt": "--link:#8ED3C2; --primary-soft:#1B3B3C; --on-soft:#C7ECE3;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 258,
+    "excerpt": "--t1:#1B3B3C; --t2:#33301F; --t3:#25331F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 259,
+    "excerpt": "--danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 260,
+    "excerpt": "--warn:#ECC98A; --warn-soft:#3A301C; --ok:#B5DB9A; --ok-soft:#22341C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 261,
+    "excerpt": "--focus:#8ED3C2; --overlay:rgba(0,0,0,.65);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 262,
+    "excerpt": "--hero:#1B3B3C; --hero-art:#132429; --accent:#8ED3C2; --on-accent:#08302A; --rule:#35585C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 263,
+    "excerpt": "--band:#0A2E35; --band-text:#EAF1EE; --band-muted:#A9C6C4; --band-link:#8ED3C2; --band-ctl:#6F9497; --band-hl:#8ED3C2;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 264,
+    "excerpt": "--sheet:#1C3137; --moon:#CFE3DD;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 265,
+    "excerpt": "--logo-mark:#8ED3C2; --logo-word:#EAF1EE; --logo-word2:#8ED3C2;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 293,
+    "excerpt": "--text:#15323A; --muted:#4F6166; --link:#0F5864; --ctl:#78898B; --focus:#0F4C57;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "identity-directions/identity.css",
+    "line": 296,
+    "excerpt": "--text:#EAF1EE; --muted:#A9BDBB; --link:#8ED3C2; --ctl:#6F8F92; --focus:#8ED3C2; }",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 16,
+    "excerpt": "--app-bg:#F7F7F2; --surface:#FFFFFF; --surface-2:#ECEFE8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 17,
+    "excerpt": "--text:#1E332C; --muted:#556259; --border:#D7DED4; --ctl:#7C8B80;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 18,
+    "excerpt": "--primary:#245C46; --primary-strong:#194735; --primary-edge:#245C46; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 19,
+    "excerpt": "--link:#245C46; --primary-soft:#E5EEE4; --on-soft:#254C36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 20,
+    "excerpt": "--t1:#E5EEE4; --t2:#F3EBDC; --t3:#E9EAF3;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 21,
+    "excerpt": "--danger:#A32925; --on-danger:#FFFFFF; --danger-soft:#FCEBE9;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 22,
+    "excerpt": "--warn:#745010; --warn-soft:#FAEED4; --ok:#245C46; --ok-soft:#E5EEE4;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 23,
+    "excerpt": "--focus:#245C46; --overlay:rgba(20,38,29,.5);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 24,
+    "excerpt": "--hero:#E9EDE1; --hero-art:#D9E1CD; --accent:#826034; --rule:#B7C5AE;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 29,
+    "excerpt": "--app-bg:#111C18; --surface:#192720; --surface-2:#24352B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 30,
+    "excerpt": "--text:#EEF1E7; --muted:#B3C0B3; --border:#3A4D3F; --ctl:#7E9383;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 31,
+    "excerpt": "--primary:#B7D8A4; --primary-strong:#CBE8BA; --primary-edge:#B7D8A4; --on-primary:#162D20;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 32,
+    "excerpt": "--link:#B7D8A4; --primary-soft:#2B402C; --on-soft:#D8EACD;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 33,
+    "excerpt": "--t1:#2B402C; --t2:#3D3424; --t3:#303344;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 34,
+    "excerpt": "--danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 35,
+    "excerpt": "--warn:#ECCC8D; --warn-soft:#3D321C; --ok:#B7D8A4; --ok-soft:#2B402C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 36,
+    "excerpt": "--focus:#B7D8A4; --overlay:rgba(0,0,0,.65);",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 37,
+    "excerpt": "--hero:#223328; --hero-art:#304631; --accent:#E0C396; --rule:#60745A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 46,
+    "excerpt": "--app-bg:#F5F7FA; --surface:#FFFFFF; --surface-2:#E8EDF3;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 47,
+    "excerpt": "--text:#16233A; --muted:#51607A; --border:#D3DBE6; --ctl:#7A879B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 48,
+    "excerpt": "--primary:#1F4B8F; --primary-strong:#173A70; --primary-edge:#1F4B8F; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 49,
+    "excerpt": "--link:#1F4B8F; --primary-soft:#E3ECF8; --on-soft:#1B3F78; --t1:#E3ECF8; --focus:#1F4B8F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 50,
+    "excerpt": "--hero:#E6ECF4; --hero-art:#D3DEED; --rule:#B3C3DA;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 53,
+    "excerpt": "--app-bg:#0F1622; --surface:#172131; --surface-2:#212E42;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 54,
+    "excerpt": "--text:#E9EEF6; --muted:#AEB9CB; --border:#334258; --ctl:#7B8BA3;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 55,
+    "excerpt": "--primary:#A9C8F5; --primary-strong:#C3D9F9; --primary-edge:#A9C8F5; --on-primary:#10233F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 56,
+    "excerpt": "--link:#A9C8F5; --primary-soft:#223654; --on-soft:#D2E2FA; --t1:#223654; --focus:#A9C8F5;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 57,
+    "excerpt": "--hero:#1C2A40; --hero-art:#293B57; --rule:#55698A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 61,
+    "excerpt": "--app-bg:#F8F6F1; --surface:#FFFFFF; --surface-2:#EEEAE1;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 62,
+    "excerpt": "--text:#17302F; --muted:#536563; --border:#DAD6CA; --ctl:#7D8A86;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 63,
+    "excerpt": "--primary:#0F6B6B; --primary-strong:#0A5252; --primary-edge:#0F6B6B; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 64,
+    "excerpt": "--link:#0F6B6B; --primary-soft:#DDEFEC; --on-soft:#0E5050; --t1:#DDEFEC; --focus:#0F6B6B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 65,
+    "excerpt": "--hero:#E3EFEA; --hero-art:#CDE3DC; --rule:#A9CDC4;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 68,
+    "excerpt": "--app-bg:#0E1A1A; --surface:#152525; --surface-2:#1F3333;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 69,
+    "excerpt": "--text:#E8F1EE; --muted:#A9BDB9; --border:#314847; --ctl:#74908C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 70,
+    "excerpt": "--primary:#8FD6CC; --primary-strong:#B0E5DD; --primary-edge:#8FD6CC; --on-primary:#06302D;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 71,
+    "excerpt": "--link:#8FD6CC; --primary-soft:#1D3D3B; --on-soft:#C8ECE6; --t1:#1D3D3B; --focus:#8FD6CC;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 72,
+    "excerpt": "--hero:#1A3030; --hero-art:#254342; --rule:#4E726F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 76,
+    "excerpt": "--app-bg:#FAF6F7; --surface:#FFFFFF; --surface-2:#F0E8EC;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 77,
+    "excerpt": "--text:#2E1B2B; --muted:#675566; --border:#E0D4DB; --ctl:#8D7C89;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 78,
+    "excerpt": "--primary:#6D2A5E; --primary-strong:#54204A; --primary-edge:#6D2A5E; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 79,
+    "excerpt": "--link:#6D2A5E; --primary-soft:#F3E3EE; --on-soft:#5A2350; --t1:#F3E3EE; --focus:#6D2A5E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 80,
+    "excerpt": "--hero:#F1E6EC; --hero-art:#E4D2DD; --rule:#CDB3C4;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 83,
+    "excerpt": "--app-bg:#1A1118; --surface:#251A23; --surface-2:#33252F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 84,
+    "excerpt": "--text:#F4EBF1; --muted:#C4B2BF; --border:#4A3845; --ctl:#94808F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 85,
+    "excerpt": "--primary:#E6B3D6; --primary-strong:#F0CCE4; --primary-edge:#E6B3D6; --on-primary:#3A1231;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 86,
+    "excerpt": "--link:#E6B3D6; --primary-soft:#40283A; --on-soft:#F0D3E6; --t1:#40283A; --focus:#E6B3D6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 87,
+    "excerpt": "--hero:#2E1F2A; --hero-art:#422D3C; --rule:#735A6B;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 91,
+    "excerpt": "--app-bg:#FBF8EF; --surface:#FFFFFF; --surface-2:#F1ECDD;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 92,
+    "excerpt": "--text:#23272E; --muted:#555A63; --border:#E0DAC6; --ctl:#807D74;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 93,
+    "excerpt": "--primary:#2B3440; --primary-strong:#1B222B; --primary-edge:#2B3440; --on-primary:#FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 94,
+    "excerpt": "--link:#2B3440; --primary-soft:#FBE7AE; --on-soft:#4A3600; --t1:#FBE7AE; --focus:#2B3440;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 95,
+    "excerpt": "--hero:#FAEBBE; --hero-art:#F5D98A; --rule:#E0BE5C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 98,
+    "excerpt": "--app-bg:#15171B; --surface:#1E2126; --surface-2:#2A2E35;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 99,
+    "excerpt": "--text:#F2F0E8; --muted:#B9B7AE; --border:#3F444D; --ctl:#878B93;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 100,
+    "excerpt": "--primary:#F2C552; --primary-strong:#F7D67E; --primary-edge:#F2C552; --on-primary:#2A2000;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 101,
+    "excerpt": "--link:#F2C552; --primary-soft:#3D3418; --on-soft:#F5DFA0; --t1:#3D3418; --focus:#F2C552;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "taxbuddy.css",
+    "line": 102,
+    "excerpt": "--hero:#2A2718; --hero-art:#3B3520; --rule:#6B6030;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "J-10",
+    "severity": "orange",
+    "title": "No type scale — font sizes picked per block",
+    "why": "A dozen unique literal font sizes in one stylesheet is not a scale, it is guessing.",
+    "file": "index.html",
+    "line": 24,
+    "excerpt": "14 distinct literal font-size values in this file (first: 12px)",
+    "note": "12px, 13px, 13.5px, 12.5px, 20px, 16.5px, 14px, 18px, 24px, 11.5px, 14.5px, 15.5px, 16px, 15px"
+  },
+  {
+    "rule": "J-10",
+    "severity": "orange",
+    "title": "No type scale — font sizes picked per block",
+    "why": "A dozen unique literal font sizes in one stylesheet is not a scale, it is guessing.",
+    "file": "taxbuddy.css",
+    "line": 112,
+    "excerpt": "25 distinct literal font-size values in this file (first: 12px)",
+    "note": "12px, 14px, 24px, 28px, 26px, 13px, clamp(34px,4cqi,46px), 34px, 15px, 17px, 21px, 11px, 30px, 25px, 31px, 22px, 36px, 32px, 16px, 12.5px, 13.5px, 11.5px, 20px, 14.5px, 18px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "identity-directions/identity.css",
+    "line": 133,
+    "excerpt": ".device[data-identity=\"resibo\"] .eyebrow { padding: 4px 10px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "identity-directions/identity.css",
+    "line": 217,
+    "excerpt": ".device[data-identity=\"kaya\"] .eyebrow { padding: 5px 12px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "index.html",
+    "line": 26,
+    "excerpt": ".pctl select { padding: 4px 8px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "index.html",
+    "line": 28,
+    "excerpt": ".seg button { padding: 6px 12px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "index.html",
+    "line": 33,
+    "excerpt": ".pbtn { padding: 6px 12px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "index.html",
+    "line": 369,
+    "excerpt": ".pic-menu { padding: 6px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "index.html",
+    "line": 523,
+    "excerpt": ".device.phone .legal-table td { padding: 2px 0 }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "taxbuddy.css",
+    "line": 174,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .card .tag { padding: 4px 8px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "taxbuddy.css",
+    "line": 243,
+    "excerpt": ".device.phone .content { padding-inline: 12px }",
+    "note": "body text under 16px from the viewport edge"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "taxbuddy.css",
+    "line": 490,
+    "excerpt": ".opt-more-menu { padding: 6px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "identity-directions/identity.css",
+    "line": 216,
+    "excerpt": ".device[data-identity=\"kaya\"] .hl { line-height: 1.25 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "index.html",
+    "line": 490,
+    "excerpt": ".starbtn { line-height: 1 }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "brand-options.html",
+    "line": 27,
+    "excerpt": ".sizes { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "brand-options.html",
+    "line": 33,
+    "excerpt": ".say { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/identity.css",
+    "line": 134,
+    "excerpt": ".device[data-identity=\"resibo\"] .work-status { font-size: 10.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/index.html",
+    "line": 30,
+    "excerpt": ".group>span { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/index.html",
+    "line": 46,
+    "excerpt": ".sheet h3 { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/index.html",
+    "line": 65,
+    "excerpt": ".mascots figure { font-size: 11.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/index.html",
+    "line": 69,
+    "excerpt": ".heads span { font-size: 11.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "identity-directions/index.html",
+    "line": 75,
+    "excerpt": ".prop { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 24,
+    "excerpt": ".ptitle span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 25,
+    "excerpt": ".pctl { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 28,
+    "excerpt": ".seg button { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 33,
+    "excerpt": ".pbtn { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 36,
+    "excerpt": ".notes { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 39,
+    "excerpt": ".notes h3 { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 77,
+    "excerpt": ".statusbar { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 82,
+    "excerpt": ".titlebar { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 84,
+    "excerpt": ".addr { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 101,
+    "excerpt": ".tabbar a,.tabbar button { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 178,
+    "excerpt": ".pager { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 209,
+    "excerpt": ".banner { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 237,
+    "excerpt": ".note { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 249,
+    "excerpt": ".choice span { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 282,
+    "excerpt": ".conv-prev { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 284,
+    "excerpt": ".time { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 287,
+    "excerpt": ".day { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 317,
+    "excerpt": ".ferr { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 320,
+    "excerpt": ".row-head { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 359,
+    "excerpt": ".picture-form input[type=\"file\"] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 394,
+    "excerpt": ".toast { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 406,
+    "excerpt": ".trustline { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 408,
+    "excerpt": ".hero-foot { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 418,
+    "excerpt": ".steps span { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 430,
+    "excerpt": ".card-link { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 433,
+    "excerpt": ".crumbs { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 459,
+    "excerpt": ".rating-link { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 486,
+    "excerpt": ".rev-report { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "index.html",
+    "line": 525,
+    "excerpt": ".composer-note { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "options.html",
+    "line": 33,
+    "excerpt": ".steps .n { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "options.html",
+    "line": 38,
+    "excerpt": ".group>span { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "options.html",
+    "line": 51,
+    "excerpt": ".info dt { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "options.html",
+    "line": 60,
+    "excerpt": ".decide { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 112,
+    "excerpt": ".prototype-controls summary { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 146,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .sitenav a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 162,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .hero.wide .trustline { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 173,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .card .facts { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 175,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .card .clamp { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 178,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .card-link { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 183,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .steps strong { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 184,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .steps span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 190,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .aside-card h3 { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 198,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .btn { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 202,
+    "excerpt": ".device.phone .directory-heading p { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 260,
+    "excerpt": ".work-stat>span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 269,
+    "excerpt": ".work-person p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 270,
+    "excerpt": ".work-person div>span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 289,
+    "excerpt": ".work-progress span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 297,
+    "excerpt": ".work-field { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 305,
+    "excerpt": ".work-timeline strong { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 306,
+    "excerpt": ".work-timeline time { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 307,
+    "excerpt": ".work-timeline p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 310,
+    "excerpt": ".work-files strong { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 314,
+    "excerpt": ".work-demo { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 315,
+    "excerpt": ".work-error { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 316,
+    "excerpt": ".work-quiet { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 322,
+    "excerpt": ".device.phone .work-intro p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 339,
+    "excerpt": ".device.phone .tabbar a { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 355,
+    "excerpt": ".work-side-title a { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 363,
+    "excerpt": ".work-side-services a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 366,
+    "excerpt": ".work-side-quiet { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 402,
+    "excerpt": ".dir-row-facts { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 405,
+    "excerpt": ".dir-row-sum { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 406,
+    "excerpt": ".dir-row .card-link { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 420,
+    "excerpt": ".opt-svc { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 433,
+    "excerpt": ".opt-wb-head a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 446,
+    "excerpt": ".opt-sections a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 454,
+    "excerpt": ".opt-head-contact .contact { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 464,
+    "excerpt": ".opt-cd-who .rating { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 467,
+    "excerpt": ".opt-cd-svcs a { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 473,
+    "excerpt": ".opt-cd-mini summary { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 491,
+    "excerpt": ".opt-more-menu button { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 495,
+    "excerpt": ".thread-menu .opt-more-menu button, .thread-menu .opt-more-menu a { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 509,
+    "excerpt": ".opt-conv-svc { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 523,
+    "excerpt": ".opt-tabs a { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 525,
+    "excerpt": ".opt-count { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 534,
+    "excerpt": ".opt-svc-upd { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 574,
+    "excerpt": ".editor-preview-mini summary { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 604,
+    "excerpt": ".opt-check-fold summary span { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 611,
+    "excerpt": ".opt-cd-req p { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 622,
+    "excerpt": ".opt-table { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 634,
+    "excerpt": ".opt-task-docs { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 636,
+    "excerpt": ".opt-attach { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 652,
+    "excerpt": ".opt-cd-share { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 665,
+    "excerpt": ".opt-cd-card dt, .opt-about-client dt { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 682,
+    "excerpt": ".dash-meter { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 718,
+    "excerpt": ".dash-counts dt { font-size: 11.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 743,
+    "excerpt": ".heads-back { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "taxbuddy.css",
+    "line": 744,
+    "excerpt": ".heads-private { font-size: 12.5px }"
+  },
+  {
+    "rule": "B-7",
+    "severity": "white",
+    "title": "Inline style outside the allowed set",
+    "why": "Inline styles may carry layout numbers (px/cqw/clamp/rgb), not colours, gradients or !important.",
+    "file": "brand-options.html",
+    "line": 47,
+    "excerpt": "style=\"padding:16px 24px;background:#E5EEE4;color:#1E332C;font:15px/1.5 system-ui\"",
+    "note": "hex colour"
+  },
+  {
+    "rule": "B-7",
+    "severity": "white",
+    "title": "Inline style outside the allowed set",
+    "why": "Inline styles may carry layout numbers (px/cqw/clamp/rgb), not colours, gradients or !important.",
+    "file": "brand-options.html",
+    "line": 47,
+    "excerpt": "style=\"color:#245C46\"",
+    "note": "hex colour"
+  },
+  {
+    "rule": "B-7",
+    "severity": "white",
+    "title": "Inline style outside the allowed set",
+    "why": "Inline styles may carry layout numbers (px/cqw/clamp/rgb), not colours, gradients or !important.",
+    "file": "brand-options.html",
+    "line": 47,
+    "excerpt": "style=\"color:#245C46\"",
+    "note": "hex colour"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "identity-directions/identity.css",
+    "line": 208,
+    "excerpt": ".device[data-identity=\"kaya\"] .hero { border-radius: 28px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "identity-directions/identity.css",
+    "line": 221,
+    "excerpt": ".device.desktop[data-identity=\"kaya\"] .center-col { border-radius: 24px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "identity-directions/identity.css",
+    "line": 287,
+    "excerpt": ".device[data-identity=\"kalasag\"] .hero { border-radius: 24px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "index.html",
+    "line": 374,
+    "excerpt": ".avatar.xl { border-radius: 28px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 163,
+    "excerpt": ".device[data-look=\"taxbuddy\"] .hero-art { border-radius: 60px 60px 12px 12px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 286,
+    "excerpt": ".work-progress progress,.work-upload progress { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 287,
+    "excerpt": ".work-progress progress::-webkit-progress-bar,.work-upload progress::-webkit-progress-bar { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 288,
+    "excerpt": ".work-progress progress::-webkit-progress-value,.work-upload progress::-webkit-progress-value { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 383,
+    "excerpt": ".embed .device.phone { border-radius: 40px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 531,
+    "excerpt": ".opt-svc-meter progress { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 532,
+    "excerpt": ".opt-svc-meter progress::-webkit-progress-bar { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "taxbuddy.css",
+    "line": 533,
+    "excerpt": ".opt-svc-meter progress::-webkit-progress-value { border-radius: 99px }"
+  }
+]

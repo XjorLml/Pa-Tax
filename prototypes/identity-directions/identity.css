@@ -1,0 +1,339 @@
+/* Identity directions, 2026-12-16 (F02 BD20): three proposals, chosen with the Identity control in index.html or
+   compared in identity-directions/index.html. The owner chose A · Resibo the same day (F02 BD21): it is the prototype's
+   default, DESIGN.md holds its tokens, and the site's stylesheet (src/TaxBuddy.Web/Styles/app.css) ports its rules.
+   B and C stay as proposals, not chosen. With Identity set to "Paper & Forest" (forest), the design before, none of
+   these rules apply. On 2026-12-17 the owner asked for a quiet version (F02 BD22): the "quiet" identity, now the
+   default and the site's look, takes Resibo's tokens and the Quiet section at the end, and none of the shared rules,
+   devices or mascots; "resibo" keeps the BD21 look for comparison.
+
+   Each direction sets its own colour tokens (light and dark), type, shapes and one signature device, and shows its
+   mascot in the visitor's directory introduction, at sign-in and in empty, failed and successful states. Mascots are
+   decorative images with alt="" and aria-hidden="true"; every state keeps its words. Hover changes colour and shadow
+   only; there is no new motion. Fonts are local files under the SIL Open Font License (fonts/OFL-*.txt). */
+
+/* ---------- Fonts: Latin and Latin Extended subsets, as for Quicksand ---------- */
+@font-face { font-family:"Rubik"; font-style:normal; font-weight:300 900; font-display:swap; src:url("fonts/rubik-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Rubik"; font-style:normal; font-weight:300 900; font-display:swap; src:url("fonts/rubik-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Bricolage Grotesque"; font-style:normal; font-weight:200 800; font-display:swap; src:url("fonts/bricolage-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Bricolage Grotesque"; font-style:normal; font-weight:200 800; font-display:swap; src:url("fonts/bricolage-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* ---------- Shared by the three directions ---------- */
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .brand-inline .lg-bg { fill:var(--logo-mark); }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .brand-inline .lg-wm { fill:var(--logo-word); }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .brand-inline .lg-wm2 { fill:var(--logo-word2); }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .mascot { display:block; max-width:100%; height:auto; user-select:none; pointer-events:none; }
+.device:where([data-identity]:not([data-identity="forest"]):not([data-identity="quiet"])) .hl { padding:0 .06em; background:none; color:inherit; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+/* The eyebrow was a template device (uppercase, tracked): each direction gives it a job of its own below. */
+.device:where([data-identity]:not([data-identity="forest"]):not([data-identity="quiet"])) .eyebrow { width:max-content; max-width:100%; text-transform:none; letter-spacing:0; }
+
+/* The mascot replaces the art box in the visitor's directory introduction. */
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide { grid-template-columns:minmax(0,1fr) 220px; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-mascot { grid-column:2; grid-row:1; align-self:end; margin-bottom:-28px; position:relative; z-index:1; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-mascot .mascot { width:220px; }
+/* Phones and narrow frames: the mascot stands beside the subtitle. */
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero { display:grid; grid-template-columns:minmax(0,1fr) 112px; column-gap:4px; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero-intro { display:contents; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero>*,
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero-intro>* { grid-column:1/-1; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-sub { grid-column:1; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-mascot { grid-column:2; align-self:end; margin:0 -6px 2px 0; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-mascot .mascot { width:118px; }
+/* Very narrow phones: the subtitle takes the full width and a smaller mascot stands on the search panel instead. */
+@container website (max-width:340px) {
+  .device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero { grid-template-columns:minmax(0,1fr) 84px; }
+  .device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-sub { grid-column:1/-1; }
+  .device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-mascot { position:relative; z-index:1; margin:-18px -4px -6px 0; }
+  .device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero .hero-mascot .mascot { width:84px; }
+}
+@container website (max-width:760px) {
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide { display:grid; grid-template-columns:minmax(0,1fr) 128px; column-gap:8px; }
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-intro { display:contents; }
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide>*,
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-intro>* { grid-column:1/-1; }
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-sub { grid-column:1; }
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-mascot { grid-column:2; grid-row:auto; align-self:end; margin:0; }
+  .device.desktop[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero.wide .hero-mascot .mascot { width:128px; }
+}
+/* Sign-in and states: the mascot takes the place of the app symbol or the state icon. */
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .signin-mascot { width:132px; margin:-8px auto 6px; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .state.has-mascot { padding-top:24px; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .state-mascot { width:150px; margin:0 auto; }
+.device.phone[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .state-mascot { width:128px; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .state.has-mascot h2 { margin-top:6px; font-size:21px; text-wrap:balance; }
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero h1,
+.device[data-identity]:not([data-identity="forest"]):not([data-identity="quiet"]) .hero h2 { text-wrap:balance; }
+
+/* =====================================================================================================
+   A · RESIBO ("receipt"): paperwork made friendly. Mascot: Linaw the tarsier ("clarity"). CHOSEN 2026-12-16 (BD21).
+   Receipt-paper cream, carbon-indigo ink, a pink highlighter swipe, a torn receipt edge, carbon-copy offset shadows
+   and a rubber-stamp label. Quicksand stays, to show how far colour, shape and a character go on their own.
+   ===================================================================================================== */
+.device[data-look="taxbuddy"][data-identity="resibo"],
+.device[data-look="taxbuddy"][data-identity="quiet"] {
+  --app-bg:#F3EDE1; --surface:#FFFDF8; --surface-2:#EFE8DA;
+  --text:#1E1B3A; --muted:#5B5772; --border:#E2DACB; --ctl:#8A8499;
+  --primary:#3B3486; --primary-strong:#2C2668; --primary-edge:#3B3486; --on-primary:#FFFFFF;
+  --link:#3B3486; --primary-soft:#ECE9F8; --on-soft:#2C2668;
+  --t1:#ECE9F8; --t2:#FCE3EC; --t3:#F3EAD6;
+  --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;
+  --warn:#8A4A12; --warn-soft:#FCEBD9; --ok:#2D6A3E; --ok-soft:#E3F1E5;
+  --focus:#3B3486; --overlay:rgba(24,20,56,.5);
+  --hero:#FFFDF8; --hero-art:#F2ECDF; --accent:#FFB3CF; --on-accent:#1E1B3A; --rule:#B9B6D8;
+  --carbon:#D9D4F2; --carbon-strong:#B4ACE6; --hl:#FFB3CF;
+  --logo-mark:#3B3486; --logo-word:#1E1B3A; --logo-word2:#3B3486;
+  --head-weight:700; --r-lg:8px; --r-md:6px; --r-btn:6px; --r-avatar:8px; --bubble-r:12px;
+  --elev:none; --elev-hover:none;
+}
+:root[data-theme="dark"] .device[data-look="taxbuddy"][data-identity="resibo"],
+:root[data-theme="dark"] .device[data-look="taxbuddy"][data-identity="quiet"] {
+  --app-bg:#14122A; --surface:#1C1A36; --surface-2:#27244A;
+  --text:#EEEBFA; --muted:#B5B0CF; --border:#38345E; --ctl:#807AA6;
+  --primary:#BDB5FF; --primary-strong:#D3CDFF; --primary-edge:#BDB5FF; --on-primary:#1A1640;
+  --link:#BDB5FF; --primary-soft:#2E2A5A; --on-soft:#DCD8FF;
+  --t1:#2E2A5A; --t2:#47243C; --t3:#3A3222;
+  --danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;
+  --warn:#F5BE8A; --warn-soft:#3F2A18; --ok:#A8D8A8; --ok-soft:#20362A;
+  --focus:#BDB5FF; --overlay:rgba(0,0,0,.65);
+  --hero:#1C1A36; --hero-art:#27244A; --accent:#FF8DB8; --on-accent:#1E1B3A; --rule:#4A4680;
+  --carbon:#3A3478; --carbon-strong:#5048A8; --hl:#FF8DB8;
+  --logo-mark:#BDB5FF; --logo-word:#EEEBFA; --logo-word2:#BDB5FF;
+}
+/* Carbon-copy shadows: a hard, unblurred offset in a lighter ink, like the copy under a receipt. */
+.device[data-identity="resibo"] .card,
+.device[data-identity="resibo"] .profile-main,
+.device[data-identity="resibo"] .aside-card,
+.device[data-identity="resibo"] .work-panel,
+.device[data-identity="resibo"] .work-person,
+.device[data-identity="resibo"] .steps.row li { border-color:var(--border); border-radius:6px; box-shadow:4px 4px 0 var(--carbon); }
+.device[data-identity="resibo"] a.card:hover,
+.device[data-identity="resibo"] .work-person:hover { border-color:var(--link); box-shadow:6px 6px 0 var(--carbon-strong); }
+.device[data-identity="resibo"] .card .rating { border-top:1.5px dashed var(--border); }
+.device[data-identity="resibo"] .card h3 { font-weight:700; }
+.device[data-identity="resibo"] .tag { border-radius:4px; }
+.device[data-identity="resibo"] .chip { border-radius:4px; }
+.device[data-identity="resibo"] .btn.primary { box-shadow:3px 3px 0 var(--carbon); }
+.device[data-identity="resibo"] .btn.primary:active { box-shadow:1px 1px 0 var(--carbon); }
+.device[data-identity="resibo"] .search input { border-radius:6px; }
+.device[data-identity="resibo"] .sitebar { border-bottom:2px dashed var(--border); }
+/* The receipt: the introduction is a slip of paper with a torn edge and a carbon shadow that follows the teeth. */
+.device[data-identity="resibo"] .hero { position:relative; margin-bottom:34px; border:0; border-radius:2px 2px 0 0; background:var(--hero); filter:drop-shadow(0 3px 0 var(--carbon)) drop-shadow(3px 0 0 var(--carbon)); }
+.device[data-identity="resibo"] .hero::after { content:""; position:absolute; left:0; right:0; bottom:-9px; height:10px;
+  background:conic-gradient(from -45deg at 50% 100%, var(--hero) 90deg, transparent 0) 0 0/18px 10px repeat-x; transform:scaleY(-1); }
+.device[data-identity="resibo"] .hero.wide { padding:32px 32px 36px; border-radius:2px 2px 0 0; }
+.device[data-identity="resibo"] .hero.wide .hero-search { margin-top:24px; padding:22px 0 0; border:0; border-top:2px dashed var(--rule); border-radius:0; background:transparent; }
+.device[data-identity="resibo"] .hero h1,
+.device[data-identity="resibo"] .hero h2 { letter-spacing:-.03em; }
+.device[data-identity="resibo"] .hl { background:linear-gradient(176deg, transparent 52%, var(--hl) 52%, var(--hl) 90%, transparent 90%); }
+:root[data-theme="dark"] .device[data-identity="resibo"] .hl { padding:0 .1em; border-radius:2px; background:var(--hl); color:var(--on-accent); }
+/* A rubber stamp, for the eyebrow and for statuses. */
+.device[data-identity="resibo"] .eyebrow { display:inline-block; padding:4px 10px; border:2px solid var(--primary); border-radius:4px; color:var(--primary); font:700 11px/1.3 var(--font-body); letter-spacing:.14em; text-transform:uppercase; transform:rotate(-2deg); }
+.device[data-identity="resibo"] .work-status { border:1.5px solid currentColor; background:transparent; color:var(--link); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:10.5px; }
+.device[data-identity="resibo"] .work-status.done { color:var(--ok); background:transparent; }
+.device[data-identity="resibo"] .work-stat { border:1.5px dashed var(--rule); background:var(--surface); color:var(--text); }
+.device[data-identity="resibo"] .steps.row li::before,
+.device[data-identity="resibo"] .steps li::before { border:2px solid var(--primary); border-radius:50%; background:transparent; color:var(--primary); }
+.device[data-identity="resibo"] .how { border-top:2px dashed var(--border); }
+/* How it works on wide screens: each step is a slip of its own, the number inside its edge (BD21). */
+.device[data-identity="resibo"] .steps.row li { padding:16px 16px 16px 56px; border:1px solid var(--border); background:var(--surface); }
+.device[data-identity="resibo"] .steps.row li::before { top:16px; left:16px; }
+/* Sign-in is a receipt too. */
+.device.phone[data-identity="resibo"] .hero { filter:drop-shadow(0 3px 0 var(--carbon)); }
+.device.phone[data-identity="resibo"] .card { box-shadow:0 3px 0 var(--carbon); }
+.device.desktop[data-identity="resibo"] .center-col { position:relative; border:0; border-radius:2px 2px 0 0; box-shadow:none; filter:drop-shadow(0 3px 0 var(--carbon)) drop-shadow(3px 0 0 var(--carbon)); }
+.device.desktop[data-identity="resibo"] .center-col::after { content:""; position:absolute; left:0; right:0; bottom:-9px; height:10px;
+  background:conic-gradient(from -45deg at 50% 100%, var(--surface) 90deg, transparent 0) 0 0/18px 10px repeat-x; transform:scaleY(-1); }
+
+/* =====================================================================================================
+   B · KAYA NATIN ("we can do this"): steady and sunny, we carry the heavy part. Mascot: Bitbit the ant ("to carry").
+   Sticker shapes with ink outlines and solid shadows, an apricot sun block, slate buttons, mango only as a small
+   accent. Rubik replaces Quicksand.
+   ===================================================================================================== */
+.device[data-look="taxbuddy"][data-identity="kaya"] {
+  --font-head:"Rubik","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-body:"Rubik","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --head-weight:700; --head-track:-.015em; font-weight:400;
+  --app-bg:#FFF8EF; --surface:#FFFFFF; --surface-2:#F6EBDD;
+  --text:#262B33; --muted:#555A63; --border:#EADBC8; --ctl:#77726B;
+  --primary:#2F3B4A; --primary-strong:#1F2833; --primary-edge:#2F3B4A; --on-primary:#FFFFFF;
+  --link:#2F3B4A; --primary-soft:#FFE3C7; --on-soft:#5A2E0E;
+  --t1:#FFE3C7; --t2:#E3E8EE; --t3:#FFF0B8;
+  --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;
+  --warn:#7A4A00; --warn-soft:#FFF0C9; --ok:#2E6B3A; --ok-soft:#E2F0E1;
+  --focus:#2F3B4A; --overlay:rgba(38,43,51,.5);
+  --hero:#FFD2A6; --hero-art:#FFCC99; --accent:#FFC23D; --on-accent:#262B33; --rule:#E8B98A;
+  --stk-b:#262B33; --stk-s:#262B33; --sun:#FFC23D;
+  --logo-mark:#C8613A; --logo-word:#262B33; --logo-word2:#2F3B4A;
+  --r-lg:20px; --r-md:14px; --r-btn:14px; --r-avatar:16px; --bubble-r:18px;
+  --elev:none; --elev-hover:none;
+}
+:root[data-theme="dark"] .device[data-look="taxbuddy"][data-identity="kaya"] {
+  --app-bg:#16191E; --surface:#1F232A; --surface-2:#2A2F37;
+  --text:#F5F0E8; --muted:#BDB6AB; --border:#3C424C; --ctl:#8C8F96;
+  --primary:#FFC98F; --primary-strong:#FFD9AE; --primary-edge:#FFC98F; --on-primary:#2A1A08;
+  --link:#FFC98F; --primary-soft:#3B2B1C; --on-soft:#FFE0BF;
+  --t1:#3B2B1C; --t2:#2C3542; --t3:#3B341A;
+  --danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;
+  --warn:#F2CB6B; --warn-soft:#3A3019; --ok:#A6D7A0; --ok-soft:#213426;
+  --focus:#FFC98F; --overlay:rgba(0,0,0,.65);
+  --hero:#28313D; --hero-art:#34404F; --accent:#FFC23D; --on-accent:#262B33; --rule:#5C4A36;
+  --stk-b:#5A616D; --stk-s:#5C4330; --sun:#E0A52A;
+  --logo-mark:#FF9F6E; --logo-word:#F5F0E8; --logo-word2:#FFC98F;
+}
+/* Stickers: a 2 px ink outline and a solid, unblurred shadow. */
+.device[data-identity="kaya"] .card,
+.device[data-identity="kaya"] .profile-main,
+.device[data-identity="kaya"] .aside-card,
+.device[data-identity="kaya"] .work-panel,
+.device[data-identity="kaya"] .work-person,
+.device[data-identity="kaya"] .steps.row li { border:2px solid var(--stk-b); box-shadow:4px 4px 0 var(--stk-s); }
+.device[data-identity="kaya"] a.card:hover,
+.device[data-identity="kaya"] .work-person:hover { border-color:var(--stk-b); box-shadow:7px 7px 0 var(--stk-s); }
+.device[data-identity="kaya"] .card .avatar { border:2px solid var(--stk-b); }
+.device[data-identity="kaya"] .card .rating { border-top:2px solid var(--border); }
+.device[data-identity="kaya"] .btn:not(.ghost) { border:2px solid var(--stk-b); }
+.device[data-identity="kaya"] .btn.primary { border-color:var(--stk-b); box-shadow:3px 3px 0 var(--stk-s); }
+.device[data-identity="kaya"] .btn.primary:active { box-shadow:0 0 0 var(--stk-s); }
+.device[data-identity="kaya"] .chip { border:2px solid var(--ctl); border-radius:999px; font-weight:500; }
+.device[data-identity="kaya"] .chip[aria-pressed="true"] { border-color:var(--stk-b); background:var(--accent); color:var(--on-accent); box-shadow:2px 2px 0 var(--stk-s); font-weight:700; }
+.device[data-identity="kaya"] .search input,
+.device[data-identity="kaya"] .filter select { border:2px solid var(--ctl); border-radius:14px; }
+.device[data-identity="kaya"] .sitebar { border-bottom:2px solid var(--border); }
+.device[data-identity="kaya"] .tabbar { border-top:2px solid var(--border); }
+.device[data-identity="kaya"] .tabbar a[aria-current="page"] { box-shadow:inset 0 4px 0 var(--sun); }
+/* The sun block: the introduction is a big apricot sticker, with a mango sun behind Bitbit. */
+.device[data-identity="kaya"] .hero { border:2px solid var(--stk-b); border-radius:28px; background:var(--hero); box-shadow:6px 6px 0 var(--stk-s); }
+.device[data-identity="kaya"] .hero.wide { padding:32px 32px 30px; }
+.device[data-identity="kaya"] .hero.wide .hero-search { margin-top:20px; border:2px solid var(--stk-b); border-radius:20px; background:var(--surface); box-shadow:4px 4px 0 var(--stk-s); }
+.device.phone[data-identity="kaya"] .hero .hero-search { padding:12px; border:2px solid var(--stk-b); border-radius:18px; background:var(--surface); box-shadow:3px 3px 0 var(--stk-s); }
+.device[data-identity="kaya"] .hero-mascot { background:radial-gradient(circle closest-side at 50% 52%, var(--sun) 0 96%, transparent 97%); }
+.device.phone[data-identity="kaya"] .hero { box-shadow:0 4px 0 var(--stk-s); }
+.device[data-identity="kaya"] .hero h1,
+.device[data-identity="kaya"] .hero h2 { letter-spacing:-.02em; }
+.device[data-identity="kaya"] .hl { padding:0 .16em; border:2px solid var(--stk-b); border-radius:12px; background:var(--surface); box-shadow:3px 3px 0 var(--stk-s); line-height:1.25; white-space:nowrap; }
+.device[data-identity="kaya"] .eyebrow { display:inline-block; padding:5px 12px; border-radius:999px; background:var(--surface); color:var(--text); font:600 12.5px/1.3 var(--font-body); }
+.device[data-identity="kaya"] .steps li::before { border:2px solid var(--stk-b); border-radius:50%; background:var(--accent); color:var(--on-accent); }
+.device[data-identity="kaya"] .work-stat { border:2px solid var(--stk-b); }
+.device[data-identity="kaya"] .work-status { border:2px solid var(--stk-b); border-radius:999px; }
+.device.desktop[data-identity="kaya"] .center-col { border:2px solid var(--stk-b); border-radius:24px; box-shadow:6px 6px 0 var(--stk-s); }
+.device[data-identity="kaya"] .signin-mascot,
+.device[data-identity="kaya"] .state-mascot { background:radial-gradient(circle closest-side at 50% 52%, var(--t1) 0 96%, transparent 97%); }
+:root[data-theme="dark"] .device[data-identity="kaya"] .signin-mascot,
+:root[data-theme="dark"] .device[data-identity="kaya"] .state-mascot { background:radial-gradient(circle closest-side at 50% 52%, var(--sun) 0 96%, transparent 97%); }
+
+/* =====================================================================================================
+   C · KALASAG ("shield"): calm protection, your papers are safe with us. Mascot: Kupkop the pangolin ("to shelter").
+   A night-teal band with a scale pattern, layered sheets of paper, sea-glass details. Bricolage Grotesque replaces
+   Quicksand.
+   ===================================================================================================== */
+.device[data-look="taxbuddy"][data-identity="kalasag"] {
+  --font-head:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-body:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --head-weight:700; --head-track:-.03em; font-weight:400;
+  --app-bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#ECE7DC;
+  --text:#15323A; --muted:#4F6166; --border:#D9D3C6; --ctl:#78898B;
+  --primary:#0F4C57; --primary-strong:#0A3942; --primary-edge:#0F4C57; --on-primary:#FFFFFF;
+  --link:#0F5864; --primary-soft:#DDEDEA; --on-soft:#0A3942;
+  --t1:#DDEDEA; --t2:#EEE6D4; --t3:#E4EAD8;
+  --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:#FCEAE8;
+  --warn:#7A4D0A; --warn-soft:#F8ECD2; --ok:#2F6B21; --ok-soft:#E4EFDC;
+  --focus:#0F4C57; --overlay:rgba(10,40,46,.55);
+  --hero:#DDEDEA; --hero-art:#F6F3EC; --accent:#8ED3C2; --on-accent:#0A3942; --rule:#BCCFCB;
+  --band:#0F3F48; --band-text:#F6F1E4; --band-muted:#BCD3D2; --band-link:#9FE0D0; --band-ctl:#86A9AB; --band-hl:#9FE0D0;
+  --sheet:#ECE7DC; --moon:#F6F1E4;
+  --logo-mark:#0F4C57; --logo-word:#15323A; --logo-word2:#0F4C57;
+  --r-lg:16px; --r-md:12px; --r-btn:12px; --r-avatar:50%; --bubble-r:16px;
+  --elev:none; --elev-hover:none;
+  --scales:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'%3E%3Cpath d='M0 20a18 18 0 0 1 36 0M-18 10a18 18 0 0 1 36 0M18 10a18 18 0 0 1 36 0' fill='none' stroke='%23FFFFFF' stroke-opacity='.11' stroke-width='1.5'/%3E%3C/svg%3E");
+  --scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 7A13 13 0 0 1 20 7' fill='none' stroke-linecap='round' stroke='%23BCCFCB' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .device[data-look="taxbuddy"][data-identity="kalasag"] {
+  --app-bg:#0C1A1E; --surface:#132429; --surface-2:#1C3137;
+  --text:#EAF1EE; --muted:#A9BDBB; --border:#2C454B; --ctl:#6F8F92;
+  --primary:#8ED3C2; --primary-strong:#AEE2D5; --primary-edge:#8ED3C2; --on-primary:#08302A;
+  --link:#8ED3C2; --primary-soft:#1B3B3C; --on-soft:#C7ECE3;
+  --t1:#1B3B3C; --t2:#33301F; --t3:#25331F;
+  --danger:#FFB4A9; --on-danger:#3A0D09; --danger-soft:#40251F;
+  --warn:#ECC98A; --warn-soft:#3A301C; --ok:#B5DB9A; --ok-soft:#22341C;
+  --focus:#8ED3C2; --overlay:rgba(0,0,0,.65);
+  --hero:#1B3B3C; --hero-art:#132429; --accent:#8ED3C2; --on-accent:#08302A; --rule:#35585C;
+  --band:#0A2E35; --band-text:#EAF1EE; --band-muted:#A9C6C4; --band-link:#8ED3C2; --band-ctl:#6F9497; --band-hl:#8ED3C2;
+  --sheet:#1C3137; --moon:#CFE3DD;
+  --logo-mark:#8ED3C2; --logo-word:#EAF1EE; --logo-word2:#8ED3C2;
+  --scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 7A13 13 0 0 1 20 7' fill='none' stroke-linecap='round' stroke='%2335585C' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+/* Layered sheets: every card carries a second sheet behind it, a stack of papers kept together. */
+.device[data-identity="kalasag"] .card,
+.device[data-identity="kalasag"] .profile-main,
+.device[data-identity="kalasag"] .aside-card,
+.device[data-identity="kalasag"] .work-panel,
+.device[data-identity="kalasag"] .work-person,
+.device[data-identity="kalasag"] .steps.row li { box-shadow:6px 6px 0 -1px var(--sheet), 6px 6px 0 0 var(--border); }
+.device[data-identity="kalasag"] a.card:hover,
+.device[data-identity="kalasag"] .work-person:hover { border-color:var(--link); box-shadow:6px 6px 0 -1px var(--sheet), 6px 6px 0 0 var(--link); }
+.device[data-identity="kalasag"] .card h3 { font-weight:650; letter-spacing:-.02em; }
+.device[data-identity="kalasag"] .chip[aria-pressed="true"] { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
+.device[data-identity="kalasag"] .chip { border-radius:999px; }
+.device[data-identity="kalasag"] .tag,
+.device[data-identity="kalasag"] .card .tag { border-radius:999px; }
+.device[data-identity="kalasag"] .how { padding-top:28px; border-top:0; background:var(--scallop) top left/20px 8px repeat-x; }
+/* The band: the introduction is night teal with a scale pattern that fades in behind Kupkop. It has its own text
+   tokens; the search panel inside it goes back to the page's. */
+.device[data-identity="kalasag"] .hero {
+  --text:var(--band-text); --muted:var(--band-muted); --link:var(--band-link); --ctl:var(--band-ctl); --focus:var(--band-link); --hero:var(--band);
+  border:0; border-radius:24px; color:var(--text);
+  background:linear-gradient(100deg, var(--band) 38%, transparent 85%), var(--scales) 0 0/36px 20px, var(--band); }
+.device[data-identity="kalasag"] .hero.wide { padding:34px 34px 30px; }
+.device[data-identity="kalasag"] .hero h1,
+.device[data-identity="kalasag"] .hero h2 { line-height:1.18; }
+.device[data-identity="kalasag"] .hero .hero-search {
+  --text:#15323A; --muted:#4F6166; --link:#0F5864; --ctl:#78898B; --focus:#0F4C57;
+  color:var(--text); }
+:root[data-theme="dark"] .device[data-identity="kalasag"] .hero .hero-search {
+  --text:#EAF1EE; --muted:#A9BDBB; --link:#8ED3C2; --ctl:#6F8F92; --focus:#8ED3C2; }
+.device[data-identity="kalasag"] .hero.wide .hero-search { margin-top:22px; border:0; border-radius:16px; background:var(--surface); box-shadow:6px 6px 0 -1px var(--sheet); }
+.device.phone[data-identity="kalasag"] .hero .hero-search { padding:12px; border-radius:14px; background:var(--surface); }
+.device[data-identity="kalasag"] .hero .hero-actions .btn { border-color:var(--ctl); background:transparent; color:var(--text); }
+.device[data-identity="kalasag"] .hero .steps li::before { border-color:var(--ctl); background:transparent; color:var(--text); }
+.device[data-identity="kalasag"] .hl { padding-bottom:.2em; color:var(--band-hl);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8' viewBox='0 0 18 8'%3E%3Cpath d='M0 7A11 11 0 0 1 18 7' fill='none' stroke='%239FE0D0' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/18px 8px repeat-x; }
+.device[data-identity="kalasag"] .hero-mascot { background:radial-gradient(circle closest-side at 50% 50%, var(--moon) 0 96%, transparent 97%); }
+.device[data-identity="kalasag"] .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--band-link); font:600 14px/1.3 var(--font-body); }
+.device[data-identity="kalasag"] .eyebrow::before { content:""; width:12px; height:14px; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0L12 2V6.5C12 10 9.4 12.6 6 14C2.6 12.6 0 10 0 6.5V2Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0L12 2V6.5C12 10 9.4 12.6 6 14C2.6 12.6 0 10 0 6.5V2Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.device[data-identity="kalasag"] .work-intro .eyebrow { color:var(--link); }
+.device[data-identity="kalasag"] .steps li::before { border-color:var(--primary); background:var(--primary-soft); color:var(--on-soft); }
+.device[data-identity="kalasag"] .work-status { border-radius:999px; }
+/* Sign-in: Kupkop in a round pale-sea-glass medallion with a night-teal ring. */
+.device.desktop[data-identity="kalasag"] .center-col { border-radius:20px; box-shadow:8px 8px 0 -1px var(--sheet), 8px 8px 0 0 var(--border); }
+.device[data-identity="kalasag"] .signin-mascot { width:144px; padding:8px; border:3px solid var(--band); border-radius:50%; background:var(--moon); }
+.device[data-identity="kalasag"] .state-mascot { border-radius:50%; background:radial-gradient(circle closest-side at 50% 50%, var(--hero) 0 96%, transparent 97%); }
+:root[data-theme="dark"] .device[data-identity="kalasag"] .state-mascot { background:radial-gradient(circle closest-side at 50% 50%, var(--moon) 0 96%, transparent 97%); }
+
+/* Sign-in is no longer a lonely card (desktop): the direction's colour block sits behind it. Resibo keeps the plain
+   desk, since the receipt is its own device. */
+.device.desktop[data-identity="kaya"] .single:has(.signin-col) { background:linear-gradient(var(--hero) 0 230px, var(--stk-b) 230px 232px, var(--app-bg) 232px); }
+.device.desktop[data-identity="kalasag"] .single:has(.signin-col) { background:linear-gradient(var(--app-bg), var(--app-bg)) 0 240px/100% 100% no-repeat, linear-gradient(100deg, var(--band) 30%, transparent 90%), var(--scales) 0 0/36px 20px, var(--band); }
+.device.desktop[data-identity="kaya"] .signin-col,
+.device.desktop[data-identity="kalasag"] .signin-col { margin-top:56px; }
+
+/* =====================================================================================================
+   RESIBO, QUIET (F02 BD22, chosen by the owner 2026-12-17): simple, clean and professional. Resibo's tokens (above,
+   shared with "resibo") on the plain Tax Buddy components: panels with one 1px border, no shadow, radii from the
+   tokens. No mascot, highlighter, torn edge, stamp, dashed rules or carbon shadows; the eyebrow keeps the base style.
+   ===================================================================================================== */
+.device[data-identity="quiet"] .hero,
+.device[data-identity="quiet"] .hero.wide,
+.device[data-identity="quiet"] .card,
+.device[data-identity="quiet"] .profile-main,
+.device[data-identity="quiet"] .aside-card { border-radius:var(--r-lg); }
+/* No art box: the introduction takes the full width. */
+.device[data-identity="quiet"] .hero.wide { grid-template-columns:minmax(0,1fr); }
+/* The one-sentence title fits on one line on wide screens instead of leaving "accountant." alone on a second (unslop KR-7). */
+.device[data-identity="quiet"] .hero.wide h1 { max-width:none; }
+/* The search sits in the introduction's panel, set apart by space only, not in a panel of its own (unslop DEC-2, DEC-3). */
+.device[data-identity="quiet"] .hero.wide .hero-search { margin-top:24px; padding:0; border:0; border-radius:0; background:transparent; }

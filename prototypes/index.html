@@ -67,10 +67,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 :where(.device) h1,:where(.device) h2,:where(.device) h3{font-family:var(--font-head);font-weight:var(--head-weight);letter-spacing:var(--head-track)}
 .device h1:focus,.device h2:focus{outline:none}
 .device h1:focus-visible,.device h2:focus-visible{outline:2px solid var(--focus)}
-.btn,.chip,.card,.choice,.conv,.mi,.sitenav a,.tabbar a,.tabbar button{transition:background-color var(--dur),border-color var(--dur),box-shadow var(--dur),color var(--dur)}
+.btn,.chip,.card,.choice,.conv,.mi,.sitenav a,.tabbar a,.tabbar button{transition:background-color var(--dur),border-color var(--dur),box-shadow var(--dur),color var(--dur),transform var(--dur)}
+.icon-btn{transition:transform var(--dur)}
 @keyframes pulse{50%{opacity:.45}}
 @keyframes rot{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.device *{transition:none !important;animation:none !important}}
+@media (prefers-reduced-motion:reduce){.device *{transition:none !important;animation:none !important}.device .btn:active,.device .icon-btn:active,.device .chip:active{transform:none !important}}
+/* Paragraphs avoid a lone last word (unslop KR-7, 2026-12-17). Headings wrap normally (F02 BD22). */
+.device p{text-wrap:pretty}
 
 /* Frames */
 .app{position:relative;display:flex;flex:1;flex-direction:column;min-height:0}
@@ -136,6 +139,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .icon-btn:hover{background:var(--surface-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ctl);border-radius:var(--r-btn);background:var(--surface);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn:hover{border-color:var(--link);background:var(--surface-2)}
+/* Press feedback (unslop KR-10, 2026-12-17; DESIGN Motion: pressed feedback). */
+.btn:not(:disabled):active,.icon-btn:active,.chip:not(:disabled):active{transform:scale(.96)}
+/* The phone "How it works" toggle shows its state: the chevron turns down when open (unslop J-12, owner's choice of 2026-12-17). */
+[data-action="toggle-how"] .ic{transition:transform var(--dur)}
+[data-action="toggle-how"][aria-expanded="true"] .ic{transform:rotate(90deg)}
 .btn.primary{background:var(--primary);border-color:var(--primary-edge);color:var(--on-primary)}
 .btn.primary:hover{background:var(--primary-strong)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:var(--on-danger)}
@@ -456,6 +464,7 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
 .stars{display:inline-flex;gap:1px;font-size:15px;line-height:1}
 .star{color:var(--ctl)}
 .star.on{color:var(--link)}
+.stars svg,.starbtn svg{fill:currentColor}
 .rating-link{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0;border:0;background:none;font-size:13.5px;cursor:pointer}
 .rating-link:hover{text-decoration:underline}
 .device.phone .rating-link{min-height:44px}
@@ -511,7 +520,7 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
 .legal-toc ol{margin:0;padding-left:24px;columns:2;column-gap:28px}
 .device.phone .legal-toc ol{columns:1}
 .legal-toc li{break-inside:avoid;padding:2px 0}
-.device.phone .legal-toc a{display:inline-block;min-height:32px;padding-top:4px}
+.device.phone .legal-toc a{display:inline-flex;align-items:center;min-height:44px}
 .legal-sec h2{scroll-margin-top:12px}
 .device.phone .legal-table td:first-child{font-weight:600}
 .device.phone .legal-table td:first-child::before{content:none}
@@ -526,14 +535,16 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
 .faq{margin:0}
 .faq dt{margin-top:14px;font-weight:700}
 .faq dd{margin:4px 0 0}
-.benefits{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}
-.benefits li{display:grid;gap:2px;padding:14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--app-bg)}
+/* No box inside the page's panel: spacing separates the three benefits (unslop DEC-2/DEC-3, owner's choice of 2026-12-17). */
+.benefits{display:grid;gap:16px 24px;margin:16px 0;padding:0;list-style:none}
+.benefits li{display:grid;align-content:start;gap:2px}
 .benefits span{font-size:14px;color:var(--muted)}
 .device.desktop .benefits{grid-template-columns:repeat(3,minmax(0,1fr))}
 .osnote{cursor:default}
 .osnote .actions{margin-top:8px;gap:6px}
 </style>
 <link rel="stylesheet" href="taxbuddy.css">
+<link rel="stylesheet" href="identity-directions/identity.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -557,6 +568,9 @@ a.mi:hover,button.mi:hover{background:var(--surface-2)}
     </label>
     <label class="pctl">Palette
       <select id="sel-palette"><option value="forest">Paper &amp; Forest (current)</option><option value="ink">Ink &amp; Ledger Blue (option)</option><option value="lagoon">Lagoon Teal (option)</option><option value="plum">Plum &amp; Blush (option)</option><option value="marigold">Marigold &amp; Charcoal (option)</option></select>
+    </label>
+    <label class="pctl">Identity
+      <select id="sel-identity"><option value="quiet">Resibo, quiet (chosen 2026-12-17)</option><option value="resibo">A · Resibo, Linaw the tarsier (2026-12-16, toned down)</option><option value="forest">Paper &amp; Forest (before 2026-12-16)</option><option value="kaya">B · Kaya Natin, Bitbit the ant (not chosen)</option><option value="kalasag">C · Kalasag, Kupkop the pangolin (not chosen)</option></select>
     </label>
     <label class="pctl">Signed in as
       <select id="sel-role">
@@ -760,7 +774,7 @@ const PERSONAS = {
 
 /* ---------- State ---------- */
 const S = {
-  device: window.innerWidth >= 900 ? 'desktop' : 'phone', theme: 'system', look: 'taxbuddy', palette: 'forest', online: true, notes: true, howOpen: false,
+  device: window.innerWidth >= 900 ? 'desktop' : 'phone', theme: 'system', look: 'taxbuddy', palette: 'forest', identity: 'quiet', online: true, notes: true, howOpen: false,
   dirScenario: 'normal', sendScenario: 'ok',
   /* Loading and busy feedback (2026-12-04): speed is the Response time control; waiting holds the indicators on screen
      (page, dir, chats); chatLive is false while the chat panel connects; busy names a button whose action is running. */
@@ -802,6 +816,35 @@ if (['taxbuddy', 'modern', 'ledger', 'neighbourly', 'clear'].indexOf(qs.get('loo
 /* Palette options for the Tax Buddy look: proposals for comparison. 'forest' is the current palette. */
 const PALETTES = { forest: 'Paper & Forest', ink: 'Ink & Ledger Blue', lagoon: 'Lagoon Teal', plum: 'Plum & Blush', marigold: 'Marigold & Charcoal' };
 if (PALETTES[qs.get('palette')]) S.palette = qs.get('palette');
+/* Identity directions (2026-12-16, F02 BD20): three proposals, each with its own colours, type, shapes and a mascot.
+   The owner chose A · Resibo the same day (F02 BD21), then on 2026-12-17 asked for a quiet version (F02 BD22): 'quiet'
+   is the default and the site follows it, with Resibo's colours and none of its devices or its mascot. 'resibo' keeps
+   the BD21 look for comparison; 'forest' is the design before it (Paper & Forest, with the palette options); B and C
+   stay for comparison, not chosen.
+   Styles: identity-directions/identity.css; mascots: identity-directions/<id>/<pose>.svg. */
+const IDENTITIES = {
+  forest: { name: 'Paper & Forest (before 2026-12-16)' },
+  quiet: { name: 'Resibo, quiet',
+    idea: 'simple, clean and professional: Resibo\'s receipt-paper surfaces and carbon-indigo ink on plain panels with one quiet border, no shadow and radii from the tokens. No mascot, no highlighter, no torn edge, no stamp, no carbon shadows. Quicksand stays.',
+    /* No eyebrow and a plain one-sentence title: the owner's choice of 2026-12-17 (BD22). */
+    heroLine: 'Find an independent accountant.',
+    heroSub: 'Compare independent accountants by service and experience. Message the one who fits when you\'re ready.' },
+  resibo: { name: 'A · Resibo', mascot: 'Linaw the tarsier',
+    idea: 'paperwork made friendly: bring your receipts, find your accountant. Receipt paper, carbon-indigo ink, a pink highlighter swipe, a perforated edge, carbon-copy shadows and a rubber-stamp label. Quicksand stays.',
+    eyebrow: 'Independent accountants', heroTitle: ['Bring your ', 'receipts', '. Find your accountant.'],
+    heroSub: 'Compare independent accountants by service and experience. Message the one who fits when you\'re ready.' },
+  kaya: { name: 'B · Kaya Natin', mascot: 'Bitbit the ant', wordFont: 'Rubik', wordWeight: 700,
+    idea: 'steady and sunny: we carry the heavy part, as ants carry many times their weight together. Sticker shapes with ink outlines and solid shadows, an apricot sun block, slate buttons, mango only as a small accent. Rubik replaces Quicksand.',
+    eyebrow: 'Kaya natin \'to · We\'ve got this', heroTitle: ['Heavy paperwork? Meet the accountants who ', 'carry it.', ''],
+    heroSub: 'Independent accountants across the Philippines. Compare services and experience for free, then message the one who fits.' },
+  kalasag: { name: 'C · Kalasag', mascot: 'Kupkop the pangolin', wordFont: 'Bricolage Grotesque', wordWeight: 700,
+    idea: 'calm protection: your papers stay between you and your accountant. A night-teal band with a scale pattern, layered sheets, sea-glass details. Bricolage Grotesque replaces Quicksand.',
+    eyebrow: 'Private by default', heroTitle: ['Your papers stay ', 'between the two of you', '.'],
+    heroSub: 'Find an independent accountant, talk it through in a private chat, and share service documents with them alone.' }
+};
+if (IDENTITIES[qs.get('identity')]) S.identity = qs.get('identity');
+/* Directory data as a URL setting too (2026-12-16), so the identity comparison page can frame the empty and failed states. */
+if (['normal', 'slow', 'empty', 'error'].indexOf(qs.get('dir')) >= 0) S.dirScenario = qs.get('dir');
 if (['a', 'b', 'c', 'd', 'e'].indexOf(qs.get('picture')) >= 0) S.picMode = qs.get('picture');
 /* Workspace navigation: 'current' (breadcrumb only) or 'side', the proposal of 2026-11-24 (not adopted). */
 if (['current', 'side'].indexOf(qs.get('wsnav')) >= 0) S.wsNav = qs.get('wsnav');
@@ -870,7 +913,10 @@ const ICONS = {
   /* Chat header, 2026-12-03: Report (a flag), Block (a circle with a slash) and More (three dots). */
   flag: '<path d="M5 21V4"/><path d="M5 4h11l-2.5 4.5L16 13H5"/>',
   block: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
-  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
+  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
+  /* Task status and rating stars, in place of typed ✓ ○ ★ characters (unslop ST-1, 2026-12-17). */
+  circle: '<circle cx="12" cy="12" r="8"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
 };
 const icon = (n, size) => '<svg class="ic" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
 
@@ -1055,7 +1101,11 @@ function startDirLoad() {
 }
 
 /* ---------- Shared fragments ---------- */
-const stateHTML = (ic, title, text, actions) => '<div class="state">' + icon(ic, 36) + '<h2>' + title + '</h2>' + (text ? '<p>' + text + '</p>' : '') + (actions || '') + '</div>';
+/* With an identity on, empty, failed and successful states show its mascot in place of the icon (F02 BD20). */
+const statePose = ic => !mascotOn() ? '' : { list: 'empty', search: 'empty', alert: 'sorry', check: 'success' }[ic] ||
+  (ic === 'user' || ic === 'chat' ? (S.me ? 'empty' : 'greet') : '');
+const stateHTML = (ic, title, text, actions) => { const pose = statePose(ic);
+  return '<div class="state' + (pose ? ' has-mascot' : '') + '">' + (pose ? mascotHTML(pose, 'state-mascot') : icon(ic, 36)) + '<h2>' + title + '</h2>' + (text ? '<p>' + text + '</p>' : '') + (actions || '') + '</div>'; };
 const offlineBanner = () => S.online ? '' : '<div class="banner warn" role="status">' + icon('wifiOff', 18) + '<div><strong>Connection lost.</strong> Your typed text is kept. Send it again when you\'re back online.</div></div>';
 const signinBtn = next => '<button class="btn primary" data-action="start-signin" data-next="' + esc(next) + '">Sign in</button>';
 /* Accountant chats option C keeps its Unread tab in the address. */
@@ -1087,14 +1137,28 @@ function statusbarHTML() {
     '<div class="urlbar" aria-hidden="true">' + addressPill() + '</div>';
 }
 /* Brand marks. The current palette uses the SVG files; a palette option draws the same paths inline so they take its tokens. */
-const altPalette = () => S.look === 'taxbuddy' && S.palette !== 'forest';
+const identityOn = () => S.look === 'taxbuddy' && S.identity !== 'forest';
+/* The quiet identity (F02 BD22) has no mascot; the BD20 directions keep theirs for comparison. */
+const mascotOn = () => identityOn() && S.identity !== 'quiet';
+/* The logo files are Resibo's colours since 2026-12-16 (F02 BD21); every other identity and palette uses the inline copy,
+   coloured by its tokens. */
+const altPalette = () => S.look === 'taxbuddy' && S.identity !== 'resibo' && S.identity !== 'quiet';
+/* An identity with its own typeface sets the wordmark in that face, as a proposal only; if one is chosen, the
+   wordmark is drawn as outlines like the current one (F02 BD20). */
+const wordmarkSVG = () => {
+  const I = identityOn() && IDENTITIES[S.identity];
+  if (!I || !I.wordFont) return WORDMARK_SVG;
+  return '<text x="62" y="37" font-family="' + I.wordFont + '" font-weight="' + I.wordWeight + '" font-size="35" letter-spacing="-0.5"><tspan class="lg-wm">Tax</tspan><tspan class="lg-wm2"> Buddy</tspan></text>';
+};
+/* The direction's mascot: decorative, so hidden from screen readers; every state keeps its words. */
+const mascotHTML = (pose, cls) => mascotOn() ? '<img class="mascot' + (cls ? ' ' + cls : '') + '" src="identity-directions/' + S.identity + '/' + pose + '.svg" alt="" aria-hidden="true">' : '';
 const MARK_SVG = '<path class="lg-bg" fill-rule="evenodd" d="M24 4A20 20 0 0 1 24 44H6.5A2.5 2.5 0 0 1 4 41.5V24A20 20 0 0 1 24 4ZM14.5 14H33.5A1.5 1.5 0 0 1 35 15.5V18.5A1.5 1.5 0 0 1 33.5 20H27V33.5A1.5 1.5 0 0 1 25.5 35H22.5A1.5 1.5 0 0 1 21 33.5V20H14.5A1.5 1.5 0 0 1 13 18.5V15.5A1.5 1.5 0 0 1 14.5 14Z"/>';
 const WORDMARK_SVG = '<g transform="translate(62 3) scale(.85)"><path class="lg-wm" d="M0 10.7L24 10.7A2.7 2.7 0 0 0 24 5.3L0 5.3A2.7 2.7 0 0 0 0 10.7ZM9.3 8L9.3 40A2.7 2.7 0 0 0 14.7 40L14.7 8A2.7 2.7 0 0 0 9.3 8ZM47.2 29A13.7 13.7 0 1 0 19.8 29A13.7 13.7 0 1 0 47.2 29ZM41.8 29A8.3 8.3 0 1 1 25.2 29A8.3 8.3 0 1 1 41.8 29ZM41.8 18L41.8 40A2.7 2.7 0 0 0 47.2 40L47.2 18A2.7 2.7 0 0 0 41.8 18ZM51.5 19.82L71.5 41.82A2.7 2.7 0 0 0 75.5 38.18L55.5 16.18A2.7 2.7 0 0 0 51.5 19.82ZM71.5 16.18L51.5 38.18A2.7 2.7 0 0 0 55.5 41.82L75.5 19.82A2.7 2.7 0 0 0 71.5 16.18Z"/><path class="lg-wm lg-wm2" d="M85.8 8L85.8 40A2.7 2.7 0 0 0 91.2 40L91.2 8A2.7 2.7 0 0 0 85.8 8ZM88.5 10.7L97.5 10.7A2.7 2.7 0 0 0 97.5 5.3L88.5 5.3A2.7 2.7 0 0 0 88.5 10.7ZM97.5 25.7A10.2 10.2 0 0 0 97.5 5.3L97.5 10.7A4.8 4.8 0 0 1 97.5 20.3ZM88.5 25.7L99.5 25.7A2.7 2.7 0 0 0 99.5 20.3L88.5 20.3A2.7 2.7 0 0 0 88.5 25.7ZM99.5 42.7A11.2 11.2 0 0 0 99.5 20.3L99.5 25.7A5.8 5.8 0 0 1 99.5 37.3ZM88.5 42.7L99.5 42.7A2.7 2.7 0 0 0 99.5 37.3L88.5 37.3A2.7 2.7 0 0 0 88.5 42.7ZM114.3 18L114.3 30A2.7 2.7 0 0 0 119.7 30L119.7 18A2.7 2.7 0 0 0 114.3 18ZM114.3 30A12.7 12.7 0 0 0 139.7 30L134.3 30A7.3 7.3 0 0 1 119.7 30ZM134.3 18L134.3 40A2.7 2.7 0 0 0 139.7 40L139.7 18A2.7 2.7 0 0 0 134.3 18ZM170.7 29A13.7 13.7 0 1 0 143.3 29A13.7 13.7 0 1 0 170.7 29ZM165.3 29A8.3 8.3 0 1 1 148.7 29A8.3 8.3 0 1 1 165.3 29ZM165.3 6L165.3 40A2.7 2.7 0 0 0 170.7 40L170.7 6A2.7 2.7 0 0 0 165.3 6ZM201.7 29A13.7 13.7 0 1 0 174.3 29A13.7 13.7 0 1 0 201.7 29ZM196.3 29A8.3 8.3 0 1 1 179.7 29A8.3 8.3 0 1 1 196.3 29ZM196.3 6L196.3 40A2.7 2.7 0 0 0 201.7 40L201.7 6A2.7 2.7 0 0 0 196.3 6ZM204.54 19.12L214.54 41.12A2.7 2.7 0 0 0 219.46 38.88L209.46 16.88A2.7 2.7 0 0 0 204.54 19.12ZM224.54 16.89L210.04 48.89A2.7 2.7 0 0 0 214.96 51.11L229.46 19.11A2.7 2.7 0 0 0 224.54 16.89Z"/></g>';
 const brandSymbolHTML = () => altPalette()
   ? '<svg class="brand-symbol brand-inline" viewBox="0 0 48 48" aria-hidden="true">' + MARK_SVG + '</svg>'
   : '<img class="brand-symbol symbol-light" src="assets/taxbuddy-icon.svg" alt=""><img class="brand-symbol symbol-dark" src="assets/taxbuddy-icon-dark.svg" alt="">';
 const brandLogoHTML = () => altPalette()
-  ? '<svg class="brand-logo brand-inline" viewBox="0 0 258 48" width="161" height="30" role="img" aria-label="Tax Buddy"><g transform="translate(0 -2)">' + MARK_SVG + '</g>' + WORDMARK_SVG + '</svg>'
+  ? '<svg class="brand-logo brand-inline" viewBox="0 0 258 48" width="161" height="30" role="img" aria-label="Tax Buddy"><g transform="translate(0 -2)">' + MARK_SVG + '</g>' + wordmarkSVG() + '</svg>'
   : '<img class="brand-logo symbol-light" src="assets/taxbuddy-logo-light.svg" width="161" height="30" alt="Tax Buddy"><img class="brand-logo symbol-dark" src="assets/taxbuddy-logo-dark.svg" width="161" height="30" alt="Tax Buddy">';
 const brandIconHTML = () => altPalette()
   ? '<svg class="brand-inline" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">' + MARK_SVG + '</svg>'
@@ -1466,7 +1530,7 @@ function signinHTML() {
   const lead = acc ? 'Sign in to send your message to ' + esc(firstName(acc.name)) + '.' + (draft ? ' It\'s saved and ready:' : '')
     : si.next === '#/me/profile' ? 'Sign in to create your accountant profile. You\'ll choose “I\'m an accountant” on the next step.'
     : 'Sign in to message accountants, or to publish your profile as an accountant.';
-  return '<div class="center-col"><span class="appdot xl" aria-hidden="true">' + brandSymbolHTML() + '</span><h2 class="h2">Welcome to Tax Buddy</h2><p>' + lead + '</p>' +
+  return '<div class="center-col signin-col">' + (mascotOn() ? mascotHTML('greet', 'signin-mascot') : '<span class="appdot xl" aria-hidden="true">' + brandSymbolHTML() + '</span>') + '<h2 class="h2">Welcome to Tax Buddy</h2><p>' + lead + '</p>' +
     (draft ? '<blockquote class="quote">' + esc(draft) + '</blockquote>' : '') +
     (si.error ? '<div class="banner danger inline" role="alert" style="margin-top:14px">' + icon('alert', 18) + '<div>' + esc(si.error) + '</div></div>' : '') +
     '<div class="stack"><button class="btn block" data-action="provider" data-provider="Google" data-fkey="p-google">Continue with Google</button>' +
@@ -1822,17 +1886,20 @@ function tone(name) {
   return 't' + (h % 3 + 1);
 }
 function heroHTML(desktop) {
-  const L = LOOKS[S.look], visitor = !S.me;
+  const L = LOOKS[S.look], visitor = !S.me, I = identityOn() && visitor ? IDENTITIES[S.identity] : null;
   const title = visitor ? L.heroTitle : 'Find an accountant';
-  const head = desktop ? '<h1 id="screen-title" tabindex="-1">' + esc(title) + '</h1>' : visitor ? '<h2 id="hero-t">' + esc(title) + '</h2>' : '';
-  const art = desktop && visitor ? '<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M18 20h29c9 0 13 5 13 12v43c-5-4-10-6-17-6H18z" stroke="currentColor" stroke-width="2"/><path d="M60 32c8-9 17-12 27-12v49c-10 0-19 2-27 6M27 33h17m-17 9h17m-17 9h17M70 37l9-4m-9 13 9-4m-9 13 9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 56A15 15 0 0 1 26 86H13A2 2 0 0 1 11 84V71A15 15 0 0 1 26 56Z" fill="currentColor" stroke="var(--hero-art)" stroke-width="3"/><path d="M19.5 63.5h13a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-4.25v10.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V68H19.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1z" fill="var(--hero-art)"/></svg><p>A little clarity.<br>A good conversation.</p><span>People behind the numbers</span></div>' : '';
+  /* Quiet (BD22): plain text, no highlighter, and no balanced wrapping (unslop KR-7, the owner's choice of 2026-12-17). */
+  const titleIn = I && I.heroLine ? esc(I.heroLine)
+    : I ? esc(I.heroTitle[0]) + '<span class="hl">' + esc(I.heroTitle[1]) + '</span>' + esc(I.heroTitle[2]) : esc(title);
+  const head = desktop ? '<h1 id="screen-title" tabindex="-1">' + titleIn + '</h1>' : visitor ? '<h2 id="hero-t">' + titleIn + '</h2>' : '';
+  const art = I ? (mascotOn() ? '<div class="hero-mascot">' + mascotHTML('main') + '</div>' : '') : desktop && visitor ? '<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M18 20h29c9 0 13 5 13 12v43c-5-4-10-6-17-6H18z" stroke="currentColor" stroke-width="2"/><path d="M60 32c8-9 17-12 27-12v49c-10 0-19 2-27 6M27 33h17m-17 9h17m-17 9h17M70 37l9-4m-9 13 9-4m-9 13 9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 56A15 15 0 0 1 26 86H13A2 2 0 0 1 11 84V71A15 15 0 0 1 26 56Z" fill="currentColor" stroke="var(--hero-art)" stroke-width="3"/><path d="M19.5 63.5h13a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-4.25v10.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V68H19.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1z" fill="var(--hero-art)"/></svg><p>A little clarity.<br>A good conversation.</p><span>People behind the numbers</span></div>' : '';
   return '<section class="hero' + (desktop ? ' wide' : '') + '" aria-label="Find an accountant"><div class="hero-intro">' +
-    (visitor ? '<span class="eyebrow">Independent accountants. Direct connections.</span>' : '') + head +
-    (visitor ? '<p class="hero-sub">' + esc(L.heroSub) + '</p>' : '') + '</div>' + art +
+    (visitor && !(I && I.heroLine) ? '<span class="eyebrow">' + (I ? esc(I.eyebrow) : 'Independent accountants. Direct connections.') + '</span>' : '') + head +
+    (visitor ? '<p class="hero-sub">' + esc(I ? I.heroSub : L.heroSub) + '</p>' : '') + '</div>' + art +
     '<form class="hero-search" role="search" method="get" action="#/directory" data-dir-form>' + searchHTML(desktop) + filterHTML(desktop) + '</form>' +
     (visitor ? '<p class="trustline">' + icon('lock', 14) + '<span>Free to browse. You only sign in when you send a message.</span></p>' : '') +
     (!desktop && visitor
-      ? '<div class="hero-actions"><button class="btn sm" data-action="toggle-how" data-fkey="how" aria-expanded="' + S.howOpen + '">How it works</button></div>' + (S.howOpen ? howHTML(false) : '')
+      ? '<div class="hero-actions"><button class="btn sm" data-action="toggle-how" data-fkey="how" aria-expanded="' + S.howOpen + '">How it works' + icon('chevron', 16) + '</button></div>' + (S.howOpen ? howHTML(false) : '')
       : '') + '</section>';
 }
 function filterHTML(desktop) {
@@ -2088,7 +2155,7 @@ function ratingOf(id) {
 }
 const countText = n => n + (n === 1 ? ' review' : ' reviews');
 const starsHTML = n => '<span class="stars" role="img" aria-label="' + (Math.round(n * 10) / 10) + ' out of 5 stars">' +
-  [1, 2, 3, 4, 5].map(i => '<span class="star' + (i <= Math.round(n) ? ' on' : '') + '" aria-hidden="true">★</span>').join('') + '</span>';
+  [1, 2, 3, 4, 5].map(i => '<span class="star' + (i <= Math.round(n) ? ' on' : '') + '" aria-hidden="true">' + icon('star', 15) + '</span>').join('') + '</span>';
 function ratingLine(id) {
   const r = ratingOf(id);
   return r.count ? starsHTML(r.avg) + '<strong>' + r.avg.toFixed(1) + '</strong><span class="muted">(' + countText(r.count) + ')</span>' : '<span class="muted">No reviews yet</span>';
@@ -2141,7 +2208,7 @@ function reviewPageHTML(accId) {
   const rv = S.review;
   return '<div class="form"><p>How was working with <strong>' + esc(p.name) + '</strong>?</p>' +
     '<fieldset><legend>Your rating</legend><div class="starpick" role="radiogroup" aria-label="Rating out of 5">' +
-    [1, 2, 3, 4, 5].map(i => '<button type="button" class="starbtn' + (i <= rv.stars ? ' on' : '') + '" role="radio" aria-checked="' + (rv.stars === i) + '" aria-label="' + i + (i === 1 ? ' star' : ' stars') + '" data-action="pick-star" data-n="' + i + '" data-fkey="star-' + i + '">★</button>').join('') +
+    [1, 2, 3, 4, 5].map(i => '<button type="button" class="starbtn' + (i <= rv.stars ? ' on' : '') + '" role="radio" aria-checked="' + (rv.stars === i) + '" aria-label="' + i + (i === 1 ? ' star' : ' stars') + '" data-action="pick-star" data-n="' + i + '" data-fkey="star-' + i + '">' + icon('star', 24) + '</button>').join('') +
     '</div>' + (rv.error ? '<span class="ferr" role="alert">' + esc(rv.error) + '</span>' : '') + '</fieldset>' +
     '<div class="field"><label for="rv-text">Your review <span class="req">(optional)</span></label><textarea id="rv-text" rows="5" maxlength="1000" data-fkey="rv-text" data-bind="review-text">' + esc(rv.text) + '</textarea>' +
     '<span class="hint">Shown publicly under the name “' + esc(shortName(S.me.name)) + '” Describe your own experience, and leave out private details. ' + first + ' can post one public reply.</span></div>' +
@@ -2487,7 +2554,11 @@ function notesHTML() {
   const li = x => '<li><span class="id">' + esc(x[0]) + '</span> ' + esc(x[1]) + '</li>';
   return '<h2>Screen notes: ' + esc(n.title) + '</h2><p class="muted small">IDs refer to docs/PRD.md, the ADRs and feature specs, including specs/client-services.</p>' +
     '<h3>Look</h3><p class="small"><strong>' + esc(L.name) + '</strong>: ' + esc(L.mood) + '. Tax Buddy is the current direction; earlier alternatives remain in the Look control. See prototypes/DESIGN-DIRECTIONS.md.</p>' +
-    (S.look === 'taxbuddy' ? '<h3>Palette</h3><p class="small"><strong>' + esc(PALETTES[S.palette]) + '</strong>: ' + (S.palette === 'forest' ? 'the current palette.' : 'a colour proposal for comparison, not chosen. Only colours change; Paper & Forest stays current until the owner decides.') + '</p>' : '') +
+    (S.look !== 'taxbuddy' ? '' : identityOn() ? '<h3>Identity</h3><p class="small"><strong>' + esc(IDENTITIES[S.identity].name) + '</strong>' + (IDENTITIES[S.identity].mascot ? ', with ' + esc(IDENTITIES[S.identity].mascot) : '') + ': ' + esc(IDENTITIES[S.identity].idea) +
+      (S.identity === 'quiet' ? ' Chosen by the owner on 2026-12-17 (F02 BD22) and built on the site; the hero has no eyebrow, a plain title and BD21\'s subtitle.'
+        : S.identity === 'resibo' ? ' Chosen by the owner on 2026-12-16 (F02 BD21), then toned down on 2026-12-17 (BD22: see Resibo, quiet). Kept for comparison.' : ' A proposal of 2026-12-16 (F02 BD20), not chosen: the owner chose A · Resibo. The hero\'s eyebrow, title and subtitle are sample wording.') +
+      ' Compare the three in identity-directions/index.html.</p>' : '<h3>Identity</h3><p class="small"><strong>Paper & Forest</strong>: the design before 2026-12-16, kept for comparison. The owner chose A · Resibo in its place (F02 BD21).</p>') +
+    (S.look === 'taxbuddy' && !identityOn() ? '<h3>Palette</h3><p class="small"><strong>' + esc(PALETTES[S.palette]) + '</strong>: ' + (S.palette === 'forest' ? 'the palette of the design before 2026-12-16.' : 'a colour proposal of 2026-11-12, not chosen.') + '</p>' : '') +
     (key === 'work' ? '<h3>Workspace navigation</h3><p class="small">' + (S.wsNav === 'side'
       ? '<strong>Side list (proposed 2026-11-24, not adopted).</strong> From 960 px, a list of your clients (or accountants) and their services sits beside the client and service pages, as the conversation list sits beside a chat. The breadcrumb names the client and the service, and on phones Back from a service goes to its client. Narrower frames show only the breadcrumb.'
       : '<strong>Breadcrumb only</strong>: the current design. Switch Workspace navigation to "Side list" to compare the proposal.') + '</p>' : '') +
@@ -2512,7 +2583,8 @@ function render() {
   app.querySelectorAll('[data-skey]').forEach(el => { scrollMem[el.dataset.skey] = el.scrollTop; });
   deviceEl.className = 'device ' + S.device;
   deviceEl.dataset.look = S.look;
-  deviceEl.dataset.palette = S.palette;
+  deviceEl.dataset.palette = identityOn() ? 'forest' : S.palette;
+  deviceEl.dataset.identity = S.look === 'taxbuddy' ? S.identity : 'forest';
   stageEl.classList.toggle('desk', S.device === 'desktop');
   app.innerHTML = buildApp();
   notesEl.hidden = !S.notes;
@@ -2577,8 +2649,11 @@ function syncToolbar() {
   $id('sel-palette').value = S.palette;
   $id('sel-picture').value = S.picMode;
   $id('sel-wsnav').value = S.wsNav;
-  $id('sel-palette').disabled = S.look !== 'taxbuddy';
-  $id('sel-palette').title = S.look === 'taxbuddy' ? 'Colour proposals for the Tax Buddy look' : 'Palette options apply to the Tax Buddy look only';
+  $id('sel-palette').disabled = S.look !== 'taxbuddy' || identityOn();
+  $id('sel-palette').title = identityOn() ? 'Palette options belong to Paper & Forest, the design before 2026-12-16' : S.look === 'taxbuddy' ? 'Colour proposals for the Tax Buddy look' : 'Palette options apply to the Tax Buddy look only';
+  $id('sel-identity').value = S.identity;
+  $id('sel-identity').disabled = S.look !== 'taxbuddy';
+  $id('sel-identity').title = S.look === 'taxbuddy' ? 'Resibo, quiet, chosen 2026-12-17 (F02 BD22); BD21\'s Resibo, the earlier design and the other proposals stay for comparison' : 'Identity directions apply to the Tax Buddy look only';
   $id('sel-role').value = !S.me ? 'visitor' : S.me.role === 'client' ? 'client'
     : Object.keys(PERSONAS).find(k => PERSONAS[k].accountantId && PERSONAS[k].accountantId === S.me.accountantId) || 'accountant';
   $id('sel-work-data').value = W.dataMode;
@@ -3055,6 +3130,7 @@ $id('net-off').addEventListener('click', () => { S.online = false; render(); });
 $id('sel-theme').addEventListener('change', e => { S.theme = e.target.value; applyTheme(); render(); });
 $id('sel-look').addEventListener('change', e => { S.look = e.target.value; render(); });
 $id('sel-palette').addEventListener('change', e => { S.palette = e.target.value; render(); });
+$id('sel-identity').addEventListener('change', e => { S.identity = e.target.value; render(); });
 $id('sel-picture').addEventListener('change', e => { S.picMode = e.target.value; S.pic = picBlank(); if (parseRoute().name === 'picture' && S.picMode !== 'd') go('#/me'); else render(); });
 $id('sel-dir').addEventListener('change', e => { S.dirScenario = e.target.value; resetDir(); render(); });
 $id('sel-speed').addEventListener('change', e => { S.speed = e.target.value; if (S.speed === 'usual') { clearTimeout(liveTimer); S.chatLive = true; } render(); });
