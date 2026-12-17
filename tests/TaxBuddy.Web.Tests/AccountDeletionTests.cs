@@ -91,6 +91,18 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
             .SendAsync(new ChatViewer(accountant.Id, AccountRole.Accountant), conversation, null, Guid.NewGuid(), "Still there?");
         Assert.Equal(SendOutcome.Blocked, reply.Outcome);
 
+        // A tab the client left open can't lift the block or start another chat (D07).
+        var chats = scope.ServiceProvider.GetRequiredService<ChatService>();
+        Assert.False(await chats.SetBlockAsync(client.Id, conversation, blocked: false));
+        Assert.Equal(SendOutcome.Blocked, (await chats.SendAsync(new ChatViewer(accountant.Id, AccountRole.Accountant), conversation, null, Guid.NewGuid(), "Hello?")).Outcome);
+        var other = await RegisterAsync(AccountRole.Accountant, "Rosa Lim");
+        var otherProfile = await ListProfileAsync(other.Id, "Rosa Lim");
+        Assert.Equal(SendOutcome.Blocked, (await chats.SendAsync(new ChatViewer(client.Id, AccountRole.Client), null, otherProfile, Guid.NewGuid(), "Hello?")).Outcome);
+        await using (var db = app.Schema.CreateContext())
+        {
+            Assert.False(await db.Conversations.AnyAsync(c => c.ClientAccountId == client.Id && c.AccountantAccountId == other.Id));
+        }
+
         // Signing in again with the same Google account starts a new registration.
         var again = app.Factory.CreateHttpsClient();
         Assert.Equal(HttpStatusCode.NoContent, (await again.GetAsync(TestExternalSignIn.Address(client.Key, client.Email, client.Name))).StatusCode);
@@ -256,7 +268,8 @@ public sealed class AccountDeletionTests(EmptyAppFixture app) : IClassFixture<Em
         var fields = HiddenFields(page, "How will you use Tax Buddy?");
         fields["Form.Role"] = AccountRoles.ValueOf(role);
         fields["Form.Agree"] = "true";
-        Assert.Equal("/terms", Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
+        Assert.Equal(TaxBuddy.Web.Components.Pages.RegisterPage.AfterRegistration(role, "/terms"),
+            Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
         await using var db = app.Schema.CreateContext();
         return new Person(client, (await db.Users.SingleAsync(u => u.Email == email)).Id, key, email, name);
     }

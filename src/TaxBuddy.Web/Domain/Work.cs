@@ -389,4 +389,20 @@ public static class WorkRules
         ServiceTaskStatus.WaitingForClient => "Waiting for client",
         _ => "Completed",
     };
+
+    /// <summary>
+    /// One history line for a checklist save (CS32): up to 30 titles of 120 characters don't fit the 1000-character
+    /// column, so whole entries are dropped from the end and counted as "and N more".
+    /// </summary>
+    public static string StatusNote(IReadOnlyList<string> changes)
+    {
+        for (var shown = changes.Count; ; shown--)
+        {
+            var note = string.Join("; ", changes.Take(shown)) + (shown < changes.Count ? $"; and {changes.Count - shown} more" : "");
+            if (note.Length <= Note || shown == 1)
+            {
+                return note;
+            }
+        }
+    }
 }

@@ -43,6 +43,7 @@ A signed-in person deletes their own account on the site, after confirming. The 
 | AD10 / SDD | A visitor opens `/account/delete`; a post comes without the form's token | Visitor: asked to sign in. Post: refused, nothing changes | Web test |
 | AD11 / R16 | Someone who hasn't agreed to the current terms opens `/account/delete` | Not redirected to agree first: they can leave without accepting new terms | Web test |
 | AD12 / BR18, [PRD D31](../../docs/PRD.md#open-decisions) (2026-12-03) | They press "Delete my account" twice (a double click), so the second post still carries the session | Deleted once. Both posts sign out and go to "Your account was deleted". Before, the second was sent to sign in, because its account was already deleted ([evidence](../../docs/delivery/evidence/2026-12-03-d31-repeated-posts.md)) | Web test (`RepeatedPostTests`) |
+| AD13 / [PRD D07](../../docs/PRD.md#open-decisions) (2026-12-17) | A chat tab the person left open, whose live connection outlasts sign-out, presses Unblock or sends a first message to another accountant | Refused: the block that deletion set stays, and no conversation is created. Before, Unblock lifted it, so the other person could reply again (found by the 2026-12-17 audit) | Web test (`AccountDeletionTests`) |
 
 ## State, dependencies, and unresolved decisions
 

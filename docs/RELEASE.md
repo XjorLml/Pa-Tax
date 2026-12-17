@@ -30,7 +30,7 @@ docker build --build-arg VERSION=$(git rev-parse --short HEAD) -t taxbuddy-web .
 
 The [Dockerfile](../Dockerfile) has four stages:
 1. Node builds the Tailwind styles.
-2. The .NET SDK 11.0.100 (as `global.json` pins) publishes the app with `SkipTailwind=true` and makes the EF migration bundle with the pinned `dotnet-ef` 10.0.15.
+2. The .NET SDK 11.0.100 (as `global.json` pins) publishes the app with `SkipTailwind=true` and makes the EF migration bundle with the pinned `dotnet-ef` 10.0.16.
 3. `migrations` holds that bundle.
 4. `runtime` (the default) runs the framework-dependent app on `mcr.microsoft.com/dotnet/aspnet:11.0.0` as a non-root user, on port 8080.
 

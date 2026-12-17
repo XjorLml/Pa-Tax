@@ -200,7 +200,7 @@ public sealed class WorkService(IWorkStore store, IClock clock)
                 }
             }
 
-            return lines.Count == 0 ? [] : [(string.Join("; ", lines), false)];
+            return lines.Count == 0 ? [] : [(WorkRules.StatusNote(lines), false)];
         }, cancellationToken);
 
     /// <summary>

@@ -20,6 +20,7 @@ Scope and scenarios: [spec](spec.md). Sequence: [plan](plan.md).
 
 - [x] AD01–AD11 pass, with the whole suite ([evidence](../../docs/delivery/evidence/2026-11-23-f12-f13.md)).
 - [x] Release build with 0 warnings; documentation and prototype checkers pass.
+- [x] AD13: a tab left open after deletion can't unblock or start a chat (2026-12-17; [evidence](../../docs/delivery/evidence/2026-12-17-audit-must-fixes.md)).
 
 ## Browser verification
 

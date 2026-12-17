@@ -14,8 +14,8 @@ State on 2026-11-13: the solution exists, and F01 builds, tests and runs in WSL2
 | .NET SDK | 11.0.100, user-level in `~/.dotnet` beside SDK 10.0.404, installed with Microsoft's `dotnet-install.sh --version 11.0.100`. `~/.bashrc` sets `DOTNET_ROOT` and `PATH`. Runtimes 11.0.0 (ASP.NET Core and .NET). 2026-11-16: reinstalled the same way in the Ubuntu 26.04 distribution (SDK 11.0.100 only); `~/.bashrc` again sets `DOTNET_ROOT` and `PATH` (checked in a new shell). Windows also has SDK 11.0.100 | `dotnet --list-sdks`, `dotnet --list-runtimes`, 2026-11-12 and 2026-11-16 |
 | `global.json` | `11.0.100`, `rollForward: disable`, `allowPrerelease: false` | Repository root, 2026-11-13 |
 | Solution | `TaxBuddy.slnx`: `src/TaxBuddy.Web`, `tests/TaxBuddy.Tests`, `tests/TaxBuddy.Web.Tests`. Shared settings in `Directory.Build.props` (nullable on, implicit usings, warnings treated as errors) and `.editorconfig` | Scaffold, 2026-11-13 |
-| Data access | EF Core **10.0.15** (long-term support) with `Npgsql.EntityFrameworkCore.PostgreSQL` **10.0.3**. Npgsql's EF Core 11 provider was only `11.0.0-rc.3` on 2026-11-13, so the stable 10.x pair is used on .NET 11. Move both to 11 when Npgsql ships 11.0.0 | `dotnet package search`, 2026-11-13 |
-| EF command-line tool | `dotnet-ef` 10.0.15 as a local tool in `dotnet-tools.json` at the repository root; `dotnet tool restore` installs it | Scaffold, 2026-11-13 |
+| Data access | EF Core **10.0.16** (long-term support) with `Npgsql.EntityFrameworkCore.PostgreSQL` **10.0.3**. Npgsql's EF Core 11 provider was only `11.0.0-rc.3` on 2026-11-13, so the stable 10.x pair is used on .NET 11. Move both to 11 when Npgsql ships 11.0.0. EF Core, Identity's EF store and `dotnet-ef` moved from 10.0.15 to 10.0.16 together on 2026-12-17, for the advisories GHSA-47j5-f64q-w7xc (moderate) and GHSA-fq9x-gv3c-8fxr (high) on Identity 10.0.15 | `dotnet package search`, 2026-11-13; NuGet audit, 2026-12-17 |
+| EF command-line tool | `dotnet-ef` 10.0.16 as a local tool in `dotnet-tools.json` at the repository root; `dotnet tool restore` installs it | Scaffold, 2026-11-13 |
 | Tests | xUnit 2.9.3, xunit.runner.visualstudio 3.1.5, Microsoft.NET.Test.Sdk 17.14.1 (the template's versions); Microsoft.AspNetCore.Mvc.Testing 11.0.0 | Project files, 2026-11-13 |
 | Styles | Tailwind CSS **4.3.3** with `@tailwindcss/cli` 4.3.3 through npm (lock file `src/TaxBuddy.Web/package-lock.json`). 4.3.5 was a week old on 2026-11-13, so the older stable release was pinned. Node 24.16.0 and npm 11.13.0 in WSL; Node 22+ is enough | `npm view`, 2026-11-13 |
 | Container tooling | Docker Engine 29.10.1 with the Compose plugin v5.8.0, in WSL, installed by the owner. It was first used on 2026-12-03, for the [shared-proxy check](delivery/evidence/2026-12-03-shared-proxy-xjordev.md). It isn't on Windows, and Docker Desktop isn't needed. (On 2026-11-24 neither had Docker.) Docker isn't needed for development or tests: data tests use throwaway schemas in the development database. The image ([Dockerfile](../Dockerfile)) is built on the OCI VM, which has Docker 29.10.1 and Compose 5.8.1 since 2026-12-05 ([ADR 012](adr/012-oci-compute-docker-host.md), [RELEASE](RELEASE.md#publish-recipe)) | 2026-11-13; 2026-11-24; `docker --version`, 2026-12-05 |
@@ -68,7 +68,7 @@ Host preparation, done in WSL on 2026-11-12 and 2026-11-13:
 Then, from the repository root (bash in WSL; all executed on 2026-11-13):
 
 ```bash
-dotnet tool restore                                   # dotnet-ef 10.0.15
+dotnet tool restore                                   # dotnet-ef 10.0.16
 (cd src/TaxBuddy.Web && npm ci)                       # Tailwind 4.3.3; the build runs it
 dotnet build TaxBuddy.slnx -c Release                 # warnings are errors
 dotnet test TaxBuddy.slnx -c Release -m:1             # one test project at a time; data tests use throwaway schemas in the development database
@@ -86,7 +86,7 @@ dotnet run --project src/TaxBuddy.Web --launch-profile http   # http://localhost
 - Check in `.editorconfig` with nullable reference types enabled and warnings reviewed. Use `Directory.Build.props` only for settings shared by all projects.
 - Use explicit package versions. Consider `Directory.Packages.props` when shared versions become repetitive.
 - Lock files: decided at scaffold, 2026-11-13. The npm lock file is committed. NuGet lock files are not used yet; adopt them with CI ([NuGet dependency locking](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)).
-- EF Core packages: the web project references `Microsoft.EntityFrameworkCore.Relational` 10.0.15 directly, so the test projects resolve the same EF Core version as the design-time tools. Without it the tests resolved 10.0.4 and failed to compile.
+- EF Core packages: the web project references `Microsoft.EntityFrameworkCore.Relational` 10.0.16 directly, so the test projects resolve the same EF Core version as the design-time tools. Without it the tests resolved 10.0.4 and failed to compile.
 - Secrets come from `dotnet user-secrets` locally and the host's secret store in production; never from tracked files.
 - Build output and local data files stay ignored (see `.gitignore`).
 

@@ -1,6 +1,9 @@
 using System.Net;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using TaxBuddy.TestSupport;
+using TaxBuddy.Web.Application.Chat;
+using TaxBuddy.Web.Application.Work;
 using TaxBuddy.Web.Domain;
 using TaxBuddy.Web.Services;
 using TaxBuddy.Web.Tests.Support;
@@ -443,6 +446,33 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         var visitor = await app.Factory.CreateHttpsClient().GetHtmlAsync("/account");
         Assert.Contains("You're browsing as a visitor", visitor);
         Assert.DoesNotContain("<a class=\"mi\" href=\"/workspace\">", visitor);
+    }
+
+    [DatabaseFact]
+    public async Task Thirty_long_tasks_saved_at_once_make_one_history_line_that_fits()
+    {
+        // CS32: 30 changes with 120-character titles used to make a line of almost 4000 characters, which the 1000-character column refused.
+        var (accountant, _, id) = await AcceptedAsync("Bookkeeping");
+        var viewer = new ChatViewer(accountant.Id, AccountRole.Accountant);
+        using var scope = app.Factory.Services.CreateScope();
+        var work = scope.ServiceProvider.GetRequiredService<WorkService>();
+        for (var i = WorkRules.StartingTasks.Length; i < WorkRules.TasksPerService; i++)
+        {
+            Assert.Equal(WorkOutcome.Done, (await work.AddTaskAsync(viewer, id, $"{i:00}{new string('x', WorkRules.TaskTitle - 2)}", Guid.NewGuid())).Outcome);
+        }
+
+        ServiceEngagement service;
+        await using (var db = app.Schema.CreateContext())
+        {
+            service = await db.ServiceEngagements.AsNoTracking().Include(e => e.Tasks).SingleAsync(e => e.Id == id);
+        }
+
+        var saved = await work.SaveStatusesAsync(viewer, id, service.Version, service.Tasks.ToDictionary(t => t.Id, _ => ServiceTaskStatus.WaitingForClient));
+
+        Assert.Equal(WorkOutcome.Done, saved);
+        await using var check = app.Schema.CreateContext();
+        var line = await check.ServiceUpdates.SingleAsync(u => u.EngagementId == id && u.Text.Contains("Waiting for client"));
+        Assert.EndsWith(" more", line.Text);
     }
 
     private sealed record Person(HttpClient Client, Guid Id, AccountantId? ProfileId = null);

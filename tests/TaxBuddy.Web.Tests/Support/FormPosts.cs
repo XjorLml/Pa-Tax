@@ -65,7 +65,8 @@ public static class TestAccounts
         fields["Form.Role"] = AccountRoles.ValueOf(role);
         fields["Form.Agree"] = "true";
         var registered = await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields));
-        Assert.Equal("/terms", FormPosts.Target(registered));
+        // Registration redirects with a notice since CS26 (2026-12-08); this helper only needs it to succeed.
+        Assert.Equal(TaxBuddy.Web.Components.Pages.RegisterPage.AfterRegistration(role, "/terms"), FormPosts.Target(registered));
         return FormPosts.Cookies(registered).Single(c => c.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
     }
 }
