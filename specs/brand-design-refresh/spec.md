@@ -627,7 +627,7 @@ Owner walkthrough pending (G9).
 | BD25b / owner decision 2026-12-17 | Look at the icons in the rail, the tabs, the top bar, rows and pills | Lines 1.7 px; 21 px in the rail, 20 px in the tabs, 18 px on the theme switch; the new chat bubble | Prototype checker; running site |
 | BD25c / owner decision 2026-12-17 | The same pages | No horizontal overflow; phone controls at least 44 px; the titles still fit | Prototype checker; running site |
 
-**Result, 2026-12-17 (agent-observed, uncommitted):** built in the prototype and the site. The prototype checker passed 529 of 529, the web tests 241 of 241 and the unit tests 244 of 244. On 80 views of the running site, BD25a and BD25b held: body 14 px in Quicksand, buttons 13.5 px, labels 11 px, page titles 28 to 37.44 px, every icon with 1.7 px lines at 21, 20 and 18 px by place. BD25c held except on My profile at 320 px, where the two month fields overflow by 17 px. That overflow predates BD25 (26 px at the old 15 px text) and is not fixed here. Owner walkthrough pending. ([Evidence](../../docs/delivery/evidence/2026-12-17-f02-bd25-sizes-icons.md).)
+**Result, 2026-12-17 (agent-observed; committed on 2026-12-18 in `d7c12d9`):** built in the prototype and the site. The prototype checker passed 529 of 529, the web tests 241 of 241 and the unit tests 244 of 244. On 80 views of the running site, BD25a and BD25b held: body 14 px in Quicksand, buttons 13.5 px, labels 11 px, page titles 28 to 37.44 px, every icon with 1.7 px lines at 21, 20 and 18 px by place. BD25c held except on My profile at 320 px, where the two month fields overflow by 17 px. That overflow predates BD25 (26 px at the old 15 px text) and is not fixed here. Owner walkthrough pending. ([Evidence](../../docs/delivery/evidence/2026-12-17-f02-bd25-sizes-icons.md).)
 
 ## Account menu, proposed 2026-12-18 (BD26)
 
@@ -675,7 +675,7 @@ Owner walkthrough pending (G9).
 | BD26e / proposal | A browser without popover support | The pill is the link to Account, as today | Running site with the feature hidden |
 | BD26f / DESIGN | Phones; reduced motion; light and dark | Phones unchanged; nothing moves with reduced motion; text and focus meet contrast | Prototype checker; running site |
 
-**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`SiteUser`, `app.css`, the module script). The prototype checker passes 547 of 547 and the web tests 251 of 251, including `TopBarTests`. On the running site in Chromium, with signed-in pages saved by the tests:
+**Result, 2026-12-18 (agent-observed, committed in `d7c12d9`, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`SiteUser`, `app.css`, the module script). The prototype checker passes 547 of 547 and the web tests 251 of 251, including `TopBarTests`. On the running site in Chromium, with signed-in pages saved by the tests:
 - BD26a: the menu opens 8 px under the button with right edges aligned, 260 px wide, rows 44 px; three links and Sign out for a client, plus My profile and portfolio for an accountant.
 - BD26b: by keyboard, Enter opens it, Tab moves to Account, Escape closes it and focus is back on the button. A click outside was checked only by the prototype checker.
 - BD26c: the menu's form signs out to `/?notice=signed-out` (web test).
@@ -713,7 +713,7 @@ Deviations and limits:
 | BD27d / C03 | Script off | It still works: a plain form | Running site |
 | BD27e / DESIGN | Keyboard and screen reader names; light and dark | The field has a name, a visible focus ring and contrast | Prototype checker; running site |
 
-**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`TopSearch` in `MainLayout`'s top bar, `app.css`).
+**Result, 2026-12-18 (agent-observed, committed in `d7c12d9`, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`TopSearch` in `MainLayout`'s top bar, `app.css`).
 - BD27a: on the live site, typing "cebu" in the field on About and pressing Enter showed `/?q=cebu` with "cebu" in the directory's field.
 - BD27b: an empty search answers with the directory (web test).
 - BD27c: not on the directory (web test, prototype checker); hidden at 880 px; the top bar isn't on phones.
