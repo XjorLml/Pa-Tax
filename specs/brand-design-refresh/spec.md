@@ -797,7 +797,7 @@ Owner walkthrough pending.
 | BD32b / owner | The user has a picture | The picture fills the circle | Running site |
 | BD32c / BD26 | Open the menu; on Account; with the keyboard | The chevron turns up; Account rings the circle in green; focus shows | Prototype checker; running site |
 
-**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd32-round-avatar-button.md)):** built in the prototype, then the site (`SiteUser`'s chevron wrapper and `app.css`). The prototype checker passes 564 of 564, with two BD32 checks (and BD31's logo checks in the tree), the web tests 252 of 252 and the unit tests 244 of 244. On the running site at 1440 light and 1024 dark: the button 48 × 48 with no background, the avatar a 48 px circle, the disc 20 × 20 over its lower right edge, 6 px clear of the theme switch; the green ring on Account; the chevron turned up with the menu open; a picture clipped to the circle; no overflow. Owner walkthrough pending.
+**Result, 2026-12-18 (agent-observed, committed in `5c8507b`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd32-round-avatar-button.md)):** built in the prototype, then the site (`SiteUser`'s chevron wrapper and `app.css`). The prototype checker passes 564 of 564, with two BD32 checks (and BD31's logo checks in the tree), the web tests 252 of 252 and the unit tests 244 of 244. On the running site at 1440 light and 1024 dark: the button 48 × 48 with no background, the avatar a 48 px circle, the disc 20 × 20 over its lower right edge, 6 px clear of the theme switch; the green ring on Account; the chevron turned up with the menu open; a picture clipped to the circle; no overflow. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 
