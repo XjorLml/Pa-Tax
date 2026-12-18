@@ -737,7 +737,7 @@ The owner walkthrough is not done.
 | BD28c / owner | Desktop, signed in | The top bar's button is the avatar and the chevron; the name is not shown but names the button | Web test (markup); running site |
 | BD28d / DESIGN | Phones | Unchanged: the tab bar keeps its labels; the top bar isn't shown | Prototype checker; running site |
 
-**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd28-icons-only.md)):** built in the prototype, then the site, as CSS and two `sr-only` spans; the rail's markup is unchanged. The prototype checker passes 549 of 549 and the web tests 251 of 251, with `TopBarTests` checking the hidden name. On the running site at 800 to 1440 px in both themes: rail items 60 × 60 px with every label hidden and present, the disc on the current icon, the account button 77 × 48 px with no visible text and named "Olive Reyes, account menu"; phones unchanged; no overflow. Owner walkthrough pending.
+**Result, 2026-12-18 (agent-observed, committed in `7c972d8`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd28-icons-only.md)):** built in the prototype, then the site, as CSS and two `sr-only` spans; the rail's markup is unchanged. The prototype checker passes 549 of 549 and the web tests 251 of 251, with `TopBarTests` checking the hidden name. On the running site at 800 to 1440 px in both themes: rail items 60 × 60 px with every label hidden and present, the disc on the current icon, the account button 77 × 48 px with no visible text and named "Olive Reyes, account menu"; phones unchanged; no overflow. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 
