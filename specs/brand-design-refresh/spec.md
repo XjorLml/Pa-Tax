@@ -558,7 +558,7 @@ The name "Signal" is the agent's working label for this look (charcoal and signa
   - **Unchanged:** the links' addresses, their accessible names (the visible label is in the name), `aria-current`, and which item is current (NavSection, plus Dashboard).
 - **Motion:**
   - One easing token, `--ease` (`cubic-bezier(.22, 1, .36, 1)`).
-  - **The disc and the tab pill:** CSS moves them from a position index that the server writes (`--i`), over 450 ms. This needs no script. On Blazor's enhanced navigation the layout's elements stay in the page and only the index changes, so the move animates. A full page load starts in place.
+  - **The disc and the tab pill:** CSS moves them from a position index that the server writes (`--i`), over 450 ms. Since 2026-12-18 they stretch and snap instead ([BD30](#worm-style-navigation-indicator-2026-12-18-bd30)). This needs no script. On Blazor's enhanced navigation the layout's elements stay in the page and only the index changes, so the move animates. A full page load starts in place.
   - **Entrances:** the page's content blocks rise 16 px and fade in over 600 ms. Cards and tiles in a grid follow one another 60 ms apart; from the seventh on they arrive together, so nothing waits longer than 300 ms.
     - The navigation, the top bar, the app bar and the footer don't move.
     - A full page load plays the entrances from the server's markup. After an enhanced navigation, the page script replays them, because Blazor keeps the elements it can reuse.
@@ -738,6 +738,49 @@ The owner walkthrough is not done.
 | BD28d / DESIGN | Phones | Unchanged: the tab bar keeps its labels; the top bar isn't shown | Prototype checker; running site |
 
 **Result, 2026-12-18 (agent-observed, committed in `7c972d8`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd28-icons-only.md)):** built in the prototype, then the site, as CSS and two `sr-only` spans; the rail's markup is unchanged. The prototype checker passes 549 of 549 and the web tests 251 of 251, with `TopBarTests` checking the hidden name. On the running site at 800 to 1440 px in both themes: rail items 60 × 60 px with every label hidden and present, the disc on the current icon, the account button 77 × 48 px with no visible text and named "Olive Reyes, account menu"; phones unchanged; no overflow. Owner walkthrough pending.
+
+## No breadcrumb on the workspace list, 2026-12-18 (BD29)
+
+**Decided 2026-12-18 by the owner**, with a screenshot of the Clients page: "redesign this thing since [it] looks redundant". On the list itself (Clients for an accountant, My accountants for a client) the breadcrumb held one link, the list's own name, right above the same name as the title.
+
+- The list has no breadcrumb; the title stands alone, 28 px under the top bar, as on the dashboard (one shared rule for a workspace title with nothing above it).
+- Client services, Service progress, Request a service and the workspace's not-found states keep their breadcrumb, which leads back to the list.
+- Phones are unchanged: the breadcrumb was already hidden there, and the app bar carries the title.
+- The prototype's default frame changed the same way. Its "Page titles" options (2026-11-26, not adopted) stay as they were.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD29a / owner | Desktop, Clients or My accountants | The title alone, no breadcrumb | Prototype checker; web test; running site |
+| BD29b / DESIGN | Desktop, a service or a client's page | The breadcrumb back to the list stays | Prototype checker; web test |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd29-no-list-breadcrumb.md)):** built in the prototype, then the site (`WorkFrame`, `app.css`). The prototype checker passes 551 of 551, the web tests 251 of 251 and the unit tests 244 of 244. On the running site, Clients has its title alone, 60 px under the top bar as the dashboard's, in both themes; a service keeps "My accountants / Service progress"; no overflow. Owner walkthrough pending.
+
+## Worm-style navigation indicator, 2026-12-18 (BD30)
+
+**Decided 2026-12-18 by the owner**, in a written request: the rail's ink disc and the phone tab bar's ink pill "stretch and snap" to the new item instead of sliding. The Trelio demo was only the inspiration: no code, curves or assets were copied from it.
+
+- **The move:** the leading edge travels to the new item first, so the mark stretches across the items between. The trailing edge then catches up, and the mark settles as the 48 px circle on the rail or the full tab on phones. Moving up or left mirrors moving down or right. The ends stay round while stretched (24 px radius); the edges move, nothing is scaled.
+- **Timing:** the leading edge takes 220 ms, easing out (`--ease`); the trailing edge 400 ms, easing in and out. The whole move takes 400 ms.
+- **When:** only on a move between pages by enhanced navigation. A full page load, reduced motion, a browser without script or without registered custom properties all show the mark in place. A second click mid-move continues from where the mark is (unslop KR-13).
+- **Colours:** the current item's icon keeps `--on-pill`. The icons the mark passes over keep their muted colour on ink for that moment.
+- **How:** CSS only. Two registered numbers, `--nav-lead` and `--nav-trail`, both follow the server's `--i` with different transitions; the mark's top and height (left and width on phones) come from the smaller of the two and their difference. The page script and the render modes are unchanged.
+- **Prototype:** it redraws the app on each route, so `slide()` plays the same shape as one Web Animations animation of three keyframes: the start, the stretch (at 55 %, 220 ms) and the end.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD30a / owner | Desktop, an accountant, Dashboard to Clients (three items down) with motion | The bottom edge reaches Clients first, so the disc covers Accountants and Chats; then the top catches up and the disc ends as a 48 px circle on Clients, in about 400 ms | Prototype checker; running site, sampled each frame |
+| BD30b / owner | The same move back up | Mirrored: the top edge leads, the bottom stays on Clients until it follows | Prototype checker; running site |
+| BD30c / KR-13 | A second item clicked mid-move | The mark continues from where it is, with no jump back to an item | Prototype checker; running site |
+| BD30d / owner, KR-15 | A full page load; reduced motion | The mark shows in place, with no movement | Prototype checker (reduced motion); running site |
+| BD30e / owner | A phone, Dashboard to Clients | The pill stretches sideways over Chats and ends as the Clients tab | Prototype checker at 390 px; running site at 390 px |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd30-worm-indicator.md)):** built in the prototype, then the site (`Styles/app.css` only). The prototype checker passes 560 of 560 (nine BD30 checks), the web tests 251 of 251 and the unit tests 244 of 244. On the running site, sampled each frame during enhanced moves: Dashboard to Clients peaks at 211 px tall, settles 400 ms after the page changes, and ends 48 × 48 on the Clients icon; the move back gives the same heights frame by frame; a second click at 150 ms continues from where the disc was. With reduced motion, and on a full load, the disc is in place from the first frame. On a phone the pill spans Dashboard to Clients at 160 ms and ends on the Clients tab. Observed and recorded:
+- the icons under the stretched mark read as passing under it, muted on ink; that looks intended rather than wrong;
+- the new current icon turns to `--on-pill` over 150 ms, a little before the leading edge fully covers it: at 70 ms the lower part of the Clients icon shows pale on the light rail (dark on the dark rail) for under 100 ms. Left as it is; say if it should wait for the disc;
+- the site's trailing edge eases in from the start, while the prototype's keyframes hold it until 220 ms, so the site's peak (211 px) is a little shorter than the prototype's full span (234 px);
+- without registered custom properties the mark is reasoned to appear in place (unregistered custom properties don't transition); this was not measured.
+
+Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 

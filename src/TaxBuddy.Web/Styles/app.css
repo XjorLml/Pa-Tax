@@ -201,6 +201,22 @@
   --color-ok-soft: var(--ok-soft);
 }
 
+/* F02 BD30 (2026-12-18; prototype taxbuddy.css): the navigation's ink disc and pill move as a worm. Two numbers follow
+   the current item's index (--i, written by the server): the leading edge's in 220 ms, the trailing edge's in 400 ms,
+   and the mark spans from one to the other. An enhanced move patches --i in place, so they transition; on a full load
+   they start where they are. Without @property they are plain copies of --i, and the mark simply appears in place. */
+@property --nav-lead {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --nav-trail {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer base {
   html {
     background: var(--app-bg);
@@ -443,6 +459,14 @@
     border-radius: 18px;
   }
 
+  /* BD30: the leading edge reaches the new item in 220 ms, the trailing edge follows in 400 ms. */
+  .railnav,
+  .tabbar {
+    --nav-lead: var(--i, 0);
+    --nav-trail: var(--i, 0);
+    transition: --nav-lead 220ms var(--ease), --nav-trail 400ms cubic-bezier(.65, 0, .35, 1);
+  }
+
   /* The step is an item's height plus the gap: the disc moves by whole steps (--i, written by the server). F02 BD28
      (2026-12-18): icons only, so an item is the 48 px circle with 6 px around it. */
   .railnav {
@@ -517,18 +541,18 @@
     white-space: nowrap;
   }
 
-  /* The ink disc under the current item. It slides when an enhanced navigation changes --i in place. */
+  /* The ink disc under the current item: 48 px at the trailing edge, stretched to the leading one (BD30). Round ends at
+     any length, since the edges move instead of a scale. */
   .rail-disc {
     position: absolute;
-    top: 12px;
+    top: calc(12px + min(var(--nav-lead), var(--nav-trail)) * var(--rail-step));
     left: calc(50% - 24px);
     width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    height: calc(48px + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead)) * var(--rail-step));
+    border-radius: 24px;
     background: var(--pill);
     opacity: 0;
-    transform: translateY(calc(var(--i, 0) * var(--rail-step)));
-    transition: transform .45s var(--ease), opacity .2s;
+    transition: opacity .2s;
     pointer-events: none;
   }
 
@@ -842,17 +866,17 @@
     font-weight: 700;
   }
 
+  /* One tab wide at the trailing edge, stretched to the leading one (BD30). */
   .tab-pill {
     position: absolute;
     top: 6px;
     bottom: 6px;
-    left: 6px;
-    width: calc((100% - 12px) / var(--n, 4));
+    left: calc(6px + min(var(--nav-lead), var(--nav-trail)) * (100% - 12px) / var(--n, 4));
+    width: calc((100% - 12px) / var(--n, 4) * (1 + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead))));
     border-radius: var(--r-pill);
     background: var(--pill);
     opacity: 0;
-    transform: translateX(calc(var(--i, 0) * 100%));
-    transition: transform .45s var(--ease), opacity .2s;
+    transition: opacity .2s;
     pointer-events: none;
   }
 
@@ -4843,8 +4867,9 @@ main:has(> .panes) {
     min-height: 44px;
   }
 
+  /* A title with no breadcrumb above it: the dashboard, and since F02 BD29 the Clients or My accountants list. */
   @media (min-width: 47.5rem) {
-    .workspace.dash .work-page-title {
+    .workspace > .work-page-title:first-child {
       margin-top: 28px;
     }
 

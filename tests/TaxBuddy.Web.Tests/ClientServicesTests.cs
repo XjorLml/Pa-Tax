@@ -343,7 +343,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         var (accountant, client, service) = await AcceptedAsync("Bookkeeping");
 
         var list = await client.Client.GetHtmlAsync("/workspace");
-        Assert.Contains("""<nav class="crumbs" aria-label="Breadcrumb"><a href="/workspace">My accountants</a></nav>""", list);
+        Assert.DoesNotContain("class=\"crumbs\"", list); // F02 BD29: the list has no breadcrumb, which only repeated its title.
         Assert.Contains("""<h1 id="page-title" tabindex="-1" class="work-page-title">My accountants</h1>""", list);
         Assert.DoesNotContain("single-inner", list);
 

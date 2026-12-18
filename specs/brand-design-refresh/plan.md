@@ -129,4 +129,10 @@ Account menu, proposed 2026-12-18 ([BD26](spec.md#account-menu-proposed-2026-12-
 - **Tests:** web tests for BD26a, BD26c, BD27a–c. `SignInTests` keeps asserting the Account link, which stays as the fallback.
 - **Verification:** the prototype checker; the Release build and the suite on a local PostgreSQL; the running site at 760, 900, 1024 and 1440 px in both themes, with the keyboard, with reduced motion, and with popover support hidden.
 
+Worm-style navigation indicator, 2026-12-18 ([BD30](spec.md#worm-style-navigation-indicator-2026-12-18-bd30)):
+
+- **Prototype first:** `@property --nav-lead` and `--nav-trail` in `taxbuddy.css`, the disc's top and height and the pill's left and width from them; `slide()` in `index.html` plays one three-keyframe animation per mark, since the prototype redraws the app.
+- **Site:** the same properties and geometry in `Styles/app.css`; the transform and its transition go. No script, no render-mode change.
+- **Verification:** BD30 checker checks; the Release build and the suites on a local PostgreSQL; the running site sampled each frame during enhanced moves, with and without reduced motion, and screenshots mid-move and settled.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

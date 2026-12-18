@@ -172,3 +172,20 @@ Icons-only rail and avatar-only account button, decided 2026-12-18 ([BD28](spec.
 - [x] Release build and the web tests; the running site.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+No breadcrumb on the workspace list, decided 2026-12-18 ([BD29](spec.md#no-breadcrumb-on-the-workspace-list-2026-12-18-bd29)):
+
+- [x] The owner's instruction recorded.
+- [x] Prototype and checker; site (`WorkFrame`, `app.css`); the web test.
+- [x] Release build and the tests; the running site.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).
+
+Worm-style navigation indicator, decided 2026-12-18 ([BD30](spec.md#worm-style-navigation-indicator-2026-12-18-bd30)):
+
+- [x] The owner's request recorded.
+- [x] Prototype (`taxbuddy.css`, `slide()`) and nine checker checks.
+- [x] Site: `app.css` only.
+- [x] Release build and the tests; the running site sampled each frame.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

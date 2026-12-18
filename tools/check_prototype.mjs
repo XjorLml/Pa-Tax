@@ -456,6 +456,11 @@ try {
   // F02 BD28: icons only. The label stays in each link as its name for screen readers, hidden on screen.
   await check('BD28 rail: icons only, each label hidden on screen but kept as the link\'s name; 60 px items', `[...document.querySelectorAll('.railnav a')].every(a=>{ const l=a.querySelector('.rail-label'), lr=l.getBoundingClientRect(), r=a.getBoundingClientRect();
       return lr.width<=1 && lr.height<=1 && l.textContent.trim().length>0 && Math.round(r.width)===60 && Math.round(r.height)===60; })`);
+  // F02 BD29: the list has no breadcrumb, which only repeated its title; a service keeps "My accountants / Service progress".
+  await check('BD29: My accountants has its title alone, 28 px under the top bar, with no breadcrumb', `!document.querySelector('#app .crumbs') && document.querySelector('.workspace > .work-page-title:first-child')?.textContent==='My accountants' && getComputedStyle(document.querySelector('.work-page-title')).marginTop==='28px'`);
+  await route('#/work/e1');
+  await check('BD29: a service keeps the breadcrumb back to My accountants', `[...document.querySelectorAll('#app .crumbs a')].map(a=>a.textContent).join()==='My accountants' && document.querySelector('#app .crumbs').textContent.includes('Service progress')`);
+  await route('#/workspace');
   await open('device=desktop&role=accountant&theme=dark&notes=0', '#/directory');
   await route('#/chats'); await delay(100);
   await check('Signal rail, accountant: after a move the disc slides and the content rises in', `document.querySelector('.main').classList.contains('enter') && document.querySelector('.rail-disc').getAnimations().length===1 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='tb-rise'`);
@@ -473,7 +478,31 @@ try {
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory');
   await route('#/chats'); await delay(100);
   await check('Signal with reduced motion: nothing slides or rises', `document.querySelector('.rail-disc').getAnimations().length===0 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='none'`);
+  await check('BD30 with reduced motion: the disc is already a 48 px circle on the new item', `(() => { const r=document.querySelector('.rail-disc').getBoundingClientRect(), i=document.querySelector('.railnav a[aria-current="page"] .rail-ico').getBoundingClientRect(); return Math.round(r.height)===48 && Math.abs(r.top-i.top)<1.5; })()`);
   await cdp('Emulation.setEmulatedMedia', { features: [] });
+  // F02 BD30: the worm. The move is paused at 110 ms (the leading edge most of the way), 220 ms (the leading edge there,
+  // the trailing one not yet moved) and at its end. Icons: 0 Dashboard, 1 Accountants, 2 Chats, 3 Clients.
+  const wormAt = (t, test) => `(() => { const d=document.querySelector('.rail-disc'), a=d.getAnimations(); if (a.length!==1) return false; a[0].pause(); a[0].currentTime=${t};
+      const r=d.getBoundingClientRect(), ic=[...document.querySelectorAll('.railnav .rail-ico')].map(i=>i.getBoundingClientRect()); return ${test}; })()`;
+  const wormEnd = `(() => { const d=document.querySelector('.rail-disc'); d.getAnimations().forEach(a=>a.finish()); const r=d.getBoundingClientRect(), i=document.querySelector('.railnav a[aria-current="page"] .rail-ico').getBoundingClientRect();
+      return Math.round(r.width)===48 && Math.round(r.height)===48 && Math.abs(r.top-i.top)<1.5 && Math.abs(r.left-i.left)<1.5; })()`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/dashboard');
+  await route('#/workspace');
+  await check('BD30 rail, Dashboard to Clients: the leading edge goes first; the trailing edge stays on Dashboard', wormAt(110, 'Math.abs(r.top-ic[0].top)<1.5 && r.bottom>ic[2].bottom && r.height>48'));
+  await check('BD30 rail: then the disc spans Dashboard to Clients, covering Accountants and Chats, 48 px wide with round ends', wormAt(220, 'Math.round(r.width)===48 && r.top<=ic[1].top && r.bottom>=ic[2].bottom && Math.abs(r.bottom-ic[3].bottom)<1.5 && getComputedStyle(d).borderTopLeftRadius===\'24px\''));
+  await check('BD30 rail: at the end it is a 48 px circle on Clients', wormEnd);
+  await route('#/dashboard');
+  await check('BD30 rail, Clients to Dashboard mirrors it: the top edge leads; the bottom stays on Clients', wormAt(110, 'Math.abs(r.bottom-ic[3].bottom)<1.5 && r.top<ic[1].top && r.height>48'));
+  await check('BD30 rail: at the end of the move up it is a 48 px circle on Dashboard', wormEnd);
+  await route('#/workspace');
+  await js(`(() => { const d=document.querySelector('.rail-disc'), a=d.getAnimations()[0]; a.pause(); a.currentTime=150; const s=getComputedStyle(d); window.__bd30={top:parseFloat(s.top),height:parseFloat(s.height)}; })()`);
+  await route('#/chats');
+  await check('BD30 rail: a second move mid-move starts from where the disc is, not from an item (KR-13)', `(() => { const k=document.querySelector('.rail-disc').getAnimations()[0]?.effect.getKeyframes()[0]; return !!k && __bd30.height>48 && Math.abs(parseFloat(k.top)-__bd30.top)<1 && Math.abs(parseFloat(k.height)-__bd30.height)<1; })()`);
+  await open('device=phone&role=accountant&theme=light&notes=0', '#/dashboard', 390, 900);
+  await route('#/workspace');
+  await check('BD30 phone, Dashboard to Clients: the pill spans Dashboard to Clients partway, covering Chats', `(() => { const p=document.querySelector('.tab-pill'), a=p.getAnimations(); if (a.length!==1) return false; a[0].pause(); a[0].currentTime=220;
+      const r=p.getBoundingClientRect(), t=[...document.querySelectorAll('.tabbar a, .tabbar button')].map(e=>e.getBoundingClientRect()); return Math.abs(r.left-t[0].left)<1.5 && Math.abs(r.right-t[2].right)<1.5 && r.left<=t[1].left && r.right>=t[1].right; })()`);
+  await check('BD30 phone: at the end the pill is the Clients tab', `(() => { const p=document.querySelector('.tab-pill'); p.getAnimations().forEach(a=>a.finish()); const r=p.getBoundingClientRect(), t=document.querySelector('.tabbar a[aria-current="page"]').getBoundingClientRect(); return Math.abs(r.left-t.left)<1.5 && Math.abs(r.width-t.width)<1.5; })()`);
   // F02 BD25: the reference's text sizes in Quicksand, and its icon look (1.7 px lines, sizes by place).
   const fsPx = sel => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontSize)`;
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory', 1440, 1100);

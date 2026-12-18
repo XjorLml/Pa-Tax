@@ -2417,7 +2417,7 @@ function desktopMain(r) {
     return '<div class="page" data-skey="work-' + esc(location.hash) + '">' + (side ? '<div class="work-split">' + side + '<div class="work-main container">' + inner + '</div></div>' : '<div class="container">' + inner + '</div>') + footerHTML() + '</div>';
   }
   if (['workspace','client','work','request'].includes(r.name) && S.opt.heads !== 'current') { const w = W.page(r); return page('work-' + esc(location.hash), '<div class="workspace heads-' + S.opt.heads + '">' + headsHTML(r) + w.body + '</div>'); }
-  if (['workspace','client','work','request'].includes(r.name)) { const w=W.page(r); return page('work-'+esc(location.hash), '<div class="workspace"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/workspace">'+(S.me && S.me.role === 'accountant' ? 'Clients' : 'My accountants')+'</a>'+(r.name === 'workspace' ? '' : '<span aria-hidden="true">/</span><span>'+esc(w.title)+'</span>')+'</nav><h1 id="screen-title" tabindex="-1" class="work-page-title">'+esc(w.title)+'</h1>'+w.body+'</div>'); }
+  if (['workspace','client','work','request'].includes(r.name)) { const w=W.page(r); return page('work-'+esc(location.hash), '<div class="workspace">'+(r.name === 'workspace' ? '' /* BD29: on the list the breadcrumb only repeated the title */ : '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/workspace">'+(S.me && S.me.role === 'accountant' ? 'Clients' : 'My accountants')+'</a><span aria-hidden="true">/</span><span>'+esc(w.title)+'</span></nav>')+'<h1 id="screen-title" tabindex="-1" class="work-page-title">'+esc(w.title)+'</h1>'+w.body+'</div>'); }
   if (r.name === 'dashboard') { const d = dashParts(); return page('d-dash', '<div class="workspace dash"><h1 id="screen-title" tabindex="-1" class="work-page-title">' + esc(d.title) + '</h1>' + d.body + '</div>'); }
   switch (r.name) {
     case 'directory': return page('d-dir', directoryBodyHTML('', true));
@@ -2621,7 +2621,7 @@ function render() {
   deviceEl.dataset.palette = identityOn() ? 'forest' : S.palette;
   deviceEl.dataset.identity = S.look === 'taxbuddy' ? S.identity : 'forest';
   stageEl.classList.toggle('desk', S.device === 'desktop');
-  const entering = S.routeChanged, before = navIndexes();
+  const entering = S.routeChanged, before = navBoxes();
   app.innerHTML = buildApp();
   if (entering) motionAfterMove(before);
   notesEl.hidden = !S.notes;
@@ -2642,22 +2642,36 @@ function render() {
   const r = parseRoute();
   if ((r.name === 'directory' || (r.name === 'profile' && S.device === 'desktop')) && S.dir.status === 'idle') startDirLoad();
 }
-/* F02 BD24 motion. The page is rebuilt on every render, so the slide is replayed from the old index with the Web
-   Animations API; on the site the elements stay and a CSS transition does it. Content rises in only on a route change.
-   With reduced motion nothing moves (the CSS rules are inside prefers-reduced-motion: no-preference). */
+/* F02 BD24 motion. The page is rebuilt on every render, so the move is replayed with the Web Animations API; on the
+   site the elements stay and CSS transitions do it. Content rises in only on a route change. With reduced motion nothing
+   moves (the CSS rules are inside prefers-reduced-motion: no-preference).
+   BD30 (2026-12-18): the disc and the pill move as a worm. Before the page is rebuilt, each mark's box is read where it
+   is now, even mid-move, so a second move picks up from there (KR-13); one animation then runs from that box, through
+   the box spanning it and the new item (the leading edge has arrived), to the new item (the trailing edge has caught up). */
 const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const navIndex = el => el && el.style.getPropertyValue('--i') !== '' ? +el.style.getPropertyValue('--i') : null;
-const navIndexes = () => ({ rail: navIndex(app.querySelector('.railnav')), tab: navIndex(app.querySelector('.tabbar')) });
+const navBox = (navSel, markSel) => {
+  const nav = app.querySelector(navSel), mark = nav && nav.querySelector(markSel);
+  if (!mark || navIndex(nav) == null) return null;
+  const s = getComputedStyle(mark);
+  return { top: parseFloat(s.top), height: parseFloat(s.height), left: parseFloat(s.left), width: parseFloat(s.width) };
+};
+const navBoxes = () => ({ rail: navBox('.railnav', '.rail-disc'), tab: navBox('.tabbar', '.tab-pill') });
 function motionAfterMove(before) {
   const scope = app.querySelector('.main, .content');
   if (scope) scope.classList.add('enter');
   if (!motionOK()) return;
-  const slide = (navSel, markSel, prev, axis) => {
-    const nav = app.querySelector(navSel), mark = nav && nav.querySelector(markSel), now = navIndex(nav);
-    if (!mark || prev == null || now == null || prev === now) return;
-    const to = getComputedStyle(mark).transform;
-    const from = axis === 'y' ? 'translateY(' + prev * parseFloat(getComputedStyle(nav).getPropertyValue('--rail-step')) + 'px)' : 'translateX(' + prev * 100 + '%)';
-    mark.animate([{ transform: from }, { transform: to }], { duration: 450, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  const slide = (navSel, markSel, from, axis) => {
+    const nav = app.querySelector(navSel), mark = nav && nav.querySelector(markSel);
+    if (!mark || !from || navIndex(nav) == null) return;
+    const [pos, size] = axis === 'y' ? ['top', 'height'] : ['left', 'width'], s = getComputedStyle(mark);
+    const a = from[pos], aEnd = a + from[size], b = parseFloat(s[pos]), bEnd = b + parseFloat(s[size]);
+    if (Math.abs(a - b) < .5 && Math.abs(aEnd - bEnd) < .5) return;
+    const lo = Math.min(a, b), hi = Math.max(aEnd, bEnd);
+    mark.animate([
+      { [pos]: a + 'px', [size]: aEnd - a + 'px', easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      { [pos]: lo + 'px', [size]: hi - lo + 'px', offset: .55, easing: 'cubic-bezier(.65, 0, .35, 1)' },
+      { [pos]: b + 'px', [size]: bEnd - b + 'px' }], { duration: 400 });
   };
   slide('.railnav', '.rail-disc', before.rail, 'y');
   slide('.tabbar', '.tab-pill', before.tab, 'x');

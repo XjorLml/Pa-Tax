@@ -1,3 +1,8 @@
+/* F02 BD30 (2026-12-18): the navigation's ink disc and pill move as a worm. Two numbers follow the current item's index:
+   the leading edge's fast, the trailing edge's slow; the mark spans from one to the other. Registered so they can move;
+   where @property is missing they are plain copies of --i and the mark simply appears in place. */
+@property --nav-lead { syntax:"<number>"; inherits:true; initial-value:0; }
+@property --nav-trail { syntax:"<number>"; inherits:true; initial-value:0; }
 /* Tax Buddy: semantic tokens map to Tailwind's theme at the Blazor scaffold step.
    No CDN, framework runtime or component library is required here. The one web font is a local file. */
 /* Quicksand (SIL Open Font License 1.1, assets/fonts/OFL.txt): the one typeface, chosen to match the logo's letters. */
@@ -682,8 +687,9 @@
 /* ===== Accountant dashboard (options.html, 2026-11-26): archived the same day, no option chosen. index.html?opt=dash-a|b|c =====
    A "Needs you" list and B tiles and sections at /dashboard; C an overview at the top of Clients. Existing components:
    pills, meters, the opt-next list, work-stat tiles and work-panel sections. */
-.workspace.dash .work-page-title { margin-top:28px; }
-.device.phone .workspace.dash .work-page-title { margin-top:8px; }
+/* A title with no breadcrumb above it: the dashboard, and since BD29 the Clients or My accountants list. */
+.workspace > .work-page-title:first-child { margin-top:28px; }
+.device.phone .workspace > .work-page-title:first-child { margin-top:8px; }
 .dash-sub { margin:6px 0 16px; color:var(--muted); font-size:var(--fs-base, 14px); }
 .dash-listing { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 18px; font-size:var(--fs-base, 14px); }
 .dash-rating { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -775,6 +781,7 @@ a.dash-row:hover { border-color:var(--link); }
 .rail-logo .brand-symbol { width:40px; height:40px; }
 /* The step is an item's height plus the gap: the disc moves by whole steps. F02 BD28 (2026-12-18): icons only, so an
    item is the 48 px circle with 6 px around it; each label stays as the link's name for screen readers. */
+.railnav, .tabbar { --nav-lead:var(--i, 0); --nav-trail:var(--i, 0); }
 .railnav { --rail-step:62px; position:relative; display:flex; flex-direction:column; gap:2px; padding:6px; border-radius:44px; background:var(--surface); box-shadow:var(--elev); }
 .railnav a { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:4px; width:60px; height:60px; padding-top:6px; border-radius:28px;
   color:var(--muted); font-size:var(--fs-2xs, 11.5px); font-weight:600; line-height:1.15; text-align:center; text-decoration:none; }
@@ -784,8 +791,10 @@ a.dash-row:hover { border-color:var(--link); }
 .railnav a[aria-current="page"] .rail-ico { background:transparent; color:var(--on-pill, var(--on-primary)); }
 .rail-ico .badge { position:absolute; top:-2px; right:-8px; }
 .rail-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.rail-disc { position:absolute; top:12px; left:calc(50% - 24px); width:48px; height:48px; border-radius:50%; background:var(--pill, var(--primary));
-  transform:translateY(calc(var(--i, 0) * var(--rail-step))); opacity:0; pointer-events:none; }
+/* BD30: the 48 px disc at the trailing edge, stretched to the leading one; round ends at any length. */
+.rail-disc { position:absolute; top:calc(12px + min(var(--nav-lead), var(--nav-trail)) * var(--rail-step)); left:calc(50% - 24px); width:48px;
+  height:calc(48px + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead)) * var(--rail-step)); border-radius:24px;
+  background:var(--pill, var(--primary)); opacity:0; pointer-events:none; }
 .railnav[style] .rail-disc { opacity:1; }
 .topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
 .topbar .siteuser { gap:10px; }
@@ -836,8 +845,9 @@ a.dash-row:hover { border-color:var(--link); }
   border:0; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--shadow); }
 .device.phone .tabbar a, .device.phone .tabbar button { z-index:1; min-height:54px; border-radius:var(--r-pill); }
 .device.phone .tabbar a[aria-current="page"] { color:var(--on-pill, var(--on-primary)); box-shadow:none; }
-.tab-pill { position:absolute; top:6px; bottom:6px; left:6px; width:calc((100% - 12px) / var(--n, 4)); border-radius:var(--r-pill); background:var(--pill, var(--primary));
-  transform:translateX(calc(var(--i, 0) * 100%)); opacity:0; pointer-events:none; }
+.tab-pill { position:absolute; top:6px; bottom:6px; left:calc(6px + min(var(--nav-lead), var(--nav-trail)) * (100% - 12px) / var(--n, 4));
+  width:calc((100% - 12px) / var(--n, 4) * (1 + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead))));
+  border-radius:var(--r-pill); background:var(--pill, var(--primary)); opacity:0; pointer-events:none; }
 .tabbar[style*="--i"] .tab-pill { opacity:1; }
 
 /* Motion (BD24): content rises in after a move between pages; cards and tiles follow 60 ms apart, all in by 300 ms.
@@ -845,6 +855,8 @@ a.dash-row:hover { border-color:var(--link); }
 @keyframes tb-rise { from { opacity:0; transform:translateY(16px); } }
 @media (prefers-reduced-motion:no-preference) {
   .rail-disc, .tab-pill { transition:opacity .2s; }
+  /* BD30, for pages whose elements stay (the site): the leading edge in 220 ms, the trailing edge in 400 ms. */
+  .railnav, .tabbar { transition:--nav-lead 220ms var(--ease), --nav-trail 400ms cubic-bezier(.65, 0, .35, 1); }
   .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > *,
   .content.enter > * { animation:tb-rise .6s var(--ease) both; }
   .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2), .content.enter > :nth-child(2) { animation-delay:60ms; }
