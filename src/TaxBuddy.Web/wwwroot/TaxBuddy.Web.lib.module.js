@@ -318,6 +318,11 @@ function replayEntrance() {
     main.classList.add("enter");
 }
 
+// F02 BD26: an enhanced move keeps the account menu's element, open, so it is closed when the new page arrives.
+function closePopovers() {
+    document.querySelectorAll(":popover-open").forEach(p => p.hidePopover());
+}
+
 export function afterWebStarted(blazor) {
     restoreThemeFocus();
     document.addEventListener("submit", e => {
@@ -327,7 +332,9 @@ export function afterWebStarted(blazor) {
     setupPicture();
     setupEditor();
     // Moving between pages replaces the page's content without a full load.
-    blazor.addEventListener("enhancedload", () => { setupPicture(); setupEditor(); restoreThemeFocus(); replayEntrance(); });
+    blazor.addEventListener("enhancedload", () => { setupPicture(); setupEditor(); restoreThemeFocus(); replayEntrance(); closePopovers(); });
+    // F02 BD26: without anchor positioning the account menu has a fixed place, so it closes when the page scrolls.
+    if (!CSS.supports("anchor-name: --a")) addEventListener("scroll", closePopovers, { passive: true });
 
     document.addEventListener("input", onEditorInput);
     document.addEventListener("change", onEditorInput);

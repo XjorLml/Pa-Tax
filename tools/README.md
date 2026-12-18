@@ -97,6 +97,15 @@ Later on 2026-12-17 the default became `identity=signal`, "Signal, charcoal and 
 
 Three checks wait for a state instead of a fixed delay, so a busy machine doesn't fail them: the pressed button (up to 1 s for exactly 0.96), the service page's touch targets (after the entrance has played) and the look comparison (until the six cards have loaded). The run of 2026-12-17 evening passed 526 checks.
 
+Since the same evening it checks the reference's sizes and icon look ([F02 BD25](../specs/brand-design-refresh/spec.md#reference-text-sizes-and-icon-look-2026-12-17-bd25)): on desktop, body 14 px, buttons 13.5 px, rail labels 11 px and a page title of 28 to 38 px in Quicksand, every icon with 1.7 px lines, 21 px rail icons and an 18 px theme switch icon; on a 390 px phone, 11 px tab labels with 20 px icons, a 22 px directory heading and a 16 px search field. The run of 2026-12-17 night passed 529 checks.
+
+Since 2026-12-18 it checks client updates ([F21](../specs/client-updates/spec.md)), the account menu and the top bar's search ([F02 BD26 and BD27](../specs/brand-design-refresh/spec.md#account-menu-proposed-2026-12-18-bd26)):
+- **Client updates:** Maria's My accountants opens with the section, "My accountants" reads "1 new" in the rail, both clear after she opens the service, accountants get none, and on 390 and 320 px phones the rows fit, are 44 px or taller, and the tab reads "1 new".
+- **Account menu:** the button shows where popover works and the link doesn't; the menu's items by role, its place under the button and its 44 px rows; Tab moves into it; Escape closes it and returns focus; Sign out works from it; reduced motion; no menu on phones.
+- **Search:** the form's attributes, label, 48 px height and 16 px text; a search lands on the directory with its words; hidden at 880 px and on phones.
+
+The run of 2026-12-18 passed 547 checks.
+
 Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
 
 Since 2026-12-04 it checks the directory's numbered pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18), prototype only). It covers the numbers and the range, Previous and Next keeping their places, 8 pages (`pagesize=1`) on desktop and on a 320 px phone, and the design before it (`opt=pager-current`).

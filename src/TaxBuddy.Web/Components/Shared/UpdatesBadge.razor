@@ -1,0 +1,15 @@
+@inject ClientUpdates Updates
+@* F21 (PRD R27): how many of a client's services have news, beside "My accountants" (prototype desktopShell and
+   tabbarHTML). A number with "new" for screen readers, so the mark is never colour alone (DESIGN). *@
+@if (count > 0)
+{
+    <span class="badge">@(count > 99 ? "99+" : count.ToString(System.Globalization.CultureInfo.InvariantCulture))<span class="sr-only"> new</span></span>
+}
+
+@code {
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private int count;
+
+    protected override async Task OnInitializedAsync() => count = await Updates.CountAsync(HttpContext);
+}

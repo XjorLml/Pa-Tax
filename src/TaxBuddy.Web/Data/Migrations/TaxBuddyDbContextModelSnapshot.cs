@@ -17,7 +17,7 @@ namespace TaxBuddy.Web.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -597,6 +597,10 @@ namespace TaxBuddy.Web.Data.Migrations
                     b.Property<Guid>("ClientAccountId")
                         .HasColumnType("uuid")
                         .HasColumnName("client_account_id");
+
+                    b.Property<DateTimeOffset?>("ClientSeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("client_seen_at");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")

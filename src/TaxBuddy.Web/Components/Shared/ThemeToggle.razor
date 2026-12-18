@@ -7,9 +7,9 @@
     <AntiforgeryToken />
     <input type="hidden" name="returnUrl" value="@LocalAddress.CurrentFor(HttpContext)" />
     <button type="submit" name="theme" value="@ThemePreference.ValueOf(Theme.Dark)" class="icon-btn theme-to-dark"
-            aria-label="Switch to dark theme" title="Dark theme"><Icon Name="moon" Size="20" /></button>
+            aria-label="Switch to dark theme" title="Dark theme"><Icon Name="moon" Size="18" /></button>
     <button type="submit" name="theme" value="@ThemePreference.ValueOf(Theme.Light)" class="icon-btn theme-to-light"
-            aria-label="Switch to light theme" title="Light theme"><Icon Name="sun" Size="20" /></button>
+            aria-label="Switch to light theme" title="Light theme"><Icon Name="sun" Size="18" /></button>
 </form>
 
 @code {

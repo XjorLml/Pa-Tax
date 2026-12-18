@@ -36,7 +36,7 @@
             <input type="hidden" name="sort" value="@DirectoryQuery.RatingSortValue" />
         }
         <div class="dir-search">
-            <label for="q" class="mb-2 block text-[13px] font-semibold">What can we help you with?</label>
+            <label for="q" class="mb-2 block text-(length:--fs-sm) font-semibold">What can we help you with?</label>
             <div class="relative">
                 <Icon Name="search" Size="18" Class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input id="q" name="q" type="search" value="@query.SearchText" maxlength="@DirectoryQuery.MaxSearchLength"
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="dir-filter">
-            <label for="service" class="text-[13.5px] font-semibold">Service</label>
+            <label for="service" class="text-(length:--fs-md) font-semibold">Service</label>
             <select id="service" name="service" class="min-h-11 min-w-0 flex-1 rounded-[6px] border border-ctl bg-surface px-3 text-text">
                 <option value="" selected="@(query.Service is null)">All services</option>
                 @foreach (var service in TaxBuddy.Web.Domain.ServiceCatalog.All)

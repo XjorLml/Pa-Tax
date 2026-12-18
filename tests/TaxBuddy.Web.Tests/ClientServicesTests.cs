@@ -439,7 +439,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
 
         var asAccountant = await accountant.Client.GetHtmlAsync("/account");
         Assert.Contains($"<span class=\"mi-main\">Clients and service work{detail}</span>", asAccountant);
-        Assert.True(asAccountant.IndexOf("Clients and service work", StringComparison.Ordinal) < asAccountant.IndexOf("My profile and portfolio", StringComparison.Ordinal));
+        Assert.True(asAccountant.IndexOf("Clients and service work", StringComparison.Ordinal) < asAccountant.IndexOf("<span class=\"mi-main\">My profile and portfolio", StringComparison.Ordinal));
         Assert.DoesNotContain("My reviews", asAccountant);
 
         var asClient = await client.Client.GetHtmlAsync("/account");

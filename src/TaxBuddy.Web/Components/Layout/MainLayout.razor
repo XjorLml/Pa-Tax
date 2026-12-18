@@ -18,7 +18,7 @@
     <div class="shell-panel">
         <SiteRail Current="@Section" />
         <div class="shell-col">
-            <header class="topbar"><SiteUser /></header>
+            <header class="topbar">@if (Path != "") { <TopSearch /> }<SiteUser /></header>
 
             <SectionOutlet SectionName="@PhoneBar.Section" />
             <SectionOutlet SectionName="@DeskTitle.Section" />
@@ -62,5 +62,7 @@
 </div>
 
 @code {
-    private string? Section => NavSection.Of(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0]);
+    private string Path => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+
+    private string? Section => NavSection.Of(Path);
 }

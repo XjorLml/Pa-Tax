@@ -12,12 +12,14 @@ window.createServiceWorkspace = function (ctx) {
   const saved = { 'u-maria':['a1','a5'] };
   const tasks = (names, statuses = []) => names.map((name,i) => ({ id:nid('task'), name, status:statuses[i] || states[0] }));
   const work = [
-    {id:'e1', clientId:'u-maria', accountantId:'a1', service:'Bookkeeping', phase:'active',
+    /* F21 (2026-12-18): seen is when the client last opened the service. Andrea's update is newer than Maria's last
+       visit, so Bookkeeping shows under "New since your last visit"; Tax advisory doesn't. */
+    {id:'e1', clientId:'u-maria', accountantId:'a1', service:'Bookkeeping', phase:'active', seen:ago(180),
       tasks:tasks(['Collect monthly records','Reconcile bank entries','Prepare monthly statements','Review and hand over'],[states[3],states[1],states[2]]),
       updates:[{id:'h1',name:'Andrea Villanueva',at:ago(120),text:'Bank reconciliation is underway. Please attach the missing receipt summary to Prepare monthly statements.'}],
       files:[{id:'f1',name:'monthly-sales.csv',sample:'sales',taskIndex:0,owner:'client:u-maria',by:'Maria Santos',at:ago(150)}]},
     {id:'e2', clientId:'u-jose', accountantId:'a1', service:'Tax filing', phase:'requested', tasks:[],files:[],updates:[{id:'h2',name:'Jose Reyes',at:ago(80),text:'Requested Tax filing. Please confirm whether you can help.'}]},
-    {id:'e3', clientId:'u-maria', accountantId:'a5', service:'Tax advisory', phase:'active',tasks:tasks(['Review business details','Prepare recommendations','Discuss next steps'],[states[3],states[1]]),files:[],updates:[{id:'h3',name:'Elaine Navarro',at:ago(200),text:'I have reviewed your business details and am preparing recommendations.'}]},
+    {id:'e3', clientId:'u-maria', accountantId:'a5', service:'Tax advisory', phase:'active', seen:ago(100),tasks:tasks(['Review business details','Prepare recommendations','Discuss next steps'],[states[3],states[1]]),files:[],updates:[{id:'h3',name:'Elaine Navarro',at:ago(200),text:'I have reviewed your business details and am preparing recommendations.'}]},
     {id:'e4', clientId:'u-liza', accountantId:'a1', service:'Financial statements', phase:'active',tasks:tasks(['Prepare statements','Hand over statements'],[states[3],states[3]]),files:[],updates:[{id:'h4',name:'Andrea Villanueva',at:ago(500),text:'Statements prepared and handed over.'}]},
     /* A busy accountant for the dashboard options (2026-11-26): Elaine Navarro, signed in as "busyAccountant". Added
        last, so the earlier records keep their generated IDs. Nobody else sees these services. */
@@ -67,6 +69,21 @@ window.createServiceWorkspace = function (ctx) {
   const workCard = e => '<li class="work-service"><div class="work-row"><h3><a href="#/work/'+e.id+'">'+esc(e.service)+'</a></h3>'+badge(e)+'</div>'+meter(e)+'<div class="work-row small"><span class="muted">'+e.files.length+' service document'+(e.files.length===1?'':'s')+'</span><a href="#/work/'+e.id+'">Open service '+icon('chevron',14)+'</a></div></li>';
   const chatLink = (clientId,accId) => { const c=CONVS.find(c=>c.clientId===clientId&&c.accountantId===accId); return c ? '<a class="btn sm" href="#/thread/'+c.id+'">'+icon('chat',16)+'Open chat</a>' : S.me.role==='client'&&getListed(accId) ? '<a class="btn sm" href="#/compose/'+accId+'">Message accountant</a>' : ''; };
 
+  /* F21 (PRD R27, D39; 2026-12-18): a change is new for the client when someone else made it after they last opened the
+     service (e.seen). Opening the service (detailHTML) marks it seen. */
+  const freshOf = e => e.updates.filter(u => u.name !== clients[e.clientId] && (!e.seen || u.at > e.seen));
+  const freshWork = () => S.me && S.me.role === 'client' && api.dataMode !== 'empty' ? ownWork().filter(e => freshOf(e).length) : [];
+  api.newCount = () => freshWork().length;
+  function newHTML() {
+    const list = freshWork().map(e => ({ e, f: freshOf(e) })).map(x => ({ ...x, u: x.f.reduce((a, b) => b.at > a.at ? b : a) })).sort((a, b) => b.u.at > a.u.at ? 1 : -1);
+    if (!list.length) return '';
+    return '<section class="work-new" aria-labelledby="work-new-t"><h2 id="work-new-t">New since your last visit</h2><ul class="dash-rows">' + list.map(({ e, f, u }) => {
+      const who = (getListed(e.accountantId) || PROFILES.find(p => p.id === e.accountantId) || {}).name || 'Accountant';
+      return '<li><a class="dash-row" href="#/work/' + e.id + '" data-fkey="new-' + e.id + '"><span class="avatar sm ' + tone(who) + '" aria-hidden="true">' + initials(who) + '</span>' +
+        '<span class="dash-row-text"><strong>' + esc(e.service) + '</strong><small>' + esc(who) + ' · ' + esc(fmtShort(u.at)) + '</small><small class="work-new-text">' + esc(u.text) + '</small></span>' +
+        '<span class="badge">' + f.length + '<span class="sr-only"> new</span></span>' + icon('chevron', 16) + '</a></li>';
+    }).join('') + '</ul></section>';
+  }
   function listHTML() {
     const all=api.dataMode==='empty'?[]:ownWork(), isAcc=S.me.role==='accountant';
     if (isAcc) {
@@ -90,10 +107,10 @@ window.createServiceWorkspace = function (ctx) {
     const empty = stateHTML('user','No accountants added yet','Explore the directory and add an accountant from their profile.','<a class="btn primary" href="#/directory">Find an accountant</a>');
     const note = '<p class="muted small">Adding is private. A shared client relationship starts when an accountant accepts a service request (confirmed workflow).</p>';
     const opt = S.opt ? S.opt.myacc : 'current';
-    if (opt === 'a') return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+nextStepsHTML(all)+note+(ids.length?'<div class="work-accountants">'+ids.map(accPanel).join('')+'</div>':empty)+errorHTML('list');
-    if (opt === 'b') return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+allServicesHTML(all,ids,savedIds)+errorHTML('list');
-    if (opt === 'c') return accountantSplitHTML(all,ids,accPanel,empty,note)+errorHTML('list');
-    return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+
+    if (opt === 'a') return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+newHTML()+nextStepsHTML(all)+note+(ids.length?'<div class="work-accountants">'+ids.map(accPanel).join('')+'</div>':empty)+errorHTML('list');
+    if (opt === 'b') return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+newHTML()+allServicesHTML(all,ids,savedIds)+errorHTML('list');
+    if (opt === 'c') return newHTML()+accountantSplitHTML(all,ids,accPanel,empty,note)+errorHTML('list');
+    return heading('Your people. Your next steps.','Accountants you have added, with your service progress in one place.')+newHTML()+
       '<div class="work-stats">'+summaryCard('Added accountants',savedIds.length,'Your private saved list')+summaryCard('Active services',all.filter(e=>e.phase==='active'&&status(e)!==states[3]).length,'Shared with each accountant')+summaryCard('Completed',all.filter(e=>status(e)===states[3]).length,'All checklist tasks complete')+'</div>'+
       note+(ids.length?'<div class="work-accountants">'+ids.map(accPanel).join('')+'</div>':empty)+errorHTML('list');
   }
@@ -204,6 +221,7 @@ window.createServiceWorkspace = function (ctx) {
   }
   function detailHTML(id) {
     const e=find(id);if(!e)return unavailable();
+    if(S.me.role==='client')e.seen=new Date().toISOString(); /* F21: opening the service marks it seen. */
     const p=PROFILES.find(p=>p.id===e.accountantId),d=draft(id),isAcc=owns(e);
     /* Page titles options: the breadcrumb or Back already names the client, so the sentence says who can see the work. */
     const sub=heads()==='current'?(clients[e.clientId]||'Client')+' · '+(p?.name||'Accountant')

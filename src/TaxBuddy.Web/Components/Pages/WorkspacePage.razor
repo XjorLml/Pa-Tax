@@ -3,8 +3,10 @@
 @using TaxBuddy.Web.Application.Directory
 @using TaxBuddy.Web.Application.Work
 @using TaxBuddy.Web.Components.Chat
+@using TaxBuddy.Web.Domain
 @using TaxBuddy.Web.Services
 @inject WorkService Work
+@inject IClock Clock
 @* F03 (R19, R20): the private workspace, prototype service-workspace.js listHTML. A client sees "My accountants": saved
    accountants and their services. An accountant sees "Clients": only clients with requests or work. Static. *@
 
@@ -71,6 +73,26 @@
         else if (SavedText is { } saved)
         {
             <p class="save-status ok" role="status">@saved</p>
+        }
+        @if (updates.Count > 0)
+        {
+            @* F21 (PRD R27; prototype newHTML): services an accountant changed since the client last opened them, newest first. *@
+            <section class="work-new" aria-labelledby="work-new-t">
+                <h2 id="work-new-t">New since your last visit</h2>
+                <ul class="dash-rows">
+                    @foreach (var u in updates)
+                    {
+                        <li>
+                            <a class="dash-row" href="/work/@u.EngagementId">
+                                <Avatar Name="@u.AccountantName" Size="sm" />
+                                <span class="dash-row-text"><strong>@u.ServiceName</strong><small>@u.AccountantName · @ChatDisplay.Short(u.At, Clock.UtcNow)</small><small class="work-new-text">@u.Newest</small></span>
+                                <span class="badge">@u.Count<span class="sr-only"> new</span></span>
+                                <Icon Name="chevron" Size="16" />
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </section>
         }
         <div class="work-stats">
             <div class="work-stat"><span>Added accountants</span><strong>@cv.SavedCount</strong><small>Your private saved list</small></div>
@@ -154,6 +176,7 @@
     private TaxBuddy.Web.Application.Chat.ChatViewer? viewer;
     private ClientWorkspaceView? clientView;
     private AccountantWorkspaceView? accountantView;
+    private IReadOnlyList<ClientUpdate> updates = [];
     private bool failed;
 
     private string Title => WorkService.IsAccountant(viewer) ? "Clients" : "My accountants";
@@ -181,6 +204,7 @@
             else
             {
                 clientView = await Work.ClientWorkspaceAsync(viewer);
+                updates = await Work.ClientUpdatesAsync(viewer);
             }
         }
         catch (DataUnavailableException)

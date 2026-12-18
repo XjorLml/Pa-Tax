@@ -588,6 +588,140 @@ The name "Signal" is the agent's working label for this look (charcoal and signa
 
 Owner walkthrough pending (G9).
 
+## Reference text sizes and icon look, 2026-12-17 (BD25)
+
+**Decided by the owner on 2026-12-17**, after BD24: "also use the same font size and icons" as the Trelio reference. Asked two questions, the owner chose:
+
+| Question | The owner's answer |
+|---|---|
+| Typeface | "Sizes only, keep Quicksand": the reference's text sizes; Quicksand stays (BD13) |
+| Icons | "Restyle our own set": the site's own icons, drawn in the reference's style and at its sizes |
+
+**Provenance.** The sizes and the stroke weight were measured from the reference's stylesheet; nothing was copied. Its icons are its own drawings in an "All rights reserved" product, so no path was taken. The three redrawn icons use Tax Buddy's own coordinates.
+
+- **Text sizes** (tokens `--fs-*`; the prototype's Tax Buddy look and the site):
+
+  | Token | Size | Used for |
+  |---|---|---|
+  | `--fs-2xs` | 11 px | tab and rail labels, badges |
+  | `--fs-xs` | 12 px | pills, small print |
+  | `--fs-sm` | 12.5 px | secondary text, small buttons, chips |
+  | `--fs-md` | 13.5 px | buttons, controls, links in rows |
+  | `--fs-base` | 14 px | body text (was 15 px) |
+  | `--fs-lg` | 15 px | lead text, row titles |
+  | `--fs-xl` | 17 px | section and card titles |
+  | `--fs-2xl` | 20 px | larger section titles, the phone app bar title |
+  | `--fs-3xl` | 22 px | panel headings, stat numbers |
+  | `--fs-4xl` | 26 px | large numbers and sub-page titles |
+  | `--fs-title` | `clamp(28px, 2.6vw, 38px)` | page titles, the introduction's title |
+
+  Inputs stay 16 px, so phones don't zoom. Weights, line heights and letter spacing don't change.
+- **Icons:**
+  - Lines are 1.7 px on the 24 px grid (were 2), with round caps and joins.
+  - Sizes by place: 20 px by default (the site's default was 18), 21 in the rail (was 20), 20 in the tab bar (was 22), 18 for the theme switch (was 20). Pills and badges stay 14, the stars 15, and inline icons 16. The 18 px icons in banners, the search field and contact rows stay 18, as in the prototype and as the reference draws its field and tile icons. The large state icons keep their size.
+  - `chat` is redrawn as a rounded speech bubble with two text lines, in our own coordinates. `list` (lines with dot bullets) and `home` (a house with a door) already have the reference's shapes and keep their drawings, as do the other icons.
+
+| ID / requirement | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD25a / owner decision 2026-12-17 | Open the prototype with no settings and the site, at 320, 390, 1024 and 1440 px | Body text 14 px, buttons 13.5 px, tab and rail labels 11 px, page titles between 28 and 38 px, in Quicksand | Prototype checker; running site |
+| BD25b / owner decision 2026-12-17 | Look at the icons in the rail, the tabs, the top bar, rows and pills | Lines 1.7 px; 21 px in the rail, 20 px in the tabs, 18 px on the theme switch; the new chat bubble | Prototype checker; running site |
+| BD25c / owner decision 2026-12-17 | The same pages | No horizontal overflow; phone controls at least 44 px; the titles still fit | Prototype checker; running site |
+
+**Result, 2026-12-17 (agent-observed, uncommitted):** built in the prototype and the site. The prototype checker passed 529 of 529, the web tests 241 of 241 and the unit tests 244 of 244. On 80 views of the running site, BD25a and BD25b held: body 14 px in Quicksand, buttons 13.5 px, labels 11 px, page titles 28 to 37.44 px, every icon with 1.7 px lines at 21, 20 and 18 px by place. BD25c held except on My profile at 320 px, where the two month fields overflow by 17 px. That overflow predates BD25 (26 px at the old 15 px text) and is not fixed here. Owner walkthrough pending. ([Evidence](../../docs/delivery/evidence/2026-12-17-f02-bd25-sizes-icons.md).)
+
+## Account menu, proposed 2026-12-18 (BD26)
+
+**Approved and built 2026-12-18** (owner: "go with your recommendations and build all three"); see the result below. Proposed earlier that day: on 2026-12-17 the user reviewed the Trelio demo's account menu for ideas, and on 2026-12-18 asked to plan it. The demo's licence allows ideas only. What the demo does, observed in Chromium that day:
+- the avatar with a chevron opens a dropdown of eleven items;
+- focus moves to the first item;
+- Escape closes it, but leaves focus on the page instead of the avatar;
+- on phones it is the same dropdown, with 40 px rows.
+
+**Today:** on desktop the top bar's account pill (avatar and name, `SiteUser`) is a link to Account. Account lists the workspace, My profile (accountants), email notifications, Sign out and Delete account.
+
+**Proposed** (desktop only, from 760 px, where the top bar shows):
+- The pill becomes a button with the avatar, the name and a chevron. It opens a small menu under it. The menu holds:
+  - the name and the role;
+  - Account;
+  - My profile and portfolio (accountants);
+  - Help;
+  - Sign out, as today's form with its antiforgery token.
+
+  The rail's items (Chats, Clients or My accountants) aren't repeated. Delete account stays on Account only.
+- The theme switch stays its own button beside the pill (BD14). The demo's Light, Dark and "Match system" choices are **not** proposed: that would bring back the three-way choice BD14 replaced. It is an owner decision if wanted.
+- **Built with the browser's popover** (`popovertarget`), so no Tax Buddy script is needed to open it:
+  - Escape and a click outside close it;
+  - focus returns to the button;
+  - Tab moves into the menu.
+  - It holds plain links and the form, not a `role="menu"`, which would promise arrow keys and need script.
+- **Without popover support,** the pill stays today's link to Account. CSS `@supports selector(:popover-open)` shows the button only where it works.
+- **After a move inside the site** (enhanced navigation), the module script closes an open menu on `enhancedload`. Without script, the full page load closes it anyway.
+- **Placement:** under the pill, aligned to its right edge, and it stays with the pill while the page scrolls (unslop ST-4). CSS anchor positioning is used where the browser has it; elsewhere the menu closes on scroll. To be settled in the prototype.
+- **Motion and look:**
+  - it fades in and drops 4 px over 140 ms as a transition, so it can be interrupted (KR-13, KR-16);
+  - with reduced motion it only appears;
+  - it takes the existing layer shadow, as a real layer (DEC-4);
+  - rows are 44 px, and the focus ring shows.
+- **Phones:** unchanged. The Account tab stays the way to these links.
+
+**Authorities:** no PRD change. It only regroups existing links: Account (R25), My profile (R05), Help (R17) and Sign out (R04, GS06). If approved, DESIGN's site shell row and SDD's render mode row (a static popover with a form) change.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD26a / proposal | A signed-in user on desktop presses the account button | The menu opens under it with the name, role, Account, My profile (accountants only), Help and Sign out | Prototype checker; web test (markup); running site |
+| BD26b / proposal | Escape, or a click outside | It closes and focus is back on the button | Prototype checker; running site |
+| BD26c / R04 | Sign out from the menu | Signed out as today, on the directory with the notice | Web test |
+| BD26d / proposal | A link in the menu, with enhanced navigation | The new page shows and the menu is closed | Running site |
+| BD26e / proposal | A browser without popover support | The pill is the link to Account, as today | Running site with the feature hidden |
+| BD26f / DESIGN | Phones; reduced motion; light and dark | Phones unchanged; nothing moves with reduced motion; text and focus meet contrast | Prototype checker; running site |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`SiteUser`, `app.css`, the module script). The prototype checker passes 547 of 547 and the web tests 251 of 251, including `TopBarTests`. On the running site in Chromium, with signed-in pages saved by the tests:
+- BD26a: the menu opens 8 px under the button with right edges aligned, 260 px wide, rows 44 px; three links and Sign out for a client, plus My profile and portfolio for an accountant.
+- BD26b: by keyboard, Enter opens it, Tab moves to Account, Escape closes it and focus is back on the button. A click outside was checked only by the prototype checker.
+- BD26c: the menu's form signs out to `/?notice=signed-out` (web test).
+- BD26d: after an enhanced move to a signed-in page, the kept menu element is closed. The module script didn't load on a saved page opened from a file, so it was loaded by hand for this check; on the live site it loads.
+- BD26e: emulated by rewriting the stylesheet's `@supports` tests, since this Chrome can no longer switch popover off. The link to Account shows and the button doesn't. This check found that the menu itself would show there, because such a browser doesn't hide a `popover` element; a rule now hides it (site and prototype).
+- BD26f: the top bar isn't on phones; with reduced motion the menu's transition is 0 s; both themes screenshotted.
+
+Deviations and limits:
+- The current page's item uses `--primary`, the site's link colour. The prototype's `--link` token doesn't exist on the site.
+- Without anchor positioning the menu has a fixed place under the top bar's right end and closes on scroll. Not exercised: this Chrome can no longer switch anchor positioning off.
+- Contrast of the menu text and focus ring was not measured; they use the existing text, link and focus tokens.
+- The owner walkthrough is not done.
+
+## Search in the top bar, proposed 2026-12-18 (BD27)
+
+**Approved and built 2026-12-18** (owner: "go with your recommendations and build all three"); see the result below. Proposed earlier that day: on 2026-12-17 the user reviewed the Trelio demo's top-bar search for ideas, and on 2026-12-18 asked to plan it. The demo opens a full command palette from a search field with a ⌘K hint. That palette is **not** proposed: it needs script, a data feed the SDD doesn't allow without a decision, and keyboard shortcuts.
+
+**Today:** the directory's search (R02, D05) is only on the directory, a plain GET form with `q` and `service` (C03).
+
+**Proposed** (desktop only, from 900 px):
+- A search field at the left of the top bar on every page except the directory, which keeps its own large search. It is shown to visitors, clients and accountants.
+- It is a plain GET form to `/` with `q`, `role="search"`. Enter shows the directory with the results and the words in its own field. It works without script; the directory's request limits (F19) apply as they already do.
+- A visible magnifier, a label for screen readers ("Search accountants") and the placeholder "Name, city or service". It is 44 px tall, and its text is 16 px, as every input.
+- **Below 900 px** the field is hidden, as "For accountants" already is, so the top bar never crowds.
+- **Phones:** unchanged. The Accountants tab opens the directory with its search on top.
+- No ⌘K, no suggestions while typing, no palette.
+
+**Authorities:** no PRD change. It is a new way into R02's search. If approved, DESIGN's site shell row and SDD's render mode row change.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD27a / R02 | On any page but the directory, desktop, type "cebu" and press Enter | The directory shows the matching accountants with "cebu" in its search field | Web test; running site |
+| BD27b / R02 | Press Enter with the field empty | The full directory, as its own empty search gives | Web test |
+| BD27c / proposal | The directory itself; a window under 900 px; a phone | No top-bar field | Prototype checker; web test (markup) |
+| BD27d / C03 | Script off | It still works: a plain form | Running site |
+| BD27e / DESIGN | Keyboard and screen reader names; light and dark | The field has a name, a visible focus ring and contrast | Prototype checker; running site |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f21-f02-updates-menu-search.md)):** built in the prototype, then the site (`TopSearch` in `MainLayout`'s top bar, `app.css`).
+- BD27a: on the live site, typing "cebu" in the field on About and pressing Enter showed `/?q=cebu` with "cebu" in the directory's field.
+- BD27b: an empty search answers with the directory (web test).
+- BD27c: not on the directory (web test, prototype checker); hidden at 880 px; the top bar isn't on phones.
+- BD27d: with script switched off, a search from Privacy still reached `/?q=tax`.
+- BD27e: the field is named "Search accountants" and is 48 px tall with 16 px text. Its focus ring and contrast were not measured; it uses the existing input tokens.
+
+The owner walkthrough is not done.
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

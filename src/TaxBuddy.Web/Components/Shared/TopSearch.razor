@@ -1,0 +1,8 @@
+@* F02 BD27 (2026-12-18; prototype desktopShell): the top bar's search, a plain form to the directory with the same
+   q field, so it works without script. The layout leaves it out on the directory, which has its own search. Hidden
+   below 900 px and on phones, where the bar would crowd (app.css). *@
+<form class="topsearch" role="search" method="get" action="/">
+    <label for="top-q" class="sr-only">Search accountants</label>
+    <Icon Name="search" Size="18" />
+    <input id="top-q" type="search" name="q" placeholder="Name, city or service" autocomplete="off" />
+</form>

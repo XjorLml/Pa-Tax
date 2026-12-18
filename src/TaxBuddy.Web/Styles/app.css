@@ -68,6 +68,18 @@
   --shadow: 0 2px 6px rgba(10, 20, 12, .08), 0 30px 60px -24px rgba(10, 20, 12, .4);
   /* BD24 motion: one easing for the disc, the tab pill and the entrances. */
   --ease: cubic-bezier(.22, 1, .36, 1);
+  /* F02 BD25 (2026-12-17): the reference's text sizes, in Quicksand. The same in both themes, so not in the dark blocks. */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 17px;
+  --fs-2xl: 20px;
+  --fs-3xl: 22px;
+  --fs-4xl: 26px;
+  --fs-title: clamp(28px, 2.6vw, 38px);
 }
 
 /* dark-tokens: system */
@@ -201,7 +213,7 @@
     background: var(--app-bg);
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: var(--fs-base);
     font-weight: 500;
     line-height: 1.55;
   }
@@ -287,7 +299,7 @@
     border-radius: var(--r-pill);
     background: var(--surface);
     color: var(--text);
-    font-size: 13px;
+    font-size: var(--fs-md);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -340,7 +352,7 @@
   .btn-sm {
     min-height: 36px;
     padding: 0 12px;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
   }
 
   /* Prototype: phone controls are at least 44 px. */
@@ -456,7 +468,7 @@
     padding-top: 4px;
     border-radius: 28px;
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: var(--fs-2xs);
     font-weight: 600;
     line-height: 1.15;
     text-align: center;
@@ -544,6 +556,179 @@
     background: var(--surface-2);
   }
 
+  /* F02 BD26 (2026-12-18; prototype taxbuddy.css): the account menu, the browser's popover. The button shows only where
+     popover works; otherwise the pill stays the link to Account. A real layer, so it takes the layer shadow (DEC-4); it
+     fades and drops 4 px as a transition, so it can be interrupted (KR-13), in 140 ms (KR-16). */
+  /* Two classes, so this outranks .userlink's display below. */
+  .siteuser > .userbtn {
+    display: none;
+  }
+
+  /* Without popover the browser doesn't hide the menu itself. */
+  @supports not selector(:popover-open) {
+    .acct-menu {
+      display: none;
+    }
+  }
+
+  @supports selector(:popover-open) {
+    .siteuser > a.userlink {
+      display: none;
+    }
+
+    .siteuser > .userbtn {
+      display: flex;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      anchor-name: --account;
+    }
+  }
+
+  .topbar .userbtn[data-current] {
+    box-shadow: inset 0 0 0 2px var(--primary);
+  }
+
+  .userbtn > svg:last-child {
+    transform: rotate(90deg);
+    transition: transform 140ms var(--ease);
+  }
+
+  .userbtn:has(~ .acct-menu:popover-open) > svg:last-child {
+    transform: rotate(-90deg);
+  }
+
+  .acct-menu {
+    position-anchor: --account;
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(right);
+    width: 260px;
+    margin: 8px 0 0;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: opacity 140ms var(--ease), translate 140ms var(--ease), overlay 140ms allow-discrete, display 140ms allow-discrete;
+  }
+
+  /* Without anchor positioning it opens under the top bar's right end; the page script closes it on scroll there. */
+  @supports not (anchor-name: --a) {
+    .acct-menu {
+      top: 84px;
+      right: 40px;
+    }
+  }
+
+  .acct-menu:not(:popover-open) {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  @starting-style {
+    .acct-menu:popover-open {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  .acct-who {
+    margin: 0;
+    padding: 8px 12px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .acct-who strong,
+  .acct-who small {
+    display: block;
+  }
+
+  .acct-who small {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  .acct-menu ul {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .acct-menu a,
+  .acct-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .acct-menu a:hover,
+  .acct-menu button:hover {
+    background: var(--surface-2);
+  }
+
+  .acct-menu a[aria-current="page"] {
+    color: var(--primary);
+  }
+
+  /* F02 BD27 (2026-12-18): the top bar's search, a plain form to the directory. Hidden where the top bar would crowd. */
+  .topsearch {
+    position: relative;
+    display: flex;
+    flex: 0 1 320px;
+    align-items: center;
+    min-width: 180px;
+    margin-right: auto;
+  }
+
+  .topsearch svg {
+    position: absolute;
+    left: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .topsearch input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  @media (max-width: 56.25rem) {
+    .topsearch {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acct-menu,
+    .userbtn > svg:last-child {
+      transition: none;
+    }
+  }
+
   .siteuser {
     display: flex;
     align-items: center;
@@ -587,7 +772,7 @@
     margin: 0;
     overflow: hidden;
     font-family: var(--font-heading);
-    font-size: 20px;
+    font-size: var(--fs-2xl);
     line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -632,7 +817,7 @@
     min-height: 54px;
     border-radius: var(--r-pill);
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     text-decoration: none;
   }
 
@@ -705,14 +890,14 @@
 
   .sitefoot-note {
     max-width: 350px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .infolinks {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .infolinks a {
@@ -755,7 +940,7 @@
   .sub {
     margin: 0;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   /* Centred card: sign-in and role choice (signinHTML). */
@@ -778,7 +963,7 @@
 
   .center-col h2 {
     margin: 0 0 8px;
-    font-size: 21px;
+    font-size: var(--fs-2xl);
   }
 
   .appdot-xl {
@@ -822,14 +1007,14 @@
 
   .choice span {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .check {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 14px;
+    font-size: var(--fs-base);
     text-align: left;
   }
 
@@ -854,7 +1039,7 @@
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-align: left;
   }
 
@@ -875,7 +1060,7 @@
     border-radius: var(--r-md);
     background: var(--surface-2);
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .note > svg {
@@ -889,7 +1074,7 @@
   }
 
   .muted { color: var(--muted); }
-  .small { font-size: 12.5px; }
+  .small { font-size: var(--fs-sm); }
 
   /* F06: the Account page's picture section and the editor's picture row, in the Account card style. */
   .picture-card {
@@ -922,7 +1107,7 @@
   .pic-inline {
     display: block;
     margin-top: 4px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .pic-pending {
@@ -987,7 +1172,7 @@
   .picture-card h2 {
     margin: 0;
     color: var(--muted);
-    font: 600 12.5px/1.4 var(--font-body);
+    font: 600 var(--fs-sm)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -1001,13 +1186,13 @@
 
   .picture-form label {
     flex-basis: 100%;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .picture-form input[type="file"] {
     min-width: 0;
     max-width: 100%;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .picture-form input[type="file"]::file-selector-button {
@@ -1018,7 +1203,7 @@
     border-radius: 8px;
     background: var(--surface);
     color: var(--text);
-    font: 600 13px/1 var(--font-body);
+    font: 600 var(--fs-md)/1 var(--font-body);
     cursor: pointer;
   }
 
@@ -1049,7 +1234,7 @@
 
   .me-card h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   /* F17 (PRD R25; prototype .opt-cd-card and .opt-about-client, F02 BD15): a client's details on Account, and the card
@@ -1065,7 +1250,7 @@
 
   .details-card h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .details-card.is-editing h2 { margin-bottom: 12px; }
@@ -1096,7 +1281,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     line-height: 1.5;
   }
 
@@ -1108,7 +1293,7 @@
 
   .details-label {
     display: block;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     font-weight: 600;
   }
 
@@ -1125,13 +1310,13 @@
     grid-template-columns: max-content minmax(0, 1fr);
     gap: 6px 16px;
     margin: 12px 0 8px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .details-card dt,
   .about-client dt {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .details-card dd,
@@ -1152,7 +1337,7 @@
   .about-client h3,
   .work-panel .about-client h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .about-client p { margin: 0; }
@@ -1168,7 +1353,7 @@
   }
 
   .about-client.is-compact h3,
-  .work-panel .about-client.is-compact h3 { font-size: 15px; }
+  .work-panel .about-client.is-compact h3 { font-size: var(--fs-lg); }
 
   .menu {
     margin: 0 0 14px;
@@ -1215,7 +1400,7 @@
   .mi-main small {
     display: block;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     overflow-wrap: anywhere;
   }
 
@@ -1236,7 +1421,7 @@
   /* "Are you an accountant? See how listing works" under the How it works steps (prototype howHTML, .hero-foot). */
   .hero-foot {
     margin: 10px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     color: var(--text);
   }
 
@@ -1252,7 +1437,7 @@
 
   .pane-head h1 {
     margin: 0;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
     line-height: 1.25;
   }
 
@@ -1296,7 +1481,7 @@
 
   .page-title {
     margin: 0 0 16px;
-    font-size: 28px;
+    font-size: var(--fs-title);
   }
 
   /* Forms (prototype "Forms"; the profile editor). */
@@ -1311,7 +1496,7 @@
     margin: 0 0 8px;
     padding: 0;
     color: var(--muted);
-    font: 600 12.5px/1.4 var(--font-body);
+    font: 600 var(--fs-sm)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -1323,7 +1508,7 @@
   }
 
   .field label {
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     font-weight: 600;
   }
 
@@ -1357,13 +1542,13 @@
 
   .hint {
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     font-weight: 500;
   }
 
   .ferr {
     color: var(--danger);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 700;
   }
 
@@ -1380,7 +1565,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 6px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 600;
   }
 
@@ -1397,7 +1582,7 @@
     gap: 6px;
     padding: 4px 10px;
     border-radius: var(--r-pill);
-    font-size: 13px;
+    font-size: var(--fs-xs);
     font-weight: 700;
   }
 
@@ -1452,7 +1637,7 @@
     align-items: center;
     gap: 8px;
     min-height: 32px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .checklist li.done {
@@ -1487,7 +1672,7 @@
   .err-summary h2 {
     margin: 0 0 6px;
     color: var(--danger);
-    font: 700 15.5px/1.4 var(--font-body);
+    font: 700 var(--fs-lg)/1.4 var(--font-body);
   }
 
   .err-summary ul {
@@ -1508,7 +1693,7 @@
   .save-status {
     min-height: 1.4em;
     margin: 6px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .save-status.ok { color: var(--ok); }
@@ -1540,7 +1725,7 @@
   .editor-preview-mini summary {
     min-height: 44px;
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: var(--fs-md);
     font-weight: 600;
     cursor: pointer;
   }
@@ -1556,7 +1741,7 @@
   .editor-preview-h {
     margin: 4px 0 0;
     color: var(--muted);
-    font: 600 11px/1.4 var(--font-body);
+    font: 600 var(--fs-2xs)/1.4 var(--font-body);
     letter-spacing: .15em;
     text-transform: uppercase;
   }
@@ -1617,7 +1802,7 @@
 
   .panel h1 {
     margin: 0 0 12px;
-    font-size: 28px;
+    font-size: var(--fs-title);
   }
 
   /* Tax Buddy look: section headings are 24 px, not small capitals (taxbuddy.css .section h3). */
@@ -1628,7 +1813,7 @@
   .prose .section h3 {
     margin: 0 0 8px;
     color: var(--muted);
-    font: 600 24px/1.4 var(--font-body);
+    font: 600 var(--fs-3xl)/1.4 var(--font-body);
     letter-spacing: -.02em;
   }
 
@@ -1641,7 +1826,7 @@
   .legal-meta {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .legal-short {
@@ -1654,7 +1839,7 @@
   .legal-short h2,
   .legal-toc h2 {
     margin: 0 0 8px;
-    font-size: 17px;
+    font-size: var(--fs-xl);
   }
 
   .legal-short ul,
@@ -1705,7 +1890,7 @@
   .legal-sec h2 {
     margin: 0 0 8px;
     color: var(--muted);
-    font: 600 24px/1.4 var(--font-body);
+    font: 600 var(--fs-3xl)/1.4 var(--font-body);
     letter-spacing: -.02em;
     scroll-margin-top: 12px;
   }
@@ -1733,7 +1918,7 @@
     width: 100%;
     margin: 10px 0 0;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .legal-table th,
@@ -1791,7 +1976,7 @@
 
   .work-page-title {
     margin: 8px 0 0;
-    font-size: 22px;
+    font-size: var(--fs-title);
   }
 
   @media (max-width: 47.4375rem) {
@@ -1816,7 +2001,7 @@
 
   .work-intro h2 {
     margin: 0 0 10px;
-    font-size: 30px;
+    font-size: var(--fs-title);
     line-height: 1.12;
   }
 
@@ -1844,20 +2029,20 @@
   .work-stat > span {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
   }
 
   .work-stat strong {
     display: block;
     margin: 10px 0 4px;
-    font: 600 28px/1 var(--font-heading);
+    font: 600 var(--fs-3xl)/1 var(--font-heading);
   }
 
   .work-stat small {
     display: none;
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .work-people,
@@ -1898,19 +2083,19 @@
 
   .work-person h3 {
     margin: 0 0 6px;
-    font: 600 17px/1.3 var(--font-body);
+    font: 600 var(--fs-xl)/1.3 var(--font-body);
   }
 
   .work-person p {
     margin: 0 0 4px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-person div > span {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .work-accountants {
@@ -1931,7 +2116,7 @@
 
   .work-panel h3 {
     margin: 0 0 14px;
-    font-size: 22px;
+    font-size: var(--fs-3xl);
   }
 
   .work-panel p {
@@ -1975,7 +2160,7 @@
   }
 
   .work-service h3 {
-    font: 600 15px/1.4 var(--font-body);
+    font: 600 var(--fs-lg)/1.4 var(--font-body);
   }
 
   .work-service .work-row.small a {
@@ -1991,7 +2176,7 @@
     border-radius: var(--r-sm);
     background: var(--surface-2);
     color: var(--text);
-    font: 600 11px/1.3 var(--font-body);
+    font: 600 var(--fs-2xs)/1.3 var(--font-body);
   }
 
   .work-status.done {
@@ -2028,7 +2213,7 @@
     display: block;
     margin-top: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .work-grid {
@@ -2051,7 +2236,7 @@
     align-items: center;
     gap: 10px;
     min-width: 150px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .work-task-status {
@@ -2073,7 +2258,7 @@
     display: grid;
     gap: 8px;
     margin: 18px 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 600;
   }
 
@@ -2123,19 +2308,19 @@
 
   .work-timeline strong {
     display: block;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .work-timeline time {
     display: block;
     margin-top: 4px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .work-timeline p {
     margin: 8px 0 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     overflow-wrap: anywhere;
   }
 
@@ -2145,12 +2330,12 @@
     border-radius: var(--r-sm);
     background: var(--danger-soft);
     color: var(--danger);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-quiet {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   /* F17 CD09: a client who has only chatted has no services yet; the line takes the list's place and spacing. */
@@ -2184,13 +2369,13 @@
   .work-files strong {
     display: block;
     overflow-wrap: anywhere;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-files small {
     display: block;
     margin-top: 4px;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     color: var(--muted);
   }
 
@@ -2211,7 +2396,7 @@
 
   .work-field input[type="file"] {
     padding: 9px 12px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   /* The remove step: the prototype's dialog as an in-place step, as the page has no script. */
@@ -2225,13 +2410,13 @@
 
   .work-confirm h4 {
     margin: 0 0 6px;
-    font-size: 14px;
+    font-size: var(--fs-base);
     overflow-wrap: anywhere;
   }
 
   .work-confirm p {
     margin: 0 0 10px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-profile-actions {
@@ -2270,7 +2455,7 @@
     }
 
     .work-intro h2 {
-      font-size: 36px;
+      font-size: var(--fs-title);
     }
 
     .work-stats {
@@ -2282,7 +2467,7 @@
     }
 
     .work-stat strong {
-      font-size: 36px;
+      font-size: var(--fs-3xl);
     }
 
     .work-stat small {
@@ -2328,7 +2513,7 @@
   /* F13 information pages (prototype infoPage: .prose .lead, .faq, .benefits). */
   .prose .lead {
     margin: 0 0 6px;
-    font-size: 17px;
+    font-size: var(--fs-xl);
   }
 
   .faq {
@@ -2361,7 +2546,7 @@
 
   .benefits span {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   /* Prototype: three columns on desktop, one on phones. */
@@ -2389,7 +2574,7 @@
 
   .delete-card h2 {
     margin: 0 0 8px;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
   }
 
   .delete-card p {
@@ -2436,7 +2621,7 @@
   /* No max-width (F02 BD22): the one-sentence title fits on one line on wide screens instead of leaving "accountant." alone. */
   .hero h1 {
     margin: 0 0 14px;
-    font-size: 31px;
+    font-size: var(--fs-title);
     line-height: 1.08;
   }
 
@@ -2444,7 +2629,7 @@
     max-width: 460px;
     margin: 0;
     color: var(--muted);
-    font-size: 15px;
+    font-size: var(--fs-lg);
     line-height: 1.65;
   }
 
@@ -2452,7 +2637,7 @@
     display: block;
     margin: 0 0 14px;
     color: var(--primary);
-    font: 600 11px/1.4 var(--font-body);
+    font: 600 var(--fs-2xs)/1.4 var(--font-body);
     letter-spacing: .15em;
     text-transform: uppercase;
   }
@@ -2473,7 +2658,7 @@
     gap: 8px;
     margin: 14px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   @media (min-width: 47.5rem) {
@@ -2487,7 +2672,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(34px, 4vw, 46px);
+      font-size: var(--fs-title);
       line-height: 1.06;
     }
   }
@@ -2535,13 +2720,13 @@
 
   .card h3 {
     margin: 0;
-    font: 600 17px/1.25 var(--font-body);
+    font: 600 var(--fs-xl)/1.25 var(--font-body);
     letter-spacing: -.025em;
   }
 
   .card .sub {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card .facts {
@@ -2552,7 +2737,7 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card .facts span {
@@ -2570,13 +2755,13 @@
   .card .tag {
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .card .clamp-2 {
     margin-top: 12px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     line-height: 1.65;
   }
 
@@ -2591,7 +2776,7 @@
   .card-foot::before {
     content: "Read their story";
     color: var(--muted);
-    font: 500 12px/1.5 var(--font-heading);
+    font: 500 var(--fs-xs)/1.5 var(--font-heading);
   }
 
   .card-link {
@@ -2599,7 +2784,7 @@
     align-items: center;
     gap: 2px;
     color: var(--primary);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
   }
 
@@ -2610,7 +2795,7 @@
     gap: 8px;
     margin: 4px 0 16px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .crumbs a {
@@ -2644,7 +2829,7 @@
 
   .profile-head h1 {
     margin: 0;
-    font-size: 34px;
+    font-size: var(--fs-title);
     line-height: 1.2;
   }
 
@@ -2668,11 +2853,11 @@
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: var(--app-bg);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .facts-row strong {
-    font: 700 16px/1 var(--font-heading);
+    font: 700 var(--fs-lg)/1 var(--font-heading);
   }
 
   .profile-main .section {
@@ -2685,7 +2870,7 @@
 
   .section-title {
     margin: 0 0 8px;
-    font-size: 24px;
+    font-size: var(--fs-3xl);
     letter-spacing: -.02em;
   }
 
@@ -2736,7 +2921,7 @@
   .aside-card h2 {
     margin: 18px 0 8px;
     color: var(--muted);
-    font: 600 12px/1.4 var(--font-body);
+    font: 600 var(--fs-xs)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -2744,7 +2929,7 @@
   .cta-hint {
     margin: 8px 0 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .contact li {
@@ -2926,7 +3111,7 @@
     border-radius: 6px;
     background: var(--surface);
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-sm);
     cursor: pointer;
   }
 
@@ -2946,7 +3131,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--surface-2);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
   }
 
   .clamp-2 {
@@ -2967,7 +3152,7 @@
     border-radius: var(--r-pill);
     background: var(--primary);
     color: var(--on-primary);
-    font-size: 11.5px;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -3026,7 +3211,7 @@
     min-width: 0;
     margin: 0;
     overflow: hidden;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
     line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -3155,7 +3340,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -3166,7 +3351,7 @@
 
   .time {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -3183,7 +3368,7 @@
     border-radius: var(--r-pill);
     background: var(--surface-2);
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .msg {
@@ -3204,7 +3389,7 @@
   .bubble {
     padding: 9px 13px;
     border-radius: 16px;
-    font-size: 14.5px;
+    font-size: var(--fs-base);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -3234,7 +3419,7 @@
     gap: 4px;
     margin: 3px 4px 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .msg-meta .err,
@@ -3265,7 +3450,7 @@
   .thread-intro {
     padding: 20px 8px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
     text-align: center;
   }
 
@@ -3285,7 +3470,7 @@
     height: auto;
     padding: 6px 10px;
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-sm);
     text-align: left;
     white-space: normal;
   }
@@ -3326,7 +3511,7 @@
     justify-content: space-between;
     gap: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .composer-meta .count.over {
@@ -3342,7 +3527,7 @@
     gap: 6px;
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   /* F02 BD17 (chosen 2026-12-03; prototype .opt-more and .thread-menu): the conversation's More menu, at the right of
@@ -3394,7 +3579,7 @@
     background: none;
     color: var(--text);
     font: inherit;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-align: left;
     text-decoration: none;
     white-space: nowrap;
@@ -3493,7 +3678,7 @@ main:has(> .panes) {
 
   .pf p {
     margin: 6px 0 0;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .pf .pf-result {
@@ -3509,13 +3694,13 @@ main:has(> .panes) {
     align-items: center;
     gap: 6px;
     margin: 8px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .stars {
     display: inline-flex;
     gap: 1px;
-    font-size: 15px;
+    font-size: var(--fs-lg);
     line-height: 1;
   }
 
@@ -3540,7 +3725,7 @@ main:has(> .panes) {
     gap: 6px;
     min-height: 28px;
     color: var(--text);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-decoration: none;
   }
 
@@ -3573,7 +3758,7 @@ main:has(> .panes) {
     gap: 8px;
     margin: 0 0 12px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .sortctl {
@@ -3581,7 +3766,7 @@ main:has(> .panes) {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: var(--fs-md);
   }
 
   .sortlink {
@@ -3617,7 +3802,7 @@ main:has(> .panes) {
   }
 
   .rev-avg {
-    font: 700 26px/1 var(--font-heading);
+    font: 700 var(--fs-4xl)/1 var(--font-heading);
   }
 
   .revs {
@@ -3648,7 +3833,7 @@ main:has(> .panes) {
   .rev-top .time {
     margin-left: auto;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -3661,7 +3846,7 @@ main:has(> .panes) {
     padding: 10px 12px;
     border-radius: var(--r-sm);
     background: var(--surface-2);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .rev-reply textarea {
@@ -3755,7 +3940,7 @@ main:has(> .panes) {
     gap: 8px;
     margin-top: 16px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-md);
   }
 
   .pager-row {
@@ -3783,7 +3968,7 @@ main:has(> .panes) {
     padding: 0 6px;
     border-radius: var(--r-pill);
     color: var(--text);
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 600;
     text-decoration: none;
   }
@@ -3880,7 +4065,7 @@ main:has(> .panes) {
     align-items: center;
     min-height: 40px;
     padding: 0 12px;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
   }
 
   .chip.reason input {
@@ -3918,7 +4103,7 @@ main:has(> .panes) {
 
   .report-row {
     margin: 14px 0 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .report-row .linkbtn,
@@ -3929,7 +4114,7 @@ main:has(> .panes) {
   .rev-report {
     display: inline-block;
     margin-top: 8px;
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
   }
 
   .blocked-note .err {
@@ -3969,7 +4154,7 @@ main:has(> .panes) {
 
   .sheet h2 {
     margin: 8px 0;
-    font-size: 19px;
+    font-size: var(--fs-xl);
   }
 
   .sheet p {
@@ -4015,7 +4200,7 @@ main:has(> .panes) {
   .state h2 {
     margin: 12px 0 6px;
     color: var(--text);
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .state p {
@@ -4059,7 +4244,7 @@ main:has(> .panes) {
   }
 
   .center-col h2 {
-    font-size: 20px;
+    font-size: var(--fs-2xl);
   }
 
   .banner.inline {
@@ -4080,13 +4265,13 @@ main:has(> .panes) {
 
   .directory-heading h2 {
     margin: 0;
-    font-size: 25px;
+    font-size: var(--fs-3xl);
   }
 
   .directory-heading p {
     margin: 4px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card {
@@ -4151,17 +4336,17 @@ main:has(> .panes) {
     border-radius: 50%;
     background: var(--primary-soft);
     color: var(--primary);
-    font: 700 13px/1 var(--font-heading);
+    font: 700 var(--fs-sm)/1 var(--font-heading);
   }
 
   .steps strong {
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .steps span {
     margin-top: 6px;
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     line-height: 1.7;
   }
 
@@ -4181,7 +4366,7 @@ main:has(> .panes) {
 
   .how h2 {
     margin: 0 0 4px;
-    font-size: 30px;
+    font-size: var(--fs-4xl);
   }
 
   /* The profile's action bar on phones carries the hint or note too (profileAction in the phone footer). */
@@ -4207,13 +4392,13 @@ main:has(> .panes) {
     .aside-card h2 {
       margin: 22px 0 8px;
       color: var(--text);
-      font: 600 24px/1.2 var(--font-heading);
+      font: 600 var(--fs-3xl)/1.2 var(--font-heading);
       letter-spacing: -.02em;
       text-transform: none;
     }
 
     .meta-row {
-      font-size: 13px;
+      font-size: var(--fs-sm);
     }
 
     /* The editor's Save sits in a bar at the bottom (prototype phone footer), still inside the form. */
@@ -4235,11 +4420,11 @@ main:has(> .panes) {
     }
 
     .directory-heading h2 {
-      font-size: 28px;
+      font-size: var(--fs-4xl);
     }
 
     .directory-heading p {
-      font-size: 14px;
+      font-size: var(--fs-base);
     }
 
     body:has(.phone-cta) {
@@ -4264,7 +4449,7 @@ main:has(> .panes) {
   }
 
   .pane-detail .pane-head h1 {
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .appbar .brand {
@@ -4273,7 +4458,7 @@ main:has(> .panes) {
     gap: 8px;
     min-height: 44px;
     color: var(--text);
-    font: 700 25px/1 var(--font-heading);
+    font: 700 var(--fs-3xl)/1 var(--font-heading);
     text-decoration: none;
   }
 }
@@ -4409,7 +4594,7 @@ main:has(> .panes) {
     z-index: 55;
     max-width: calc(100% - 32px);
     padding: 10px 16px;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     color: var(--surface);
     background: var(--text);
     border-radius: var(--r-md);
@@ -4465,7 +4650,7 @@ main:has(> .panes) {
     max-width: 760px;
     margin: 0 0 16px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .dash-tiles {
@@ -4489,7 +4674,7 @@ main:has(> .panes) {
 
   .dash-section h2 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
   }
 
   .dash-listing {
@@ -4499,7 +4684,7 @@ main:has(> .panes) {
     gap: 8px 14px;
     max-width: 760px;
     margin: 0 0 10px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .dash-rating {
@@ -4514,7 +4699,7 @@ main:has(> .panes) {
     align-items: center;
     gap: 8px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .dash-meter .meter {
@@ -4531,7 +4716,7 @@ main:has(> .panes) {
     align-items: center;
     gap: 8px;
     margin: 18px 0 8px;
-    font-size: 15px;
+    font-size: var(--fs-lg);
   }
 
   .dash-section .dash-group:first-of-type {
@@ -4544,7 +4729,7 @@ main:has(> .panes) {
     border-radius: var(--r-pill);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     text-align: center;
   }
@@ -4582,14 +4767,43 @@ main:has(> .panes) {
 
   .dash-row-text strong {
     display: block;
-    font-size: 14.5px;
+    font-size: var(--fs-base);
   }
 
   .dash-row-text small {
     display: block;
     margin-top: 2px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
+  }
+
+  /* F21 (2026-12-18; prototype taxbuddy.css): what changed in a client's services since their last visit. */
+  .work-new {
+    margin: 0 0 20px;
+  }
+
+  .work-new h2 {
+    margin: 0 0 10px;
+    font-size: var(--fs-xl);
+  }
+
+  .work-new .dash-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-new .dash-row {
+    flex-wrap: nowrap;
+  }
+
+  .work-new .dash-row-text {
+    min-width: 0;
+  }
+
+  .work-new .dash-row-text small.work-new-text {
+    overflow: hidden;
+    color: var(--text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* Accept, Decline and View request: a line of their own on phones (prototype phone). */
@@ -4604,7 +4818,7 @@ main:has(> .panes) {
     flex-wrap: wrap;
     gap: 4px 18px;
     margin: 8px 0 0;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .dash-links a {
@@ -4623,7 +4837,7 @@ main:has(> .panes) {
     }
 
     .dash-section h2 {
-      font-size: 22px;
+      font-size: var(--fs-3xl);
     }
 
     .dash-row-text {

@@ -1,6 +1,10 @@
 @using TaxBuddy.Web.Account
+@using TaxBuddy.Web.Components.Chat
+@using TaxBuddy.Web.Domain
 @* The top bar's user area (prototype desktopShell, F02 BD24): the avatar and name link to Account, or "For accountants" and "Sign in",
-   then the theme toggle (BD14). *@
+   then the theme toggle (BD14). F02 BD26 (2026-12-18): where the browser has popovers, the pill is a button that opens
+   the account menu instead; the link stays for the others (app.css). The menu is plain links and the sign-out form, not
+   an ARIA menu, so it needs no script: the browser opens it, closes it on Escape or a click outside, and returns focus. *@
 <div class="siteuser">
     <AuthorizeView>
         <Authorized>
@@ -10,6 +14,29 @@
                 <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
                 <span>@name</span>
             </a>
+            <button type="button" class="userlink userbtn" popovertarget="account-menu" data-current="@(OnAccount ? "" : null)">
+                <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
+                <span>@name</span><span class="sr-only">, account menu</span>
+                <Icon Name="chevron" Size="16" />
+            </button>
+            @{ var accountant = ChatDisplay.ViewerOf(context.User)?.Role == AccountRole.Accountant; }
+            <div id="account-menu" class="acct-menu" popover>
+                <p class="acct-who"><strong>@name</strong><small>@(accountant ? "Accountant" : "Client")</small></p>
+                <ul>
+                    <li><a href="/account" aria-current="@(Path == "account" ? "page" : null)"><Icon Name="user" Size="18" />Account</a></li>
+                    @if (accountant)
+                    {
+                        <li><a href="/account/profile" aria-current="@(Path == "account/profile" ? "page" : null)"><Icon Name="edit" Size="18" />My profile and portfolio</a></li>
+                    }
+                    <li><a href="/help"><Icon Name="info" Size="18" />Help</a></li>
+                    <li>
+                        <form method="post" action="@AccountEndpoints.SignOutPath">
+                            <AntiforgeryToken />
+                            <button type="submit"><Icon Name="logout" Size="18" />Sign out</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         </Authorized>
         <NotAuthorized>
             @* F13 (R17): prototype desktopShell's "For accountants" for visitors, hidden on narrow desktops. *@
@@ -25,6 +52,7 @@
 
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 
-    private bool OnAccount => TaxBuddy.Web.Components.Layout.NavSection.Of(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0])
-        == TaxBuddy.Web.Components.Layout.NavSection.Account;
+    private string Path => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+
+    private bool OnAccount => TaxBuddy.Web.Components.Layout.NavSection.Of(Path) == TaxBuddy.Web.Components.Layout.NavSection.Account;
 }

@@ -68,6 +68,13 @@ On 2026-12-17 the owner asked for a simple, clean and professional look and tone
 
 Later on 2026-12-17 the owner moved to `signal`, "Signal, charcoal and green" ([F02 BD24](../specs/brand-design-refresh/spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24)), modelled on the Trelio demo's dashboard (ideas only; its licence allows no copying). It is the default: charcoal ink and green, 24 px cards, pill buttons with the ink pill as the main button, and the logo files recoloured to ink and green. Every identity now has the same shell: on desktop a framed panel with a rail (the symbol, then the items as icons with labels, the current one on a sliding ink disc) and a top bar; on phones a floating pill tab bar. After a move between pages the content rises in; the theme switch reveals the new theme as a circle. With reduced motion nothing moves.
 
+The same evening the Tax Buddy look took the reference's text sizes and icon weight ([F02 BD25](../specs/brand-design-refresh/spec.md#reference-text-sizes-and-icon-look-2026-12-17-bd25)): size tokens `--fs-2xs` to `--fs-4xl` and `--fs-title` on `.device[data-look="taxbuddy"]`, body 14 px, page titles `clamp(28px, 2.6vw, 38px)`, still in Quicksand. Rules read the tokens with their old size as the fallback, so the history looks keep their sizes. Icons draw 1.7 px lines: 21 px in the rail, 20 px in the tab bar, 18 px on the theme switch; `chat` is redrawn as a rounded bubble.
+
+On 2026-12-18 three ideas from the same review were built, after the owner approved them ("go with your recommendations and build all three"):
+- **Client updates** ([F21](../specs/client-updates/spec.md)): a client's My accountants opens with "New since your last visit" (`service-workspace.js` `newHTML`) when an accountant changed one of their services after the client last opened it, and "My accountants" in the rail and the tab bar shows how many (`W.newCount()`). Opening the service clears it. The sample data gives Maria one service with news.
+- **Account menu** ([F02 BD26](../specs/brand-design-refresh/spec.md#account-menu-proposed-2026-12-18-bd26)): on desktop the account pill is a button opening the browser's popover with the name and role, Account, My profile and portfolio (accountants), Help and Sign out. Without popover support the pill stays the link.
+- **Search in the top bar** ([F02 BD27](../specs/brand-design-refresh/spec.md#search-in-the-top-bar-proposed-2026-12-18-bd27)): a field on every desktop screen but the directory, from 900 px, that opens the directory with its words.
+
 | | Mascot | Typeface | `identity` |
 |---|---|---|---|
 | A · Resibo ("receipt"), chosen 2026-12-16, toned down 2026-12-17 | Linaw, a Philippine tarsier | Quicksand (kept) | `resibo` |

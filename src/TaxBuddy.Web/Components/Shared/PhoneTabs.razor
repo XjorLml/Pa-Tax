@@ -33,7 +33,7 @@
             @foreach (var tab in tabs)
             {
                 var (href, icon, label) = Link(tab, accountant);
-                <a href="@href" aria-current="@(tab == Current ? "page" : null)"><Icon Name="@icon" Size="22" /><span>@label</span>@if (tab == NavSection.Chats) { <UnreadBadge /> }</a>
+                <a href="@href" aria-current="@(tab == Current ? "page" : null)"><Icon Name="@icon" Size="20" /><span>@label</span>@if (tab == NavSection.Chats) { <UnreadBadge /> } else if (tab == NavSection.Workspace && !accountant) { <UpdatesBadge /> }</a>
             }
         </nav>;
 

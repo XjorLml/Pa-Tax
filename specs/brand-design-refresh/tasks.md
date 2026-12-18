@@ -143,3 +143,23 @@ Signal look, rail navigation and motion, 2026-12-17 (BD24):
 - [ ] The unslop audit after: not run. The exceptions to KR-15 (entrances on first render) and DEC-4 (the card shadow in light) are recorded in DESIGN.
 - [x] Update DESIGN (Visual system rows, palette, shell), the prototype README, STATUS and the index.
 - [ ] Owner walkthrough (G9).
+
+Reference text sizes and icon look, 2026-12-17 (BD25):
+
+- [x] Measure the reference's sizes and icons, and ask the owner about the typeface and the icons. Answers in the [spec](spec.md#reference-text-sizes-and-icon-look-2026-12-17-bd25).
+- [x] Prototype: the `--fs-*` tokens and sizes; 1.7 px icon lines, sizes by place, and the redrawn chat icon.
+- [x] Prototype checker: sizes and icons.
+- [x] Site: the tokens and sizes in `Styles/app.css`; `Icon.razor` and its callers.
+- [x] Release build, the test suite and the running site's sizes, icons and screenshots.
+- [x] Update DESIGN (Typography, Shapes), the prototype and tools READMEs, STATUS and the [evidence](../../docs/delivery/evidence/2026-12-17-f02-bd25-sizes-icons.md).
+- [ ] Owner walkthrough (G9).
+
+Account menu and search in the top bar, proposed 2026-12-18 ([BD26](spec.md#account-menu-proposed-2026-12-18-bd26), [BD27](spec.md#search-in-the-top-bar-proposed-2026-12-18-bd27)):
+
+- [x] Observe the demo's menu and search, and write the proposals and scenarios.
+- [x] The owner approves BD26 and BD27, or changes them (2026-12-18: "go with your recommendations and build all three").
+- [x] Prototype: the menu and the search form; checker checks.
+- [x] Site: `SiteUser`, `TopSearch`, the `enhancedload` close and the styles.
+- [x] Web tests; Release build and the suite; the running site's checks (2026-12-18; limits in the spec's results).
+- [x] DESIGN, SDD, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

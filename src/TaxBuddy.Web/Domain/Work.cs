@@ -77,6 +77,13 @@ public sealed class ServiceEngagement
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
+    /// <summary>
+    /// F21 (PRD R27): when the client last opened this service, so changes made since by the accountant show as new. Seeing a
+    /// service is not a change to it: it moves neither <see cref="UpdatedAt"/> nor <see cref="Version"/>, so an accountant's
+    /// open form is never refused because the client looked.
+    /// </summary>
+    public DateTimeOffset? ClientSeenAt { get; private set; }
+
     /// <summary>Optimistic concurrency for checklist saves (SDD: a stale save is refused with the draft kept).</summary>
     public int Version { get; private set; }
 

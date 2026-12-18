@@ -55,6 +55,7 @@ builder.Services.AddSingleton<IChatNotifier, ChatNotifier>();
 builder.Services.AddScoped<IChatStore, ChatStore>();
 builder.Services.AddScoped<ChatService>();
 builder.Services.AddScoped<UnreadChats>();
+builder.Services.AddScoped<ClientUpdates>();
 builder.Services.AddScoped<IReviewStore, ReviewStore>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<IReportStore, ReportStore>();

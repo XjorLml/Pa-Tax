@@ -109,4 +109,24 @@ Signal look, rail navigation and motion, 2026-12-17 ([BD24](spec.md#signal-charc
   - screenshots of the running site at 320, 390, 1024 and 1440 px, light and dark, with and without reduced motion;
   - the unslop audit as a checklist, with KR-15 recorded as the owner's exception.
 
+Reference text sizes and icon look, 2026-12-17 ([BD25](spec.md#reference-text-sizes-and-icon-look-2026-12-17-bd25)):
+
+- **Prototype first:** the `--fs-*` tokens on `.device[data-look="taxbuddy"]`; `taxbuddy.css` uses them in place of literal sizes. In `index.html`'s shared rules, each size reads its token with the old value as the fallback, so the history looks keep their sizes. `icon()` draws 1.7 px lines; the rail, tabs and theme switch pass their sizes; `chat` is redrawn.
+- **Site:** the same tokens in `:root` of `Styles/app.css` only (sizes don't change with the theme, so the two dark blocks stay identical); every literal size maps to the nearest step. `Icon.razor` takes 1.7 px lines, a 20 px default and the new chat drawing; callers pass the sizes by place.
+- **Verification:** new checker checks for the sizes and the icons; the Release build and the test suite on a local PostgreSQL; the running site's computed sizes and screenshots at 320, 390, 1024 and 1440 px, light and dark.
+
+Account menu, proposed 2026-12-18 ([BD26](spec.md#account-menu-proposed-2026-12-18-bd26)), and search in the top bar ([BD27](spec.md#search-in-the-top-bar-proposed-2026-12-18-bd27)). Both started only after the owner approved them, which the owner did on 2026-12-18 ("go with your recommendations and build all three"); both were built that day:
+
+- **Prototype first:**
+  - `desktopShell`'s top bar gets the popover menu from the account pill and the search form;
+  - `taxbuddy.css` gets their styles from the existing tokens;
+  - new checker checks: the menu's items by role, Escape returning focus, 44 px rows, the field absent on the directory and under 900 px, and reduced motion.
+- **Site:**
+  - `SiteUser.razor` keeps today's link and adds the popover button and menu. The sign-out form is reused, with its antiforgery token.
+  - A `TopSearch` form goes in `MainLayout`'s top bar. As built, the layout leaves it out when the path is the directory's (`/`), not by `NavSection`, whose Directory section also covers profiles.
+  - `TaxBuddy.Web.lib.module.js` closes an open menu on `enhancedload`.
+  - The styles go in `Styles/app.css`.
+- **Tests:** web tests for BD26a, BD26c, BD27a–c. `SignInTests` keeps asserting the Account link, which stays as the fallback.
+- **Verification:** the prototype checker; the Release build and the suite on a local PostgreSQL; the running site at 760, 900, 1024 and 1440 px in both themes, with the keyboard, with reduced motion, and with popover support hidden.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

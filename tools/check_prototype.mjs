@@ -471,6 +471,57 @@ try {
   await route('#/chats'); await delay(100);
   await check('Signal with reduced motion: nothing slides or rises', `document.querySelector('.rail-disc').getAnimations().length===0 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='none'`);
   await cdp('Emulation.setEmulatedMedia', { features: [] });
+  // F02 BD25: the reference's text sizes in Quicksand, and its icon look (1.7 px lines, sizes by place).
+  const fsPx = sel => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontSize)`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory', 1440, 1100);
+  await check('BD25 desktop: body 14 px, buttons 13.5 px, rail labels 11 px, the page title 28 to 38 px, in Quicksand', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('.rail-label')}===11 && ${fsPx('#app h1')}>=28 && ${fsPx('#app h1')}<=38 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
+  await check('BD25 desktop: icons draw 1.7 px lines, 21 px in the rail and 18 px on the theme switch', `[...document.querySelectorAll('#device svg.ic')].every(i=>getComputedStyle(i).strokeWidth==='1.7px') && [...document.querySelectorAll('.rail-ico svg')].every(i=>i.getAttribute('width')==='21') && document.querySelector('.topbar .theme-toggle svg').getAttribute('width')==='18'`);
+  await open('device=phone&role=client&theme=light&notes=0', '#/directory', 390, 900);
+  await check('BD25 phone: 14 px body, 11 px tab labels with 20 px icons, a 22 px directory heading, 16 px search input', `${fsPx('#device')}===14 && [...document.querySelectorAll('.tabbar a, .tabbar button')].every(a=>parseFloat(getComputedStyle(a).fontSize)===11 && a.querySelector('svg').getAttribute('width')==='20') && ${fsPx('.directory-heading h2')}===22 && ${fsPx('#app input[type=search], #app .search input')}===16`);
+  // F21 (PRD R27, D39; 2026-12-18): what changed in a client's services since they last opened each one.
+  const key = async (k, code, vk) => { for (const type of ['rawKeyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: k, code, windowsVirtualKeyCode: vk }); };
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 1440, 1100);
+  await check('F21 desktop: "New since your last visit" lists the one service with a newer change by the accountant, first on My accountants', `document.querySelector('.work-new h2').textContent==='New since your last visit' && document.querySelectorAll('.work-new .dash-row').length===1 && document.querySelector('.work-new .dash-row').textContent.includes('Bookkeeping') && document.querySelector('.work-new').compareDocumentPosition(document.querySelector('.work-stats'))===Node.DOCUMENT_POSITION_FOLLOWING`);
+  await check('F21 desktop: the rail counts it beside My accountants, as a number with "new" for screen readers', `document.querySelector('.railnav a[href="#/workspace"] .badge').textContent==='1 new'`);
+  await click('.work-new .dash-row'); await delay(300);
+  await route('#/workspace'); await delay(300);
+  await check('F21: opening the service clears it from the list and the count', `!document.querySelector('.work-new') && !document.querySelector('.railnav a[href="#/workspace"] .badge')`);
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/workspace', 1440, 1100);
+  await check('F21: accountants get no section and no count on Clients', `!document.querySelector('.work-new') && !document.querySelector('.railnav a[href="#/workspace"] .badge')`);
+  for (const w of [390, 320]) {
+    await open('device=phone&role=client&theme=light&notes=0', '#/workspace', w, 900);
+    await check(`F21 phone ${w} px: the section's row fits, at least 44 px tall, and the tab counts it`, `(() => { const r=document.querySelector('.work-new .dash-row').getBoundingClientRect(), c=document.querySelector('.content'); return r.height>=44 && c.scrollWidth<=c.clientWidth && document.querySelector('.tabbar a[href="#/workspace"] .badge').textContent==='1 new'; })()`);
+  }
+  // F02 BD26 (2026-12-18): the account menu, the browser's popover.
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 1440, 1100);
+  await check('BD26: the pill is a button for the popover; the link to Account is hidden where popover works', `getComputedStyle(document.querySelector('.userbtn')).display==='flex' && getComputedStyle(document.querySelector('.siteuser > a.userlink')).display==='none' && document.querySelector('.userbtn').getAttribute('popovertarget')==='account-menu'`);
+  await js(`document.querySelector('.userbtn').focus(); document.querySelector('.userbtn').click()`); await delay(250);
+  await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 44 px rows', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>i.getBoundingClientRect().height>=44); })()`);
+  await key('Tab', 'Tab', 9);
+  await check('BD26: Tab moves into the menu', `document.activeElement.closest('#account-menu')!==null`);
+  await key('Escape', 'Escape', 27); await delay(250);
+  await check('BD26: Escape closes it and focus is back on the button', `!document.getElementById('account-menu').matches(':popover-open') && document.activeElement===document.querySelector('.userbtn')`);
+  await open('device=desktop&role=accountant&theme=dark&notes=0', '#/dashboard', 1440, 1100);
+  await js(`document.querySelector('.userbtn').click()`); await delay(250);
+  await check('BD26: an accountant also gets My profile and portfolio', `[...document.querySelectorAll('#account-menu a,#account-menu button')].map(i=>i.textContent).join('|')==='Account|My profile and portfolio|Help|Sign out'`);
+  await click('#account-menu [data-action="sign-out"]'); await delay(300);
+  await check('BD26: Sign out from the menu signs out', `location.hash==='#/directory' && !document.querySelector('.userbtn') && ${textHas('Sign in')}`);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 1440, 1100);
+  await js(`document.querySelector('.userbtn').click()`); await delay(40);
+  await check('BD26 with reduced motion: the menu appears without moving', `getComputedStyle(document.getElementById('account-menu')).transitionDuration.split(',').every(d=>parseFloat(d)===0)`);
+  await cdp('Emulation.setEmulatedMedia', { features: [] });
+  await open('device=phone&role=client&theme=light&notes=0', '#/workspace', 390, 900);
+  await check('BD26 phone: no account menu; the Account tab stays', `!document.querySelector('.userbtn') && !!document.querySelector('.tabbar a[href="#/me"]')`);
+  // F02 BD27 (2026-12-18): a plain search form to the directory in the desktop top bar.
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 1440, 1100);
+  await check('BD27: the top bar has a labelled search form to the directory, 48 px tall with 16 px text', `(() => { const f=document.querySelector('.topbar form.topsearch[role="search"]'), i=f && f.querySelector('input[type="search"][name="q"]'); return !!i && f.getAttribute('method')==='get' && document.querySelector('label[for="top-q"]').textContent==='Search accountants' && i.getBoundingClientRect().height>=44 && parseFloat(getComputedStyle(i).fontSize)===16; })()`);
+  await js(`(() => { const i=document.getElementById('top-q'); i.value='cebu'; i.form.requestSubmit(); })()`); await delay(400);
+  await check('BD27: searching shows the directory with the words in its own field, and no top-bar field there', `location.hash==='#/directory' && document.getElementById('q').value==='cebu' && !document.querySelector('.topsearch')`);
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 880, 1100);
+  await check('BD27: hidden where the top bar would crowd (under 900 px)', `getComputedStyle(document.querySelector('.topsearch')).display==='none'`);
+  await open('device=phone&role=client&theme=light&notes=0', '#/workspace', 390, 900);
+  await check('BD27 phone: no top-bar search', `!document.querySelector('.topsearch')`);
   await open('device=desktop&theme=light&notes=0&dir=empty');
   await until(() => js(`!!document.querySelector('#app .state')`), 5000);
   await check('Signal (default): the empty directory keeps its icon and words, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('No accountants listed yet')}`);

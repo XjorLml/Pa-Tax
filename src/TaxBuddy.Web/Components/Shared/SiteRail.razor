@@ -22,7 +22,7 @@
             {
                 var (href, icon, label) = Link(item, accountant);
                 <a href="@href" aria-current="@(item == Current ? "page" : null)">
-                    <span class="rail-ico"><Icon Name="@icon" Size="20" />@if (item == NavSection.Chats) { <UnreadBadge /> }</span>
+                    <span class="rail-ico"><Icon Name="@icon" Size="21" />@if (item == NavSection.Chats) { <UnreadBadge /> } else if (item == NavSection.Workspace && !accountant) { <UpdatesBadge /> }</span>
                     <span class="rail-label">@label</span>
                 </a>
             }
