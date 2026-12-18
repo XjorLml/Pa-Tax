@@ -18,7 +18,8 @@
                 <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
                 @* F02 BD28: the avatar alone on screen; the name stays for screen readers, and the open menu shows it. *@
                 <span class="sr-only">@name</span><span class="sr-only">, account menu</span>
-                <Icon Name="chevron" Size="16" />
+                @* F02 BD32: the chevron on a small disc over the avatar's lower right edge. *@
+                <span class="userchev"><Icon Name="chevron" Size="14" /></span>
             </button>
             @{ var accountant = ChatDisplay.ViewerOf(context.User)?.Role == AccountRole.Accountant; }
             <div id="account-menu" class="acct-menu" popover>

@@ -189,3 +189,11 @@ Worm-style navigation indicator, decided 2026-12-18 ([BD30](spec.md#worm-style-n
 - [x] Release build and the tests; the running site sampled each frame.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+Round avatar account button, decided 2026-12-18 ([BD32](spec.md#round-avatar-account-button-2026-12-18-bd32)):
+
+- [x] The owner's picture and instruction recorded.
+- [x] Prototype and two checker checks; site (`SiteUser`, `app.css`); the web test.
+- [x] Release build and the tests; the running site.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

@@ -29,6 +29,8 @@ public sealed class TopBarTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
         // F02 BD28: the avatar alone on screen; the name still names the link and the button.
         Assert.Contains("""<span class="sr-only">Olive Reyes</span><span class="sr-only">, account menu</span>""", html);
         Assert.Matches("""<a class="userlink " href="/account">\s*<span class="avatar[^"]*" aria-hidden="true">[^<]*</span>\s*<span class="sr-only">Olive Reyes</span>""", html);
+        // F02 BD32: the button's chevron sits on its own disc over the avatar's edge.
+        Assert.Matches("""<span class="userchev"><svg [^>]*width="14"[^>]*aria-hidden="true"[^>]*>""", html);
         Assert.Contains("""<p class="acct-who"><strong>Olive Reyes</strong><small>Client</small></p>""", menu);
         Assert.Contains("Account</a>", menu);
         Assert.Contains("""<a href="/help">""", menu);

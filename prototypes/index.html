@@ -2481,7 +2481,7 @@ function desktopShell(r) {
   const user = S.me
     ? '<a class="userlink" href="#/me"' + (cur === 'me' ? ' aria-current="page"' : '') + '>' + meAvatarHTML('sm') + '<span class="sr-only">' + esc(S.me.name) + '</span></a>' +
       '<button type="button" class="userlink userbtn" popovertarget="account-menu" data-fkey="account-btn"' + (cur === 'me' ? ' data-current' : '') + '>' + meAvatarHTML('sm') +
-        '<span class="sr-only">' + esc(S.me.name) + '</span><span class="sr-only">, account menu</span>' + icon('chevron', 16) + '</button>' + /* BD28: the avatar alone on screen */
+        '<span class="sr-only">' + esc(S.me.name) + '</span><span class="sr-only">, account menu</span><span class="userchev">' + icon('chevron', 14) + '</span></button>' + /* BD28: the avatar alone on screen; BD32: the chevron on a disc over its edge */
       '<div id="account-menu" class="acct-menu" popover><p class="acct-who"><strong>' + esc(S.me.name) + '</strong><small>' + (isAcc ? 'Accountant' : 'Client') + '</small></p><ul>' +
         '<li><a href="#/me"' + (r.name === 'me' ? ' aria-current="page"' : '') + ' data-fkey="menu-account">' + icon('user', 18) + 'Account</a></li>' +
         (isAcc ? '<li><a href="#/me/profile"' + (r.name === 'editor' ? ' aria-current="page"' : '') + ' data-fkey="menu-profile">' + icon('edit', 18) + 'My profile and portfolio</a></li>' : '') +

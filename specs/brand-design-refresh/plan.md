@@ -135,4 +135,10 @@ Worm-style navigation indicator, 2026-12-18 ([BD30](spec.md#worm-style-navigatio
 - **Site:** the same properties and geometry in `Styles/app.css`; the transform and its transition go. No script, no render-mode change.
 - **Verification:** BD30 checker checks; the Release build and the suites on a local PostgreSQL; the running site sampled each frame during enhanced moves, with and without reduced motion, and screenshots mid-move and settled.
 
+Round avatar account button, 2026-12-18 ([BD32](spec.md#round-avatar-account-button-2026-12-18-bd32)):
+
+- **Prototype first:** the chevron in a `.userchev` span in `desktopShell`; the top bar's `.userlink` rules in `taxbuddy.css` become the round avatar and the disc. Two checker checks.
+- **Site:** the same span in `SiteUser.razor` and the same rules in `Styles/app.css`; a markup assertion in `TopBarTests`.
+- **Verification:** the Release build and the suites on a local PostgreSQL; the running site's saved signed-in pages at 1440 light and 1024 dark: default, hover, Account, menu open, keyboard focus and a picture.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

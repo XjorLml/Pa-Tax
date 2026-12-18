@@ -564,25 +564,45 @@
     gap: 10px;
   }
 
-  /* F02 BD28: the avatar without the name, 9 px around it, then the menu's chevron. */
+  /* F02 BD32 (2026-12-18; prototype taxbuddy.css): the account button is the avatar itself, a 48 px circle, with the
+     menu's chevron on a small disc over its lower right edge; no pill around it. The current page rings the circle. */
   .topbar .userlink {
+    position: relative;
     min-height: 48px;
-    padding: 4px 14px 4px 9px;
-    border-radius: var(--r-pill);
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    box-shadow: none;
+  }
+
+  .topbar .userlink .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: var(--fs-lg);
+  }
+
+  .topbar .userlink[aria-current="page"],
+  .topbar .userbtn[data-current] {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .userchev {
+    position: absolute;
+    right: -4px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
     background: var(--surface);
+    color: var(--text);
     box-shadow: var(--elev);
   }
 
-  .topbar a.userlink {
-    padding: 4px 9px;
-  }
-
-  .topbar .userlink:hover {
+  .userbtn:hover .userchev {
     background: var(--surface-2);
-  }
-
-  .topbar .userlink[aria-current="page"] {
-    box-shadow: inset 0 0 0 2px var(--primary);
   }
 
   .topbar .theme-toggle .icon-btn {
@@ -627,16 +647,12 @@
     }
   }
 
-  .topbar .userbtn[data-current] {
-    box-shadow: inset 0 0 0 2px var(--primary);
-  }
-
-  .userbtn > svg:last-child {
+  .userchev > svg {
     transform: rotate(90deg);
     transition: transform 140ms var(--ease);
   }
 
-  .userbtn:has(~ .acct-menu:popover-open) > svg:last-child {
+  .userbtn:has(~ .acct-menu:popover-open) .userchev > svg {
     transform: rotate(-90deg);
   }
 
@@ -764,7 +780,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .acct-menu,
-    .userbtn > svg:last-child {
+    .userchev > svg {
       transition: none;
     }
   }

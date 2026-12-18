@@ -782,6 +782,23 @@ The owner walkthrough is not done.
 
 Owner walkthrough pending.
 
+## Round avatar account button, 2026-12-18 (BD32)
+
+**Decided 2026-12-18 by the owner**, with a picture of a round photo avatar and a small chevron on a white disc over its lower right edge: "update the avatar to look like this". It changes BD28's button on the desktop top bar; the menu (BD26) and the phones are unchanged. The photo in the owner's picture was only an example: the button shows the user's own picture, or their initials.
+
+- **Button:** the avatar itself, a 48 px circle, the size of the theme switch beside it. No pill, background or shadow around it.
+- **Chevron:** 14 px, on a 20 px disc in the surface colour with the shadow of the top bar's controls, over the avatar's lower right edge. It turns up while the menu is open, as before; the disc darkens on hover.
+- **Current page (Account):** a 2 px green ring around the circle, in place of the ring inside the pill. The keyboard focus ring is unchanged.
+- **Without popover:** the fallback link to Account is the same round avatar, without the chevron.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD32a / owner | Desktop, signed in | A 48 px round avatar with the chevron's disc over its lower right edge; no pill | Prototype checker; web test (markup); running site |
+| BD32b / owner | The user has a picture | The picture fills the circle | Running site |
+| BD32c / BD26 | Open the menu; on Account; with the keyboard | The chevron turns up; Account rings the circle in green; focus shows | Prototype checker; running site |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd32-round-avatar-button.md)):** built in the prototype, then the site (`SiteUser`'s chevron wrapper and `app.css`). The prototype checker passes 564 of 564, with two BD32 checks (and BD31's logo checks in the tree), the web tests 252 of 252 and the unit tests 244 of 244. On the running site at 1440 light and 1024 dark: the button 48 × 48 with no background, the avatar a 48 px circle, the disc 20 × 20 over its lower right edge, 6 px clear of the theme switch; the green ring on Account; the chevron turned up with the menu open; a picture clipped to the circle; no overflow. Owner walkthrough pending.
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

@@ -220,7 +220,7 @@
   .device.desktop .sitenav { order:3; flex-basis:100%; min-height:48px; }
   .device.desktop .sitenav a { padding-inline:12px; }
   .device.desktop .siteuser { margin-left:auto; }
-  .device.desktop .userlink>span:last-child { display:none; }
+  .device.desktop .userlink>span:last-child:not(.userchev) { display:none; }
   .device.desktop .container { padding-inline:20px; }
   .device.desktop .hero.wide { display:block; padding:28px 24px; }
   .device.desktop .hero-art { display:none; }
@@ -798,9 +798,14 @@ a.dash-row:hover { border-color:var(--link); }
 .railnav[style] .rail-disc { opacity:1; }
 .topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
 .topbar .siteuser { gap:10px; }
-.topbar .userlink { min-height:48px; padding:4px 14px 4px 9px; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--elev); }
-.topbar a.userlink { padding:4px 9px; } /* BD28: the avatar without the name */
-.topbar .userlink[aria-current="page"] { box-shadow:inset 0 0 0 2px var(--primary); }
+/* F02 BD32 (2026-12-18): the account button is the avatar itself, a 48 px circle, with the menu's chevron on a small
+   disc over its lower right edge; no pill around it. The current page rings the circle. */
+.topbar .userlink { position:relative; min-height:48px; padding:0; border-radius:50%; background:none; box-shadow:none; }
+.topbar .userlink .avatar { width:48px; height:48px; border-radius:50%; font-size:var(--fs-lg, 15px); }
+.topbar .userlink[aria-current="page"], .topbar .userbtn[data-current] { box-shadow:0 0 0 2px var(--primary); }
+.userchev { position:absolute; right:-4px; bottom:-2px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%;
+  background:var(--surface); color:var(--text); box-shadow:var(--elev); }
+.userbtn:hover .userchev { background:var(--surface-2); }
 .topbar .theme-toggle { width:48px; height:48px; background:var(--surface); box-shadow:var(--elev); }
 /* F02 BD26 (2026-12-18): the account menu, the browser's popover. The button shows only where popover works; otherwise
    the pill stays the link to Account. A real layer, so it takes the layer shadow (DEC-4); it fades and drops 4 px as a
@@ -811,9 +816,8 @@ a.dash-row:hover { border-color:var(--link); }
   .siteuser > a.userlink { display:none; }
   .userbtn { display:flex; align-items:center; gap:8px; border:0; color:var(--text); font:inherit; font-weight:600; cursor:pointer; anchor-name:--account; }
 }
-.topbar .userbtn[data-current] { box-shadow:inset 0 0 0 2px var(--primary); }
-.userbtn > .ic:last-child { transform:rotate(90deg); transition:transform var(--dur) var(--ease); }
-.userbtn:has(~ .acct-menu:popover-open) > .ic:last-child { transform:rotate(-90deg); }
+.userchev > .ic { transform:rotate(90deg); transition:transform var(--dur) var(--ease); }
+.userbtn:has(~ .acct-menu:popover-open) .userchev > .ic { transform:rotate(-90deg); }
 .acct-menu { position-anchor:--account; inset:auto; top:anchor(bottom); right:anchor(right); margin:8px 0 0; width:260px; padding:8px; border:0;
   border-radius:var(--r-lg); background:var(--surface); color:var(--text); box-shadow:var(--shadow);
   transition:opacity var(--dur) var(--ease), translate var(--dur) var(--ease), overlay var(--dur) allow-discrete, display var(--dur) allow-discrete; }
@@ -839,7 +843,7 @@ a.dash-row:hover { border-color:var(--link); }
 .work-new .dash-row { flex-wrap:nowrap; }
 .work-new .dash-row-text { min-width:0; }
 .work-new .dash-row-text small.work-new-text { overflow:hidden; color:var(--text); text-overflow:ellipsis; white-space:nowrap; }
-@media (prefers-reduced-motion:reduce) { .acct-menu, .userbtn > .ic:last-child { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .acct-menu, .userchev > .ic { transition:none; } }
 /* Phones: one floating pill; the current tab is an ink pill. */
 .device.phone .tabbar { position:relative; display:grid; grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); margin:0 10px 10px; padding:6px;
   border:0; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--shadow); }
