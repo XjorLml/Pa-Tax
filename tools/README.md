@@ -104,7 +104,7 @@ Since 2026-12-18 it checks client updates ([F21](../specs/client-updates/spec.md
 - **Account menu:** the button shows where popover works and the link doesn't; the menu's items by role, its place under the button and its 44 px rows; Tab moves into it; Escape closes it and returns focus; Sign out works from it; reduced motion; no menu on phones.
 - **Search:** the form's attributes, label, 48 px height and 16 px text; a search lands on the directory with its words; hidden at 880 px and on phones.
 
-The run of 2026-12-18 passed 547 checks.
+Since BD28 the same day it checks that the rail shows icons only, with each label hidden on screen but kept as the link's name in 60 px items, and that the account button shows no name but is named by it; BD25's desktop check no longer measures the rail labels. The run of 2026-12-18 midday passed 549 checks (547 before BD28).
 
 Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
 

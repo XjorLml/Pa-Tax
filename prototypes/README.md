@@ -73,6 +73,7 @@ The same evening the Tax Buddy look took the reference's text sizes and icon wei
 On 2026-12-18 three ideas from the same review were built, after the owner approved them ("go with your recommendations and build all three"):
 - **Client updates** ([F21](../specs/client-updates/spec.md)): a client's My accountants opens with "New since your last visit" (`service-workspace.js` `newHTML`) when an accountant changed one of their services after the client last opened it, and "My accountants" in the rail and the tab bar shows how many (`W.newCount()`). Opening the service clears it. The sample data gives Maria one service with news.
 - **Account menu** ([F02 BD26](../specs/brand-design-refresh/spec.md#account-menu-proposed-2026-12-18-bd26)): on desktop the account pill is a button opening the browser's popover with the name and role, Account, My profile and portfolio (accountants), Help and Sign out. Without popover support the pill stays the link.
+- **Icons only** ([F02 BD28](../specs/brand-design-refresh/spec.md#icons-only-rail-and-avatar-only-account-button-2026-12-18-bd28)), later the same day: the rail shows its icons without labels, and the account button shows the avatar without the name. Both stay in the markup for screen readers.
 - **Search in the top bar** ([F02 BD27](../specs/brand-design-refresh/spec.md#search-in-the-top-bar-proposed-2026-12-18-bd27)): a field on every desktop screen but the directory, from 900 px, that opens the directory with its words.
 
 | | Mascot | Typeface | `identity` |

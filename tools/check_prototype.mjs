@@ -448,11 +448,14 @@ try {
       const d=disc.getBoundingClientRect(), i=cur[0].querySelector('.rail-ico').getBoundingClientRect();
       return ok && cur.length===1 && cur[0].getAttribute('href')===${JSON.stringify(href)} && getComputedStyle(disc).opacity==='1' && Math.abs(d.top-i.top)<1.5 && Math.abs(d.left-i.left)<1.5; })()`;
   await open('device=desktop&theme=light&notes=0', '#/directory');
-  await check('Signal rail, visitor: Accountants and Chats with labels; Accountants current under the disc', railJS('Accountants,Chats', '#/directory'));
+  await check('Signal rail, visitor: Accountants and Chats by name; Accountants current under the disc', railJS('Accountants,Chats', '#/directory'));
   await route('#/privacy');
   await check('Signal rail: no current item and no disc on an information page', railJS('Accountants,Chats', ''));
   await open('device=desktop&role=client&theme=light&notes=0', '#/workspace');
   await check('Signal rail, client: Accountants, Chats, My accountants; My accountants current', railJS('Accountants,Chats,My accountants', '#/workspace'));
+  // F02 BD28: icons only. The label stays in each link as its name for screen readers, hidden on screen.
+  await check('BD28 rail: icons only, each label hidden on screen but kept as the link\'s name; 60 px items', `[...document.querySelectorAll('.railnav a')].every(a=>{ const l=a.querySelector('.rail-label'), lr=l.getBoundingClientRect(), r=a.getBoundingClientRect();
+      return lr.width<=1 && lr.height<=1 && l.textContent.trim().length>0 && Math.round(r.width)===60 && Math.round(r.height)===60; })`);
   await open('device=desktop&role=accountant&theme=dark&notes=0', '#/directory');
   await route('#/chats'); await delay(100);
   await check('Signal rail, accountant: after a move the disc slides and the content rises in', `document.querySelector('.main').classList.contains('enter') && document.querySelector('.rail-disc').getAnimations().length===1 && getComputedStyle(document.querySelector('.main.enter .panes > *')).animationName==='tb-rise'`);
@@ -474,7 +477,7 @@ try {
   // F02 BD25: the reference's text sizes in Quicksand, and its icon look (1.7 px lines, sizes by place).
   const fsPx = sel => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontSize)`;
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory', 1440, 1100);
-  await check('BD25 desktop: body 14 px, buttons 13.5 px, rail labels 11 px, the page title 28 to 38 px, in Quicksand', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('.rail-label')}===11 && ${fsPx('#app h1')}>=28 && ${fsPx('#app h1')}<=38 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
+  await check('BD25 desktop: body 14 px, buttons 13.5 px, the page title 28 to 38 px, in Quicksand (rail labels hidden since BD28)', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('#app h1')}>=28 && ${fsPx('#app h1')}<=38 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
   await check('BD25 desktop: icons draw 1.7 px lines, 21 px in the rail and 18 px on the theme switch', `[...document.querySelectorAll('#device svg.ic')].every(i=>getComputedStyle(i).strokeWidth==='1.7px') && [...document.querySelectorAll('.rail-ico svg')].every(i=>i.getAttribute('width')==='21') && document.querySelector('.topbar .theme-toggle svg').getAttribute('width')==='18'`);
   await open('device=phone&role=client&theme=light&notes=0', '#/directory', 390, 900);
   await check('BD25 phone: 14 px body, 11 px tab labels with 20 px icons, a 22 px directory heading, 16 px search input', `${fsPx('#device')}===14 && [...document.querySelectorAll('.tabbar a, .tabbar button')].every(a=>parseFloat(getComputedStyle(a).fontSize)===11 && a.querySelector('svg').getAttribute('width')==='20') && ${fsPx('.directory-heading h2')}===22 && ${fsPx('#app input[type=search], #app .search input')}===16`);
@@ -495,6 +498,8 @@ try {
   // F02 BD26 (2026-12-18): the account menu, the browser's popover.
   await open('device=desktop&role=client&theme=light&notes=0', '#/workspace', 1440, 1100);
   await check('BD26: the pill is a button for the popover; the link to Account is hidden where popover works', `getComputedStyle(document.querySelector('.userbtn')).display==='flex' && getComputedStyle(document.querySelector('.siteuser > a.userlink')).display==='none' && document.querySelector('.userbtn').getAttribute('popovertarget')==='account-menu'`);
+  await check('BD28 top bar: the button shows the avatar and chevron, not the name, which still names it', `(() => { const b=document.querySelector('.userbtn'), r=b.getBoundingClientRect(), names=[...b.querySelectorAll('.sr-only')].map(s=>s.textContent).join('');
+      return r.width<=80 && r.height>=44 && names.startsWith(document.querySelector('.acct-who strong').textContent) && [...b.querySelectorAll('.sr-only')].every(s=>s.getBoundingClientRect().width<=1); })()`);
   await js(`document.querySelector('.userbtn').focus(); document.querySelector('.userbtn').click()`); await delay(250);
   await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 44 px rows', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>i.getBoundingClientRect().height>=44); })()`);
   await key('Tab', 'Tab', 9);

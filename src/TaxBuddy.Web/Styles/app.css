@@ -377,7 +377,7 @@
 
   /*
     Site shell (F02 BD24, prototype desktopShell and taxbuddy.css BD24). From 760 px the page sits on one panel with
-    rounded corners inside a frame: the rail (the symbol, then the items, each an icon with its label) beside a column
+    rounded corners inside a frame: the rail (the symbol, then the items, icons only since BD28) beside a column
     with the top bar, the page and the footer. The rail stays in view while the page scrolls. On phones the panel is
     the plain page, with the app bar and the floating tab bar.
   */
@@ -443,9 +443,10 @@
     border-radius: 18px;
   }
 
-  /* The step is an item's height plus the gap: the disc moves by whole steps (--i, written by the server). */
+  /* The step is an item's height plus the gap: the disc moves by whole steps (--i, written by the server). F02 BD28
+     (2026-12-18): icons only, so an item is the 48 px circle with 6 px around it. */
   .railnav {
-    --rail-step: 86px;
+    --rail-step: 62px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -463,9 +464,9 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    width: 80px;
-    height: 84px;
-    padding-top: 4px;
+    width: 60px;
+    height: 60px;
+    padding-top: 6px;
     border-radius: 28px;
     color: var(--muted);
     font-size: var(--fs-2xs);
@@ -506,10 +507,20 @@
     right: -8px;
   }
 
+  /* BD28: the label stays as the link's name for screen readers, hidden on screen. */
+  .rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   /* The ink disc under the current item. It slides when an enhanced navigation changes --i in place. */
   .rail-disc {
     position: absolute;
-    top: 10px;
+    top: 12px;
     left: calc(50% - 24px);
     width: 48px;
     height: 48px;
@@ -529,12 +540,17 @@
     gap: 10px;
   }
 
+  /* F02 BD28: the avatar without the name, 9 px around it, then the menu's chevron. */
   .topbar .userlink {
     min-height: 48px;
-    padding: 4px 16px 4px 4px;
+    padding: 4px 14px 4px 9px;
     border-radius: var(--r-pill);
     background: var(--surface);
     box-shadow: var(--elev);
+  }
+
+  .topbar a.userlink {
+    padding: 4px 9px;
   }
 
   .topbar .userlink:hover {

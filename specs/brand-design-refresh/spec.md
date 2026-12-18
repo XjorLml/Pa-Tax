@@ -521,7 +521,7 @@ Each fix went into the prototype first, then into the site through the tokens.
 | Question | The owner's answer | Replaces |
 |---|---|---|
 | Look | "Trelio shape and palette": a framed rounded panel, 24 px cards without borders, pill buttons, and a charcoal-and-green palette of Tax Buddy's own values modelled on the demo. The logo is recoloured | BD22's plain panels (1 px border, no shadow, 6–8 px corners) and the Resibo colours of BD21 |
-| Desktop navigation | "Rail, icons with labels": a left rail in a pill group, with a short label under each icon and a disc that slides to the current item. A top bar holds the account link or Sign in, and the theme switch | The top site bar of BD10 and BD11 |
+| Desktop navigation | "Rail, icons with labels": a left rail in a pill group, with a short label under each icon and a disc that slides to the current item. A top bar holds the account link or Sign in, and the theme switch. Since 2026-12-18 the labels are hidden on screen ([BD28](#icons-only-rail-and-avatar-only-account-button-2026-12-18-bd28)) | The top site bar of BD10 and BD11 |
 | Motion | "Interaction + page-load entrances": the sliding disc, a circle reveal when the theme changes, and press feedback. On top of those, content rises into place when a page loads. All of it is CSS, so it works without script, and reduced motion turns it off | DESIGN's Motion row (BD23: pressed, loading and sending feedback only). It also overrides unslop's KR-15 ("no animation on first render") for page content |
 | Dashboard | "Also build the accountant dashboard": the prototype's archived option B, as [F20](../accountant-dashboard/spec.md) | The 2026-11-26 decision to archive it (STATUS) |
 
@@ -721,6 +721,23 @@ Deviations and limits:
 - BD27e: the field is named "Search accountants" and is 48 px tall with 16 px text. Its focus ring and contrast were not measured; it uses the existing input tokens.
 
 The owner walkthrough is not done.
+
+## Icons-only rail and avatar-only account button, 2026-12-18 (BD28)
+
+**Decided 2026-12-18 by the owner:** "remove the label in the side nav", then "also remove the name on the header avatar". It reverses part of BD24's answer "Rail, icons with labels" and changes BD26's button. Desktop only, from 760 px; the phone tab bar keeps its labels.
+
+- **Rail:** each item is its icon alone, in a 60 px square (the 48 px circle with 6 px around it); the ink disc steps 62 px. The label stays inside each link, hidden on screen, so the link keeps its name for screen readers (`.rail-label`). The count beside Chats or My accountants stays on the icon.
+- **Top bar:** the account button shows the avatar and the chevron, without the name. The name stays in the button for screen readers ("Olive Reyes, account menu"), and the open menu shows it with the role. Where popover is missing, the fallback link to Account is the avatar alone, also named for screen readers.
+- **Not added:** tooltips on the rail's icons. The owner didn't ask for them; the browser shows none for a plain link.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD28a / owner | Desktop, any role | The rail shows icons without labels; the disc sits on the current icon and slides by whole items | Prototype checker; running site |
+| BD28b / DESIGN | A screen reader on the rail | Each link is named by its label ("Chats", "My accountants") | Web test (markup); prototype checker |
+| BD28c / owner | Desktop, signed in | The top bar's button is the avatar and the chevron; the name is not shown but names the button | Web test (markup); running site |
+| BD28d / DESIGN | Phones | Unchanged: the tab bar keeps its labels; the top bar isn't shown | Prototype checker; running site |
+
+**Result, 2026-12-18 (agent-observed, uncommitted, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd28-icons-only.md)):** built in the prototype, then the site, as CSS and two `sr-only` spans; the rail's markup is unchanged. The prototype checker passes 549 of 549 and the web tests 251 of 251, with `TopBarTests` checking the hidden name. On the running site at 800 to 1440 px in both themes: rail items 60 × 60 px with every label hidden and present, the disc on the current icon, the account button 77 × 48 px with no visible text and named "Olive Reyes, account menu"; phones unchanged; no overflow. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 

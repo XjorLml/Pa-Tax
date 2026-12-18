@@ -2479,9 +2479,9 @@ function desktopShell(r) {
      supported, the pill stays the link to Account (taxbuddy.css, @supports). */
   const isAcc = S.me && S.me.role === 'accountant';
   const user = S.me
-    ? '<a class="userlink" href="#/me"' + (cur === 'me' ? ' aria-current="page"' : '') + '>' + meAvatarHTML('sm') + '<span>' + esc(S.me.name) + '</span></a>' +
+    ? '<a class="userlink" href="#/me"' + (cur === 'me' ? ' aria-current="page"' : '') + '>' + meAvatarHTML('sm') + '<span class="sr-only">' + esc(S.me.name) + '</span></a>' +
       '<button type="button" class="userlink userbtn" popovertarget="account-menu" data-fkey="account-btn"' + (cur === 'me' ? ' data-current' : '') + '>' + meAvatarHTML('sm') +
-        '<span>' + esc(S.me.name) + '</span><span class="sr-only">, account menu</span>' + icon('chevron', 16) + '</button>' +
+        '<span class="sr-only">' + esc(S.me.name) + '</span><span class="sr-only">, account menu</span>' + icon('chevron', 16) + '</button>' + /* BD28: the avatar alone on screen */
       '<div id="account-menu" class="acct-menu" popover><p class="acct-who"><strong>' + esc(S.me.name) + '</strong><small>' + (isAcc ? 'Accountant' : 'Client') + '</small></p><ul>' +
         '<li><a href="#/me"' + (r.name === 'me' ? ' aria-current="page"' : '') + ' data-fkey="menu-account">' + icon('user', 18) + 'Account</a></li>' +
         (isAcc ? '<li><a href="#/me/profile"' + (r.name === 'editor' ? ' aria-current="page"' : '') + ' data-fkey="menu-profile">' + icon('edit', 18) + 'My profile and portfolio</a></li>' : '') +

@@ -12,11 +12,12 @@
             @* Current on Account, the profile editor and deletion, not on the agree page (prototype desktopShell, NavSection). *@
             <a class="userlink @(OnAccount ? "active" : null)" href="/account" aria-current="@(OnAccount ? "page" : null)">
                 <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
-                <span>@name</span>
+                <span class="sr-only">@name</span>
             </a>
             <button type="button" class="userlink userbtn" popovertarget="account-menu" data-current="@(OnAccount ? "" : null)">
                 <Avatar Name="@name" Picture="@(context.User.FindFirst(TaxBuddyClaimsFactory.PictureClaim)?.Value)" Size="sm" />
-                <span>@name</span><span class="sr-only">, account menu</span>
+                @* F02 BD28: the avatar alone on screen; the name stays for screen readers, and the open menu shows it. *@
+                <span class="sr-only">@name</span><span class="sr-only">, account menu</span>
                 <Icon Name="chevron" Size="16" />
             </button>
             @{ var accountant = ChatDisplay.ViewerOf(context.User)?.Role == AccountRole.Accountant; }

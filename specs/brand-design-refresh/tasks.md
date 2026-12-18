@@ -163,3 +163,12 @@ Account menu and search in the top bar, proposed 2026-12-18 ([BD26](spec.md#acco
 - [x] Web tests; Release build and the suite; the running site's checks (2026-12-18; limits in the spec's results).
 - [x] DESIGN, SDD, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+Icons-only rail and avatar-only account button, decided 2026-12-18 ([BD28](spec.md#icons-only-rail-and-avatar-only-account-button-2026-12-18-bd28)):
+
+- [x] The owner's two instructions recorded.
+- [x] Prototype: hidden rail labels, 60 px items, the avatar-only button; checker checks.
+- [x] Site: the same in `app.css` and `SiteUser`.
+- [x] Release build and the web tests; the running site.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

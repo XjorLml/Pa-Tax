@@ -26,7 +26,9 @@ public sealed class TopBarTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
         // The link stays for browsers without popover; the button opens the menu where they have it (app.css).
         Assert.Contains("""<a class="userlink " href="/account">""", html);
         Assert.Contains("""<button type="button" class="userlink userbtn" popovertarget="account-menu">""", html);
-        Assert.Contains("""<span class="sr-only">, account menu</span>""", html);
+        // F02 BD28: the avatar alone on screen; the name still names the link and the button.
+        Assert.Contains("""<span class="sr-only">Olive Reyes</span><span class="sr-only">, account menu</span>""", html);
+        Assert.Matches("""<a class="userlink " href="/account">\s*<span class="avatar[^"]*" aria-hidden="true">[^<]*</span>\s*<span class="sr-only">Olive Reyes</span>""", html);
         Assert.Contains("""<p class="acct-who"><strong>Olive Reyes</strong><small>Client</small></p>""", menu);
         Assert.Contains("Account</a>", menu);
         Assert.Contains("""<a href="/help">""", menu);

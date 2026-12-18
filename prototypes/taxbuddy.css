@@ -773,21 +773,24 @@ a.dash-row:hover { border-color:var(--link); }
 .rail { display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px 4px 20px 16px; }
 .rail-logo { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; }
 .rail-logo .brand-symbol { width:40px; height:40px; }
-/* The step is an item's height plus the gap: the disc moves by whole steps. */
-.railnav { --rail-step:86px; position:relative; display:flex; flex-direction:column; gap:2px; padding:6px; border-radius:44px; background:var(--surface); box-shadow:var(--elev); }
-.railnav a { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:4px; width:80px; height:84px; padding-top:4px; border-radius:28px;
+/* The step is an item's height plus the gap: the disc moves by whole steps. F02 BD28 (2026-12-18): icons only, so an
+   item is the 48 px circle with 6 px around it; each label stays as the link's name for screen readers. */
+.railnav { --rail-step:62px; position:relative; display:flex; flex-direction:column; gap:2px; padding:6px; border-radius:44px; background:var(--surface); box-shadow:var(--elev); }
+.railnav a { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:4px; width:60px; height:60px; padding-top:6px; border-radius:28px;
   color:var(--muted); font-size:var(--fs-2xs, 11.5px); font-weight:600; line-height:1.15; text-align:center; text-decoration:none; }
 .rail-ico { position:relative; display:grid; flex:none; place-items:center; width:48px; height:48px; border-radius:50%; transition:background-color var(--dur), color var(--dur); }
 .railnav a:hover .rail-ico { background:var(--surface-2); }
 .railnav a[aria-current="page"] { color:var(--text); font-weight:700; }
 .railnav a[aria-current="page"] .rail-ico { background:transparent; color:var(--on-pill, var(--on-primary)); }
 .rail-ico .badge { position:absolute; top:-2px; right:-8px; }
-.rail-disc { position:absolute; top:10px; left:calc(50% - 24px); width:48px; height:48px; border-radius:50%; background:var(--pill, var(--primary));
+.rail-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.rail-disc { position:absolute; top:12px; left:calc(50% - 24px); width:48px; height:48px; border-radius:50%; background:var(--pill, var(--primary));
   transform:translateY(calc(var(--i, 0) * var(--rail-step))); opacity:0; pointer-events:none; }
 .railnav[style] .rail-disc { opacity:1; }
 .topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
 .topbar .siteuser { gap:10px; }
-.topbar .userlink { min-height:48px; padding:4px 16px 4px 4px; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--elev); }
+.topbar .userlink { min-height:48px; padding:4px 14px 4px 9px; border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--elev); }
+.topbar a.userlink { padding:4px 9px; } /* BD28: the avatar without the name */
 .topbar .userlink[aria-current="page"] { box-shadow:inset 0 0 0 2px var(--primary); }
 .topbar .theme-toggle { width:48px; height:48px; background:var(--surface); box-shadow:var(--elev); }
 /* F02 BD26 (2026-12-18): the account menu, the browser's popover. The button shows only where popover works; otherwise
