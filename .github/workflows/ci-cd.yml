@@ -1,0 +1,96 @@
+# Every push to main or develop and every pull request is built and tested. A push to main that passes can then be
+# deployed to taxbuddy.xjor.dev, once the owner approves it in GitHub (ADR 014; set-up and use in docs/RELEASE.md).
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only # a throwaway database that lives as long as this job
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      ConnectionStrings__TaxBuddy: Host=127.0.0.1;Database=postgres;Username=postgres;Password=ci-only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/TaxBuddy.Web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: src/TaxBuddy.Web
+      - run: dotnet build TaxBuddy.slnx -c Release
+      - run: dotnet test TaxBuddy.slnx -c Release --no-build -m:1
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/check_docs.py
+      - run: python3 -m unittest discover -s tools/tests
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, docs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: # waits for the owner's approval; the secrets below exist only in this environment
+      name: test-site
+      url: https://taxbuddy.xjor.dev
+    concurrency: deploy-test-site
+    steps:
+      - uses: actions/checkout@v7
+      # Approving an old run would otherwise put an older version back.
+      - name: Stop if main has newer commits
+        run: |
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          [ "$latest" = "$GITHUB_SHA" ] || { echo "::error::main is now at $latest. Approve that run instead."; exit 1; }
+      - run: pipx install oci-cli==3.97.1
+      - name: Open SSH to this machine only
+        id: open
+        run: deploy/oci/ssh-access.sh open
+        env: &oci
+          OCI_CLI_USER: ${{ secrets.OCI_USER }}
+          OCI_CLI_TENANCY: ${{ secrets.OCI_TENANCY }}
+          OCI_CLI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_CLI_KEY_CONTENT: ${{ secrets.OCI_KEY }}
+          OCI_CLI_REGION: ap-singapore-1
+          NSG_ID: ${{ secrets.OCI_NSG_ID }}
+      - name: Deploy
+        run: |
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/key")
+          ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=deploy/oci/known_hosts -o ConnectTimeout=10 -o ConnectionAttempts=12 \
+            -o ServerAliveInterval=30 ubuntu@129.221.175.154 "$GITHUB_SHA"
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      - name: Close SSH
+        if: always() && steps.open.outcome != 'skipped'
+        run: deploy/oci/ssh-access.sh close
+        env: *oci
+      - name: Check that the site runs this commit
+        run: |
+          for _ in {1..30}; do
+            version=$(curl -fsS -m 10 https://taxbuddy.xjor.dev/health | jq -r .version) || version=
+            echo "live: ${version:-no answer}"
+            [[ ${#version} -ge 7 && $GITHUB_SHA == "$version"* ]] && exit 0
+            sleep 5
+          done
+          echo "::error::The site doesn't report ${GITHUB_SHA::7}."; exit 1

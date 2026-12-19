@@ -166,7 +166,7 @@ Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026
   ```
 
   Then `ssh taxbuddy`. To close a frozen session, press Enter, then type `~.`.
-- **Who can reach SSH:** only the owner's home address, through one ingress rule for TCP 22 from that address with `/32`, in the Default Security List. The address isn't written here because the repository is public.
+- **Who can reach SSH:** only the owner's home address (and GitHub's machine during a deployment, once [that is set up](#deploying-from-github-one-time-set-up)), through one ingress rule for TCP 22 from that address with `/32`, in the Default Security List. The address isn't written here because the repository is public.
   - **Why:** password logins are off and only the key works. Even so, from 2026-12-05 to 2026-12-07 the VM logged 4,055 failed logins from 57 addresses, all background scanning.
   - **Done on 2026-12-07:** the owner changed the rule from `0.0.0.0/0`. The agent then read the rules with the OCI CLI:
     - port 22 is open only to that address;
@@ -179,7 +179,51 @@ Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026
 - **VS Code:** Remote-SSH runs on Windows, so it reads `C:\Users\<you>\.ssh\config`, and the key must be there too. Use F1 → Remote-SSH: Connect to Host → `taxbuddy`, then open `/home/ubuntu/Pa-Tax`. Its terminal runs on the VM.
 - **Edit only `.env.web` on the VM.** Make code changes on the PC, push them, and pull them at release. Other edits on the VM would clash with `git pull`.
 
+### Each release, from GitHub
+
+Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet**: it needs the [one-time set-up](#deploying-from-github-one-time-set-up) below.
+
+1. Merge into `main`. GitHub builds and tests it, then the run waits under the repository's **Actions** tab.
+2. Read what the release changes, its database changes above all: approving applies them, and there is no backup to return to (PRD D11).
+3. Open the run → **Review deployments** → `test-site` → **Approve and deploy**. GitHub opens SSH for itself, runs the steps of the next section on the VM, closes SSH, and checks that `/health` names the commit.
+4. Do steps 5 and 6 of the sequence below: the smoke test and the record.
+
+- **If it fails,** the run names the step, and the details are on the VM in `~/taxbuddy-deploy.log`. If the database step or the build fails, the running site isn't replaced.
+- **If several runs wait,** approve the newest. An older one stops with a message, so it can't put an old version back. If GitHub holds the newest behind an older one, reject the older one first; GitHub's documentation doesn't say whether it does.
+- **To roll back,** use the steps by hand below, or revert on `main` and approve that run.
+- The workflow's action versions and the OCI CLI version are pinned; update them by hand.
+
+### Deploying from GitHub (one-time set-up)
+
+Not done yet (2026-12-19). Do steps 1 to 3 before merging the workflow into `main`: without the environment's reviewer, the deploy job starts unapproved, and then fails for want of secrets.
+
+1. **Oracle: a group for GitHub's rule.** In the OCI console:
+   - Identity → Compartments: create `taxbuddy-deploy`.
+   - Networking → `taxbuddy-vcn` → Network Security Groups: create `github-deploy` in that compartment, with no rules.
+   - The VM → Attached VNICs → its VNIC: add the group. An empty group changes nothing; the security list still applies.
+2. **Oracle: an account that can change only that group.**
+   - Identity: create the user `taxbuddy-deploy` and a group of the same name, with the user in it.
+   - Policies, in the root compartment: `Allow group taxbuddy-deploy to manage network-security-groups in compartment taxbuddy-deploy`.
+   - On the user, add an API key. Note its fingerprint and keep the private key for step 3.
+3. **GitHub:** Settings → Environments → `test-site`:
+   - Required reviewers: the owner. Leave "Prevent self-review" off, or the owner can't approve their own merges.
+   - Deployment branches: `main` only.
+   - Environment secrets, not repository secrets: `OCI_USER`, `OCI_TENANCY` and `OCI_NSG_ID` (the three OCIDs), `OCI_FINGERPRINT`, `OCI_KEY` (the private key file's text) and `DEPLOY_SSH_KEY` (step 4).
+4. **An SSH key that can only deploy.** On the PC, run `ssh-keygen -t ed25519 -N '' -C github-deploy -f github-deploy`. The private file's text is the secret `DEPLOY_SSH_KEY`. On the VM, add the public one to `~/.ssh/authorized_keys` on one line, after this prefix:
+
+   ```
+   restrict,command="/home/ubuntu/Pa-Tax/deploy/oci/deploy.sh" ssh-ed25519 …
+   ```
+
+   Then delete both private key files from the PC.
+5. **The first time only,** after merging and before approving, run `git pull` in `~/Pa-Tax` on the VM, so that `deploy.sh` is there.
+
+The VM's public host key is in [known_hosts](../deploy/oci/known_hosts). If the VM is replaced, update it and the address in the [workflow](../.github/workflows/ci-cd.yml).
+
 ### Each release, on the VM
+
+By hand: the only way until the set-up above is done, and afterwards for rolling back or when GitHub can't deploy.
+
 
 ```bash
 cd ~/Pa-Tax/deploy/oci

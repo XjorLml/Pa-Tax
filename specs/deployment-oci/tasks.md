@@ -12,6 +12,9 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
 - [x] 2026-12-05: the owner opened the ports, installed Docker, limited its logs, and filled in `deploy/oci/.env.web` (RELEASE).
 - [x] 2026-12-05: the test site's own Google OAuth client, with `https://taxbuddy.xjor.dev/signin-google`.
 - [x] 2026-12-05: the shared Caddy, the migrations and the first `docker compose up -d --build` on the VM. DP06 passes apart from live chat ([evidence](../../docs/delivery/evidence/2026-12-05-oci-first-deployment.md)).
+- [x] 2026-12-19: the CI/CD workflow and its scripts written, and checked on the development PC (ADR 014, [evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md)).
+- [ ] Push it and record the first run on GitHub (DP09, DP10).
+- [ ] The [one-time set-up](../../docs/RELEASE.md#deploying-from-github-one-time-set-up) in Oracle, GitHub and on the VM; then the first approved deployment (DP11–DP14).
 - [ ] DP07, the rest:
   - a message between two accounts, live in both;
   - its notification email (check that the VM's IP is on Brevo's authorized IPs);

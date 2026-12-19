@@ -14,6 +14,8 @@ Scenarios: [spec](spec.md). Tracking: [tasks](tasks.md).
 | ADR 012, ADR 007, PRD, SDD, RELEASE, SETUP, privacy text, STATUS | The decision and the steps | All |
 | ADR 013, PRD D01, SDD, RELEASE, STATUS (2026-12-03) | The shared proxy, the domain and the DNS step | DP06, DP08 |
 | RELEASE, STATUS, PRD D11, SETUP, notes in ADRs 012 and 013 (2026-12-05) | The first deployment: the VM's shape, the cost guard, connecting, and corrected steps (firewall line, connection-string format, Supabase region and security) | DP06, DP07 |
+| `.github/workflows/ci-cd.yml`; `deploy/oci/deploy.sh`, `ssh-access.sh`, `known_hosts` (2026-12-19) | Tests on every push; deployment of `main` after approval; the release steps as one script; the SSH rule opened and closed for each run | DP09–DP14 |
+| ADR 014, SDD, DEVELOPMENT, RELEASE, SETUP, STATUS (2026-12-19) | The decision, the one-time set-up and the release steps | DP09–DP14 |
 
 ## Approach
 

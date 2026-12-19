@@ -1,6 +1,6 @@
 # F16: Deployment in Docker on an OCI Compute VM
 
-Governing decisions: [ADR 012](../../docs/adr/012-oci-compute-docker-host.md) (2026-11-24), [ADR 013](../../docs/adr/013-shared-proxy-xjordev-subdomains.md) (2026-12-03), PRD [D11](../../docs/PRD.md#open-decisions), the [SDD](../../docs/SDD.md#errors-diagnostics-and-security) keys, proxy and health rules, and [RELEASE](../../docs/RELEASE.md#deployment). Approach: [plan](plan.md). Tracking: [tasks](tasks.md).
+Governing decisions: [ADR 012](../../docs/adr/012-oci-compute-docker-host.md) (2026-11-24), [ADR 013](../../docs/adr/013-shared-proxy-xjordev-subdomains.md) (2026-12-03), [ADR 014](../../docs/adr/014-github-actions-ci-cd.md) (2026-12-19), PRD [D11](../../docs/PRD.md#open-decisions), the [SDD](../../docs/SDD.md#errors-diagnostics-and-security) keys, proxy and health rules, and [RELEASE](../../docs/RELEASE.md#deployment). Approach: [plan](plan.md). Tracking: [tasks](tasks.md).
 
 Status:
 - **2026-11-24:** files and app changes written and committed.
@@ -10,6 +10,7 @@ Status:
   - the test site runs from `1ea67ec` behind Caddy, with a Let's Encrypt certificate;
   - DP06 passes apart from live chat, which hasn't been tried; DP07 is partial.
   - **Open:** the test site's Supabase project has its Data API on and row-level security off, against the SDD.
+- **2026-12-19:** tests on every push and deployment from GitHub written (DP09–DP14, ADR 014) and checked on the development PC ([evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md)). Not run on GitHub, and not set up.
 
 ## Shared proxy and subdomain (2026-12-03)
 
@@ -44,6 +45,12 @@ Not in scope:
 | DP06 / ADR 012, ADR 013 | The shared Caddy is running; `docker compose up -d --build` on the VM | Caddy gets a certificate for `taxbuddy.xjor.dev`; the site and live chat work over HTTPS; `/health` names the commit | On the VM, 2026-12-05: **pass**, apart from live chat ([evidence](../../docs/delivery/evidence/2026-12-05-oci-first-deployment.md)):<br>- Let's Encrypt certificate; HTTP redirects to HTTPS; HSTS;<br>- `/health` names `1ea67ec`;<br>- one container, on `taxbuddy-edge` only, with 8080 closed;<br>- the WebSocket upgrade through Caddy answers 101.<br>Live chat between two sessions: not run |
 | DP07 / TP07 | The smoke test on the deployed site | One public page, Google sign-in, one message | On the VM, 2026-12-05: **partial**:<br>- public pages checked by the agent;<br>- the owner's Google sign-in and a profile-picture upload, counted in the database;<br>- no message or email yet |
 | DP08 / ADR 013 | The shared Caddy and Tax Buddy's Compose file run together. A container on another project's network tries the app's port | Tax Buddy refuses to start before the proxy exists; through Caddy, the app gets `X-Forwarded-Proto: https` and the client's address; HTTP is redirected to HTTPS; a name with no site block gets no certificate; the other container can't reach the app, by name or by address; the app publishes no port | Local Docker with a stub app and Caddy's local certificates: **pass** 2026-12-03 ([evidence](../../docs/delivery/evidence/2026-12-03-shared-proxy-xjordev.md)) |
+| DP09 / ADR 014 | A push to `main` or `develop`, or a pull request | The Release build with warnings as errors, both test projects with the data tests run and not skipped, and the documentation checks. Any failure fails the run | GitHub: not run. The same commands on a clean clone: [evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md) |
+| DP10 / ADR 014 | A pull request, or a push to `develop` | No deployment is offered, and the run has no secrets | GitHub: not run |
+| DP11 / ADR 014 | A push to `main` passes, and the owner approves | Nothing is deployed before the approval. After it, the database changes run, the site is replaced, and `/health` names the commit | GitHub and the VM: not run |
+| DP12 / ADR 014 | GitHub's SSH key sends anything but a commit on `main`; or the database step fails; or a deployment is already running | Refused or stopped, the running site is not replaced, and GitHub's output names only the step | The development PC, over a real SSH server with a stand-in for Docker: pass 2026-12-19. The VM: not run |
+| DP13 / ADR 014 | A deployment succeeds, fails or is cancelled | Port 22 is open to GitHub's one address during it and closed after it; a leftover rule goes at the next start; the owner's rule is unchanged | A stand-in for Oracle: pass 2026-12-19 (open, close, leftover). Oracle: not run |
+| DP14 / ADR 014 | The owner approves a run after `main` has moved on | It stops before SSH opens and names the newer commit | The step alone, on the development PC: pass 2026-12-19. GitHub: not run |
 
 ## State, dependencies, and unresolved decisions
 

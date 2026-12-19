@@ -85,7 +85,7 @@ dotnet run --project src/TaxBuddy.Web --launch-profile http   # http://localhost
 
 - Check in `.editorconfig` with nullable reference types enabled and warnings reviewed. Use `Directory.Build.props` only for settings shared by all projects.
 - Use explicit package versions. Consider `Directory.Packages.props` when shared versions become repetitive.
-- Lock files: decided at scaffold, 2026-11-13. The npm lock file is committed. NuGet lock files are not used yet; adopt them with CI ([NuGet dependency locking](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)).
+- Lock files: decided at scaffold, 2026-11-13. The npm lock file is committed. NuGet lock files are not used yet. They were to come with CI, which was written on 2026-12-19 without them, so this is still open ([NuGet dependency locking](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies)).
 - EF Core packages: the web project references `Microsoft.EntityFrameworkCore.Relational` 10.0.16 directly, so the test projects resolve the same EF Core version as the design-time tools. Without it the tests resolved 10.0.4 and failed to compile.
 - Secrets come from `dotnet user-secrets` locally and the host's secret store in production; never from tracked files.
 - Build output and local data files stay ignored (see `.gitignore`).

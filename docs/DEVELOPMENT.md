@@ -45,14 +45,14 @@ Proposed, 2026-11-25. [DESIGN](DESIGN.md#loading-and-busy-feedback) owns what pe
 
 ## CI baseline
 
-No CI exists yet, and there is no remote repository. When one is added:
+[ci-cd.yml](../.github/workflows/ci-cd.yml), written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), covers these rules:
 
-1. On proposed merges and pushes to maintained branches, run both test projects and build the web project with SETUP's pinned SDK.
-2. Check nullable and compiler warnings; document justified exceptions rather than hiding all warnings.
-3. Run the documentation checker for documentation changes.
-4. Keep deployment jobs separate from ordinary contributions, with minimal permissions and protected secrets.
+1. On proposed merges and pushes to maintained branches (`main`, `develop`), run both test projects and build the web project with SETUP's pinned SDK. The tests get a throwaway PostgreSQL 17: without `ConnectionStrings__TaxBuddy` the data tests are skipped, not failed.
+2. Check nullable and compiler warnings; document justified exceptions rather than hiding all warnings. The build treats warnings as errors.
+3. Run the documentation checker.
+4. Keep deployment jobs separate from ordinary contributions, with minimal permissions and protected secrets ([RELEASE](RELEASE.md#deploying-from-github-one-time-set-up)).
 
-Record an actual successful remote run before claiming CI works. Choose runner and action versions at setup time and maintain them.
+Record an actual successful remote run before claiming CI works; none is recorded yet. Maintain the runner, action and tool versions in the workflow by hand.
 
 ## Optional additions and triggers
 
