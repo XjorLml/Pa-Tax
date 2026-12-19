@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(python3 tools/check_docs.py)",
-      "Bash(python3 -)",
       "Read(//mnt/c/Users/Dell/AppData/Local/Temp/taxbuddy-site-shots/**)",
       "Bash(pkill -f \"TaxBuddy.Web.dll\")",
       "Bash(pkill -f \"dotnet run --project src/TaxBuddy.Web\")",
