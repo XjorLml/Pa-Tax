@@ -355,7 +355,7 @@ public sealed partial class ProfileEditorTests(EmptyAppFixture app) : IClassFixt
         // F05 PE09 (F02 BD16): the side panel on wide screens and the disclosure below 860 px hold the same preview.
         var client = await AccountantAsync("Dana Reyes");
         var page = await GetEditorAsync(client);
-        Assert.Contains("""<div class="pane-head editor-wide"><h1 tabindex="-1">Create your profile</h1>""", page);
+        Assert.Matches("""<div class="single-inner editor-wide">\s*<h1 tabindex="-1" class="work-page-title">Create your profile</h1>""", page);
         Assert.Contains("""<details class="editor-preview-mini"><summary>Preview your directory card</summary>""", page);
         Assert.Contains("""<aside class="editor-preview" aria-labelledby="ed-preview-h"><h2 class="editor-preview-h" id="ed-preview-h">Your card in the directory</h2>""", page);
         Assert.Equal(2, Count(page, "Not listed yet. Your card appears in the directory, and here, once everything needed to be listed is filled in and saved."));

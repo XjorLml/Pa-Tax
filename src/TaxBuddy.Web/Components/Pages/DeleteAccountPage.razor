@@ -13,9 +13,9 @@
 
 <SeoHead Title="Delete account · Tax Buddy" Description="Delete your Tax Buddy account." CanonicalPath="/account/delete" />
 <PhoneBar Title="Delete account" Back="@(done ? null : "/account")" />
-<DeskTitle Title="Delete account" />
 
 <div class="single-inner">
+    <h1 tabindex="-1" class="work-page-title">Delete account</h1>
     @if (done)
     {
         <StateMessage IconName="check" Title="Your account was deleted" Text="Thanks for using Tax Buddy. You're signed out.">

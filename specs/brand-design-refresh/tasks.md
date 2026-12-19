@@ -207,3 +207,11 @@ Round avatar account button, decided 2026-12-18 ([BD32](spec.md#round-avatar-acc
 - [x] Release build and the tests; the running site.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+One title and entrance on every page, decided 2026-12-18 ([BD33](spec.md#one-title-and-entrance-on-every-page-2026-12-18-bd33)):
+
+- [x] The pages surveyed, and the owner's two answers recorded.
+- [x] Prototype and its checker checks; site (14 page files, `MainLayout`, `app.css`, `DeskTitle` removed); the two web tests.
+- [x] Release build and the tests; the running site on desktop and phones, with reduced motion and after a move.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

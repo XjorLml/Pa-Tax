@@ -830,7 +830,7 @@ It shows a horizontal lockup, light, dark and one-colour versions, a browser tab
 | BD31c / after BD31-O1 | A browser tab with a light and with a dark colour scheme | The favicon is visible on both; in dark the bubbles are `#A1F4D0` and `#BFF5DF` | Headless Chromium with each colour scheme |
 | BD31d / after BD31-O1 | The page's head | `<link rel="apple-touch-icon">` points at the 180 px PNG, which loads | Web test; no iOS device available |
 
-**Result, 2026-12-19 (agent-observed, committed on `develop`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo.md#the-exact-copy-2026-12-19)):** the five files in both folders are the generator's direction D, byte for byte, in the sheet's shapes and colours. The prototype checker passes 596 of 596 with BD33's checks in the tree; the BD31 checks look for the sheet's colours, the 207 × 48 canvas, the favicon's dark-scheme rule and the apple-touch icon at 180 px. A web test finds both icons in the head and served, the PNG at 180 × 180, and the logo at 161 × 37. The web tests pass 252 of 252 and the unit tests 244 of 244 on a local PostgreSQL 17.11; the Release build has no warnings. On the running site at 390 and 1440 px, light and dark, the rail, the phone app bar, sign-in and the footer show the new logo. The favicon was screened in both colour schemes. Not checked: an iOS device, print. Owner walkthrough pending.
+**Result, 2026-12-19 (agent-observed, committed in `715cbd9`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo.md#the-exact-copy-2026-12-19)):** the five files in both folders are the generator's direction D, byte for byte, in the sheet's shapes and colours. The prototype checker passes 596 of 596 with BD33's checks in the tree; the BD31 checks look for the sheet's colours, the 207 × 48 canvas, the favicon's dark-scheme rule and the apple-touch icon at 180 px. A web test finds both icons in the head and served, the PNG at 180 × 180, and the logo at 161 × 37. The web tests pass 252 of 252 and the unit tests 244 of 244 on a local PostgreSQL 17.11; the Release build has no warnings. On the running site at 390 and 1440 px, light and dark, the rail, the phone app bar, sign-in and the footer show the new logo. The favicon was screened in both colour schemes. Not checked: an iOS device, print. Owner walkthrough pending.
 
 ## Round avatar account button, 2026-12-18 (BD32)
 
@@ -848,6 +848,30 @@ It shows a horizontal lockup, light, dark and one-colour versions, a browser tab
 | BD32c / BD26 | Open the menu; on Account; with the keyboard | The chevron turns up; Account rings the circle in green; focus shows | Prototype checker; running site |
 
 **Result, 2026-12-18 (agent-observed, committed in `5c8507b`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd32-round-avatar-button.md)):** built in the prototype, then the site (`SiteUser`'s chevron wrapper and `app.css`). The prototype checker passes 564 of 564, with two BD32 checks (and BD31's logo checks in the tree), the web tests 252 of 252 and the unit tests 244 of 244. On the running site at 1440 light and 1024 dark: the button 48 × 48 with no background, the avatar a 48 px circle, the disc 20 × 20 over its lower right edge, 6 px clear of the theme switch; the green ring on Account; the chevron turned up with the menu open; a picture clipped to the circle; no overflow. Owner walkthrough pending.
+
+## One title and entrance on every page, 2026-12-18 (BD33)
+
+**Decided 2026-12-18 by the owner:** "now for the existing pages adopt the animations and design so pages [are] inline with [the themes]". A survey of 27 pages on the running site that day, at 1440 px, showed where the older pages had stayed behind BD24. Four pages (Account, Delete account, the profile editor and Updated terms) still had a thin heading band with a small title; the information, legal and review pages had their title inside one panel; and ten pages rose as a single block instead of part by part. The owner answered two questions:
+
+- **Titles:** "All of them (Recommended)". Every desktop page gets the dashboard's large title above its content.
+- **Information pages:** "One card per section (Recommended)". About, For accountants and Help get a card for each section, rising one after another like the dashboard's; Privacy and Terms keep one panel.
+
+What that means, on desktop (from 760 px):
+
+- **Title:** the page's h1 stands on the page in the dashboard's size (`--fs-title`, 28 to 38 px), in the content's column, above any panel. The heading band is gone. A page with a Back link keeps it above the title.
+- **Pages:** Account, Delete account, My profile or Create your profile, Updated terms, About, For accountants, Help, Privacy, Terms, Emails turned off, Not found, Something went wrong, Write a review and the report form. The error page and the report form weren't named in the question; they share the same layout, so they follow it.
+- **Section cards:** 24 px corners, the surface colour and the cards' shadow, 16 px apart, in one column under the title. Buttons and the closing note stay outside the cards.
+- **Entrance:** the parts of these pages rise as on the dashboard, 60 ms apart and all in by 300 ms. With reduced motion nothing moves.
+- **Unchanged:** phones (the app bar carries the title, and the information pages stay plain text); sign-in and registration, whose card has its own heading; the chat panes; the directory and profiles; pages that show only a message, such as "Sign in to send a report", whose message is their title.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD33a / owner | Any page above on desktop | One h1 of 28 to 38 px outside any panel; no heading band; no horizontal overflow | Prototype checker; web tests (markup); running site |
+| BD33b / owner | About, For accountants and Help on desktop | Four, three and two section cards in one column under the title | Prototype checker; running site |
+| BD33c / BD24 | A move to one of these pages; the same with reduced motion | Its parts rise one after another, 60 ms apart; with reduced motion nothing rises | Prototype checker; running site |
+| BD33d / owner | The same pages on a phone | Unchanged: the title in the app bar, no cards | Prototype checker; running site |
+
+**Result, 2026-12-19 (agent-observed, committed in the commit after `715cbd9`, [evidence](../../docs/delivery/evidence/2026-12-19-f02-bd33-page-titles-cards.md)):** built in the prototype, then the site. The prototype checker passes 607 of 607, with 43 BD33 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, 15 pages at 1440 light, 1024 dark and 760 light have their title at one height (148 px, or 184 px under a Back link), outside any panel and 8 to 32 px above what follows; the parts rise 60 ms apart on load and after a move within the site, and not at all with reduced motion. Phones at 390 and 320 px are unchanged. Found and fixed while checking: three pages had no gap under the title, and Help's first card had extra space at its top. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 

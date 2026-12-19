@@ -1481,7 +1481,7 @@
     color: var(--text);
   }
 
-  /* Heading band of single-column pages (prototype .single-wrap .pane-head). Screen-reader only on phones. */
+  /* Heads of the chat panes. Screen-reader only on phones. */
   .pane-head {
     position: absolute;
     width: 1px;
@@ -1491,17 +1491,10 @@
     white-space: nowrap;
   }
 
-  .pane-head h1 {
-    margin: 0;
-    font-size: var(--fs-2xl);
-    line-height: 1.25;
-  }
-
   @media (min-width: 47.5rem) {
     .pane-head {
       position: static;
       display: flex;
-      justify-content: center;
       width: auto;
       height: auto;
       min-height: 64px;
@@ -1510,11 +1503,6 @@
       clip-path: none;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-    }
-
-    .pane-head h1 {
-      flex: 0 1 680px;
-      align-self: center;
     }
   }
 
@@ -1803,11 +1791,6 @@
   }
 
   @media (min-width: 53.75rem) {
-    /* The heading lines up with the wider page: the page container's 1040 px less its 32 px sides. */
-    .pane-head.editor-wide h1 {
-      flex-basis: 976px;
-    }
-
     .editor-preview-mini {
       display: none;
     }
@@ -4271,7 +4254,7 @@ main:has(> .panes) {
   }
 
   /* Phones: info pages, the error and not-found pages and the review page have no panel, and their title is in the app
-     bar (prototype phoneScreen), so the page's h1 is for screen readers only. */
+     bar (prototype phoneScreen). */
   @media (max-width: 47.4375rem) {
     .narrow > .panel.prose,
     .narrow > .panel.titled {
@@ -4280,16 +4263,6 @@ main:has(> .panes) {
       border: 0;
       background: none;
       box-shadow: none;
-    }
-
-    .narrow > .panel.prose > h1,
-    .narrow > .panel.titled > h1 {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
   }
 
@@ -4883,10 +4856,43 @@ main:has(> .panes) {
     min-height: 44px;
   }
 
-  /* A title with no breadcrumb above it: the dashboard, and since F02 BD29 the Clients or My accountants list. */
+  /* A title with no breadcrumb above it: the dashboard, and since F02 BD29 the Clients or My accountants list. F02 BD33
+     (2026-12-18; prototype taxbuddy.css): every desktop page's title stands on the page the same way, above its panel or
+     column; About, For accountants and Help put each section in its own card; the updated-terms card lines up under its
+     title. Phones keep the plain text, with the title in the app bar. */
   @media (min-width: 47.5rem) {
-    .workspace > .work-page-title:first-child {
+    .workspace > .work-page-title:first-child,
+    :is(.narrow, .single-inner) > .work-page-title:first-child {
       margin-top: 28px;
+    }
+
+    .single-inner > .work-page-title:first-child {
+      margin-bottom: 16px;
+    }
+
+    .info > .lead {
+      margin: 8px 0 4px;
+      color: var(--muted);
+    }
+
+    .info > :is(.section, .benefits, .faq) {
+      margin: 16px 0 0;
+      padding: 22px 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      box-shadow: var(--elev);
+    }
+
+    .info > .faq > dt:first-child {
+      margin-top: 0;
+    }
+
+    .info > :is(.actions, .note) {
+      margin-top: 20px;
+    }
+
+    .single-inner > .work-page-title + .center-col {
+      margin-left: 0;
     }
 
     .dash-sub {
@@ -4929,32 +4935,32 @@ main:has(> .panes) {
 
   @media (prefers-reduced-motion: no-preference) {
     #main.enter > *,
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > * {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > * {
       animation: tb-rise .6s var(--ease) backwards;
     }
 
     #main.enter > :nth-child(2),
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2) {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2) {
       animation-delay: 60ms;
     }
 
     #main.enter > :nth-child(3),
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3) {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3) {
       animation-delay: 120ms;
     }
 
     #main.enter > :nth-child(4),
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4) {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4) {
       animation-delay: 180ms;
     }
 
     #main.enter > :nth-child(5),
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5) {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5) {
       animation-delay: 240ms;
     }
 
     #main.enter > :nth-child(n+6),
-    #main.enter :is(.panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6) {
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6) {
       animation-delay: 300ms;
     }
 

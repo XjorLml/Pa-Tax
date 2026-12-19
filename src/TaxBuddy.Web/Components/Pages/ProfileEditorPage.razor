@@ -20,8 +20,8 @@
 @if (!isAccountant)
 {
     @* The prototype's editorParts: titled "My profile", with the state under the title. *@
-    <DeskTitle Title="My profile" />
     <div class="single-inner">
+        <h1 tabindex="-1" class="work-page-title">My profile</h1>
         <StateMessage IconName="user" Title="Only accountants have a public profile" Text="You're signed in as a client.">
             <a class="btn" href="/account">Back to account</a>
         </StateMessage>
@@ -29,8 +29,8 @@
 }
 else if (loadFailed)
 {
-    <DeskTitle Title="My profile" />
     <div class="single-inner">
+        <h1 tabindex="-1" class="work-page-title">My profile</h1>
         <StateMessage IconName="alert" Title="We couldn't load your profile" Text="Please try again in a moment.">
             <a class="btn btn-primary" href="/account/profile">Try again</a>
         </StateMessage>
@@ -40,8 +40,8 @@ else if (Form is not null) @* Null only during the render Blazor makes while the
 {
     var steps = Form.ListingSteps();
     var done = steps.Count(s => s.Done);
-    <DeskTitle Title="@PageTitle" Class="editor-wide" />
     <div class="single-inner editor-wide">
+        <h1 tabindex="-1" class="work-page-title">@PageTitle</h1>
         @* The stylesheet shows this or the side panel, never both; each works without script. *@
         <details class="editor-preview-mini">
             <summary>Preview your directory card</summary>

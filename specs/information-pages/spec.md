@@ -9,7 +9,7 @@ The site explains itself: About, Help and contact, and For accountants, reachabl
 **Existing behaviour:** none of the three pages; the footer links only Privacy and Terms.
 
 **Behaviour:**
-- **Pages:** `/about`, `/help` and `/for-accountants` as static pages in the information-page panel.
+- **Pages:** `/about`, `/help` and `/for-accountants` as static pages in the information-page panel. Since 2026-12-18 ([F02 BD33](../brand-design-refresh/spec.md#one-title-and-entrance-on-every-page-2026-12-18-bd33)) they have, on desktop, a large title on the page and one card per section instead.
 - **Links:** About, Help and For accountants join the footer and the Account page's links. Visitors see "For accountants" in the site bar from 900 px, as in the prototype.
 
 **Content:**

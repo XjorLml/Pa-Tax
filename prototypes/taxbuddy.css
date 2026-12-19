@@ -576,7 +576,6 @@
    A wider page: the form, then the directory card as last saved on the right. On phones, and on desktop pages narrower
    than 860 px, the card is in a closed disclosure above the form instead. Client details C reuses the layout. */
 .editor-wide .single-inner { max-width:1000px; }
-.editor-wide .pane-head h1 { flex-basis:1000px; }
 .editor-grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:28px; align-items:start; }
 .editor-preview { position:sticky; top:0; display:grid; gap:10px; padding:18px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); }
 .editor-preview p { margin:0; }
@@ -689,6 +688,15 @@
    pills, meters, the opt-next list, work-stat tiles and work-panel sections. */
 /* A title with no breadcrumb above it: the dashboard, and since BD29 the Clients or My accountants list. */
 .workspace > .work-page-title:first-child { margin-top:28px; }
+/* F02 BD33 (2026-12-18): the same title on every desktop page, above the content; About, For accountants and Help put
+   each section in its own card, and the updated-terms card lines up under its title. */
+:is(.narrow, .single-inner) > .work-page-title:first-child { margin-top:28px; }
+.single-inner > .work-page-title:first-child { margin-top:4px; margin-bottom:16px; }
+.info > .lead { margin:8px 0 4px; color:var(--muted); }
+.info > :is(.section, .benefits, .faq) { margin:16px 0 0; padding:22px 24px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--elev); }
+.info > .faq > dt:first-child { margin-top:0; }
+.info > .actions { margin-top:20px; }
+.single-inner > .work-page-title + .center-col { margin-left:0; }
 .device.phone .workspace > .work-page-title:first-child { margin-top:8px; }
 .dash-sub { margin:6px 0 16px; color:var(--muted); font-size:var(--fs-base, 14px); }
 .dash-listing { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 18px; font-size:var(--fs-base, 14px); }
@@ -861,11 +869,11 @@ a.dash-row:hover { border-color:var(--link); }
   .rail-disc, .tab-pill { transition:opacity .2s; }
   /* BD30, for pages whose elements stay (the site): the leading edge in 220 ms, the trailing edge in 400 ms. */
   .railnav, .tabbar { transition:--nav-lead 220ms var(--ease), --nav-trail 400ms cubic-bezier(.65, 0, .35, 1); }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > *,
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > *,
   .content.enter > * { animation:tb-rise .6s var(--ease) both; }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2), .content.enter > :nth-child(2) { animation-delay:60ms; }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3), .content.enter > :nth-child(3) { animation-delay:120ms; }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4), .content.enter > :nth-child(4) { animation-delay:180ms; }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5), .content.enter > :nth-child(5) { animation-delay:240ms; }
-  .enter :is(.page > .container, .panes, .single-inner, .workspace, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6), .content.enter > :nth-child(n+6) { animation-delay:300ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2), .content.enter > :nth-child(2) { animation-delay:60ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3), .content.enter > :nth-child(3) { animation-delay:120ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4), .content.enter > :nth-child(4) { animation-delay:180ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5), .content.enter > :nth-child(5) { animation-delay:240ms; }
+  .enter :is(.page > .container, .panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6), .content.enter > :nth-child(n+6) { animation-delay:300ms; }
 }

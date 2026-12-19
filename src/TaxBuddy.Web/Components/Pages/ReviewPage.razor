@@ -15,11 +15,11 @@
 
 @if (loadFailed)
 {
-    @* DESIGN: every state of the review page sits in the "Write a review" panel, under "Back to profile". *@
+    @* DESIGN: every state of the review page sits in the panel under the "Write a review" title and "Back to profile". *@
     <div class="narrow">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="@ProfilePath">Back to profile</a></nav>
+        <h1 id="page-title" tabindex="-1" class="work-page-title">Write a review</h1>
         <div class="panel titled">
-            <h1 id="page-title" tabindex="-1">Write a review</h1>
             <StateMessage IconName="alert" Title="We couldn't open the review form" Text="That's a problem on our side, not yours. Please try again.">
                 <a class="btn btn-primary" href="@Path">Try again</a>
             </StateMessage>
@@ -31,10 +31,10 @@ else if (view is not null)
     var first = Display.FirstName(view.Accountant.Name);
     <div class="narrow">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="@ProfilePath">Back to profile</a></nav>
-        @* Prototype d-review: one panel titled "Write a review" holds the form or the reason there's no form. On phones
-           the title is in the app bar. *@
+        @* Prototype d-review: the title on the page (F02 BD33), then one panel with the form or the reason there's no form.
+           On phones the title is in the app bar. *@
+        <h1 id="page-title" tabindex="-1" class="work-page-title">Write a review</h1>
         <div class="panel titled">
-        <h1 id="page-title" tabindex="-1">Write a review</h1>
         @switch (access)
         {
             case ReviewAccess.SignIn:

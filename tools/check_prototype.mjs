@@ -561,6 +561,37 @@ try {
   await check('BD27: hidden where the top bar would crowd (under 900 px)', `getComputedStyle(document.querySelector('.topsearch')).display==='none'`);
   await open('device=phone&role=client&theme=light&notes=0', '#/workspace', 390, 900);
   await check('BD27 phone: no top-bar search', `!document.querySelector('.topsearch')`);
+  // F02 BD33 (2026-12-18): every desktop page has the dashboard's title on the page itself, outside any panel, with no
+  // heading band; About, For accountants and Help put each section in a card; the parts rise one after another.
+  const bd33Title = text => `(() => { const h=document.querySelector('#screen-title'), s=getComputedStyle(h), z=parseFloat(s.fontSize), r=h.getBoundingClientRect();
+      return h.tagName==='H1' && h.textContent===${JSON.stringify(text)} && h.matches('.work-page-title') && z>=28 && z<=38 && r.width>1 && !h.closest('.panel') && ![...document.querySelectorAll('.main .pane-head')].some(e=>e.getBoundingClientRect().width>1); })()`;
+  const bd33Delays = sel => `[...document.querySelectorAll(${JSON.stringify(sel + ' > *')})].map(e=>getComputedStyle(e)).every((s,i)=>s.animationName==='tb-rise' && Math.abs(parseFloat(s.animationDelay)-Math.min(i,5)*.06)<.001)`;
+  for (const [query, hash, text, column] of [['', '#/about', 'About Tax Buddy', '.narrow'], ['', '#/for-accountants', 'For accountants', '.narrow'], ['', '#/help', 'Help and contact', '.narrow'],
+    ['', '#/privacy', 'Privacy', '.narrow'], ['', '#/terms', 'Terms of use', '.narrow'], ['', '#/error', 'Something went wrong', '.narrow'], ['', '#/no-such-page', 'Page not found', '.narrow'],
+    ['role=client', '#/review/a1', 'Write a review', '.narrow'], ['role=client', '#/me', 'Account', '.single-inner'], ['role=client', '#/me/delete', 'Delete account', '.single-inner'],
+    ['role=accountant', '#/me/profile', 'My profile', '.single-inner']]) {
+    await open(`device=desktop&${query}&theme=light&notes=0`, '#/directory', 1440, 1100);
+    await route(hash);
+    await check(`BD33 desktop ${hash}: the title is on the page, 28 to 38 px, with no heading band`, bd33Title(text));
+    await check(`BD33 desktop ${hash}: at least 8 px between the title and what follows it`, `(() => { const h=document.querySelector('#screen-title'), n=[...h.parentElement.children].find(e=>e!==h && e.offsetHeight && e.offsetTop>h.offsetTop); return n.offsetTop-(h.offsetTop+h.offsetHeight)>=8; })()`);
+    await check(`BD33 desktop ${hash}: after a move its parts rise one after another, 60 ms apart`, `document.querySelectorAll('${column} > *').length>1 && ${bd33Delays(column)}`);
+  }
+  for (const [theme, width] of [['light', 1440], ['dark', 800]]) for (const [hash, cards] of [['#/about', 4], ['#/for-accountants', 3], ['#/help', 2]]) {
+    await open(`device=desktop&theme=${theme}&notes=0`, hash, width, 1100);
+    await check(`BD33 desktop ${theme} ${width} px ${hash}: ${cards} section cards with 24 px corners, in one column under the title`, `(() => { const c=[...document.querySelectorAll('.info > :is(.section, .benefits, .faq)')], x=document.querySelector('#screen-title').getBoundingClientRect().left, m=document.querySelector('.main');
+      return c.length===${cards} && !document.querySelector('.info .panel, .panel .info') && c.every((e,i)=>{ const s=getComputedStyle(e), r=e.getBoundingClientRect(); return s.borderTopLeftRadius==='24px' && s.backgroundColor!=='rgba(0, 0, 0, 0)' && Math.abs(r.left-x)<1 && (!i || r.top-c[i-1].getBoundingClientRect().bottom>=15); }) && m.scrollWidth<=m.clientWidth; })()`);
+  }
+  for (const hash of ['#/privacy', '#/terms']) {
+    await open('device=desktop&theme=light&notes=0', hash, 1440, 1100);
+    await check(`BD33 desktop ${hash}: one panel with the whole text under the title`, `document.querySelectorAll('.narrow > .panel.prose').length===1 && document.querySelector('.narrow').children.length===2`);
+  }
+  await open('device=phone&theme=light&notes=0', '#/about', 390, 900);
+  await check('BD33 phone: About keeps its plain text, with no cards and the title in the app bar', `!!document.querySelector('.appbar #screen-title') && !document.querySelector('.info, .work-page-title')`);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await open('device=desktop&theme=light&notes=0', '#/directory', 1440, 1100);
+  await route('#/about');
+  await check('BD33 with reduced motion: nothing on About rises', `[...document.querySelectorAll('.main, .main *')].every(e=>getComputedStyle(e).animationName!=='tb-rise')`);
+  await cdp('Emulation.setEmulatedMedia', { features: [] });
   await open('device=desktop&theme=light&notes=0&dir=empty');
   await until(() => js(`!!document.querySelector('#app .state')`), 5000);
   await check('Signal (default): the empty directory keeps its icon and words, with no mascot', `!!document.querySelector('.state:not(.has-mascot) svg') && ${noMascot} && ${textHas('No accountants listed yet')}`);

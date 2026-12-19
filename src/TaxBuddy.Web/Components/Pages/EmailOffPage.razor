@@ -9,12 +9,12 @@
 <SeoHead Title="Emails turned off · Tax Buddy" Description="Turn Tax Buddy's new-message emails on or off." CanonicalPath="/email/off" />
 <PhoneBar Title="Emails turned off" Back="/" />
 
-@* The prototype's infoPage('email-off'): a narrow panel titled "Emails turned off" holding the state, like the error
-   page. On phones the title is in the app bar. A visitor without a link can't be told their setting, so the title asks
+@* The prototype's infoPage('email-off'): the title "Emails turned off" above a narrow panel with the state, like the
+   error page. On phones the title is in the app bar. A visitor without a link can't be told their setting, so the title asks
    them to sign in (recorded in DESIGN). *@
 <div class="narrow">
+<h1 id="page-title" tabindex="-1" class="work-page-title">Emails turned off</h1>
 <article class="panel prose info-state" aria-labelledby="page-title">
-    <h1 id="page-title" tabindex="-1">Emails turned off</h1>
     @if (account is null)
     {
         <StateMessage IconName="mail" Title="@(T is null ? "Sign in to change this setting" : "This link doesn't work any more")"

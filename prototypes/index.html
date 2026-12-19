@@ -125,9 +125,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pane-scroll.pad{padding:24px 32px}
 .pane-scroll .convs{margin:0 -16px}
 .single-wrap{display:flex;flex:1;flex-direction:column;min-height:0;background:var(--app-bg)}
-.single-wrap .pane-head{background:var(--surface)}
-.single-wrap .pane-head{justify-content:center}
-.single-wrap .pane-head h1{flex:0 1 680px}
 .single{flex:1;min-height:0;overflow:auto;padding:24px}
 .single-inner{max-width:680px;margin:0 auto}
 .desk-footer{max-width:320px;margin-top:8px}
@@ -2423,8 +2420,12 @@ function desktopMain(r) {
   switch (r.name) {
     case 'directory': return page('d-dir', directoryBodyHTML('', true));
     case 'profile': return page('d-prof-' + esc(r.id), profileBodyHTML(r.id, true));
-    case 'review': return page('d-review', '<div class="narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/profile/' + esc(r.accId) + '">Back to profile</a></nav><div class="panel"><h1 id="screen-title" tabindex="-1">Write a review</h1>' + reviewPageHTML(r.accId) + '</div></div>');
-    case 'info': { const i = infoPage(r.page); return page('d-info-' + r.page, '<div class="narrow"><div class="panel prose"><h1 id="screen-title" tabindex="-1">' + esc(i.title) + '</h1>' + i.body + '</div></div>'); }
+    /* F02 BD33 (2026-12-18): every desktop page's title stands on the page, as the workspace's does, above its panel;
+       About, For accountants and Help have one card per section. */
+    case 'review': return page('d-review', '<div class="narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/profile/' + esc(r.accId) + '">Back to profile</a></nav><h1 id="screen-title" tabindex="-1" class="work-page-title">Write a review</h1><div class="panel">' + reviewPageHTML(r.accId) + '</div></div>');
+    case 'info': { const i = infoPage(r.page), h1 = '<h1 id="screen-title" tabindex="-1" class="work-page-title">' + esc(i.title) + '</h1>';
+      return page('d-info-' + r.page, ['about', 'help', 'for-accountants'].includes(r.page) ? '<div class="narrow info prose">' + h1 + i.body + '</div>'
+        : '<div class="narrow">' + h1 + '<div class="panel prose">' + i.body + '</div></div>'); }
     case 'chats': case 'thread': case 'compose': {
       let detail, panel = '';
       if (r.name === 'chats') {
@@ -2448,8 +2449,10 @@ function desktopMain(r) {
   else if (r.name === 'delete') { title = 'Delete account'; body = deleteHTML(); }
   else if (r.name === 'picture') { title = 'Profile picture'; body = picturePageHTML(); }
   else if (r.name === 'details') { const e = clientDetailsParts(); title = e.title; body = e.body; footer = e.footer || ''; cls = e.cls || ''; }
-  return '<div class="single-wrap' + (cls ? ' ' + cls : '') + '"><div class="pane-head' + (r.name === 'signin' ? ' sr-only' : '') + '"><h1 id="screen-title" tabindex="-1">' + esc(title) + '</h1></div>' +
-    '<div class="single" data-skey="d-single-' + r.name + '"><div class="single-inner">' + body + (footer ? '<div class="desk-footer">' + footer + '</div>' : '') + '</div></div></div>';
+  /* BD33: the title in the page's column, as on the workspace, in place of the heading band; sign-in keeps its hidden one. */
+  const h1 = '<h1 id="screen-title" tabindex="-1"' + (r.name === 'signin' ? '' : ' class="work-page-title"') + '>' + esc(title) + '</h1>';
+  return '<div class="single-wrap' + (cls ? ' ' + cls : '') + '">' + (r.name === 'signin' ? '<div class="pane-head sr-only">' + h1 + '</div>' : '') +
+    '<div class="single" data-skey="d-single-' + r.name + '"><div class="single-inner">' + (r.name === 'signin' ? '' : h1) + body + (footer ? '<div class="desk-footer">' + footer + '</div>' : '') + '</div></div></div>';
 }
 /* Page titles options for the workspace pages (options.html, 2026-11-26; proposals, not adopted; S.opt.heads).
    A: the parents as a breadcrumb, then the name as the only title. B: Back, the name and a privacy pill in one bar.

@@ -169,4 +169,10 @@ Round avatar account button, 2026-12-18 ([BD32](spec.md#round-avatar-account-but
 - **Site:** the same span in `SiteUser.razor` and the same rules in `Styles/app.css`; a markup assertion in `TopBarTests`.
 - **Verification:** the Release build and the suites on a local PostgreSQL; the running site's saved signed-in pages at 1440 light and 1024 dark: default, hover, Account, menu open, keyboard focus and a picture.
 
+One title and entrance on every page, 2026-12-18 ([BD33](spec.md#one-title-and-entrance-on-every-page-2026-12-18-bd33)):
+
+- **Prototype first:** in `desktopMain`, the h1 takes the workspace's `work-page-title` and moves out of the panel or the heading band; About, For accountants and Help use `.narrow.info` without a panel. In `taxbuddy.css`, the section cards and `.narrow` in the entrance's selector lists. Checks per page for the title, the delays and the cards, and for phones and reduced motion.
+- **Site:** the same markup in the 14 page files and the same rules in `Styles/app.css`. `DeskTitle`, the heading band's component, and its outlet in `MainLayout` go, with the band's rules.
+- **Verification:** the two web tests that read the old markup; the Release build and the suites on a local PostgreSQL; the running site, with signed-in pages saved by the tests, at 390, 760, 1024 and 1440 px, light and dark, with and without reduced motion, and after an enhanced move.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.
