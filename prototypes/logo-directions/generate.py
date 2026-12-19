@@ -3,10 +3,11 @@
 
 Usage: generate.py <directions_dir> [<adopted_assets_dir>]
 
-The first folder receives the three directions. The second, when given, receives
-the adopted identity (direction C) under the file names the prototype and the
+The first folder receives the four directions. The second, when given, receives
+the adopted identity (direction D) under the file names the prototype and the
 site use: prototypes/assets, then copied to src/TaxBuddy.Web/wwwroot/images.
 """
+import math
 import os
 import sys
 
@@ -69,6 +70,12 @@ def outline(shapes, weight):
             o, i = rad + r, rad - r
             d.append(f"M{n(cx + o)} {n(cy)}A{n(o)} {n(o)} 0 1 0 {n(cx - o)} {n(cy)}A{n(o)} {n(o)} 0 1 0 {n(cx + o)} {n(cy)}Z"
                      f"M{n(cx + i)} {n(cy)}A{n(i)} {n(i)} 0 1 1 {n(cx - i)} {n(cy)}A{n(i)} {n(i)} 0 1 1 {n(cx + i)} {n(cy)}Z")
+        elif kind == "arc":  # the stroke of a circular arc, clockwise on screen from a1 to a2 degrees; flat ends
+            cx, cy, rad, a1, a2 = a
+            o, i = rad + r, rad - r
+            at_ = lambda rr, t: f"{n(cx + rr * math.cos(math.radians(t)))} {n(cy + rr * math.sin(math.radians(t)))}"
+            big = int(a2 - a1 > 180)
+            d.append(f"M{at_(o, a2)}A{n(o)} {n(o)} 0 {big} 0 {at_(o, a1)}L{at_(i, a1)}A{n(i)} {n(i)} 0 {big} 1 {at_(i, a2)}Z")
         else:  # the stroke of a half circle; the lines it joins cover its flat ends
             cx, cy, rad, side = a
             o, i = rad + r, rad - r
@@ -199,18 +206,161 @@ for key, (folder, sym, desc, wordmark, width, icon) in DIRS.items():
     write(folder, "app-icon.svg", svg((48, 48), "Tax Buddy app icon", icon(sym)))
     write(folder, "favicon.svg", svg((16, 16), "Tax Buddy", FAV[key]))
 
-# ---- Adopted identity: direction C, in the files the prototype and the site load.
-# The lockup is 258 x 48 so it shows at 161 x 30 CSS px, the height the site bar was built for.
+# ---- Direction D, "the chat + people" (F02 BD31): the owner's concept of 2026-12-18, copied exactly at the owner's
+# request ("copy this exactly") from their second sheet of that day (263 x 333 px, in the BD31 evidence). Two speech
+# bubbles: you in front, with three dots, and your accountant behind, lower and to the right, its tail the other way;
+# a gap cut round the front bubble separates them. Shapes, positions and colours are measured from the sheet: the
+# numbers are its pixels, in the frame of its horizontal lockup.
+D_GREEN, D_SLATE, D_INK = "#166D52", "#3A4F60", "#20343A"            # light: front bubble and "Buddy"; back; "Tax"
+D_MINT, D_MINT_BACK, D_LIGHT, D_GREEN_DARK = "#A1F4D0", "#BFF5DF", "#EAF4F0", "#29CE7B"  # dark: front; back; "Tax"; "Buddy"
+D_PALE, D_DOT = "#E6FBF3", "#2EAE7A"                                 # the app icon's bubbles and dots on D_GREEN
+D_FRONT, D_BACK, D_GAP = (43.5, 23.95, 20, 17.25), (64, 33.75, 19.9, 17.15), 3.2   # ellipses: centre x, y, radii x, y
+D_DOTS = ((35.8, 24.05), (43.35, 24.05), (50.9, 24.05), 2.35)
+# Each tail leaves its ellipse at a point and rejoins it through three cubic curves (control, control, end).
+D_FRONT_TAIL = ((27.24, 34), ((25.9, 36.6, 24.7, 40.6, 25.9, 42.3), (26.6, 43.5, 27.9, 43.9, 29.4, 43.2),
+                               (31.8, 42.3, 34.3, 41, 36.6, 40.14)))
+D_BACK_TAIL = ((78.16, 45.8), ((79.3, 47.2, 80.8, 49.6, 80.4, 51.6), (79.9, 53.4, 78, 54, 76.4, 53.3),
+                              (74.3, 52.4, 72.2, 51.3, 70.3, 50.02)))
+D_BOX = (23.5, 6.7, 60.45, 47.1)                                      # the symbol's bounds: x, y, width, height
+# Wordmark: Quicksand Bold (assets/fonts, SIL OFL 1.1), its variable font set at weight 700 and converted to outlines
+# with fontTools 4.69.1 (not needed to run this script), tracking -35 units, the word space 85 narrower, and Quicksand's
+# own T-a kern, then each letter moved by up to 0.8 sheet px, and the d's cut 0.5 px lower, to sit on the sheet's; all but the y, below. Font units (cap height 700), y down, baseline 0, origin at the T.
+D_WORD_TAX = (
+    'M312 10Q284 10 266 -7.5Q248 -25 248 -51V-631H378V-51Q378 -25 359.5 -7.5Q341 10 312 10ZM91 -575Q65 -575 47.5 -591Q30 -607 30 -633Q30 -659 47.5 -674.5Q65 -690 91 -690H535Q561 -690 578.5 -674Q596 -658 596 -632Q596 -606 578.5 -590.5Q561 -575 535 -575ZM977 -545Q1003 -545 1020 -528Q1037 -511 1037 -484V-61Q1037 -35 1020 -17.5Q1003 0 977 0Q951 0 934 -17.5Q917 -35 917 -61V-110L939 -101Q939 -88 925 -69.5Q911 -51 887 -33Q863 -15 830.5 -2.5Q798 10 760 10Q691 10 635 -25.5Q579 -61 546.5 -123.5Q514 -186 514 -267Q514 -349 546.5 -411.5Q579 -474 634 -509.5Q689 -545 756 -545Q799 -545 835 -532Q871 -519 897.5 -499Q924 -479 938.5 -458.5Q953 -438 953 -424L917 -411V-484Q917 -510 934 -527.5Q951 -545 977 -545ZM775 -100Q819 -100 852 -122Q885 -144 903.5 -182Q922 -220 922 -267Q922 -315 903.5 -353Q885 -391 852 -413Q819 -435 775 -435Q732 -435 699 -413Q666 -391 647.5 -353Q629 -315 629 -267Q629 -220 647.5 -182Q666 -144 699 -122Q732 -100 775 -100ZM1153 -535Q1182 -535 1202 -510L1536 -95Q1549 -79 1549 -59Q1549 -34 1530 -16Q1511 2 1488 2Q1459 2 1439 -24L1105 -439Q1092 -455 1092 -475Q1092 -501 1110.5 -518Q1129 -535 1153 -535ZM1154 1Q1134 1 1114.5 -14.5Q1095 -30 1095 -52Q1095 -72 1110 -90L1263 -277L1323 -177L1202 -24Q1183 1 1154 1ZM1487 -535Q1511 -535 1527.5 -518.5Q1544 -502 1544 -481Q1544 -471 1541 -461Q1538 -451 1530 -442L1379 -258L1316 -345L1439 -508Q1459 -535 1487 -535Z')
+D_WORD_BUDDY = (
+    'M2084 -697Q2180 -697 2227 -652Q2274 -607 2274 -519Q2274 -472 2251 -436.5Q2228 -401 2183 -381.5Q2138 -362 2072 -362L2076 -407Q2107 -407 2147 -398.5Q2187 -390 2224.5 -368.5Q2262 -347 2286.5 -308.5Q2311 -270 2311 -210Q2311 -144 2289.5 -102Q2268 -60 2233 -37Q2198 -14 2158 -5.5Q2118 3 2081 3H1832Q1806 3 1788.5 -14.5Q1771 -32 1771 -58V-636Q1771 -662 1788.5 -679.5Q1806 -697 1832 -697ZM2066 -579H1888L1901 -595V-414L1889 -423H2069Q2098 -423 2121 -442Q2144 -461 2144 -497Q2144 -540 2122.5 -559.5Q2101 -579 2066 -579ZM2074 -305H1892L1901 -313V-102L1891 -112H2081Q2127 -112 2154 -136.5Q2181 -161 2181 -210Q2181 -255 2163 -275Q2145 -295 2120 -300Q2095 -305 2074 -305ZM2771 -535Q2797 -535 2814 -517.5Q2831 -500 2831 -474V-220Q2831 -114 2772 -52Q2713 10 2602 10Q2491 10 2432.5 -52Q2374 -114 2374 -220V-474Q2374 -500 2391 -517.5Q2408 -535 2434 -535Q2460 -535 2477 -517.5Q2494 -500 2494 -474V-220Q2494 -159 2521 -129.5Q2548 -100 2602 -100Q2657 -100 2684 -129.5Q2711 -159 2711 -220V-474Q2711 -500 2728 -517.5Q2745 -535 2771 -535ZM3358 -724Q3384 -724 3401 -707Q3418 -690 3418 -663V-61Q3418 -35 3401 -17.5Q3384 0 3358 0Q3332 0 3315 -17.5Q3298 -35 3298 -61V-110L3320 -101Q3320 -88 3306 -69.5Q3292 -51 3268 -33Q3244 -15 3211.5 -2.5Q3179 10 3141 10Q3072 10 3016 -25.5Q2960 -61 2927.5 -123.5Q2895 -186 2895 -267Q2895 -349 2927.5 -411.5Q2960 -474 3015 -509.5Q3070 -545 3137 -545Q3180 -545 3216 -532Q3252 -519 3278.5 -499Q3305 -479 3319.5 -458.5Q3334 -438 3334 -424L3298 -411V-663Q3298 -689 3315 -706.5Q3332 -724 3358 -724ZM3156 -100Q3200 -100 3233 -122Q3266 -144 3284.5 -182Q3303 -220 3303 -267Q3303 -315 3284.5 -353Q3266 -391 3233 -413Q3200 -435 3156 -435Q3113 -435 3080 -413Q3047 -391 3028.5 -353Q3010 -315 3010 -267Q3010 -220 3028.5 -182Q3047 -144 3080 -122Q3113 -100 3156 -100ZM3937 -724Q3963 -724 3980 -707Q3997 -690 3997 -663V-61Q3997 -35 3980 -17.5Q3963 0 3937 0Q3911 0 3894 -17.5Q3877 -35 3877 -61V-110L3899 -101Q3899 -88 3885 -69.5Q3871 -51 3847 -33Q3823 -15 3790.5 -2.5Q3758 10 3720 10Q3651 10 3595 -25.5Q3539 -61 3506.5 -123.5Q3474 -186 3474 -267Q3474 -349 3506.5 -411.5Q3539 -474 3594 -509.5Q3649 -545 3716 -545Q3759 -545 3795 -532Q3831 -519 3857.5 -499Q3884 -479 3898.5 -458.5Q3913 -438 3913 -424L3877 -411V-663Q3877 -689 3894 -706.5Q3911 -724 3937 -724ZM3735 -100Q3779 -100 3812 -122Q3845 -144 3863.5 -182Q3882 -220 3882 -267Q3882 -315 3863.5 -353Q3845 -391 3812 -413Q3779 -435 3735 -435Q3692 -435 3659 -413Q3626 -391 3607.5 -353Q3589 -315 3589 -267Q3589 -220 3607.5 -182Q3626 -144 3659 -122Q3692 -100 3735 -100Z')
+# The sheet's "y" is not Quicksand's (a u with a tail) but a V whose arms meet at the baseline, the right one hooking left
+# below it and ending level: drawn here as strokes of Quicksand Bold's stem weight, measured from the sheet.
+D_Y = [("line", 4127, -470, 4340, 0), ("line", 4513, -470, 4340, 0), ("line", 4340, 0, 4340, 33),
+       ("arc", 4242, 33, 98, 0, 90), ("line", 4242, 131, 4170, 131)]
+D_WORD_BUDDY += outline(D_Y, 130)
+D_K, D_WORD_X, D_BASE = 0.0301, 90.58, 40.6                         # sheet px per font unit; the lockup's T origin and baseline
+D_WORD_INK = (30, 4583)                                              # the wordmark's ink from the T origin, font units
+
+
+def nn(v):
+    return f"{v:.4f}".rstrip("0").rstrip(".")
+
+
+def pt(*xy):
+    return " ".join(n(v) for v in xy)
+
+
+def ell(e, deg):
+    return e[0] + e[2] * math.cos(math.radians(deg)), e[1] + e[3] * math.sin(math.radians(deg))
+
+
+def angle(e, p):
+    return math.degrees(math.atan2((p[1] - e[1]) / e[3], (p[0] - e[0]) / e[2])) % 360
+
+
+def arc(e, to, large, sweep):
+    return f"A{n(e[2])} {n(e[3])} 0 {int(large)} {sweep} {pt(*to)}"
+
+
+def circles(dots):
+    *centres, r = dots
+    return "".join(f"M{pt(x + r, y)}A{n(r)} {n(r)} 0 1 0 {pt(x - r, y)}A{n(r)} {n(r)} 0 1 0 {pt(x + r, y)}Z" for x, y in centres)
+
+
+def sym_d(front, back, dots="hole"):
+    """Back and front bubble paths in the sheet's pixels. dots: "hole" cuts them out, a colour paints them."""
+    (fs, fsegs), (bs, bsegs) = D_FRONT_TAIL, D_BACK_TAIL
+    curves = lambda segs: "".join(f"C{pt(*c)}" for c in segs)
+    f = f"M{pt(*fs)}{curves(fsegs)}{arc(D_FRONT, fs, 1, 0)}Z"
+    # The back bubble shows outside the front ellipse grown by the gap: find where the two cross on either side of its tail.
+    grown = (D_FRONT[0], D_FRONT[1], D_FRONT[2] + D_GAP, D_FRONT[3] + D_GAP)
+    outside = lambda p: ((p[0] - grown[0]) / grown[2]) ** 2 + ((p[1] - grown[1]) / grown[3]) ** 2 > 1
+
+    def cross(a, step):
+        while outside(ell(D_BACK, a)):
+            a += step
+        lo, hi = a - step, a
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if outside(ell(D_BACK, mid)) else (lo, mid)
+        return lo
+
+    bend = bsegs[-1][-2:]
+    assert outside(bs) and outside(bend), "the back tail must be clear of the front bubble"
+    a_out, a_in = angle(D_BACK, bs), angle(D_BACK, bend)
+    a1, a2 = cross(a_out, -0.25), cross(a_in, 0.25)
+    p1, p2 = ell(D_BACK, a1), ell(D_BACK, a2)
+    b = (f"M{pt(*p1)}{arc(D_BACK, bs, (a_out - a1) % 360 > 180, 1)}{curves(bsegs)}"
+         f"{arc(D_BACK, p2, (a2 - a_in) % 360 > 180, 1)}{arc(grown, p1, (angle(grown, p2) - angle(grown, p1)) % 360 > 180, 0)}Z")
+    if dots == "hole":
+        return f'<path fill="{back}" d="{b}"/>', f'<path fill="{front}" fill-rule="evenodd" d="{f}{circles(D_DOTS)}"/>'
+    return f'<path fill="{back}" d="{b}"/>', f'<path fill="{front}" d="{f}"/><path fill="{dots}" d="{circles(D_DOTS)}"/>'
+
+
+def d_symbol(front, back, **kw):
+    return "".join(sym_d(front, back, **kw))
+
+
+def place(inner, box, width, top=None):
+    """The symbol at the given width, centred in a box (width, height), or with its top at `top`."""
+    s = width / D_BOX[2]
+    ty = (box[1] - D_BOX[3] * s) / 2 if top is None else top
+    return f'<g transform="matrix({nn(s)} 0 0 {nn(s)} {nn((box[0] - width) / 2 - D_BOX[0] * s)} {nn(ty - D_BOX[1] * s)})">{inner}</g>'
+
+
+def word_d(colors, x, base):
+    return "".join(f'<path transform="matrix({D_K} 0 0 {D_K} {nn(x)} {nn(base)})" fill="{c}" d="{d}"/>'
+                   for c, d in zip(colors, (D_WORD_TAX, D_WORD_BUDDY)))
+
+
+D_LOCKUP = (207, 48)                                                 # the sheet's frame from x 22, y 6
+
+
+def d_lockup(front, back, w):
+    return f'<g transform="translate(-22 -6)">{d_symbol(front, back)}{word_d(w, D_WORD_X, D_BASE)}</g>'
+
+
+# Stacked, as the sheet's light, dark and one-colour tiles: the symbol 0.53 of the word's width, about one cap height above it.
+D_STACK_W = round((D_WORD_INK[1] - D_WORD_INK[0]) * D_K + 4)
+
+
+def d_stacked(front, back, w):
+    word_w = (D_WORD_INK[1] - D_WORD_INK[0]) * D_K
+    sym_w = 0.53 * word_w
+    base = 1 + D_BOX[3] * sym_w / D_BOX[2] + 19.6 + 700 * D_K
+    return (place(d_symbol(front, back), (D_STACK_W, 0), sym_w, top=1)
+            + word_d(w, (D_STACK_W - word_w) / 2 - D_WORD_INK[0] * D_K, base)), round(base + 200 * D_K + 1)
+
+
+D_FOLDER = "d-chat-people"
+D_DESC = "two speech bubbles, you and your accountant"
+D_VERSIONS = (("", D_GREEN, D_SLATE, (D_INK, D_GREEN)), ("-reversed", D_MINT, D_MINT_BACK, (D_LIGHT, D_GREEN_DARK)),
+              ("-ink", D_INK, D_INK, (D_INK, D_INK)), ("-white", "#FFFFFF", "#FFFFFF", ("#FFFFFF", "#FFFFFF")))
+for suf, front, back, w in D_VERSIONS:
+    write(D_FOLDER, f"symbol{suf}.svg", svg((48, 48), f"Tax Buddy symbol: {D_DESC}", place(d_symbol(front, back), (48, 48), 48)))
+    write(D_FOLDER, f"logo-horizontal{suf}.svg", svg(D_LOCKUP, "Tax Buddy", d_lockup(front, back, w)))
+    stacked, height = d_stacked(front, back, w)
+    write(D_FOLDER, f"logo-stacked{suf}.svg", svg((D_STACK_W, height), "Tax Buddy", stacked))
+# App icon: both bubbles pale on the green tile, the dots a lighter green, the symbol 0.615 of the tile's width.
+# The square one is for iOS, which rounds its own corners.
+D_TILE = place(d_symbol(D_PALE, D_PALE, dots=D_DOT), (48, 48), 29.5)
+write(D_FOLDER, "app-icon.svg", svg((48, 48), "Tax Buddy app icon", f'<rect width="48" height="48" rx="7.5" fill="{D_GREEN}"/>' + D_TILE))
+write(D_FOLDER, "app-icon-square.svg", svg((48, 48), "Tax Buddy app icon", f'<rect width="48" height="48" fill="{D_GREEN}"/>' + D_TILE))
+# Favicon: the symbol as on the sheet's browser tab, with its dots. On a dark tab strip it takes the dark version's mint.
+D_FAV_B, D_FAV_F = sym_d(D_GREEN, D_SLATE)
+D_FAVICON = svg((16, 16), "Tax Buddy",
+                f'<style>@media (prefers-color-scheme: dark) {{ .f {{ fill: {D_MINT} }} .b {{ fill: {D_MINT_BACK} }} }}</style>'
+                + place(D_FAV_B.replace("<path ", '<path class="b" ', 1) + D_FAV_F.replace("<path ", '<path class="f" ', 1), (16, 16), 16))
+write(D_FOLDER, "favicon.svg", D_FAVICON)
+
+# ---- Adopted identity: direction D since 2026-12-18 (F02 BD31; C before), in the sheet's colours, in the files the
+# prototype and the site load. The lockup is 207 x 48, shown at 161 x 37 CSS px. The iOS icon is a PNG: copy
+# d-chat-people/apple-touch-icon.png beside these.
 if len(sys.argv) > 2:
     def adopted(name, text):
         os.makedirs(sys.argv[2], exist_ok=True)
         with open(os.path.join(sys.argv[2], name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
 
-    for name, c, w in (("light", FOREST, (INK, FOREST)), ("dark", SAGE, (SAGE_TEXT, SAGE))):
-        adopted(f"taxbuddy-logo-{name}.svg", svg((258, 48), "Tax Buddy",
-                f'<g transform="translate(0 -2)">{sym_c(c, c)}</g>' + word_c(w, 62, 3, 0.85)))
-    adopted("taxbuddy-icon.svg", svg((48, 48), "Tax Buddy symbol: speech bubble holding a T", sym_c(FOREST, FOREST)))
-    adopted("taxbuddy-icon-dark.svg", svg((48, 48), "Tax Buddy symbol: speech bubble holding a T", sym_c(SAGE, SAGE)))
-    adopted("favicon.svg", svg((16, 16), "Tax Buddy", FAV["c"]))
+    for name, (suf, front, back, w) in (("light", D_VERSIONS[0]), ("dark", D_VERSIONS[1])):
+        adopted(f"taxbuddy-logo-{name}.svg", svg(D_LOCKUP, "Tax Buddy", d_lockup(front, back, w)))
+    adopted("taxbuddy-icon.svg", svg((48, 48), f"Tax Buddy symbol: {D_DESC}", place(d_symbol(D_GREEN, D_SLATE), (48, 48), 48)))
+    adopted("taxbuddy-icon-dark.svg", svg((48, 48), f"Tax Buddy symbol: {D_DESC}", place(d_symbol(D_MINT, D_MINT_BACK), (48, 48), 48)))
+    adopted("favicon.svg", D_FAVICON)
 print("ok")

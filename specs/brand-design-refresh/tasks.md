@@ -190,6 +190,16 @@ Worm-style navigation indicator, decided 2026-12-18 ([BD30](spec.md#worm-style-n
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
 
+The chat + people logo, adopted 2026-12-18 ([BD31](spec.md#the-chat--people-logo-adopted-2026-12-18-bd31)):
+
+- [x] The owner's concept sheet recorded and redrawn as direction D: lockups, symbol, app icon, iOS PNG, favicon and a preview page.
+- [x] Owner decisions BD31-O1 to O3: adopt D, the back bubble's colour, and a survey of similar marks (all as recommended, 2026-12-18; the survey found no close match).
+- [x] "Copy this exactly" (the owner, 2026-12-18, with a second sheet): shapes, colours and letters measured from the sheet and redrawn; O2's charcoal replaced by the sheet's slate. Finished 2026-12-19.
+- [x] Rollout as planned: the generator's adopted block, the five files and the iOS icon in both folders, and the apple-touch link.
+- [x] Checker checks, a web test, the Release build and the suites; screenshots of the running site and the prototype.
+- [x] DESIGN, the asset READMEs, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).
+
 Round avatar account button, decided 2026-12-18 ([BD32](spec.md#round-avatar-account-button-2026-12-18-bd32)):
 
 - [x] The owner's picture and instruction recorded.

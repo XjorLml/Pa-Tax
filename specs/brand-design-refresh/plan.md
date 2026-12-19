@@ -135,6 +135,34 @@ Worm-style navigation indicator, 2026-12-18 ([BD30](spec.md#worm-style-navigatio
 - **Site:** the same properties and geometry in `Styles/app.css`; the transform and its transition go. No script, no render-mode change.
 - **Verification:** BD30 checker checks; the Release build and the suites on a local PostgreSQL; the running site sampled each frame during enhanced moves, with and without reduced motion, and screenshots mid-move and settled.
 
+
+The chat + people logo, adopted 2026-12-18 ([BD31](spec.md#the-chat--people-logo-adopted-2026-12-18-bd31)). The assets were drawn first, as direction D in `prototypes/logo-directions`; after the owner's decisions BD31-O1 to O3 the same day, the rollout below was applied. Each step is small, because the site and the prototype load the logo only as files.
+
+The owner then asked to "copy this exactly", with a second sheet. The steps stand, with these changes: direction D is in the sheet's shapes, colours and letters, not Signal's; the lockup is 207 × 48, so the logo's height becomes 37 px in `BrandLogo` and the prototype (step 3's "none" no longer holds); the favicon keeps its dots; and the checker looks for the sheet's colours and the new canvas.
+
+1. **Generator.** Point its adopted block at direction D in Signal colours. Its current colours are 2026-11-18's forest, so as it stands a run would undo BD21's and BD24's hand recolouring.
+   - The block writes the same five names to `prototypes/assets`: `taxbuddy-logo-light.svg` and `-dark.svg` (258 × 48, D's horizontal lockup), `taxbuddy-icon.svg` and `-dark.svg` (D's symbol and its reversed version) and `favicon.svg` (D's).
+   - The five files are then copied to `src/TaxBuddy.Web/wwwroot/images`.
+2. **iOS icon.** Copy `apple-touch-icon.png` (180 px) to both folders. Add `<link rel="apple-touch-icon" href="…">`:
+   - to `App.razor`, through `@Assets[...]` like the favicon;
+   - to the head of `prototypes/index.html`.
+3. **Site markup:** none. `BrandLogo` (the full logo), `BrandIcon` (rail 40 px, phone app bar 30 px, sign-in 64 px) and the favicon link already load these files. Their alt texts stay as they are: "Tax Buddy" on the logo, empty on the icon. The files' own titles become "two speech bubbles, you and your accountant".
+4. **Prototype:**
+   - The default identity, Signal, loads the files, so its code doesn't change.
+   - The older identities kept as history (Paper & Forest, Quiet, Resibo, B and C) keep drawing their inline bubble-T (`MARK_SVG`), because that was their logo.
+   - `options.html` and `identity-directions/index.html` use the shared favicon, so their tabs change with it.
+5. **Not affected:** emails, which show no logo; the Chats icon, a rectangular bubble with lines, which stays distinct from the round two-bubble symbol beside it in the rail; and Open Graph images, of which there are none.
+6. **Checks:**
+   - The prototype checker's logo-colour check still holds. New checks: the five files carry D's title, the favicon has its dark-scheme rule, and the apple-touch link loads.
+   - A web test that the page's head links the apple-touch icon (`BrandIconTests`, which also fetches both icons).
+   - The Release build and the suites on a local PostgreSQL.
+   - Screenshots of the running site and the prototype at 390 and 1440 px, light and dark (BD31b), and of a tab with each colour scheme (BD31c).
+7. **Records:**
+   - DESIGN's brand row: D replaces the bubble-T, with the decision's date.
+   - `prototypes/assets/README.md`: the history line and the symbol's description.
+   - The logo-directions README: D adopted.
+   - STATUS and the evidence.
+
 Round avatar account button, 2026-12-18 ([BD32](spec.md#round-avatar-account-button-2026-12-18-bd32)):
 
 - **Prototype first:** the chevron in a `.userchev` span in `desktopShell`; the top bar's `.userlink` rules in `taxbuddy.css` become the round avatar and the disc. Two checker checks.

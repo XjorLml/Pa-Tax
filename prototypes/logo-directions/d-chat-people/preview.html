@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Buddy · the chat + people logo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; padding: 32px; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #6B7276; background: #FFFFFF; max-width: 760px; }
+  .note { margin: 0 0 28px; max-width: 64ch; color: #4B5357; font-size: 14px; }
+  figure { margin: 0 0 28px; }
+  figcaption { margin-top: 10px; }
+  .row { display: flex; gap: 20px; align-items: start; margin-bottom: 28px; }
+  .row figure { margin: 0; text-align: center; }
+  .card { display: grid; place-items: center; border: 1px solid #E6E8EA; border-radius: 10px; background: #FAFBFB; }
+  .mode { width: 210px; height: 200px; }
+  .mode.dark { background: #1E3035; border-color: #1E3035; }
+  .mode.grey { background: #F1F2F4; }
+  .tab-strip { width: 360px; height: 140px; background: #F3F4F5; place-items: end start; padding: 0 0 0 16px; box-sizing: border-box; }
+  .tab { display: flex; align-items: center; gap: 12px; width: 300px; height: 92px; padding: 0 20px; box-sizing: border-box;
+         background: #FFFFFF; border-radius: 14px 14px 0 0; color: #20343A; font: 700 18px/1 system-ui, sans-serif; }
+  .tab span:last-child { margin-left: auto; color: #9AA0A4; font-weight: 400; }
+  .sizes { display: flex; gap: 48px; align-items: end; padding: 28px 40px; justify-content: space-between; }
+  .sizes figure { display: grid; justify-items: center; gap: 10px; margin: 0; }
+  .extra { display: flex; gap: 20px; align-items: center; color: #4B5357; }
+</style>
+</head>
+<body>
+<p class="note">F02 BD31, 2026-12-18: the owner's sheet, copied at their request ("copy this exactly"). Every image here is
+  written by <code>../generate.py</code>; the 512 px symbol is shown reduced, as on the sheet.</p>
+
+<figure><img src="logo-horizontal.svg" width="414" height="96" alt="Tax Buddy"><figcaption>Horizontal lockup</figcaption></figure>
+
+<div class="row">
+  <figure><div class="card mode"><img src="logo-stacked.svg" width="150" alt="Tax Buddy"></div><figcaption>Light mode</figcaption></figure>
+  <figure><div class="card mode dark"><img src="logo-stacked-reversed.svg" width="150" alt="Tax Buddy"></div><figcaption>Dark mode</figcaption></figure>
+  <figure><div class="card mode grey"><img src="logo-stacked-ink.svg" width="150" alt="Tax Buddy"></div><figcaption>One colour</figcaption></figure>
+</div>
+
+<div class="row">
+  <figure><div class="card tab-strip"><div class="tab"><img src="favicon.svg" width="40" height="40" alt=""><span>Tax Buddy</span><span>×</span></div></div>
+    <figcaption>Browser tab (favicon)</figcaption></figure>
+  <figure><img src="app-icon.svg" width="160" height="160" alt="Tax Buddy app icon"><figcaption>App icon (512 px)</figcaption></figure>
+</div>
+
+<div class="card sizes">
+  <figure><img src="favicon.svg" width="16" height="16" alt="">16 px</figure>
+  <figure><img src="symbol.svg" width="21" height="21" alt="">21 px</figure>
+  <figure><img src="symbol.svg" width="32" height="32" alt="">32 px</figure>
+  <figure><img src="symbol.svg" width="40" height="40" alt="">40 px</figure>
+  <figure><img src="symbol.svg" width="64" height="64" alt="">512 px</figure>
+</div>
+
+<p class="note" style="margin-top:28px">Also in this folder, not on the sheet:</p>
+<div class="extra">
+  <img src="logo-horizontal-white.svg" width="207" height="48" alt="Tax Buddy" style="background:#166D52;padding:12px;border-radius:8px">
+  <img src="apple-touch-icon.png" width="90" height="90" alt="Tax Buddy app icon" style="border-radius:20px">
+  <span>White version; the 180 px iOS icon (a square PNG, which iOS rounds).</span>
+</div>
+</body>
+</html>

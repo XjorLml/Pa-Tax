@@ -782,6 +782,56 @@ The owner walkthrough is not done.
 
 Owner walkthrough pending.
 
+## The chat + people logo, adopted 2026-12-18 (BD31)
+
+**Decided 2026-12-18 by the owner.** The owner supplied a concept sheet titled "Concept 1 — The Chat + People" and asked: "convert this into assets and plan on updating the icons and such". Shown the assets, the plan and the three decisions below, the owner said: "go with your recommendations and apply it".
+
+The sheet says:
+- "Two connected chat bubbles represent you and your accountant — a conversation that gets things done."
+- Why it fits: "Shows the core of the product (chat) and the partnership between you and your accountant."
+- Risks: "Could be confused with generic messaging apps or other chat brands."
+
+It shows a horizontal lockup, light, dark and one-colour versions, a browser tab, a 180 px app icon and sizes from 16 px. Its last note says the concept "fits the brand colour palette and Quicksand".
+
+**Copied exactly, at the owner's request the same day.** The first drawing was a redraw in the site's own colours, with a charcoal back bubble and direction C's wordmark. The owner answered with a second, clearer sheet (263 × 333 px, [kept with the evidence](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo/concept-sheet-2.png)) and: "copy this exactly". The logo now follows that sheet:
+
+- **Drawn:** as direction D of the logo generator ([logo-directions](../../prototypes/logo-directions/README.md#tax-buddy-logo-directions), [preview](../../prototypes/logo-directions/d-chat-people/preview.html)). Positions, sizes and colours were measured from the sheet's pixels and redrawn as vectors. Every measured edge of the horizontal lockup is within about half a pixel of the sheet.
+  - **Front bubble (you):** a wide oval with its tail at the bottom left, and three dots cut out.
+  - **Back bubble (your accountant):** an oval behind it, to the right and lower, with its tail at the bottom right.
+  - **Gap:** cut around the front bubble, so a one-colour version still reads as two bubbles.
+- **Wordmark:** the sheet's letters are Quicksand Bold, the site's own typeface (SIL Open Font License 1.1), so its outlines are used, each letter moved to the sheet's spacing. The "y" is drawn, because the sheet's has straight arms and a level hook, unlike Quicksand's.
+- **Colours, from the sheet:** they belong to the logo only; the site's palette (`#157A3B` and `#2BC864`) is unchanged.
+
+| Part | Light | Dark |
+|---|---|---|
+| Front bubble | `#166D52` | `#A1F4D0` |
+| Back bubble | `#3A4F60` | `#BFF5DF` |
+| "Tax" | `#20343A` | `#EAF4F0` |
+| "Buddy" | `#166D52` | `#29CE7B` |
+
+  The one-colour version is `#20343A`. The app icon is a `#166D52` tile with both bubbles `#E6FBF3` and the dots `#2EAE7A`.
+- **Size:** the lockup is 207 × 48 units, shown at 161 × 37 CSS px in the footer (161 × 30 before).
+- **Favicon:** the symbol with its dots, as on the sheet's browser tab. With a dark colour scheme it takes the dark pair.
+- **Not on the sheet, added:** a white version, and a square 180 px PNG for iOS, which rounds its own corners.
+- **Applied 2026-12-18, the exact copy finished 2026-12-19:** the generator writes this mark into the five logo files, under the same names, in `prototypes/assets` and `src/TaxBuddy.Web/wwwroot/images`. The 180 px PNG sits beside them, linked from the prototype's and the site's head. Only the logo's height changed in the markup. The history identities in the prototype keep their inline bubble-T. The rollout is in the [plan](plan.md).
+
+**Owner decisions, taken as recommended on 2026-12-18; O2 was replaced the same day by "copy this exactly":**
+
+| ID | Decision | Options | Recommendation, chosen |
+|---|---|---|---|
+| BD31-O1 | Adopt direction D in place of the bubble-T (chosen on 2026-11-18, [BD12](#logo-replaced-2026-11-18-bd12)) | Adopt D; keep C | The owner's call. The request reads as adoption ("plan on updating the icons") |
+| BD31-O2 | The back bubble's colour | Charcoal, as drawn: Signal's ink, the colour of "Tax"; or the sheet's slate, a new colour that DESIGN would need, with contrast checks | Charcoal, then **the sheet's slate** (`#3A4F60`) since "copy this exactly". On the site's surfaces every logo colour has a contrast of at least 5.4:1 |
+| BD31-O3 | Similar marks | A preliminary web survey of two-bubble marks, as on 2026-11-19 for the bubble-T. It is not clearance (PRD D01). The sheet itself names the risk | Run it before adopting. Run on 2026-12-18: no close match. The nearest are generic two-bubble chat icons and the large messaging brands, so the risk is the one the sheet names, a common idea ([record](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo.md#similar-marks-bd31-o3)) |
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD31a / owner request | Open `prototypes/logo-directions/d-chat-people/preview.html` | The sheet's versions as files: horizontal and stacked lockups in light, dark, one colour and white; the tab icon; the app icon and its iOS PNG; the symbol at the sheet's sizes, 16 to 40 px and 512 px reduced. The horizontal lockup laid over the sheet shows no visible offset | Screenshot ([evidence](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo.md)) |
+| BD31b / after BD31-O1 | The prototype and the site at 390 and 1440 px, light and dark: the rail symbol (40 px), the phone app bar (30 px), sign-in (64 px) and the full logo | The two bubbles in the sheet's colours wherever the bubble-T was; the history identities keep their inline bubble-T | Prototype checker; screenshots of the running site |
+| BD31c / after BD31-O1 | A browser tab with a light and with a dark colour scheme | The favicon is visible on both; in dark the bubbles are `#A1F4D0` and `#BFF5DF` | Headless Chromium with each colour scheme |
+| BD31d / after BD31-O1 | The page's head | `<link rel="apple-touch-icon">` points at the 180 px PNG, which loads | Web test; no iOS device available |
+
+**Result, 2026-12-19 (agent-observed, committed on `develop`, [evidence](../../docs/delivery/evidence/2026-12-18-f02-bd31-chat-people-logo.md#the-exact-copy-2026-12-19)):** the five files in both folders are the generator's direction D, byte for byte, in the sheet's shapes and colours. The prototype checker passes 596 of 596 with BD33's checks in the tree; the BD31 checks look for the sheet's colours, the 207 × 48 canvas, the favicon's dark-scheme rule and the apple-touch icon at 180 px. A web test finds both icons in the head and served, the PNG at 180 × 180, and the logo at 161 × 37. The web tests pass 252 of 252 and the unit tests 244 of 244 on a local PostgreSQL 17.11; the Release build has no warnings. On the running site at 390 and 1440 px, light and dark, the rail, the phone app bar, sign-in and the footer show the new logo. The favicon was screened in both colour schemes. Not checked: an iOS device, print. Owner walkthrough pending.
+
 ## Round avatar account button, 2026-12-18 (BD32)
 
 **Decided 2026-12-18 by the owner**, with a picture of a round photo avatar and a small chevron on a white disc over its lower right edge: "update the avatar to look like this". It changes BD28's button on the desktop top bar; the menu (BD26) and the phones are unchanged. The photo in the owner's picture was only an example: the button shows the user's own picture, or their initials.

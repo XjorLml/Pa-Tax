@@ -92,7 +92,7 @@ On 2026-12-18 three ideas from the same review were built, after the owner appro
   - It replaces the art box in the visitor's directory introduction, the app symbol at sign-in, and the icon in empty, failed and success states.
   - It never appears in chats, workspace content, the editor, legal pages or accountant cards and profiles.
   - It is a decorative image, and each state keeps its words.
-- **What else changes:** only the introduction's eyebrow, heading and the line under it. With Signal the logo comes from the logo files, in ink and green since 2026-12-17 (BD24); the other identities, quiet and Resibo included, use the token-coloured inline logo.
+- **What else changes:** only the introduction's eyebrow, heading and the line under it. With Signal the logo comes from the logo files, in ink and green since 2026-12-17 (BD24) and, since 2026-12-18, two speech bubbles in the owner's sheet's own colours ([BD31](../specs/brand-design-refresh/spec.md#the-chat--people-logo-adopted-2026-12-18-bd31)); the other identities, quiet and Resibo included, use the token-coloured inline bubble-T.
 - **Files:**
   - `identity-directions/identity.css`, linked after `taxbuddy.css`;
   - the mascots and their generator;
