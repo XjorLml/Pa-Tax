@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/check_docs.py)",
+      "Bash(python3 -)",
+      "Read(//mnt/c/Users/Dell/AppData/Local/Temp/taxbuddy-site-shots/**)",
+      "Bash(pkill -f \"TaxBuddy.Web.dll\")",
+      "Bash(pkill -f \"dotnet run --project src/TaxBuddy.Web\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5234/)",
+      "Bash(rm -rf /mnt/c/Users/Dell/AppData/Local/Temp/taxbuddy-site-shots)",
+      "Bash(curl -s -o /dev/null -w \"app:%{http_code}\\\\n\" --max-time 3 http://localhost:5234/)",
+      "Read(//mnt/c/Users/Dell/AppData/Local/Temp/taxbuddy-proto-check/**)",
+      "Bash(grep -n \"^| Session \\\\|^| Sign-in, registration \\(role\\\\|^| \\\\`/register\\\\`\\\\|^| \\\\`/privacy\\\\`, \\\\`/terms\\\\`\\\\|^| Roles\\\\|^Roles:\" docs/SDD.md)"
+    ]
+  }
+}
