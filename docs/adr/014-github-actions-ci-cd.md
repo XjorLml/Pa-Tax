@@ -38,5 +38,5 @@ Three facts shape the design:
 - A run that dies before its last step can leave port 22 open to one GitHub address. The next run removes the rule before it starts.
 - Actions and the OCI CLI are pinned to a version (`@v7`, `3.97.1`) and need updating by hand.
 - CI tests the code on an Intel machine, not the Arm image. A broken Dockerfile shows up only when the VM builds, before the running site is replaced.
-- **State on 2026-12-19:** written and checked on the development PC only ([evidence](../delivery/evidence/2026-12-19-f16-ci-cd.md)). Nothing has run on GitHub, and the one-time set-up in [RELEASE](../RELEASE.md#deploying-from-github-one-time-set-up) isn't done. F16 DP09–DP14 hold what to observe.
+- **State on 2026-12-19:** written and pushed to `develop`, where the first test run on GitHub passed ([evidence](../delivery/evidence/2026-12-19-f16-ci-cd.md)). Deployment has been checked on the development PC only, and the one-time set-up in [RELEASE](../RELEASE.md#deploying-from-github-one-time-set-up) isn't done. F16 DP09–DP14 hold what to observe.
 - Revisit when the site needs more than one server, or when images are built somewhere other than the VM.

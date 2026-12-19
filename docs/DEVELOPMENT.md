@@ -52,7 +52,7 @@ Proposed, 2026-11-25. [DESIGN](DESIGN.md#loading-and-busy-feedback) owns what pe
 3. Run the documentation checker.
 4. Keep deployment jobs separate from ordinary contributions, with minimal permissions and protected secrets ([RELEASE](RELEASE.md#deploying-from-github-one-time-set-up)).
 
-Record an actual successful remote run before claiming CI works; none is recorded yet. Maintain the runner, action and tool versions in the workflow by hand.
+Record an actual successful remote run before claiming CI works. The first passed on 2026-12-19 ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#first-run-on-github)); deployment hasn't run yet. Maintain the runner, action and tool versions in the workflow by hand.
 
 ## Optional additions and triggers
 
