@@ -19,8 +19,8 @@ public sealed class BrandIconTests : IDisposable
         var favicon = Regex.Match(html, """<link rel="icon" type="image/svg\+xml" href="([^"]+)""");
         var touch = Regex.Match(html, """<link rel="apple-touch-icon" href="([^"]+)""");
         Assert.True(favicon.Success && touch.Success, "The head lacks the favicon or the apple-touch icon.");
-        // The sheet's lockup is 207 x 48, so the footer's 161 px logo is 37 px tall.
-        Assert.Equal(2, Regex.Matches(html, """width="161" height="37" alt="Tax Buddy" """.Trim()).Count);
+        // The pack's lockup is 266 x 60 (BD35), so the footer's 161 px logo is 36 px tall.
+        Assert.Equal(2, Regex.Matches(html, """width="161" height="36" alt="Tax Buddy" """.Trim()).Count);
 
         var svg = await client.GetAsync(favicon.Groups[1].Value);
         Assert.Equal(HttpStatusCode.OK, svg.StatusCode);

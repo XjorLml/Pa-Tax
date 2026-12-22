@@ -1147,8 +1147,8 @@ function statusbarHTML() {
 const identityOn = () => S.look === 'taxbuddy' && S.identity !== 'forest';
 /* The quiet identity (F02 BD22) has no mascot; the BD20 directions keep theirs for comparison. */
 const mascotOn = () => identityOn() && S.identity !== 'quiet' && S.identity !== 'signal';
-/* The logo files are the owner's two speech bubbles, in the colours of their sheet, since 2026-12-18 (F02 BD31); every
-   other identity and palette uses the inline bubble-T, coloured by its tokens. */
+/* The logo files are the owner's two speech bubbles since 2026-12-18 (F02 BD31), from their asset pack since 2026-12-22
+   (BD35); every other identity and palette uses the inline bubble-T, coloured by its tokens. */
 const altPalette = () => S.look === 'taxbuddy' && S.identity !== 'signal';
 /* An identity with its own typeface sets the wordmark in that face, as a proposal only; if one is chosen, the
    wordmark is drawn as outlines like the current one (F02 BD20). */
@@ -1166,7 +1166,7 @@ const brandSymbolHTML = () => altPalette()
   : '<img class="brand-symbol symbol-light" src="assets/taxbuddy-icon.svg" alt=""><img class="brand-symbol symbol-dark" src="assets/taxbuddy-icon-dark.svg" alt="">';
 const brandLogoHTML = () => altPalette()
   ? '<svg class="brand-logo brand-inline" viewBox="0 0 258 48" width="161" height="30" role="img" aria-label="Tax Buddy"><g transform="translate(0 -2)">' + MARK_SVG + '</g>' + wordmarkSVG() + '</svg>'
-  : '<img class="brand-logo symbol-light" src="assets/taxbuddy-logo-light.svg" width="161" height="37" alt="Tax Buddy"><img class="brand-logo symbol-dark" src="assets/taxbuddy-logo-dark.svg" width="161" height="37" alt="Tax Buddy">';
+  : '<img class="brand-logo symbol-light" src="assets/taxbuddy-logo-light.svg" width="161" height="36" alt="Tax Buddy"><img class="brand-logo symbol-dark" src="assets/taxbuddy-logo-dark.svg" width="161" height="36" alt="Tax Buddy">';
 const brandIconHTML = () => altPalette()
   ? '<svg class="brand-inline" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">' + MARK_SVG + '</svg>'
   : '<img class="symbol-light" width="30" height="30" src="assets/taxbuddy-icon.svg" alt=""><img class="symbol-dark" width="30" height="30" src="assets/taxbuddy-icon-dark.svg" alt="">';

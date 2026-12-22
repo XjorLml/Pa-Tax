@@ -181,4 +181,10 @@ Compact desktop, 2026-12-22 ([BD34](spec.md#compact-desktop-2026-12-22-bd34)):
 - **Site:** the same token in `Styles/app.css`: 44 px in `:root`, 36 px from 760 px, and 44 px again for `pointer: coarse`; the desktop title in the same 760 px rule.
 - **Verification:** the prototype checker; the Release build and the web tests; the running site's public pages at 390, 760, 1024 and 1440 px, with and without touch emulation.
 
+The owner's asset pack, 2026-12-22 ([BD35](spec.md#the-owners-asset-pack-2026-12-22-bd35)):
+
+- **Prototype first:** the pack as supplied in `logo-directions/e-chat-people-pack`; the five adapted files and the iOS PNG in `prototypes/assets`; the footer logo 161 × 36 in `index.html`; the checker's logo checks take the pack's colours, its 266 × 60 lockup and no live text. The generator no longer writes the adopted files.
+- **Site:** the same six files in `wwwroot/images`; `BrandLogo`'s height from 266 × 60; `BrandIconTests` expects 161 × 36.
+- **Verification:** the prototype checker; the Release build and the tests; an overlay of the outlines on the pack's live text; the favicon in a dark colour scheme.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

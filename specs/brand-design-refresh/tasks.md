@@ -222,3 +222,10 @@ Compact desktop, decided 2026-12-22 ([BD34](spec.md#compact-desktop-2026-12-22-b
 - [x] Prototype checker, Release build and web tests; the running site.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+The owner's asset pack, decided 2026-12-22 ([BD35](spec.md#the-owners-asset-pack-2026-12-22-bd35)):
+
+- [x] The pack kept as supplied; the adapted files in the prototype and the site; the generator, the checker and the web test.
+- [x] Prototype checker, Release build and tests; overlay and dark favicon.
+- [x] DESIGN, the asset READMEs, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

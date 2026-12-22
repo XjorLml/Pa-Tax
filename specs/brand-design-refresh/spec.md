@@ -784,6 +784,8 @@ Owner walkthrough pending.
 
 ## The chat + people logo, adopted 2026-12-18 (BD31)
 
+**Replaced on 2026-12-22** by the owner's asset pack ([BD35](#the-owners-asset-pack-2026-12-22-bd35)); this section records the drawing used until then.
+
 **Decided 2026-12-18 by the owner.** The owner supplied a concept sheet titled "Concept 1 — The Chat + People" and asked: "convert this into assets and plan on updating the icons and such". Shown the assets, the plan and the three decisions below, the owner said: "go with your recommendations and apply it".
 
 The sheet says:
@@ -893,6 +895,31 @@ What that means, on desktop (from 760 px):
 | BD34d / BD34 | The chat box with one line | As tall as Send: 36 px on desktop, 44 px on a phone | Prototype |
 
 **Result, 2026-12-22 (agent-observed, committed in `c8ab025`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd34-compact-desktop.md)):** built in the prototype, then the site. The prototype checker passes 610 of 610, with 3 BD34 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, the public pages at 1440, 1024 and 760 px have 36 px buttons, 32 px small buttons and titles of 32 px at 1440 and 26 px below; at 759 and 390 px, controls are 44 px and titles 28 px; at 1440 px with touch emulated, buttons are 44 px. No horizontal overflow. With touch at desktop width, small buttons are 40 px (they were 36 px). The signed-in pages and the chat box were checked in the prototype only. Owner walkthrough pending.
+
+## The owner's asset pack, 2026-12-22 (BD35)
+
+**Decided 2026-12-22 by the owner**, with a zip of logo files, `tax-buddy-chat-people-concept-assets.zip` (SHA-256 prefix `871257063bcbde88`): "update the assets using these". The pack is kept as supplied in [logo-directions/e-chat-people-pack](../../prototypes/logo-directions/e-chat-people-pack/README.md). It replaces [BD31](#the-chat--people-logo-adopted-2026-12-18-bd31)'s drawing, measured from the concept sheet, with the pack's own: the same idea of two overlapping bubbles, redrawn.
+
+- **The pack:** eight SVGs and a README. A green `#245C46` front bubble with three white dots over a charcoal `#1F2937` back bubble; "Tax" charcoal and "Buddy" green in Quicksand Bold; on dark surfaces `#35A879` and `#F8FAFC`, with dots `#0B0F14`. Its README calls the files "editable proposal assets, not approved production branding" and says no trademark clearance was done; the owner's request adopts them for the site, and clearance stays PRD D01.
+- **Taken as supplied:** the light symbol, the shapes, the colours and the app icon's drawing.
+- **Adapted, because the site shows the logo with `<img>`:**
+  - The lockups' text became outlines of Quicksand Bold at the pack's size and positions, laid out by HarfBuzz as a browser would. A logo loaded as an image can't use the page's web font, so live text would show in Arial.
+  - Their white and near-black background boxes were removed, like every logo file on the site.
+  - Their 390 × 76 canvas was cropped to the drawing, 266 × 60 (x 5 to 271, y 9 to 69). The footer logo is now 161 × 36 CSS px (161 × 37 before).
+  - The pack has no dark symbol file: the dark icon is the dark lockup's symbol.
+  - The favicon keeps BD31c's dark-scheme rule, in the dark lockup's colours.
+  - The 180 px iOS icon is the app icon without its rounded corners, which iOS adds.
+- **Colours:** the logo's own, as since BD31; the site's palette is unchanged. On the site's surfaces they reach at least 4.4:1 (`#35A879` on dark `--surface-2`). The pack's README lists further "brand tokens" (near-white `#F8FAF9`, which its files draw as `#F8FAFC`); they are not applied to the site.
+- **Unchanged:** where the logo appears and at what size, apart from the footer's 1 px; the history identities' inline bubble-T; directions A to D, which the generator still writes. The generator no longer writes the adopted files.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD35a / owner | The five logo files and the iOS PNG in the prototype and the site | The pack's shapes and colours; the lockups with no live text and no background; the two folders the same | Prototype checker; file comparison |
+| BD35b / owner | The lockup as an image, beside the pack's lockup with Quicksand loaded | The same letters in the same places | Overlay screenshot |
+| BD35c / BD31c | A browser tab with a light and a dark colour scheme | The favicon is visible on both; in dark the bubbles are `#35A879` and `#F8FAFC` | Headless Chromium with each scheme |
+| BD35d / BD31d | The page's head and the footer | The apple-touch icon is 180 × 180 and served; the footer logo is 161 × 36 | Web test |
+
+**Result, 2026-12-22 (agent-observed, committed in the commit after `a2004d0`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd35-asset-pack.md)):** the five logo files and the iOS PNG are the same in the prototype and the site. Laid over the pack's live Quicksand text, the outlines show no visible offset. The favicon takes `#35A879` and `#F8FAFC` with a dark colour scheme, and the iOS PNG is 180 × 180. The prototype checker passes 610 of 610, the web tests 252 of 252 and the unit tests 244 of 244; the Release build has no warnings. The generator still writes directions A to D byte for byte. Not checked: the logo on the running site, an iOS device, print. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 

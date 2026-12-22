@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title"><title id="title">Tax Buddy</title><style>@media (prefers-color-scheme: dark) { .f { fill: #A1F4D0 } .b { fill: #BFF5DF } }</style><g transform="matrix(0.2647 0 0 0.2647 -6.22 -0.0066)"><path class="b" fill="#3A4F60" d="M65.16 16.63A19.9 17.15 0 0 1 78.16 45.8C79.3 47.2 80.8 49.6 80.4 51.6C79.9 53.4 78 54 76.4 53.3C74.3 52.4 72.2 51.3 70.3 50.02A19.9 17.15 0 0 1 48.05 44A23.2 20.45 0 0 0 65.16 16.63Z"/><path class="f" fill="#166D52" fill-rule="evenodd" d="M27.24 34C25.9 36.6 24.7 40.6 25.9 42.3C26.6 43.5 27.9 43.9 29.4 43.2C31.8 42.3 34.3 41 36.6 40.14A20 17.25 0 1 0 27.24 34ZM38.15 24.05A2.35 2.35 0 1 0 33.45 24.05A2.35 2.35 0 1 0 38.15 24.05ZM45.7 24.05A2.35 2.35 0 1 0 41 24.05A2.35 2.35 0 1 0 45.7 24.05ZM53.25 24.05A2.35 2.35 0 1 0 48.55 24.05A2.35 2.35 0 1 0 53.25 24.05Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" role="img" aria-label="Two overlapping chat bubbles">
+  <style>@media (prefers-color-scheme: dark) { .b { fill: #F8FAFC } .f { fill: #35A879 } .d { fill: #0B0F14 } }</style>
+  <path class="b" fill="#1F2937" d="M35 12h13c8.3 0 15 6.7 15 15v7c0 8.3-6.7 15-15 15h-1.2l2.8 6-10.4-6.2C30.5 47.1 27 41.3 27 34v-7c0-8.3 3.7-15 8-15Z"/>
+  <path class="f" fill="#245C46" d="M5 2h31c9.4 0 17 7.6 17 17v10c0 9.4-7.6 17-17 17H22L8 55l2.8-10.5C4.4 41.8 0 35.9 0 29V19C0 9.6 5.6 2 15 2Z"/>
+  <g class="d" fill="#FFFFFF">
+    <circle cx="15" cy="24" r="3.1"/>
+    <circle cx="27" cy="24" r="3.1"/>
+    <circle cx="39" cy="24" r="3.1"/>
+  </g>
+</svg>

@@ -650,15 +650,15 @@ try {
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/work/e2');
   await check('unslop: the request\'s About-client has one rule above it, not a second box', `(s=>s.borderLeftWidth==='0px' && s.borderTopWidth==='1px' && s.backgroundColor==='rgba(0, 0, 0, 0)')(getComputedStyle(document.querySelector('.work-request .opt-about-client.compact')))`);
   { const files = await Promise.all(['taxbuddy-logo-light.svg','taxbuddy-logo-dark.svg','taxbuddy-icon.svg','taxbuddy-icon-dark.svg','favicon.svg'].map(f => readFile(join(root, 'prototypes/assets', f), 'utf8')));
-    // BD31: the colours of the owner's sheet (green #166D52; mint #A1F4D0 on dark), no earlier identity's green or indigo.
-    const ok = files.every(t => /#166D52|#A1F4D0/.test(t) && !/#245C46|#B7D8A4|#3B3486|#BDB5FF|#157A3B|#2BC864/.test(t));
-    results.push({ name: 'The logo files are in the colours of the owner\'s sheet (BD31), with no forest, Resibo indigo or Signal green left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours');
-    // BD31: the two-bubble symbol, each icon's drawing inside its lockup, the sheet's 207 x 48 lockup, and a favicon that follows the colour scheme.
+    // BD35: the colours of the owner's pack (green #245C46; #35A879 on dark), none of BD31's sheet, Resibo indigo or Signal green.
+    const ok = files.every(t => /#245C46|#35A879/.test(t) && !/#166D52|#A1F4D0|#3A4F60|#B7D8A4|#3B3486|#BDB5FF|#157A3B|#2BC864/.test(t));
+    results.push({ name: 'The logo files are in the colours of the owner\'s pack (BD35), with no BD31 sheet colour, sage, Resibo indigo or Signal green left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours');
+    // BD31 and BD35: the two-bubble symbol, each icon's drawing inside its lockup, the pack's 266 x 60 lockup with no live text, and a favicon that follows the colour scheme.
     const paths = t => [...t.matchAll(/ d="([^"]+)"/g)].map(m => m[1]);
-    const d = files[2].includes('two speech bubbles') && files[3].includes('two speech bubbles')
+    const d = files[2].includes('overlapping chat bubbles') && files[3].includes('overlapping chat bubbles')
       && paths(files[2]).every(p => files[0].includes(p)) && paths(files[3]).every(p => files[1].includes(p))
-      && files[0].includes('viewBox="0 0 207 48"') && /prefers-color-scheme: dark/.test(files[4]);
-    results.push({ name: 'BD31: the logo files carry the two-bubble symbol, and the favicon has a dark-scheme rule', pass: d }); if (!d) throw new Error('Check failed: BD31 logo files'); }
+      && files[0].includes('viewBox="5 9 266 60"') && files.every(t => !t.includes('<text')) && /prefers-color-scheme: dark/.test(files[4]);
+    results.push({ name: 'BD31/BD35: the logo files carry the two-bubble symbol and no live text, and the favicon has a dark-scheme rule', pass: d }); if (!d) throw new Error('Check failed: BD31 logo files'); }
   await check('BD31: the apple-touch icon is linked and loads at 180 px', `new Promise(r=>{const l=document.querySelector('link[rel="apple-touch-icon"]'); if(!l) return r(false); const i=new Image(); i.onload=()=>r(i.naturalWidth===180&&i.naturalHeight===180); i.onerror=()=>r(false); i.src=l.href;})`);
   const identityContrast = {};
   for (const id of ['resibo','kaya','kalasag']) {
