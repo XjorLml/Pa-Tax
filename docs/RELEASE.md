@@ -2,7 +2,7 @@
 
 **Authority:** publishing, deployment, and recovery procedure. [PRD](PRD.md) chooses the audience; [TEST-PLAN](delivery/TEST-PLAN.md) defines acceptance gates; [STATUS](delivery/STATUS.md) records actual readiness. Nothing here authorizes deploying or going public.
 
-State on 2026-12-05: the test site runs at `https://taxbuddy.xjor.dev` on the OCI VM, built from `1ea67ec` ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)). No release decision for invited testers is recorded. On 2026-11-11 no build, host or domain existed. The first audience is invited testers on a test site (PRD release scope).
+State on 2026-12-22: the test site runs at `https://taxbuddy.xjor.dev` on the OCI VM, built from `84ecd80`, the first release deployed from GitHub ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#first-deployment-from-github-2026-12-22)). The first deployment, from `1ea67ec`, was on 2026-12-05 ([evidence](delivery/evidence/2026-12-05-oci-first-deployment.md)). No release decision for invited testers is recorded. On 2026-11-11 no build, host or domain existed. The first audience is invited testers on a test site (PRD release scope).
 
 ## Identity and environments
 
@@ -16,7 +16,7 @@ State on 2026-12-05: the test site runs at `https://taxbuddy.xjor.dev` on the OC
 | Database | Supabase, with a separate project for the test site in the region closest to its users. The test site's project was created in Singapore on 2026-12-05, on the Free plan. The plan and backups are decided with the host |
 | Sign-in registrations | One Google app registration per environment, with that environment's redirect address `https://<site>/signin-google` ([ADR 006](adr/006-web-sign-in.md)). The test site's own client was created on 2026-12-05, apart from the development one. Microsoft sign-in is archived (2026-11-23): leave `Authentication:Microsoft:Enabled` unset and register nothing at Microsoft |
 | Email service and sender | Brevo; built in F14 (2026-11-23). Set up on 2026-12-04: a free Brevo account with `xjor.dev` authenticated (Brevo code, DKIM and DMARC records at Cloudflare), the sender "Tax Buddy" `taxbuddy@xjor.dev`, which Cloudflare Email Routing forwards to the owner, and a first real email sent from development ([evidence](delivery/evidence/2026-12-04-brevo-first-email.md)). For the deployed site: `Email__Brevo__ApiKey`, `Email__SenderAddress` and `Email__SiteAddress` in `.env.web` (step 8), and the VM's address on Brevo's authorized IPs. Without the key and sender a deployed site skips emails and logs event 1504 (G11). The site's key and sender are in `.env.web` since 2026-12-05. Whether the VM's IP is on Brevo's authorized IPs isn't recorded, and no email has gone out from the site yet |
-| Release decision owner | lumabanls. The owner deployed `1ea67ec` to the test site on 2026-12-05. No release decision for invited testers is recorded (PRD D20) |
+| Release decision owner | lumabanls. The owner deployed `1ea67ec` to the test site on 2026-12-05, and approved `84ecd80` on 2026-12-22. No release decision for invited testers is recorded (PRD D20) |
 
 There is no app package, store listing or code-signing certificate: nothing is installed on users' devices.
 
@@ -181,7 +181,7 @@ Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026
 
 ### Each release, from GitHub
 
-Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet**: the server part of the [one-time set-up](#deploying-from-github-one-time-set-up) below is still to do.
+Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), first used on 2026-12-22 for `84ecd80`.
 
 1. Merge into `main`. GitHub builds and tests it, then the run waits under the repository's **Actions** tab.
 2. Read what the release changes, its database changes above all: approving applies them, and there is no backup to return to (PRD D11).
@@ -195,7 +195,7 @@ Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet*
 
 ### Deploying from GitHub (one-time set-up)
 
-Steps 1 to 3 were done on 2026-12-19 by the agent, at the owner's request ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#set-up-in-oracle-and-github)). Step 4 was done on 2026-12-22, after the owner updated the SSH rule. Step 5 waits for the merge. Until it is done, an approved deployment fails at its Deploy step and changes nothing on the site.
+Steps 1 to 3 were done on 2026-12-19 by the agent, at the owner's request ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#set-up-in-oracle-and-github)). Steps 4 and 5 were done on 2026-12-22, after the owner updated the SSH rule; the first approved deployment followed.
 
 1. **Oracle: a group for GitHub's rule.** In the OCI console:
    - Identity → Compartments: create `taxbuddy-deploy`.
@@ -253,7 +253,7 @@ Before any public launch, PRD D10 (privacy review, including a lawyer's review o
 Rules for running the [Compose set-up](../deploy/oci/compose.yaml) and the [shared Caddy](../deploy/proxy/compose.yaml) on the VM, written 2026-11-28 and updated 2026-12-03 for the shared Caddy:
 
 - **Never publish port 8080.** The image trusts forwarded headers from any sender (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`). That is safe only because Compose keeps 8080 internal (`expose`) and the app joins only `taxbuddy-edge`, a network no other project joins, so only Caddy reaches it. If it were published, or another project joined that network, anyone there could pose as HTTPS and fake their address.
-- **Request limits (F19, since 2026-12-07; not deployed yet):** counted in the app's memory for each visitor address, so a restart or a release clears them, and they hold only while exactly one `web` container runs. When a limit is reached the app's log gets one line a minute, `Request limit reached: directory` or `sign-in`, with a count and no address: `docker compose logs web | grep "Request limit"`. Lines there while ordinary people use the site mean a value is too low ([PRD D37](PRD.md#open-decisions)). They rely on Caddy's forwarded address, which is another reason port 8080 stays unpublished: straight to the app, a caller can name any address and is never limited (seen 2026-12-07).
+- **Request limits (F19, since 2026-12-07; deployed 2026-12-22):** counted in the app's memory for each visitor address, so a restart or a release clears them, and they hold only while exactly one `web` container runs. When a limit is reached the app's log gets one line a minute, `Request limit reached: directory` or `sign-in`, with a count and no address: `docker compose logs web | grep "Request limit"`. Lines there while ordinary people use the site mean a value is too low ([PRD D37](PRD.md#open-decisions)). They rely on Caddy's forwarded address, which is another reason port 8080 stays unpublished: straight to the app, a caller can name any address and is never limited (seen 2026-12-07).
 - **Keep the volumes.** `dpkeys` (Tax Buddy's project) holds the data-protection keys, and losing it signs everyone out. `caddy_data` (the proxy's project) holds every site's certificate. Losing it forces new ones, and Let's Encrypt limits how many it issues for the same domain each week. Never run `docker compose down -v`, `docker volume prune` or `docker system prune --volumes`.
 - **Another project on the VM:** in [deploy/proxy](../deploy/proxy/compose.yaml), add a network named `<project>-edge` under `networks:` and in Caddy's list. Add a block for `<project>.xjor.dev` to the [Caddyfile](../deploy/proxy/Caddyfile), proxying to the app's alias, then run `docker compose up -d` there. Every site drops for a few seconds while Caddy restarts. The project's own Compose file joins `<project>-edge` as an external network, gives its app that alias, and publishes no ports. The wildcard DNS record already covers the name. A change to the Caddyfile alone needs only `docker compose restart caddy`.
 - **Keep secrets off screen.** `docker compose config` and `docker inspect taxbuddy-web-1` print the values from `.env.web`, the database password included. Don't paste their output into chats, issues or evidence.
