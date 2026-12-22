@@ -88,23 +88,89 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
                     engagements.Where(e => e.AccountantAccountId == accountId).Select(e => Card(e, documents)).ToList());
         }, cancellationToken);
 
+    public Task<IReadOnlyList<ClientUpdate>> ClientUpdatesAsync(Guid clientId, CancellationToken cancellationToken) =>
+        Run<IReadOnlyList<ClientUpdate>>(async db =>
+        {
+            // A change is new when someone other than the client made it after the client last opened the service (R27).
+            var fresh = await (from e in db.ServiceEngagements
+                               where e.ClientAccountId == clientId
+                               join u in db.ServiceUpdates on e.Id equals u.EngagementId
+                               where u.AuthorAccountId != clientId && (e.ClientSeenAt == null || u.CreatedAt > e.ClientSeenAt)
+                               select new { e.Id, e.ServiceName, e.AccountantAccountId, u.Text, u.CreatedAt })
+                .ToListAsync(cancellationToken);
+            if (fresh.Count == 0)
+            {
+                return [];
+            }
+
+            // The accountant's name as the service page shows it: their profile's name, else their account's.
+            var accountants = fresh.Select(f => f.AccountantAccountId).Distinct().ToList();
+            var profiles = await db.AccountantProfiles.Where(p => p.OwnerAccountId != null && accountants.Contains(p.OwnerAccountId.Value))
+                .Select(p => new { Id = p.OwnerAccountId!.Value, p.DisplayName }).ToListAsync(cancellationToken);
+            var users = await db.Users.Where(u => accountants.Contains(u.Id)).Select(u => new { u.Id, u.DisplayName }).ToListAsync(cancellationToken);
+            string NameOf(Guid id) => profiles.FirstOrDefault(p => p.Id == id)?.DisplayName ?? users.FirstOrDefault(u => u.Id == id)?.DisplayName ?? "Accountant";
+
+            return fresh.GroupBy(f => f.Id)
+                .Select(g => (Newest: g.MaxBy(f => f.CreatedAt)!, Count: g.Count()))
+                .Select(x => new ClientUpdate(x.Newest.Id, x.Newest.ServiceName, NameOf(x.Newest.AccountantAccountId), x.Newest.Text, x.Newest.CreatedAt, x.Count))
+                .OrderByDescending(u => u.At)
+                .ToList();
+        }, cancellationToken);
+
+    public Task<int> ClientUpdateCountAsync(Guid clientId, Guid? open, CancellationToken cancellationToken) =>
+        Run<int>(db => db.ServiceEngagements
+            .Where(e => e.ClientAccountId == clientId && e.Id != open && db.ServiceUpdates.Any(u =>
+                u.EngagementId == e.Id && u.AuthorAccountId != clientId && (e.ClientSeenAt == null || u.CreatedAt > e.ClientSeenAt)))
+            .CountAsync(cancellationToken), cancellationToken);
+
+    // One UPDATE, outside change tracking, so the row's version (its concurrency token) and update time stay as they are.
+    public Task MarkSeenByClientAsync(Guid engagementId, Guid clientId, DateTimeOffset at, CancellationToken cancellationToken) =>
+        Run(db => db.ServiceEngagements
+            .Where(e => e.Id == engagementId && e.ClientAccountId == clientId && (e.ClientSeenAt == null || e.ClientSeenAt < at))
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.ClientSeenAt, (DateTimeOffset?)at), cancellationToken), cancellationToken);
+
     public Task<AccountantWorkspaceView> AccountantWorkspaceAsync(Guid accountantId, CancellationToken cancellationToken) =>
         Run(async db =>
         {
             var engagements = await db.ServiceEngagements.AsNoTracking().Include(e => e.Tasks)
-                .Where(e => e.AccountantAccountId == accountantId).ToListAsync(cancellationToken);
+                .Where(e => e.AccountantAccountId == accountantId).OrderBy(e => e.CreatedAt).ThenBy(e => e.Id).ToListAsync(cancellationToken);
+            // Prototype listHTML: clients in the order of their first service, each with its services' names.
             var clientIds = engagements.Select(e => e.ClientAccountId).Distinct().ToList();
             var names = await db.Users.AsNoTracking().Where(u => clientIds.Contains(u.Id))
                 .ToDictionaryAsync(u => u.Id, u => u.DisplayName, cancellationToken);
             var clients = clientIds
                 .Select(id => new AccountantClientEntry(id, names.GetValueOrDefault(id, "Client"),
                     engagements.Count(e => e.ClientAccountId == id),
-                    engagements.Count(e => e.ClientAccountId == id && e.Phase == ServicePhase.Requested)))
-                .OrderByDescending(c => c.Requests).ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.ClientId)
+                    engagements.Count(e => e.ClientAccountId == id && e.Phase == ServicePhase.Requested),
+                    engagements.Where(e => e.ClientAccountId == id).Select(e => e.ServiceName).ToList()))
                 .ToList();
             return new AccountantWorkspaceView(clients,
                 engagements.Count(e => e.Phase == ServicePhase.Active && !e.IsCompleted),
                 engagements.Count(e => e.Phase == ServicePhase.Requested));
+        }, cancellationToken);
+
+    public Task<IReadOnlyList<AccountantServiceRow>> AccountantServicesAsync(Guid accountantId, CancellationToken cancellationToken) =>
+        Run<IReadOnlyList<AccountantServiceRow>>(async db =>
+        {
+            // One statement: the client's name and the latest history line as subqueries, the task statuses joined.
+            var rows = await db.ServiceEngagements.AsNoTracking()
+                .Where(e => e.AccountantAccountId == accountantId && e.Phase != ServicePhase.Declined)
+                .Select(e => new
+                {
+                    e.Id,
+                    Client = db.Users.Where(u => u.Id == e.ClientAccountId).Select(u => u.DisplayName).FirstOrDefault(),
+                    e.ServiceName,
+                    e.Phase,
+                    Last = db.ServiceUpdates.Where(u => u.EngagementId == e.Id).Max(u => (DateTimeOffset?)u.CreatedAt),
+                    Tasks = e.Tasks.Select(t => t.Status).ToList(),
+                })
+                .ToListAsync(cancellationToken);
+            // Prototype accountantServices: the latest update first.
+            return rows
+                .Select(r => new AccountantServiceRow(r.Id, r.Client ?? "Client", r.ServiceName, r.Phase, ServiceEngagement.StatusOf(r.Phase, r.Tasks),
+                    r.Last, r.Tasks.Count(s => s == ServiceTaskStatus.Completed), r.Tasks.Count))
+                .OrderByDescending(r => r.LastUpdate).ThenBy(r => r.Id)
+                .ToList();
         }, cancellationToken);
 
     public Task<ClientServicesView?> ClientServicesAsync(Guid accountantId, Guid clientId, CancellationToken cancellationToken) =>
@@ -130,8 +196,8 @@ public sealed class WorkStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             if (engagements.Any(e => e.Phase == ServicePhase.Active)
                 && await AccountantAsync(db.AccountantProfiles.Where(p => p.OwnerAccountId == accountantId), cancellationToken) is { } profile)
             {
-                var open = engagements.Where(e => e.Phase != ServicePhase.Declined).Select(e => e.ServiceName).ToHashSet();
-                canAdd.AddRange(profile.Services.Where(s => !open.Contains(s)));
+                // Prototype clientHTML lists every offered service; one already open goes to its workspace ("existing").
+                canAdd.AddRange(profile.Services);
             }
 
             var documents = await DocumentCountsAsync(db, engagements, cancellationToken);

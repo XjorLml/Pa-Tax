@@ -28,6 +28,74 @@ Added 2026-11-12 at the user's request, as proposals. Each keeps the Tax Buddy t
 | Plum & Blush | `plum` | Warm, personal | Purple divides people; the error red sits close to plum |
 | Marigold & Charcoal | `marigold` | Friendly, sunny | The brand colour sits in backgrounds, not buttons; the amber warning colour would need a new hue |
 
+## Identity directions (proposed 2026-12-16)
+
+Added 2026-12-16 at the user's request ([F02 BD20](../specs/brand-design-refresh/spec.md#identity-directions-2026-12-16-bd20)). The user found the site "generic" and asked for an identity that is playful but professional, with a chibi animal mascot. They were recorded as **proposals**, with Paper & Forest and [DESIGN](../docs/DESIGN.md#visual-system)'s tables current until the owner chose.
+
+**Decided 2026-12-16:** the owner chose **A · Resibo** ("go with Resibo and apply it to the site"). It is now the prototype's default and the site's design, and DESIGN's tables hold its values ([F02 BD21](../specs/brand-design-refresh/spec.md#resibo-applied-to-the-prototype-and-the-site-2026-12-16-bd21)). B and C stay below as proposals, not chosen; Paper & Forest stays in the prototype as `identity=forest`. The rest of this section is as it was written before the choice.
+
+**Toned down 2026-12-17:** the owner asked for "simple, clean and professional" and removed the mascot from the site ([F02 BD22](../specs/brand-design-refresh/spec.md#resibo-quiet-2026-12-17-bd22)). The prototype's default is now `identity=quiet`, "Resibo, quiet": A's colours and logo files on plain panels with one border, a plainer introduction (no eyebrow; "Find an independent accountant."), without Linaw, the highlighter, the torn edge, the stamp, dashed rules or offset shadows. `identity=resibo` keeps A as chosen on 2026-12-16, as history.
+
+- **Where to compare:** [identity-directions/index.html](identity-directions/index.html) shows Current, A, B and C side by side on six screens, in phone and desktop frames, light and dark.
+- **In the prototype:** the **Identity** control, or `?identity=resibo|kaya|kalasag`.
+- **Files and provenance:** in [the folder's README](identity-directions/README.md).
+- **Critique:** an independent review of the screenshots on 2026-12-16 led to redrawn mascots and calmer devices; what it found and what changed are in the [evidence record](../docs/delivery/evidence/2026-12-16-prototype-identity-directions.md).
+
+### Why the current design looks generic
+
+Checked in the browser on 2026-12-16, phone and desktop, light and dark:
+
+1. **One hue at one strength.** Sage and forest on off-white, so nothing stands out. The accent token is barely used.
+2. **Template devices:**
+   - an uppercase, tracked eyebrow;
+   - a slogan headline;
+   - an art box with a small line icon and an empty slogan ("A little clarity. A good conversation.");
+   - a lock trust line;
+   - a three-step "How it works".
+
+   The workspace repeats the pattern ("YOUR PRIVATE WORKSPACE / Your people. Your next steps.").
+3. **Card soup.** The hero, search, art box and cards are all the same 1 px box with a faint shadow.
+4. **Flat type.** Quicksand at 500 almost everywhere.
+5. **No character.** No illustration, voice or local reference. The speech-bubble symbol is the chat-app convention.
+6. **Plain states.** Empty and error states are a grey icon in a circle.
+7. **Stock dark mode:** green-tinted near-black with a pastel primary.
+8. **Lone sign-in.** Sign-in is a lone card on an empty page.
+
+### The three directions
+
+| | A · Resibo ("receipt") | B · Kaya Natin ("we can do this") | C · Kalasag ("shield") |
+|---|---|---|---|
+| Idea | Paperwork made friendly | We carry the heavy part | Your papers stay between you and your accountant |
+| Mascot | Linaw ("clarity"), a Philippine tarsier holding a receipt | Bitbit ("to carry"), an ant lifting a folder | Kupkop ("to shelter"), a Philippine pangolin holding a folder close |
+| Colour | Carbon indigo `#3B3486` on receipt paper, a pink highlighter `#FFB3CF` behind dark text only (full height, `#FF8DB8`, in dark mode) | Slate `#2F3B4A`, an apricot sun block `#FFD2A6`, mango `#FFC23D` as an accent, clay in the logo | Deep teal `#0F4C57`, a night-teal band `#0F3F48` on cream, sea glass `#8ED3C2` |
+| Signature device | Torn receipt edge, carbon-copy offset shadows, a rubber-stamp eyebrow | Sticker outlines with solid shadows on the introduction, cards and main button only; the highlighted phrase as a sticker | A scale pattern on the band, with Kupkop in front of a pale moon; a second sheet behind each card |
+| Type | Quicksand (kept) | Rubik | Bricolage Grotesque |
+| For | The idea comes from the work itself; keeps the logo and BD13; colours apart from nearby brands | The most playful and warmest | The most professional; privacy is a real promise of the product |
+| Watch out for | Paper devices turning fussy; dark mode leans on the shadows; indigo can read as the stock "AI product" purple; Tarsi also uses a tarsier | Stickers can feel loud on long forms; a new typeface and wordmark | Teal is near TaxBuddy India's; privacy lines become promises to check; a new typeface and wordmark |
+
+Rules shared by all three:
+
+- **Contrast:** text meets 4.5:1 and control edges 3:1, including each introduction's own pairs (checked by the prototype checker).
+- **Status colours:** danger stays red. Warning and success never share the brand's hue; C's success moves to leaf green for this reason.
+- **Motion:** no new motion. Hover changes colour and shadow only.
+- **Mascot placement:**
+  - It appears in the visitor's directory introduction, at sign-in, and in empty, failed, error and success states.
+  - It stays out of chats, workspace content, the editor, legal pages and accountant cards and profiles, so it never looks as if it vouches for an accountant.
+  - It is always a decorative image, and each state keeps its words.
+
+### Recommendation
+
+**A · Resibo.** Its idea comes from what clients actually bring: receipts. It keeps the bubble-T logo and Quicksand, so nothing is redrawn and BD13 holds. Its indigo and pink sit apart from GCash, Maya, the surveyed banks (BPI, BDO, MariBank) and both TaxBuddys. Linaw's eyes read at 16 px.
+
+Trade-offs to accept:
+
+- keep the paper devices to the introduction, sign-in and dividers;
+- dark mode relies on the carbon shadows;
+- indigo with lavender sits close to the stock "AI product" purple, so the paper, the pink and Linaw must carry the difference, and lavender stays in shadows;
+- a budgeting app (Tarsi) also uses a tarsier.
+
+B is the bolder alternative; C is the calmer one. The owner decides. (The owner chose A the same day: see the decision at the start of this section.)
+
 ## Earlier studies preserved below
 
 The remaining sections record earlier work from 2026-11-11 under the AccApp working name. Recommendations and claims that a choice remains open describe that earlier state; the current visual contract above supersedes them. Earlier reference-site observations are retained with their original attribution and have not been re-executed in this refresh.

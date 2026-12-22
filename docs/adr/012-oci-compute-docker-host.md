@@ -28,4 +28,8 @@ ADR 007 kept the Blazor design of [ADR 005](005-web-platform-blazor.md) and prop
 - Google's OAuth client needs `https://<site address>/signin-google` among its redirect URIs, and `Email:SiteAddress` is the same address.
 - Data-protection keys are stored unencrypted in the volume; they stay on the private VM. Encrypting them at rest is a later step.
 - The image hasn't been built yet: Docker isn't installed on the development PC. The app's part (health, forwarded scheme, kept keys) is covered by web tests, and the published files ran locally with the container's settings ([evidence](../delivery/evidence/2026-11-24-oci-docker.md)).
+- **Note, 2026-12-05** ([evidence](../delivery/evidence/2026-12-05-oci-first-deployment.md)):
+  - Decision 1's shape is confirmed: the VM is `VM.Standard.A1.Flex` with 2 OCPUs and 12 GB, Always Free-eligible, running Ubuntu 24.04 on Arm.
+  - The image was built on it, and the test site runs from `1ea67ec`.
+  - To get Ampere capacity in Singapore, the owner upgraded the account to Pay As You Go. A quota policy and a budget alert keep it within Always Free ([RELEASE](../RELEASE.md#cost-guard-pay-as-you-go)).
 - Revisit if the site needs more than one instance (G18), or when a public launch needs a domain (D01) and backups (D11).

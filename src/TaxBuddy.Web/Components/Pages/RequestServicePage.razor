@@ -11,17 +11,20 @@
    accountants without an account get "not available". *@
 
 <SeoHead Title="Request a service · Tax Buddy" Description="Request a service from an accountant on Tax Buddy." CanonicalPath="@($"/accountants/{Id}/request-service")" />
-<PhoneBar Title="Request a service" Back="@($"/accountants/{Id}")" />
+@* Prototype api.page: Back goes to the workspace, or to the directory for a visitor. *@
+<PhoneBar Title="Request a service" Back="@(viewer is null ? "/" : "/workspace")" />
 <WorkFrame Title="Request a service" Accountant="@WorkService.IsAccountant(viewer)">
     @if (viewer is null)
     {
-        <StateMessage IconName="lock" Title="Sign in to request a service" Text="Requests and service work are private to you and the accountant.">
+        <StateMessage IconName="lock" Title="Sign in to see your workspace" Text="Client lists, service progress and documents are private.">
             <a class="btn btn-primary" href="@AccountEndpoints.SignInPageAddress($"/accountants/{Id}/request-service")">Sign in</a>
         </StateMessage>
     }
     else if (failed)
     {
-        <StateMessage IconName="alert" Title="We couldn't load this page" Text="Please try again." />
+        <StateMessage IconName="alert" Title="Could not load your workspace" Text="Try again. Your work has not been changed.">
+            <a class="btn btn-primary" href="@($"/accountants/{Id}/request-service")">Try again</a>
+        </StateMessage>
     }
     else if (accountant is null)
     {
@@ -45,11 +48,12 @@
                     </select>
                 </label>
                 <p class="note"><span>This shares your account name and requested service with @accountant.Name. It does not make a payment, booking or guarantee of service. The shared client relationship starts after the accountant accepts.</span></p>
+                <div class="actions"><button type="submit" class="btn btn-primary">Send service request</button></div>
+                @* Prototype requestHTML: the error follows the button. *@
                 @if (problem is not null)
                 {
                     <p class="work-error" id="request-error" role="alert">@problem</p>
                 }
-                <div class="actions"><button type="submit" class="btn btn-primary">Send service request</button></div>
             </form>
         </section>
     }
@@ -87,6 +91,7 @@
         catch (DataUnavailableException)
         {
             failed = true;
+            HttpContext!.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
         }
     }
 

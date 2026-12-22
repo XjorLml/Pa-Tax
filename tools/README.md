@@ -57,13 +57,62 @@ Since 2026-11-25 it also covers the client details card on Account ([F02 BD15](.
 
 The design options on `options.html` aren't covered.
 
-The helper also covers the palette options (F02 BD08): the default palette, each option in light and dark with its 17 contrast pairs, the phone frame, and the Palette control. It writes `contrast-palettes.json` beside the other reports. Pass `artifacts/palette-options` as the output directory to keep that run separate.
+The helper also covers the palette options (F02 BD08), which since 2026-12-16 open with `identity=forest`: Paper & Forest, each option in light and dark with its 17 contrast pairs, the phone frame, and the Palette control. It writes `contrast-palettes.json` beside the other reports. Pass `artifacts/palette-options` as the output directory to keep that run separate.
+
+Since 2026-12-16 it checks the identity directions ([F02 BD20](../specs/brand-design-refresh/spec.md#identity-directions-2026-12-16-bd20)). They add 136 checks. Since the owner chose A · Resibo the same day ([BD21](../specs/brand-design-refresh/spec.md#resibo-applied-to-the-prototype-and-the-site-2026-12-16-bd21)), Resibo is the default and Paper & Forest is `identity=forest`:
+- A · Resibo is the default, with the logo files; a check reads the five logo files and finds Resibo indigo and no forest green left.
+- Each direction, in light and dark, applies its tokens and its logo (the files for Resibo, the token-coloured inline logo for B and C), and turns Palette off.
+- Each direction passes the 17 semantic contrast pairs plus 19 of its own: accent, tints, the introduction's own pairs, its search panel and the highlighted words.
+- No overflow, and every image loads, on the desktop directory, sign-in, a 700 px window, and 390 px and 320 px phones.
+- Mascots are `<img alt="" aria-hidden="true">`. The empty, failed and error states show the right pose and keep their words.
+- No mascot appears on a chat, the workspaces, the editor, the privacy and terms pages, or a profile.
+- The Identity control switches in place, returns to Paper & Forest with its art box and Palette, and doesn't apply to the earlier looks.
+
+It writes `contrast-identities.json`. The comparison page `prototypes/identity-directions/index.html` isn't covered.
+
+Since 2026-12-17 the default is `identity=quiet`, "Resibo, quiet" ([F02 BD22](../specs/brand-design-refresh/spec.md#resibo-quiet-2026-12-17-bd22)), and the first check above applies to it, with no mascot and no art box. In light and dark the quiet identity is checked for:
+- the 17 semantic contrast pairs and its own pairs, written to `contrast-quiet.json`;
+- plain panels: no highlighter; an introduction with one 1 px solid border, no shadow, filter or `::after`; no eyebrow in the introduction; the title "Find an independent accountant." as plain text, with no balanced wrapping or width limit; cards and the main button with no shadow; a search with no panel of its own; a site bar border that isn't dashed;
+- the desktop directory and sign-in (the app symbol, no mascot), and the phone directory at 390 and 320 px with the same title, no eyebrow and no overflow;
+- the directory's empty and failed states and the error page, each with its icon and words.
+
+Since the unslop audit fixes of 2026-12-17 ([F02 BD23](../specs/brand-design-refresh/spec.md#unslop-audit-fixes-2026-12-17-bd23), [plans](../plans/README.md)) it also checks, in the default look:
+- the chat's More menu has the `--shadow` layer shadow, in light and dark;
+- on a 390 px phone the app-bar logo link, the report reasons, the legal contents links and the footer links are at least 44 × 44 px;
+- the phone How it works toggle shows a chevron that turns down when open;
+- paragraphs wrap `pretty` and the title is not balanced;
+- a pressed button scales to 0.96, and not with reduced motion;
+- the For accountants benefits have no box and their titles line up, and the service request's About-client has one rule, not a box;
+- stars, the star picker and task status are icons, with no typed ✓ ○ ★.
+
+The run of 2026-12-17 passed 494 checks.
+
+Later on 2026-12-17 the default became `identity=signal`, "Signal, charcoal and green" ([F02 BD24](../specs/brand-design-refresh/spec.md#signal-charcoal-and-green-rail-navigation-and-motion-2026-12-17-bd24)). The quiet checks above now open with `identity=quiet`, and the logo-file check expects Signal's ink and green. For Signal it checks:
+- the frame, the panel's 32 px corners, 24 px cards, the ink pill button and the top bar's contents;
+- the 17 semantic contrast pairs and Signal's own, in light and dark, written to `contrast-signal.json`;
+- the rail for a visitor, a client and an accountant: the items and labels in order, one current item, the disc resting on it, and none on an information page;
+- after a move, the disc and the phone tab bar's pill slide, then rest on the new item, and the content rises in; with reduced motion nothing animates;
+- the floating tab bar on 390 and 320 px phones, with 44 px tabs;
+- dashboard option B as the default for accountants.
+
+Three checks wait for a state instead of a fixed delay, so a busy machine doesn't fail them: the pressed button (up to 1 s for exactly 0.96), the service page's touch targets (after the entrance has played) and the look comparison (until the six cards have loaded). The run of 2026-12-17 evening passed 526 checks.
+
+Since the same evening it checks the reference's sizes and icon look ([F02 BD25](../specs/brand-design-refresh/spec.md#reference-text-sizes-and-icon-look-2026-12-17-bd25)): on desktop, body 14 px, buttons 13.5 px, rail labels 11 px and a page title of 28 to 38 px in Quicksand, every icon with 1.7 px lines, 21 px rail icons and an 18 px theme switch icon; on a 390 px phone, 11 px tab labels with 20 px icons, a 22 px directory heading and a 16 px search field. The run of 2026-12-17 night passed 529 checks.
+
+Since 2026-12-18 it checks client updates ([F21](../specs/client-updates/spec.md)), the account menu and the top bar's search ([F02 BD26 and BD27](../specs/brand-design-refresh/spec.md#account-menu-proposed-2026-12-18-bd26)):
+- **Client updates:** Maria's My accountants opens with the section, "My accountants" reads "1 new" in the rail, both clear after she opens the service, accountants get none, and on 390 and 320 px phones the rows fit, are 44 px or taller, and the tab reads "1 new".
+- **Account menu:** the button shows where popover works and the link doesn't; the menu's items by role, its place under the button and its 44 px rows; Tab moves into it; Escape closes it and returns focus; Sign out works from it; reduced motion; no menu on phones.
+- **Search:** the form's attributes, label, 48 px height and 16 px text; a search lands on the directory with its words; hidden at 880 px and on phones.
+
+Since BD28 the same day it checks that the rail shows icons only, with each label hidden on screen but kept as the link's name in 60 px items, and that the account button shows no name but is named by it; BD25's desktop check no longer measures the rail labels. The run of 2026-12-18 midday passed 549 checks (547 before BD28). Since BD29 it also checks that My accountants has its title alone, 28 px down, and that a service keeps its breadcrumb back to the list; that run passed 551. Since BD30 it also checks the stretch and snap of the rail's disc and the tab bar's pill: an accountant's Dashboard to Clients, partway taller than 48 px over the items between and at the end a 48 px circle on Clients; the move back mirrored; a second move mid-move starting from where the disc is; the pill on a 390 px phone; and no movement with reduced motion. That run passed 560. Since BD31 it also checks that the five logo files carry the two-bubble symbol, in the colours of the owner's sheet, each 207 × 48 lockup holding its icon's drawing, that the favicon has a dark-scheme rule, and that the prototype's apple-touch icon loads at 180 px; that run passed 562. Since BD32 it also checks that the account button is a 48 px round avatar with no pill and the chevron on a 20 px disc over its lower right edge, and that the open menu turns the chevron up; that run, with BD31's logo checks in the tree, passed 564. Since BD33 it also checks, on 11 desktop pages, that the title is on the page at 28 to 38 px, outside any panel, with no heading band and at least 8 px above what follows, and that the parts rise 60 ms apart after a move; that About, For accountants and Help have 4, 3 and 2 section cards in one column, in light at 1440 px and dark at 800 px; that Privacy and Terms keep one panel; that About on a phone has no cards; and that nothing on About rises with reduced motion. The run of 2026-12-19 passed 607.
 
 Since 2026-11-12 it also checks the directory's static-page contract (conflict C03): typing alone does not filter, Search and the service buttons submit, sort and page are links, their values appear in the address, and cards carry no per-user tag. Pass `artifacts/c03-directory` to keep that run separate.
 
 Since 2026-12-04 it checks the directory's numbered pager ([F02 BD18](../specs/brand-design-refresh/spec.md#directory-pages-numbered-pager-2026-12-04-bd18), prototype only). It covers the numbers and the range, Previous and Next keeping their places, 8 pages (`pagesize=1`) on desktop and on a 320 px phone, and the design before it (`opt=pager-current`).
 
-From WSL, run the checker with Windows Node and a Windows browser against a copy of `prototypes/` and `tools/` in a Windows folder. Use Windows paths for every argument. The checker opens files by path and reads the browser's debugging port from its profile folder, so mixing Linux and Windows paths does not work.
+On 2026-12-16 the checker also ran inside WSL with Linux Node 24 and Playwright's Chromium headless shell (`~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`), with Linux paths throughout.
+
+Otherwise, from WSL, run the checker with Windows Node and a Windows browser against a copy of `prototypes/` and `tools/` in a Windows folder. Use Windows paths for every argument. The checker opens files by path and reads the browser's debugging port from its profile folder, so mixing Linux and Windows paths does not work.
 
 ## Add automation when needed
 

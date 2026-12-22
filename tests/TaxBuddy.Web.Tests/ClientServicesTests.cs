@@ -1,6 +1,9 @@
 using System.Net;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using TaxBuddy.TestSupport;
+using TaxBuddy.Web.Application.Chat;
+using TaxBuddy.Web.Application.Work;
 using TaxBuddy.Web.Domain;
 using TaxBuddy.Web.Services;
 using TaxBuddy.Web.Tests.Support;
@@ -25,7 +28,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         Assert.Contains(">Add accountant</button>", page);
         Assert.Contains($"href=\"/accountants/{profile}/request-service\">Request a service</a>", page);
         var add = HiddenFields(page, "work-profile-actions");
-        Assert.Equal($"/accountants/{profile}?saved=added", Target(await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add))));
+        Assert.Equal($"/accountants/{profile}?notice=added", Target(await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add))));
         await client.Client.PostAsync(WorkEndpoints.SavedPath, new FormUrlEncodedContent(add)); // Twice: still one.
 
         Assert.Contains("Added · My accountants", await client.Client.GetHtmlAsync($"/accountants/{profile}"));
@@ -54,10 +57,12 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         Assert.Contains("Awaiting acceptance", asClient);
         Assert.Contains("Your accountant has not accepted this request yet.", asClient);
         Assert.DoesNotContain("Accept request", asClient);
+        Assert.Contains(">Message accountant</a>", asClient); // No chat yet (prototype chatLink).
 
         var clients = await accountant.Client.GetHtmlAsync("/workspace");
         Assert.Contains("Olive Reyes", clients);
-        Assert.Contains("1 service · 1 awaiting your response", clients);
+        Assert.Contains("1 service · 1 awaiting acceptance", clients);
+        Assert.Contains("<span>Bookkeeping</span>", clients); // The line of service names (prototype listHTML).
 
         var asAccountant = await accountant.Client.GetHtmlAsync($"/work/{service}");
         var accepted = await accountant.Client.PostAsync($"/work/{service}", new FormUrlEncodedContent(HiddenFields(asAccountant, "Review this request")));
@@ -80,10 +85,11 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
     {
         var (accountant, client, service) = await RequestAsync("Tax filing");
         var page = await accountant.Client.GetHtmlAsync($"/work/{service}");
+        Assert.Contains(">Decline request</button>", page);
         Assert.Equal($"/work/{service}?done=declined", Target(await accountant.Client.PostAsync($"/work/{service}",
             new FormUrlEncodedContent(HiddenFields(page, ">Accept request</button>")))));
 
-        Assert.Contains("The accountant declined this request.", await client.Client.GetHtmlAsync($"/work/{service}"));
+        Assert.Contains(">Declined</span>", await client.Client.GetHtmlAsync($"/work/{service}")); // The status badge only (prototype detailHTML).
 
         var again = await SendRequestAsync(client, accountant.ProfileId!.Value, "Tax filing");
         Assert.StartsWith("/work/", again);
@@ -101,6 +107,8 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
 
         var page = await accountant.Client.GetHtmlAsync($"/work/{service}");
         var fields = HiddenFields(page, "Service checklist");
+        Assert.Equal($"/work/{service}?done=unchanged", Target(await accountant.Client.PostAsync($"/work/{service}", new FormUrlEncodedContent(fields))));
+        Assert.Contains("No checklist changes to save.", await accountant.Client.GetHtmlAsync($"/work/{service}?done=unchanged"));
         fields["Statuses.Tasks[0].Status"] = nameof(ServiceTaskStatus.Completed);
         fields["Statuses.Tasks[1].Status"] = nameof(ServiceTaskStatus.WaitingForClient);
         fields["Statuses.Tasks[2].Status"] = nameof(ServiceTaskStatus.NotStarted);
@@ -335,7 +343,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         var (accountant, client, service) = await AcceptedAsync("Bookkeeping");
 
         var list = await client.Client.GetHtmlAsync("/workspace");
-        Assert.Contains("""<nav class="crumbs" aria-label="Breadcrumb"><a href="/workspace">My accountants</a></nav>""", list);
+        Assert.DoesNotContain("class=\"crumbs\"", list); // F02 BD29: the list has no breadcrumb, which only repeated its title.
         Assert.Contains("""<h1 id="page-title" tabindex="-1" class="work-page-title">My accountants</h1>""", list);
         Assert.DoesNotContain("single-inner", list);
 
@@ -344,21 +352,21 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
     }
 
     [DatabaseFact]
-    public async Task The_site_bar_marks_the_workspace_on_service_client_and_request_pages()
+    public async Task The_rail_marks_the_workspace_on_service_client_and_request_pages()
     {
         // 2026-11-24, prototype desktopShell: these pages belong to the workspace, not the directory; the review page to none.
         var (accountant, client, service) = await AcceptedAsync("Bookkeeping");
         var profile = (await RegisterListedAsync("Rico Santos")).ProfileId!.Value;
-        const string current = """<a href="/workspace" class="active" aria-current="page"[^>]*>""";
+        const string current = """<a href="/workspace" aria-current="page">""";
 
         Assert.Matches(current, await accountant.Client.GetHtmlAsync($"/work/{service}"));
         Assert.Matches(current, await accountant.Client.GetHtmlAsync($"/clients/{client.Id}"));
         var request = await client.Client.GetHtmlAsync($"/accountants/{profile.Value}/request-service");
         Assert.Matches(current, request);
-        Assert.DoesNotMatch("""class="active" aria-current="page"[^>]*>Find an accountant""", request);
+        Assert.DoesNotContain("""<a href="/" aria-current="page">""", request);
         var review = await (await client.Client.GetAsync($"/accountants/{profile.Value}/review")).ReadHtmlAsync();
         Assert.Contains("Write a review", review);
-        Assert.DoesNotContain("""class="active" aria-current="page""", review);
+        Assert.Contains("""<nav class="railnav" aria-label="Main">""", review); // no current item, so no --i and no disc
     }
 
     [DatabaseFact]
@@ -386,11 +394,19 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
     [DatabaseFact]
     public async Task An_accountant_adds_a_service_for_a_client_they_already_serve()
     {
-        var (accountant, client, _) = await AcceptedAsync("Bookkeeping");
+        var (accountant, client, open) = await AcceptedAsync("Bookkeeping");
+
+        // CS31: every offered service is listed; choosing one already open goes to its workspace.
+        var first = await accountant.Client.GetHtmlAsync($"/clients/{client.Id}");
+        Assert.Contains("<option value=\"Bookkeeping\"", first);
+        var again = HiddenFields(first, "Add a service for this client");
+        again["Form.Service"] = "Bookkeeping";
+        var existing = await accountant.Client.PostAsync($"/clients/{client.Id}", new FormUrlEncodedContent(again));
+        Assert.Equal($"/work/{open}?done=existing", Target(existing));
+        Assert.Contains("This service already has a workspace.", await accountant.Client.GetHtmlAsync(Target(existing)!));
 
         var page = await accountant.Client.GetHtmlAsync($"/clients/{client.Id}");
         Assert.Contains("Add a service for this client", page);
-        Assert.DoesNotContain("<option value=\"Bookkeeping\"", page); // Already open.
         var fields = HiddenFields(page, "Add a service for this client");
         fields["Form.Service"] = "Payroll";
         var added = await accountant.Client.PostAsync($"/clients/{client.Id}", new FormUrlEncodedContent(fields));
@@ -408,8 +424,8 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         var accountant = await RegisterAsync(AccountRole.Accountant, "Nina Ocampo");
         var client = await RegisterAsync(AccountRole.Client, "Olive Reyes");
 
-        Assert.Matches("""<a href="/workspace"[^>]*>Clients</a>""", await accountant.Client.GetHtmlAsync("/"));
-        Assert.Matches("""<a href="/workspace"[^>]*>My accountants</a>""", await client.Client.GetHtmlAsync("/"));
+        Assert.Matches("""<a href="/workspace">\s*<span class="rail-ico">[\s\S]*?<span class="rail-label">Clients</span>""", await accountant.Client.GetHtmlAsync("/"));
+        Assert.Matches("""<a href="/workspace">\s*<span class="rail-ico">[\s\S]*?<span class="rail-label">My accountants</span>""", await client.Client.GetHtmlAsync("/"));
         Assert.DoesNotContain("href=\"/workspace\"", await app.Factory.CreateHttpsClient().GetHtmlAsync("/"));
     }
 
@@ -423,7 +439,7 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
 
         var asAccountant = await accountant.Client.GetHtmlAsync("/account");
         Assert.Contains($"<span class=\"mi-main\">Clients and service work{detail}</span>", asAccountant);
-        Assert.True(asAccountant.IndexOf("Clients and service work", StringComparison.Ordinal) < asAccountant.IndexOf("My profile and portfolio", StringComparison.Ordinal));
+        Assert.True(asAccountant.IndexOf("Clients and service work", StringComparison.Ordinal) < asAccountant.IndexOf("<span class=\"mi-main\">My profile and portfolio", StringComparison.Ordinal));
         Assert.DoesNotContain("My reviews", asAccountant);
 
         var asClient = await client.Client.GetHtmlAsync("/account");
@@ -438,6 +454,33 @@ public sealed class ClientServicesTests(EmptyAppFixture app) : IClassFixture<Emp
         var visitor = await app.Factory.CreateHttpsClient().GetHtmlAsync("/account");
         Assert.Contains("You're browsing as a visitor", visitor);
         Assert.DoesNotContain("<a class=\"mi\" href=\"/workspace\">", visitor);
+    }
+
+    [DatabaseFact]
+    public async Task Thirty_long_tasks_saved_at_once_make_one_history_line_that_fits()
+    {
+        // CS32: 30 changes with 120-character titles used to make a line of almost 4000 characters, which the 1000-character column refused.
+        var (accountant, _, id) = await AcceptedAsync("Bookkeeping");
+        var viewer = new ChatViewer(accountant.Id, AccountRole.Accountant);
+        using var scope = app.Factory.Services.CreateScope();
+        var work = scope.ServiceProvider.GetRequiredService<WorkService>();
+        for (var i = WorkRules.StartingTasks.Length; i < WorkRules.TasksPerService; i++)
+        {
+            Assert.Equal(WorkOutcome.Done, (await work.AddTaskAsync(viewer, id, $"{i:00}{new string('x', WorkRules.TaskTitle - 2)}", Guid.NewGuid())).Outcome);
+        }
+
+        ServiceEngagement service;
+        await using (var db = app.Schema.CreateContext())
+        {
+            service = await db.ServiceEngagements.AsNoTracking().Include(e => e.Tasks).SingleAsync(e => e.Id == id);
+        }
+
+        var saved = await work.SaveStatusesAsync(viewer, id, service.Version, service.Tasks.ToDictionary(t => t.Id, _ => ServiceTaskStatus.WaitingForClient));
+
+        Assert.Equal(WorkOutcome.Done, saved);
+        await using var check = app.Schema.CreateContext();
+        var line = await check.ServiceUpdates.SingleAsync(u => u.EngagementId == id && u.Text.Contains("Waiting for client"));
+        Assert.EndsWith(" more", line.Text);
     }
 
     private sealed record Person(HttpClient Client, Guid Id, AccountantId? ProfileId = null);

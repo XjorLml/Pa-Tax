@@ -52,6 +52,10 @@ public sealed class TaxBuddyAppFactory(
         // F14: tests run the email outbox themselves, so its background worker stays off.
         builder.UseSetting("Email:WorkerEnabled", "false");
         builder.UseSetting("Email:SiteAddress", "https://taxbuddy.test");
+        // F19: the in-memory host gives requests no network address, so every test in a class would share one count.
+        // The limits are set out of reach here; RequestLimitTests sets its own.
+        builder.UseSetting("RateLimits:Directory:Permits", "1000000");
+        builder.UseSetting("RateLimits:SignIn:Permits", "1000000");
         foreach (var (key, value) in settings ?? new Dictionary<string, string>())
         {
             builder.UseSetting(key, value); // e.g. the container's settings (ADR 012)

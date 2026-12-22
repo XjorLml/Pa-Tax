@@ -13,8 +13,12 @@
 }
 
 /*
-  Semantic tokens: DESIGN "Tax Buddy palette" (Paper & Forest, chosen 2026-11-13).
+  Semantic tokens: DESIGN "Tax Buddy palette". Signal, charcoal and green, since F02 BD24 (2026-12-17; modelled on the
+  Trelio demo, ideas only, Tax Buddy's own values checked for contrast); A · Resibo from BD21 (2026-12-16), quiet in
+  BD22, and Paper & Forest before that.
   Pages use these roles only; Tailwind's default colour palette is switched off below.
+  --primary is green: links, focus and accents. --pill and --on-pill are the main button and the rail's disc: ink in
+  light, near-white in dark. --frame is the desktop page's frame around the panel.
 
   Theme (F02 BD09): <html data-theme="light|dark"> is written by the server from the theme switch's cookie. Without it
   (System) the browser setting decides. The dark values appear twice, once per way of choosing dark; keep the two blocks
@@ -22,101 +26,132 @@
 */
 :root {
   color-scheme: light;
-  --app-bg: #F7F7F2;
-  --surface: #FFFFFF;
-  --surface-2: #ECEFE8;
-  --text: #1E332C;
-  --muted: #556259;
-  --primary: #245C46;
+  --frame: #CFD1CD;
+  --app-bg: #EDEEEC;
+  --surface: #FCFCFB;
+  --surface-2: #F2F3F1;
+  --text: #141614;
+  --muted: #575E57;
+  --primary: #157A3B;
   --on-primary: #FFFFFF;
-  --primary-soft: #E5EEE4;
-  --on-soft: #254C36;
-  --border: #D7DED4;
-  --ctl: #7C8B80;
-  --danger: #A32925;
-  --danger-soft: #FCEBE9;
+  --primary-soft: #E1F3E7;
+  --on-soft: #0F5A2B;
+  --pill: #141614;
+  --on-pill: #F6F7F5;
+  --border: rgba(10, 14, 10, .09);
+  --ctl: #767D76;
+  --danger: #B3261E;
+  --danger-soft: #FBE9E7;
   --on-danger: #FFFFFF;
-  --overlay: rgba(20, 38, 29, .5);
-  --warn: #745010;
-  --warn-soft: #FAEED4;
-  --hero: #E9EDE1;
-  --hero-art: #D9E1CD;
+  --overlay: rgba(10, 14, 10, .45);
+  --warn: #8A5A00;
+  --warn-soft: #FBF0D6;
+  --hero: #FCFCFB;
   /* F02 BD10: from the prototype's Tax Buddy look. */
-  --primary-strong: #194735;
-  --ok: #245C46;
-  --ok-soft: #E5EEE4;
-  --t1: #E5EEE4;
-  --t2: #F3EBDC;
-  --t3: #E9EAF3;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 18px;
+  --primary-strong: #0F6630;
+  --ok: #1D7A45;
+  --ok-soft: #E2F3E8;
+  --t1: #DDECD9;
+  --t2: #F5E2D3;
+  --t3: #DCE6F2;
+  /* BD24: 12 px fields and small panels, 24 px cards and panels; buttons are pills (the button rules). */
+  --r-sm: 12px;
+  --r-md: 12px;
+  --r-lg: 24px;
+  --r-panel: 32px;
   --r-pill: 999px;
-  --r-avatar: 14px;
-  --elev: 0 2px 4px rgba(25, 48, 41, .025);
-  --elev-hover: 0 6px 20px rgba(25, 48, 41, .09);
+  --r-avatar: 999px;
+  /* BD24: one soft shadow on cards in light, none in dark. */
+  --elev: 0 1px 2px rgba(10, 20, 12, .05), 0 14px 30px -22px rgba(10, 20, 12, .32);
+  --elev-hover: 0 1px 2px rgba(10, 20, 12, .06), 0 18px 36px -22px rgba(10, 20, 12, .42);
+  /* Layers above the page: the sheet, the toast, menus and the phone tab bar (prototype --shadow; unslop KR-5). */
+  --shadow: 0 2px 6px rgba(10, 20, 12, .08), 0 30px 60px -24px rgba(10, 20, 12, .4);
+  /* BD24 motion: one easing for the disc, the tab pill and the entrances. */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* F02 BD25 (2026-12-17): the reference's text sizes, in Quicksand. The same in both themes, so not in the dark blocks. */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 17px;
+  --fs-2xl: 20px;
+  --fs-3xl: 22px;
+  --fs-4xl: 26px;
+  --fs-title: clamp(28px, 2.6vw, 38px);
 }
 
 /* dark-tokens: system */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --app-bg: #111C18;
-    --surface: #192720;
-    --surface-2: #24352B;
-    --text: #EEF1E7;
-    --muted: #B3C0B3;
-    --primary: #B7D8A4;
-    --on-primary: #162D20;
-    --primary-soft: #2B402C;
-    --on-soft: #D8EACD;
-    --border: #3A4D3F;
-    --ctl: #7E9383;
-    --danger: #FFB4A9;
-    --danger-soft: #40251F;
-    --on-danger: #3A0D09;
-    --overlay: rgba(0, 0, 0, .65);
-    --warn: #ECCC8D;
-    --warn-soft: #3D321C;
-    --hero: #223328;
-    --hero-art: #304631;
-    --primary-strong: #CBE8BA;
-    --ok: #B7D8A4;
-    --ok-soft: #2B402C;
-    --t1: #2B402C;
-    --t2: #3D3424;
-    --t3: #303344;
+    --frame: #4B4C4D;
+    --app-bg: #0A0A0A;
+    --surface: #262626;
+    --surface-2: #303030;
+    --text: #F5F5F4;
+    --muted: #ADADAB;
+    --primary: #2BC864;
+    --on-primary: #0B0D0B;
+    --primary-soft: #1F3A29;
+    --on-soft: #BDF1CF;
+    --pill: #F6F6F4;
+    --on-pill: #0B0B0B;
+    --border: rgba(255, 255, 255, .08);
+    --ctl: #8C8C8A;
+    --danger: #FF8F86;
+    --danger-soft: #3D2321;
+    --on-danger: #2A0B08;
+    --overlay: rgba(0, 0, 0, .6);
+    --warn: #F6C35B;
+    --warn-soft: #3A3020;
+    --hero: #262626;
+    --primary-strong: #52D583;
+    --ok: #6FE3A0;
+    --ok-soft: #1F3A29;
+    --t1: #2C4232;
+    --t2: #4A372B;
+    --t3: #2B3A4C;
+    --elev: none;
+    --elev-hover: none;
+    --shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 34px 70px -26px rgba(0, 0, 0, .9);
   }
 }
 
 /* dark-tokens: chosen */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-bg: #111C18;
-  --surface: #192720;
-  --surface-2: #24352B;
-  --text: #EEF1E7;
-  --muted: #B3C0B3;
-  --primary: #B7D8A4;
-  --on-primary: #162D20;
-  --primary-soft: #2B402C;
-  --on-soft: #D8EACD;
-  --border: #3A4D3F;
-  --ctl: #7E9383;
-  --danger: #FFB4A9;
-  --danger-soft: #40251F;
-  --on-danger: #3A0D09;
-  --overlay: rgba(0, 0, 0, .65);
-  --warn: #ECCC8D;
-  --warn-soft: #3D321C;
-  --hero: #223328;
-  --hero-art: #304631;
-  --primary-strong: #CBE8BA;
-  --ok: #B7D8A4;
-  --ok-soft: #2B402C;
-  --t1: #2B402C;
-  --t2: #3D3424;
-  --t3: #303344;
+  --frame: #4B4C4D;
+  --app-bg: #0A0A0A;
+  --surface: #262626;
+  --surface-2: #303030;
+  --text: #F5F5F4;
+  --muted: #ADADAB;
+  --primary: #2BC864;
+  --on-primary: #0B0D0B;
+  --primary-soft: #1F3A29;
+  --on-soft: #BDF1CF;
+  --pill: #F6F6F4;
+  --on-pill: #0B0B0B;
+  --border: rgba(255, 255, 255, .08);
+  --ctl: #8C8C8A;
+  --danger: #FF8F86;
+  --danger-soft: #3D2321;
+  --on-danger: #2A0B08;
+  --overlay: rgba(0, 0, 0, .6);
+  --warn: #F6C35B;
+  --warn-soft: #3A3020;
+  --hero: #262626;
+  --primary-strong: #52D583;
+  --ok: #6FE3A0;
+  --ok-soft: #1F3A29;
+  --t1: #2C4232;
+  --t2: #4A372B;
+  --t3: #2B3A4C;
+  --elev: none;
+  --elev-hover: none;
+  --shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 34px 70px -26px rgba(0, 0, 0, .9);
 }
 
 /* Tailwind's dark: variant follows the same choice, so a future dark: class can't disagree with the tokens. */
@@ -161,10 +196,25 @@
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-hero: var(--hero);
-  --color-hero-art: var(--hero-art);
   --color-primary-strong: var(--primary-strong);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
+}
+
+/* F02 BD30 (2026-12-18; prototype taxbuddy.css): the navigation's ink disc and pill move as a worm. Two numbers follow
+   the current item's index (--i, written by the server): the leading edge's in 220 ms, the trailing edge's in 400 ms,
+   and the mark spans from one to the other. An enhanced move patches --i in place, so they transition; on a full load
+   they start where they are. Without @property they are plain copies of --i, and the mark simply appears in place. */
+@property --nav-lead {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --nav-trail {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer base {
@@ -179,7 +229,7 @@
     background: var(--app-bg);
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: var(--fs-base);
     font-weight: 500;
     line-height: 1.55;
   }
@@ -188,6 +238,11 @@
     font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1.2;
+  }
+
+  /* Paragraphs avoid a lone last word (prototype; unslop KR-7). Headings wrap normally (F02 BD22). */
+  p {
+    text-wrap: pretty;
   }
 
   a {
@@ -208,6 +263,12 @@
     *, *::before, *::after {
       transition: none !important;
       animation: none !important;
+    }
+
+    .btn:active,
+    .icon-btn:active,
+    .chip:active {
+      transform: none !important;
     }
   }
 }
@@ -251,10 +312,10 @@
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid var(--ctl);
-    border-radius: 8px;
+    border-radius: var(--r-pill);
     background: var(--surface);
     color: var(--text);
-    font-size: 13px;
+    font-size: var(--fs-md);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -265,15 +326,29 @@
     background: var(--surface-2);
   }
 
+  /* Press feedback (prototype; unslop KR-10; DESIGN Motion: pressed feedback). */
+  .btn,
+  .icon-btn,
+  .chip {
+    transition: transform 140ms ease-out;
+  }
+
+  .btn:not(:disabled):active,
+  .icon-btn:active,
+  .chip:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  /* BD24 (prototype Signal .btn.primary): the main button is the ink pill, near-white in dark. */
   .btn-primary {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
+    border-color: var(--pill);
+    background: var(--pill);
+    color: var(--on-pill);
   }
 
   .btn-primary:hover {
-    border-color: var(--primary-strong);
-    background: var(--primary-strong);
+    border-color: var(--pill);
+    background: color-mix(in srgb, var(--pill) 82%, var(--surface));
   }
 
   /*
@@ -293,7 +368,7 @@
   .btn-sm {
     min-height: 36px;
     padding: 0 12px;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
   }
 
   /* Prototype: phone controls are at least 44 px. */
@@ -316,49 +391,398 @@
     flex: none;
   }
 
-  /* Site bar (desktopShell). Hidden on phones, where the app bar and tab bar take over (phoneShell). */
-  .sitebar {
-    display: none;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* The prototype's bar runs the full width with 32 px sides (taxbuddy.css .sitebar). */
-  .sitebar-inner {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    min-height: 76px;
-    padding-inline: 32px;
-  }
-
-  .sitenav {
+  /*
+    Site shell (F02 BD24, prototype desktopShell and taxbuddy.css BD24). From 760 px the page sits on one panel with
+    rounded corners inside a frame: the rail (the symbol, then the items, icons only since BD28) beside a column
+    with the top bar, the page and the footer. The rail stays in view while the page scrolls. On phones the panel is
+    the plain page, with the app bar and the floating tab bar.
+  */
+  .shell,
+  .shell-panel,
+  .shell-col {
     display: flex;
     flex: 1;
-    gap: 4px;
-    align-self: stretch;
+    flex-direction: column;
+    min-width: 0;
   }
 
-  .sitenav a {
+  .rail,
+  .topbar {
+    display: none;
+  }
+
+  @media (min-width: 47.5rem) {
+    html,
+    body {
+      background: var(--frame);
+    }
+
+    .shell {
+      padding: 12px;
+    }
+
+    /* clip, not hidden: the panel's corners cut the footer without becoming a scroller, so the rail can stick. */
+    .shell-panel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      overflow: clip;
+      border-radius: var(--r-panel);
+      background: var(--app-bg);
+    }
+
+    .rail {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: start;
+      gap: 20px;
+      padding: 20px 4px 20px 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 76px;
+      padding: 16px 28px 4px 12px;
+    }
+  }
+
+  .rail-logo {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+
+  /* BD30: the leading edge reaches the new item in 220 ms, the trailing edge follows in 400 ms. */
+  .railnav,
+  .tabbar {
+    --nav-lead: var(--i, 0);
+    --nav-trail: var(--i, 0);
+    transition: --nav-lead 220ms var(--ease), --nav-trail 400ms cubic-bezier(.65, 0, .35, 1);
+  }
+
+  /* The step is an item's height plus the gap: the disc moves by whole steps (--i, written by the server). F02 BD28
+     (2026-12-18): icons only, so an item is the 48 px circle with 6 px around it. */
+  .railnav {
+    --rail-step: 62px;
+    position: relative;
     display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 44px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .railnav a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 0 14px;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
-    color: var(--text);
-    font-size: 13px;
+    gap: 4px;
+    width: 60px;
+    height: 60px;
+    padding-top: 6px;
+    border-radius: 28px;
+    color: var(--muted);
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
     text-decoration: none;
   }
 
-  .sitenav a:hover {
+  .rail-ico {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition: background-color .15s, color .15s;
+  }
+
+  .railnav a:hover .rail-ico {
     background: var(--surface-2);
   }
 
-  .sitenav a.active {
-    border-bottom-color: var(--primary);
-    color: var(--primary);
+  .railnav a[aria-current="page"] {
+    color: var(--text);
     font-weight: 700;
+  }
+
+  .railnav a[aria-current="page"] .rail-ico {
+    background: transparent;
+    color: var(--on-pill);
+  }
+
+  .rail-ico .badge {
+    position: absolute;
+    top: -2px;
+    right: -8px;
+  }
+
+  /* BD28: the label stays as the link's name for screen readers, hidden on screen. */
+  .rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* The ink disc under the current item: 48 px at the trailing edge, stretched to the leading one (BD30). Round ends at
+     any length, since the edges move instead of a scale. */
+  .rail-disc {
+    position: absolute;
+    top: calc(12px + min(var(--nav-lead), var(--nav-trail)) * var(--rail-step));
+    left: calc(50% - 24px);
+    width: 48px;
+    height: calc(48px + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead)) * var(--rail-step));
+    border-radius: 24px;
+    background: var(--pill);
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+  }
+
+  .railnav[style] .rail-disc {
+    opacity: 1;
+  }
+
+  .topbar .siteuser {
+    gap: 10px;
+  }
+
+  /* F02 BD32 (2026-12-18; prototype taxbuddy.css): the account button is the avatar itself, a 48 px circle, with the
+     menu's chevron on a small disc over its lower right edge; no pill around it. The current page rings the circle. */
+  .topbar .userlink {
+    position: relative;
+    min-height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    box-shadow: none;
+  }
+
+  .topbar .userlink .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: var(--fs-lg);
+  }
+
+  .topbar .userlink[aria-current="page"],
+  .topbar .userbtn[data-current] {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .userchev {
+    position: absolute;
+    right: -4px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--elev);
+  }
+
+  .userbtn:hover .userchev {
+    background: var(--surface-2);
+  }
+
+  .topbar .theme-toggle .icon-btn {
+    width: 48px;
+    height: 48px;
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  .topbar .theme-toggle .icon-btn:hover {
+    background: var(--surface-2);
+  }
+
+  /* F02 BD26 (2026-12-18; prototype taxbuddy.css): the account menu, the browser's popover. The button shows only where
+     popover works; otherwise the pill stays the link to Account. A real layer, so it takes the layer shadow (DEC-4); it
+     fades and drops 4 px as a transition, so it can be interrupted (KR-13), in 140 ms (KR-16). */
+  /* Two classes, so this outranks .userlink's display below. */
+  .siteuser > .userbtn {
+    display: none;
+  }
+
+  /* Without popover the browser doesn't hide the menu itself. */
+  @supports not selector(:popover-open) {
+    .acct-menu {
+      display: none;
+    }
+  }
+
+  @supports selector(:popover-open) {
+    .siteuser > a.userlink {
+      display: none;
+    }
+
+    .siteuser > .userbtn {
+      display: flex;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      anchor-name: --account;
+    }
+  }
+
+  .userchev > svg {
+    transform: rotate(90deg);
+    transition: transform 140ms var(--ease);
+  }
+
+  .userbtn:has(~ .acct-menu:popover-open) .userchev > svg {
+    transform: rotate(-90deg);
+  }
+
+  .acct-menu {
+    position-anchor: --account;
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(right);
+    width: 260px;
+    margin: 8px 0 0;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: opacity 140ms var(--ease), translate 140ms var(--ease), overlay 140ms allow-discrete, display 140ms allow-discrete;
+  }
+
+  /* Without anchor positioning it opens under the top bar's right end; the page script closes it on scroll there. */
+  @supports not (anchor-name: --a) {
+    .acct-menu {
+      top: 84px;
+      right: 40px;
+    }
+  }
+
+  .acct-menu:not(:popover-open) {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  @starting-style {
+    .acct-menu:popover-open {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  .acct-who {
+    margin: 0;
+    padding: 8px 12px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .acct-who strong,
+  .acct-who small {
+    display: block;
+  }
+
+  .acct-who small {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  .acct-menu ul {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .acct-menu a,
+  .acct-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .acct-menu a:hover,
+  .acct-menu button:hover {
+    background: var(--surface-2);
+  }
+
+  .acct-menu a[aria-current="page"] {
+    color: var(--primary);
+  }
+
+  /* F02 BD27 (2026-12-18): the top bar's search, a plain form to the directory. Hidden where the top bar would crowd. */
+  .topsearch {
+    position: relative;
+    display: flex;
+    flex: 0 1 320px;
+    align-items: center;
+    min-width: 180px;
+    margin-right: auto;
+  }
+
+  .topsearch svg {
+    position: absolute;
+    left: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .topsearch input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px 0 44px;
+    border: 1px solid var(--ctl);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  @media (max-width: 56.25rem) {
+    .topsearch {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acct-menu,
+    .userchev > svg {
+      transition: none;
+    }
   }
 
   .siteuser {
@@ -383,12 +807,6 @@
     background: var(--surface-2);
   }
 
-  @media (min-width: 47.5rem) {
-    .sitebar {
-      display: block;
-    }
-  }
-
   /* Phone app bar and tab bar (phoneShell). */
   .appbar {
     display: flex;
@@ -410,7 +828,7 @@
     margin: 0;
     overflow: hidden;
     font-family: var(--font-heading);
-    font-size: 20px;
+    font-size: var(--fs-2xl);
     line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -430,39 +848,61 @@
     background: var(--surface-2);
   }
 
+  /* BD24: the tab bar floats as one pill; the current tab sits on an ink pill that slides when --i changes in place. */
   .tabbar {
     position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
     z-index: 20;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    padding: 6px;
+    border-radius: var(--r-pill);
     background: var(--surface);
-    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
 
   .tabbar a {
+    z-index: 1;
     display: flex;
-    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 60px;
+    min-height: 54px;
+    border-radius: var(--r-pill);
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     text-decoration: none;
   }
 
   .tabbar a[aria-current="page"] {
-    box-shadow: inset 0 3px 0 var(--primary);
-    color: var(--primary);
+    color: var(--on-pill);
     font-weight: 700;
   }
 
-  /* Leave room for the fixed tab bar. */
+  /* One tab wide at the trailing edge, stretched to the leading one (BD30). */
+  .tab-pill {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: calc(6px + min(var(--nav-lead), var(--nav-trail)) * (100% - 12px) / var(--n, 4));
+    width: calc((100% - 12px) / var(--n, 4) * (1 + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead))));
+    border-radius: var(--r-pill);
+    background: var(--pill);
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+  }
+
+  .tabbar[style*="--i"] .tab-pill {
+    opacity: 1;
+  }
+
+  /* Leave room for the floating tab bar. */
   body:has(.tabbar) {
-    padding-bottom: 61px;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
   }
 
   @media (min-width: 47.5rem) {
@@ -506,19 +946,21 @@
 
   .sitefoot-note {
     max-width: 350px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .infolinks {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .infolinks a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
   }
 
@@ -554,7 +996,7 @@
   .sub {
     margin: 0;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   /* Centred card: sign-in and role choice (signinHTML). */
@@ -577,7 +1019,7 @@
 
   .center-col h2 {
     margin: 0 0 8px;
-    font-size: 21px;
+    font-size: var(--fs-2xl);
   }
 
   .appdot-xl {
@@ -621,14 +1063,14 @@
 
   .choice span {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .check {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 14px;
+    font-size: var(--fs-base);
     text-align: left;
   }
 
@@ -653,7 +1095,7 @@
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-align: left;
   }
 
@@ -674,7 +1116,7 @@
     border-radius: var(--r-md);
     background: var(--surface-2);
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .note > svg {
@@ -688,7 +1130,7 @@
   }
 
   .muted { color: var(--muted); }
-  .small { font-size: 12.5px; }
+  .small { font-size: var(--fs-sm); }
 
   /* F06: the Account page's picture section and the editor's picture row, in the Account card style. */
   .picture-card {
@@ -721,7 +1163,7 @@
   .pic-inline {
     display: block;
     margin-top: 4px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .pic-pending {
@@ -786,7 +1228,7 @@
   .picture-card h2 {
     margin: 0;
     color: var(--muted);
-    font: 600 12.5px/1.4 var(--font-body);
+    font: 600 var(--fs-sm)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -800,13 +1242,13 @@
 
   .picture-form label {
     flex-basis: 100%;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .picture-form input[type="file"] {
     min-width: 0;
     max-width: 100%;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .picture-form input[type="file"]::file-selector-button {
@@ -817,7 +1259,7 @@
     border-radius: 8px;
     background: var(--surface);
     color: var(--text);
-    font: 600 13px/1 var(--font-body);
+    font: 600 var(--fs-md)/1 var(--font-body);
     cursor: pointer;
   }
 
@@ -848,7 +1290,7 @@
 
   .me-card h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   /* F17 (PRD R25; prototype .opt-cd-card and .opt-about-client, F02 BD15): a client's details on Account, and the card
@@ -864,7 +1306,7 @@
 
   .details-card h2 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .details-card.is-editing h2 { margin-bottom: 12px; }
@@ -895,7 +1337,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     line-height: 1.5;
   }
 
@@ -907,7 +1349,7 @@
 
   .details-label {
     display: block;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     font-weight: 600;
   }
 
@@ -924,13 +1366,13 @@
     grid-template-columns: max-content minmax(0, 1fr);
     gap: 6px 16px;
     margin: 12px 0 8px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .details-card dt,
   .about-client dt {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .details-card dd,
@@ -947,20 +1389,27 @@
     border-radius: var(--r-lg);
   }
 
-  .about-client h3 {
+  /* Also inside a service request's .work-panel, whose h3 rule comes later (prototype .opt-about-client h3). */
+  .about-client h3,
+  .work-panel .about-client h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .about-client p { margin: 0; }
 
+  /* Inside the request panel: one rule above it, not a second box (prototype; unslop DEC-2/DEC-3, the owner's choice of 2026-12-17). */
   .about-client.is-compact {
     margin: 12px 0;
-    padding: 12px 14px;
-    background: var(--app-bg);
+    padding: 12px 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
   }
 
-  .about-client.is-compact h3 { font-size: 15px; }
+  .about-client.is-compact h3,
+  .work-panel .about-client.is-compact h3 { font-size: var(--fs-lg); }
 
   .menu {
     margin: 0 0 14px;
@@ -1007,7 +1456,7 @@
   .mi-main small {
     display: block;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     overflow-wrap: anywhere;
   }
 
@@ -1028,11 +1477,11 @@
   /* "Are you an accountant? See how listing works" under the How it works steps (prototype howHTML, .hero-foot). */
   .hero-foot {
     margin: 10px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     color: var(--text);
   }
 
-  /* Heading band of single-column pages (prototype .single-wrap .pane-head). Screen-reader only on phones. */
+  /* Heads of the chat panes. Screen-reader only on phones. */
   .pane-head {
     position: absolute;
     width: 1px;
@@ -1042,17 +1491,10 @@
     white-space: nowrap;
   }
 
-  .pane-head h1 {
-    margin: 0;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-
   @media (min-width: 47.5rem) {
     .pane-head {
       position: static;
       display: flex;
-      justify-content: center;
       width: auto;
       height: auto;
       min-height: 64px;
@@ -1061,11 +1503,6 @@
       clip-path: none;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-    }
-
-    .pane-head h1 {
-      flex: 0 1 680px;
-      align-self: center;
     }
   }
 
@@ -1080,9 +1517,15 @@
     margin-top: 22px;
   }
 
+  @media (min-width: 47.5rem) {
+    .single-inner > .infolinks {
+      display: none;
+    }
+  }
+
   .page-title {
     margin: 0 0 16px;
-    font-size: 28px;
+    font-size: var(--fs-title);
   }
 
   /* Forms (prototype "Forms"; the profile editor). */
@@ -1097,7 +1540,7 @@
     margin: 0 0 8px;
     padding: 0;
     color: var(--muted);
-    font: 600 12.5px/1.4 var(--font-body);
+    font: 600 var(--fs-sm)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -1109,7 +1552,7 @@
   }
 
   .field label {
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     font-weight: 600;
   }
 
@@ -1143,13 +1586,13 @@
 
   .hint {
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     font-weight: 500;
   }
 
   .ferr {
     color: var(--danger);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 700;
   }
 
@@ -1166,7 +1609,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 6px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 600;
   }
 
@@ -1183,7 +1626,7 @@
     gap: 6px;
     padding: 4px 10px;
     border-radius: var(--r-pill);
-    font-size: 13px;
+    font-size: var(--fs-xs);
     font-weight: 700;
   }
 
@@ -1238,7 +1681,7 @@
     align-items: center;
     gap: 8px;
     min-height: 32px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .checklist li.done {
@@ -1247,6 +1690,19 @@
 
   .checklist li.done svg {
     color: var(--ok);
+  }
+
+  /* Each step holds both looks (done, and "Add: …"); the page script switches the class while typing. */
+  .checklist .step-done,
+  .checklist .step-todo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checklist li.done .step-todo,
+  .checklist li:not(.done) .step-done {
+    display: none;
   }
 
   .err-summary {
@@ -1260,7 +1716,7 @@
   .err-summary h2 {
     margin: 0 0 6px;
     color: var(--danger);
-    font: 700 15.5px/1.4 var(--font-body);
+    font: 700 var(--fs-lg)/1.4 var(--font-body);
   }
 
   .err-summary ul {
@@ -1281,7 +1737,7 @@
   .save-status {
     min-height: 1.4em;
     margin: 6px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .save-status.ok { color: var(--ok); }
@@ -1313,7 +1769,7 @@
   .editor-preview-mini summary {
     min-height: 44px;
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: var(--fs-md);
     font-weight: 600;
     cursor: pointer;
   }
@@ -1329,17 +1785,12 @@
   .editor-preview-h {
     margin: 4px 0 0;
     color: var(--muted);
-    font: 600 11px/1.4 var(--font-body);
+    font: 600 var(--fs-2xs)/1.4 var(--font-body);
     letter-spacing: .15em;
     text-transform: uppercase;
   }
 
   @media (min-width: 53.75rem) {
-    /* The heading lines up with the wider page: the page container's 1040 px less its 32 px sides. */
-    .pane-head.editor-wide h1 {
-      flex-basis: 976px;
-    }
-
     .editor-preview-mini {
       display: none;
     }
@@ -1390,7 +1841,7 @@
 
   .panel h1 {
     margin: 0 0 12px;
-    font-size: 28px;
+    font-size: var(--fs-title);
   }
 
   /* Tax Buddy look: section headings are 24 px, not small capitals (taxbuddy.css .section h3). */
@@ -1401,7 +1852,7 @@
   .prose .section h3 {
     margin: 0 0 8px;
     color: var(--muted);
-    font: 600 24px/1.4 var(--font-body);
+    font: 600 var(--fs-3xl)/1.4 var(--font-body);
     letter-spacing: -.02em;
   }
 
@@ -1414,7 +1865,7 @@
   .legal-meta {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .legal-short {
@@ -1427,7 +1878,7 @@
   .legal-short h2,
   .legal-toc h2 {
     margin: 0 0 8px;
-    font-size: 17px;
+    font-size: var(--fs-xl);
   }
 
   .legal-short ul,
@@ -1465,9 +1916,9 @@
 
   @media (max-width: 47.4375rem) {
     .legal-toc a {
-      display: inline-block;
-      min-height: 32px;
-      padding-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
   }
 
@@ -1478,7 +1929,7 @@
   .legal-sec h2 {
     margin: 0 0 8px;
     color: var(--muted);
-    font: 600 24px/1.4 var(--font-body);
+    font: 600 var(--fs-3xl)/1.4 var(--font-body);
     letter-spacing: -.02em;
     scroll-margin-top: 12px;
   }
@@ -1506,7 +1957,7 @@
     width: 100%;
     margin: 10px 0 0;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .legal-table th,
@@ -1564,7 +2015,7 @@
 
   .work-page-title {
     margin: 8px 0 0;
-    font-size: 22px;
+    font-size: var(--fs-title);
   }
 
   @media (max-width: 47.4375rem) {
@@ -1589,7 +2040,7 @@
 
   .work-intro h2 {
     margin: 0 0 10px;
-    font-size: 30px;
+    font-size: var(--fs-title);
     line-height: 1.12;
   }
 
@@ -1608,26 +2059,29 @@
 
   .work-stat {
     padding: 12px 10px;
-    border-radius: var(--r-md);
-    background: var(--primary-soft);
-    color: var(--on-soft);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--elev);
   }
 
   .work-stat > span {
     display: block;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
     font-weight: 600;
   }
 
   .work-stat strong {
     display: block;
     margin: 10px 0 4px;
-    font: 600 28px/1 var(--font-heading);
+    font: 600 var(--fs-3xl)/1 var(--font-heading);
   }
 
   .work-stat small {
     display: none;
-    font-size: 11px;
+    color: var(--muted);
+    font-size: var(--fs-2xs);
   }
 
   .work-people,
@@ -1657,7 +2111,8 @@
   }
 
   .work-person:hover {
-    border-color: var(--link);
+    border-color: var(--primary);
+    box-shadow: var(--elev-hover);
   }
 
   .work-person > div {
@@ -1667,13 +2122,19 @@
 
   .work-person h3 {
     margin: 0 0 6px;
-    font: 600 17px/1.3 var(--font-body);
+    font: 600 var(--fs-xl)/1.3 var(--font-body);
   }
 
   .work-person p {
-    margin: 0;
+    margin: 0 0 4px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
+  }
+
+  .work-person div > span {
+    display: block;
+    color: var(--muted);
+    font-size: var(--fs-xs);
   }
 
   .work-accountants {
@@ -1694,7 +2155,7 @@
 
   .work-panel h3 {
     margin: 0 0 14px;
-    font-size: 22px;
+    font-size: var(--fs-3xl);
   }
 
   .work-panel p {
@@ -1738,7 +2199,7 @@
   }
 
   .work-service h3 {
-    font: 600 15px/1.4 var(--font-body);
+    font: 600 var(--fs-lg)/1.4 var(--font-body);
   }
 
   .work-service .work-row.small a {
@@ -1754,7 +2215,7 @@
     border-radius: var(--r-sm);
     background: var(--surface-2);
     color: var(--text);
-    font: 600 11px/1.3 var(--font-body);
+    font: 600 var(--fs-2xs)/1.3 var(--font-body);
   }
 
   .work-status.done {
@@ -1791,7 +2252,7 @@
     display: block;
     margin-top: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .work-grid {
@@ -1814,7 +2275,7 @@
     align-items: center;
     gap: 10px;
     min-width: 150px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .work-task-status {
@@ -1836,7 +2297,7 @@
     display: grid;
     gap: 8px;
     margin: 18px 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 600;
   }
 
@@ -1886,19 +2347,19 @@
 
   .work-timeline strong {
     display: block;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .work-timeline time {
     display: block;
     margin-top: 4px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .work-timeline p {
     margin: 8px 0 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     overflow-wrap: anywhere;
   }
 
@@ -1908,12 +2369,12 @@
     border-radius: var(--r-sm);
     background: var(--danger-soft);
     color: var(--danger);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-quiet {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   /* F17 CD09: a client who has only chatted has no services yet; the line takes the list's place and spacing. */
@@ -1947,13 +2408,13 @@
   .work-files strong {
     display: block;
     overflow-wrap: anywhere;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-files small {
     display: block;
     margin-top: 4px;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
     color: var(--muted);
   }
 
@@ -1974,7 +2435,7 @@
 
   .work-field input[type="file"] {
     padding: 9px 12px;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   /* The remove step: the prototype's dialog as an in-place step, as the page has no script. */
@@ -1988,13 +2449,13 @@
 
   .work-confirm h4 {
     margin: 0 0 6px;
-    font-size: 14px;
+    font-size: var(--fs-base);
     overflow-wrap: anywhere;
   }
 
   .work-confirm p {
     margin: 0 0 10px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .work-profile-actions {
@@ -2009,13 +2470,31 @@
     margin: 0;
   }
 
+  /* Prototype: 18 px and 16 px on desktop, 12 px on phones, where the hint is left out of the bar. */
+  @media (min-width: 47.5rem) {
+    .work-profile-actions {
+      margin-top: 18px;
+      padding-top: 16px;
+    }
+  }
+
+  @media (max-width: 47.4375rem) {
+    .work-profile-actions .cta-hint {
+      display: none;
+    }
+  }
+
   .work-request {
     border-left: 3px solid var(--primary);
   }
 
   @media (min-width: 47.5rem) {
+    .work-intro {
+      margin-top: 24px;
+    }
+
     .work-intro h2 {
-      font-size: 36px;
+      font-size: var(--fs-title);
     }
 
     .work-stats {
@@ -2027,7 +2506,7 @@
     }
 
     .work-stat strong {
-      font-size: 36px;
+      font-size: var(--fs-3xl);
     }
 
     .work-stat small {
@@ -2073,7 +2552,7 @@
   /* F13 information pages (prototype infoPage: .prose .lead, .faq, .benefits). */
   .prose .lead {
     margin: 0 0 6px;
-    font-size: 17px;
+    font-size: var(--fs-xl);
   }
 
   .faq {
@@ -2089,9 +2568,10 @@
     margin: 4px 0 0;
   }
 
+  /* No box inside the page's panel: spacing separates the three benefits (prototype; unslop DEC-2/DEC-3, the owner's choice of 2026-12-17). */
   .benefits {
     display: grid;
-    gap: 10px;
+    gap: 16px 24px;
     margin: 16px 0;
     padding: 0;
     list-style: none;
@@ -2099,19 +2579,23 @@
 
   .benefits li {
     display: grid;
+    align-content: start;
     gap: 2px;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--app-bg);
   }
 
   .benefits span {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
-  /* The site bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
+  /* Prototype: three columns on desktop, one on phones. */
+  @media (min-width: 47.5rem) {
+    .benefits {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* The top bar's "For accountants" (prototype: hidden on narrow desktops, max-width 900px). */
   @media (max-width: 56.25rem) {
     .siteuser-foracc {
       display: none;
@@ -2129,7 +2613,7 @@
 
   .delete-card h2 {
     margin: 0 0 8px;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
   }
 
   .delete-card p {
@@ -2161,21 +2645,22 @@
     margin-top: 8px;
   }
 
-  /* F02 BD10: directory hero (prototype heroHTML, Tax Buddy look). */
+  /* F02 BD10: directory hero (prototype heroHTML, Tax Buddy look). Since BD22 (2026-12-17) a plain panel with one border
+     and the tokens' radius, as the prototype's "Resibo, quiet". */
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0 32px;
     padding: 22px 16px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: var(--r-lg);
     background: var(--hero);
   }
 
+  /* No max-width (F02 BD22): the one-sentence title fits on one line on wide screens instead of leaving "accountant." alone. */
   .hero h1 {
-    max-width: 610px;
     margin: 0 0 14px;
-    font-size: 31px;
+    font-size: var(--fs-title);
     line-height: 1.08;
   }
 
@@ -2183,7 +2668,7 @@
     max-width: 460px;
     margin: 0;
     color: var(--muted);
-    font-size: 15px;
+    font-size: var(--fs-lg);
     line-height: 1.65;
   }
 
@@ -2191,13 +2676,13 @@
     display: block;
     margin: 0 0 14px;
     color: var(--primary);
-    font: 600 11px/1.4 var(--font-body);
+    font: 600 var(--fs-2xs)/1.4 var(--font-body);
     letter-spacing: .15em;
     text-transform: uppercase;
   }
 
-  .hero-art {
-    display: none;
+  .hero-intro {
+    min-width: 0;
   }
 
   .hero .dir-form {
@@ -2212,53 +2697,22 @@
     gap: 8px;
     margin: 14px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   @media (min-width: 47.5rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) 210px;
       padding: 28px;
     }
 
+    /* The search sits in the introduction's panel, set apart by space only (F02 BD22). */
+    .hero .dir-form {
+      margin-top: 24px;
+    }
+
     .hero h1 {
-      font-size: clamp(34px, 4vw, 46px);
+      font-size: var(--fs-title);
       line-height: 1.06;
-    }
-
-    .hero-art {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: center;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 60px 60px 12px 12px;
-      background: var(--hero-art);
-      color: var(--text);
-      text-align: center;
-    }
-
-    .hero-art svg {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 10px;
-      color: var(--primary);
-    }
-
-    .hero-art p {
-      margin: 0;
-      font: 600 20px/1.2 var(--font-heading);
-      letter-spacing: -.02em;
-    }
-
-    .hero-art span {
-      display: block;
-      margin-top: 10px;
-      color: var(--muted);
-      font: 600 9px/1.5 var(--font-body);
-      letter-spacing: .1em;
-      text-transform: uppercase;
     }
   }
 
@@ -2270,7 +2724,7 @@
     flex-direction: column;
     padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     background: var(--surface);
     transition: border-color .15s;
   }
@@ -2278,6 +2732,11 @@
   .card:hover,
   .card:focus-within {
     border-color: var(--primary);
+  }
+
+  /* Prototype a.card:hover: the card lifts with the hover shadow. */
+  .card:hover {
+    box-shadow: var(--elev-hover);
   }
 
   @media (min-width: 47.5rem) {
@@ -2300,13 +2759,13 @@
 
   .card h3 {
     margin: 0;
-    font: 600 17px/1.25 var(--font-body);
+    font: 600 var(--fs-xl)/1.25 var(--font-body);
     letter-spacing: -.025em;
   }
 
   .card .sub {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card .facts {
@@ -2317,7 +2776,7 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card .facts span {
@@ -2335,13 +2794,13 @@
   .card .tag {
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: var(--fs-2xs);
   }
 
   .card .clamp-2 {
     margin-top: 12px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     line-height: 1.65;
   }
 
@@ -2356,7 +2815,7 @@
   .card-foot::before {
     content: "Read their story";
     color: var(--muted);
-    font: 500 12px/1.5 var(--font-heading);
+    font: 500 var(--fs-xs)/1.5 var(--font-heading);
   }
 
   .card-link {
@@ -2364,7 +2823,7 @@
     align-items: center;
     gap: 2px;
     color: var(--primary);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
   }
 
@@ -2375,7 +2834,7 @@
     gap: 8px;
     margin: 4px 0 16px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .crumbs a {
@@ -2395,7 +2854,7 @@
   .profile-main {
     padding: 20px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     background: var(--surface);
   }
 
@@ -2409,7 +2868,7 @@
 
   .profile-head h1 {
     margin: 0;
-    font-size: 34px;
+    font-size: var(--fs-title);
     line-height: 1.2;
   }
 
@@ -2433,11 +2892,11 @@
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: var(--app-bg);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .facts-row strong {
-    font: 700 16px/1 var(--font-heading);
+    font: 700 var(--fs-lg)/1 var(--font-heading);
   }
 
   .profile-main .section {
@@ -2450,7 +2909,7 @@
 
   .section-title {
     margin: 0 0 8px;
-    font-size: 24px;
+    font-size: var(--fs-3xl);
     letter-spacing: -.02em;
   }
 
@@ -2493,7 +2952,7 @@
     padding: 24px;
     border: 1px solid var(--border);
     border-top: 3px solid var(--primary);
-    border-radius: 10px;
+    border-radius: var(--r-lg);
     background: var(--surface);
     box-shadow: var(--elev);
   }
@@ -2501,7 +2960,7 @@
   .aside-card h2 {
     margin: 18px 0 8px;
     color: var(--muted);
-    font: 600 12px/1.4 var(--font-body);
+    font: 600 var(--fs-xs)/1.4 var(--font-body);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -2509,7 +2968,7 @@
   .cta-hint {
     margin: 8px 0 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .contact li {
@@ -2519,26 +2978,42 @@
     overflow-wrap: anywhere;
   }
 
+  /* Phones: each contact row is 44 px tall and its email, phone or website link fills that height (unslop KR-3).
+     The site links these since F01; the prototype shows them as text. */
+  @media (max-width: 47.4375rem) {
+    .contact {
+      gap: 0;
+    }
+
+    .contact li {
+      min-height: 44px;
+    }
+
+    .contact a {
+      display: inline-flex;
+      align-self: stretch;
+      align-items: center;
+    }
+  }
+
   .profile-aside .note {
     margin: 0;
     background: var(--surface);
     border: 1px solid var(--border);
   }
 
-  /* Phones: the prototype keeps the Message action in a bar under the content (phoneShell footer). */
+  /* Phones: the prototype keeps the Message action in a bar under the content (phoneShell footer), which never covers
+     the page. Sticky at the end of the page's main area: it stays at the bottom of the window while reading, and at the
+     end it takes its own place, so the last section and the footer's links are never under it. Full width: it reaches
+     past the container's 16 px sides and the main area's 24 px bottom padding. */
   .phone-cta {
-    position: fixed;
-    right: 0;
+    position: sticky;
     bottom: 0;
-    left: 0;
     z-index: 20;
+    margin: 16px -16px -24px;
     padding: 10px 16px;
     background: var(--surface);
     border-top: 1px solid var(--border);
-  }
-
-  body:has(.phone-cta) {
-    padding-bottom: 72px;
   }
 
   .aside-cta {
@@ -2675,7 +3150,7 @@
     border-radius: 6px;
     background: var(--surface);
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-sm);
     cursor: pointer;
   }
 
@@ -2695,7 +3170,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--surface-2);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
   }
 
   .clamp-2 {
@@ -2716,7 +3191,7 @@
     border-radius: var(--r-pill);
     background: var(--primary);
     color: var(--on-primary);
-    font-size: 11.5px;
+    font-size: var(--fs-2xs);
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -2775,7 +3250,7 @@
     min-width: 0;
     margin: 0;
     overflow: hidden;
-    font-size: 20px;
+    font-size: var(--fs-2xl);
     line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -2904,7 +3379,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -2915,7 +3390,7 @@
 
   .time {
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -2932,7 +3407,7 @@
     border-radius: var(--r-pill);
     background: var(--surface-2);
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .msg {
@@ -2953,7 +3428,7 @@
   .bubble {
     padding: 9px 13px;
     border-radius: 16px;
-    font-size: 14.5px;
+    font-size: var(--fs-base);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -2983,7 +3458,7 @@
     gap: 4px;
     margin: 3px 4px 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .msg-meta .err,
@@ -3014,7 +3489,7 @@
   .thread-intro {
     padding: 20px 8px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
     text-align: center;
   }
 
@@ -3034,7 +3509,7 @@
     height: auto;
     padding: 6px 10px;
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-sm);
     text-align: left;
     white-space: normal;
   }
@@ -3075,7 +3550,7 @@
     justify-content: space-between;
     gap: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .composer-meta .count.over {
@@ -3091,7 +3566,7 @@
     gap: 6px;
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   /* F02 BD17 (chosen 2026-12-03; prototype .opt-more and .thread-menu): the conversation's More menu, at the right of
@@ -3128,7 +3603,7 @@
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: var(--surface);
-    box-shadow: var(--elev-hover);
+    box-shadow: var(--shadow);
   }
 
   .thread-menu-list a,
@@ -3143,7 +3618,7 @@
     background: none;
     color: var(--text);
     font: inherit;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-align: left;
     text-decoration: none;
     white-space: nowrap;
@@ -3242,7 +3717,7 @@ main:has(> .panes) {
 
   .pf p {
     margin: 6px 0 0;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .pf .pf-result {
@@ -3258,13 +3733,13 @@ main:has(> .panes) {
     align-items: center;
     gap: 6px;
     margin: 8px 0 0;
-    font-size: 13.5px;
+    font-size: var(--fs-md);
   }
 
   .stars {
     display: inline-flex;
     gap: 1px;
-    font-size: 15px;
+    font-size: var(--fs-lg);
     line-height: 1;
   }
 
@@ -3276,6 +3751,12 @@ main:has(> .panes) {
     color: var(--primary);
   }
 
+  /* Stars come from the icon set (unslop ST-1), filled to read as the solid star they replace. */
+  .stars svg,
+  .starbtn svg {
+    fill: currentColor;
+  }
+
   .rating-link {
     display: inline-flex;
     flex-wrap: wrap;
@@ -3283,7 +3764,7 @@ main:has(> .panes) {
     gap: 6px;
     min-height: 28px;
     color: var(--text);
-    font-size: 13.5px;
+    font-size: var(--fs-md);
     text-decoration: none;
   }
 
@@ -3316,7 +3797,7 @@ main:has(> .panes) {
     gap: 8px;
     margin: 0 0 12px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .sortctl {
@@ -3324,7 +3805,7 @@ main:has(> .panes) {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: var(--fs-md);
   }
 
   .sortlink {
@@ -3360,7 +3841,7 @@ main:has(> .panes) {
   }
 
   .rev-avg {
-    font: 700 26px/1 var(--font-heading);
+    font: 700 var(--fs-4xl)/1 var(--font-heading);
   }
 
   .revs {
@@ -3391,7 +3872,7 @@ main:has(> .panes) {
   .rev-top .time {
     margin-left: auto;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     white-space: nowrap;
   }
 
@@ -3404,7 +3885,7 @@ main:has(> .panes) {
     padding: 10px 12px;
     border-radius: var(--r-sm);
     background: var(--surface-2);
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 
   .rev-reply textarea {
@@ -3498,7 +3979,7 @@ main:has(> .panes) {
     gap: 8px;
     margin-top: 16px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--fs-md);
   }
 
   .pager-row {
@@ -3526,7 +4007,7 @@ main:has(> .panes) {
     padding: 0 6px;
     border-radius: var(--r-pill);
     color: var(--text);
-    font-size: 14px;
+    font-size: var(--fs-base);
     font-weight: 600;
     text-decoration: none;
   }
@@ -3623,7 +4104,7 @@ main:has(> .panes) {
     align-items: center;
     min-height: 40px;
     padding: 0 12px;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
   }
 
   .chip.reason input {
@@ -3646,6 +4127,14 @@ main:has(> .panes) {
     outline-offset: 2px;
   }
 
+  /* Prototype .device.phone .chip: phone controls are at least 44 px (unslop KR-3). */
+  @media (max-width: 47.4375rem) {
+    .chip,
+    .chip.reason {
+      min-height: 44px;
+    }
+  }
+
   .report-about {
     margin: 12px 0 0;
     font-weight: 600;
@@ -3653,7 +4142,7 @@ main:has(> .panes) {
 
   .report-row {
     margin: 14px 0 0;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .report-row .linkbtn,
@@ -3664,7 +4153,7 @@ main:has(> .panes) {
   .rev-report {
     display: inline-block;
     margin-top: 8px;
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
   }
 
   .blocked-note .err {
@@ -3699,12 +4188,12 @@ main:has(> .panes) {
     padding: 20px 20px 24px;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
     background: var(--surface);
-    box-shadow: var(--elev);
+    box-shadow: var(--shadow);
   }
 
   .sheet h2 {
     margin: 8px 0;
-    font-size: 19px;
+    font-size: var(--fs-xl);
   }
 
   .sheet p {
@@ -3750,7 +4239,7 @@ main:has(> .panes) {
   .state h2 {
     margin: 12px 0 6px;
     color: var(--text);
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .state p {
@@ -3764,12 +4253,8 @@ main:has(> .panes) {
     gap: 12px;
   }
 
-  .info-state .state {
-    padding-bottom: 8px;
-  }
-
   /* Phones: info pages, the error and not-found pages and the review page have no panel, and their title is in the app
-     bar (prototype phoneScreen), so the page's h1 is for screen readers only. */
+     bar (prototype phoneScreen). */
   @media (max-width: 47.4375rem) {
     .narrow > .panel.prose,
     .narrow > .panel.titled {
@@ -3778,16 +4263,6 @@ main:has(> .panes) {
       border: 0;
       background: none;
       box-shadow: none;
-    }
-
-    .narrow > .panel.prose > h1,
-    .narrow > .panel.titled > h1 {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
   }
 
@@ -3798,11 +4273,18 @@ main:has(> .panes) {
   }
 
   .center-col h2 {
-    font-size: 20px;
+    font-size: var(--fs-2xl);
   }
 
   .banner.inline {
     margin-top: 14px;
+  }
+
+  /* The prototype's class name "inline" is also a Tailwind utility (display: inline), and utilities win over this layer.
+     Until 2026-12-07 the sign-in banners lost their box for it: the icon sat alone above the words (found in F19).
+     An important declaration in this layer wins over the utility. */
+  .banner.inline:not([hidden]) {
+    display: flex !important;
   }
 
   /* Directory heading and results line (taxbuddy.css .directory-heading). */
@@ -3812,13 +4294,13 @@ main:has(> .panes) {
 
   .directory-heading h2 {
     margin: 0;
-    font-size: 25px;
+    font-size: var(--fs-3xl);
   }
 
   .directory-heading p {
     margin: 4px 0 0;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .card {
@@ -3842,6 +4324,15 @@ main:has(> .panes) {
 
   .how-toggle > summary::-webkit-details-marker {
     display: none;
+  }
+
+  /* The disclosure shows its state: the chevron turns down when open (prototype; unslop J-12, the owner's choice of 2026-12-17). */
+  .how-toggle > summary svg {
+    transition: transform 140ms ease-out;
+  }
+
+  .how-toggle[open] > summary svg {
+    transform: rotate(90deg);
   }
 
   .steps {
@@ -3874,23 +4365,26 @@ main:has(> .panes) {
     border-radius: 50%;
     background: var(--primary-soft);
     color: var(--primary);
-    font: 700 13px/1 var(--font-heading);
+    font: 700 var(--fs-sm)/1 var(--font-heading);
   }
 
   .steps strong {
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .steps span {
     margin-top: 6px;
     color: var(--text);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     line-height: 1.7;
   }
 
+  /* No frame (F02 BD22): the editor's generic .row rule would otherwise draw one, which the prototype doesn't have. */
   .steps.row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    border: 0;
+    background: none;
   }
 
   .how {
@@ -3901,7 +4395,7 @@ main:has(> .panes) {
 
   .how h2 {
     margin: 0 0 4px;
-    font-size: 30px;
+    font-size: var(--fs-4xl);
   }
 
   /* The profile's action bar on phones carries the hint or note too (profileAction in the phone footer). */
@@ -3911,10 +4405,6 @@ main:has(> .panes) {
 
   .phone-cta .note {
     margin: 0;
-  }
-
-  body:has(.phone-cta) {
-    padding-bottom: 104px;
   }
 
   /* Phones: no profile card, and Contact is a plain section (profileBodyHTML phone branch). */
@@ -3931,13 +4421,13 @@ main:has(> .panes) {
     .aside-card h2 {
       margin: 22px 0 8px;
       color: var(--text);
-      font: 600 24px/1.2 var(--font-heading);
+      font: 600 var(--fs-3xl)/1.2 var(--font-heading);
       letter-spacing: -.02em;
       text-transform: none;
     }
 
     .meta-row {
-      font-size: 13px;
+      font-size: var(--fs-sm);
     }
 
     /* The editor's Save sits in a bar at the bottom (prototype phone footer), still inside the form. */
@@ -3959,11 +4449,11 @@ main:has(> .panes) {
     }
 
     .directory-heading h2 {
-      font-size: 28px;
+      font-size: var(--fs-4xl);
     }
 
     .directory-heading p {
-      font-size: 14px;
+      font-size: var(--fs-base);
     }
 
     body:has(.phone-cta) {
@@ -3988,15 +4478,16 @@ main:has(> .panes) {
   }
 
   .pane-detail .pane-head h1 {
-    font-size: 18px;
+    font-size: var(--fs-xl);
   }
 
   .appbar .brand {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
     color: var(--text);
-    font: 700 25px/1 var(--font-heading);
+    font: 700 var(--fs-3xl)/1 var(--font-heading);
     text-decoration: none;
   }
 }
@@ -4118,5 +4609,367 @@ main:has(> .panes) {
     opacity: .3;
     pointer-events: none;
     transition: opacity .15s;
+  }
+}
+
+/* The prototype's toast (index.html .toast), for results that land on another page (NoticeToast, Services/Notice): a
+   dark line above the phone tab bar, or near the bottom on wide screens. It fades after 4 seconds, as the prototype's
+   timer does, without script. */
+@layer components {
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    z-index: 55;
+    max-width: calc(100% - 32px);
+    padding: 10px 16px;
+    font-size: var(--fs-md);
+    color: var(--surface);
+    background: var(--text);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow);
+    transform: translateX(-50%);
+    animation: toast-out 0.3s ease 4s forwards;
+    pointer-events: none;
+  }
+
+  @media (min-width: 47.5rem) {
+    .toast {
+      bottom: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      animation-duration: 1ms;
+    }
+  }
+
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/* Chat: on phones the conversation's own header is for screen readers only and the app bar carries the name link, so
+   the header shows the plain name instead of a link no one can see (no hidden tab stop). */
+@layer components {
+  .pane-detail .pane-head .title-plain {
+    display: none;
+  }
+
+  @media (max-width: 47.4375rem) {
+    .pane-detail .pane-head .title-link {
+      display: none;
+    }
+
+    .pane-detail .pane-head .title-plain {
+      display: inline;
+    }
+  }
+}
+
+@layer components {
+  /* F20 accountant dashboard (prototype dashB; taxbuddy.css .dash-*, .opt-count): number tiles that jump to their
+     section, then the listing, requests, services, messages and reviews as work panels. Phones first; from 760 px the
+     prototype's desktop sizes, and the four tiles in one row from 860 px. */
+  .dash-sub {
+    max-width: 760px;
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: var(--fs-base);
+  }
+
+  .dash-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 20px;
+  }
+
+  a.dash-tile {
+    border: 1px solid transparent;
+    text-decoration: none;
+  }
+
+  a.dash-tile:hover {
+    border-color: var(--primary);
+  }
+
+  /* Other pages hide a tile's line on phones; here it says what each number counts (prototype phone). */
+  .dash-tiles .work-stat small {
+    display: block;
+  }
+
+  .dash-section h2 {
+    margin: 0 0 12px;
+    font-size: var(--fs-2xl);
+  }
+
+  .dash-listing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    max-width: 760px;
+    margin: 0 0 10px;
+    font-size: var(--fs-base);
+  }
+
+  .dash-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dash-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .dash-meter .meter {
+    width: 96px;
+    margin: 0;
+  }
+
+  .dash-section .work-quiet {
+    margin: 0;
+  }
+
+  .dash-section .dash-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 8px;
+    font-size: var(--fs-lg);
+  }
+
+  .dash-section .dash-group:first-of-type {
+    margin-top: 0;
+  }
+
+  .opt-count {
+    min-width: 20px;
+    padding: 1px 7px;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .dash-rows {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dash-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-height: 56px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--app-bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  a.dash-row:hover {
+    border-color: var(--primary);
+  }
+
+  .dash-row-text {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .dash-row-text strong {
+    display: block;
+    font-size: var(--fs-base);
+  }
+
+  .dash-row-text small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  /* F21 (2026-12-18; prototype taxbuddy.css): what changed in a client's services since their last visit. */
+  .work-new {
+    margin: 0 0 20px;
+  }
+
+  .work-new h2 {
+    margin: 0 0 10px;
+    font-size: var(--fs-xl);
+  }
+
+  .work-new .dash-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-new .dash-row {
+    flex-wrap: nowrap;
+  }
+
+  .work-new .dash-row-text {
+    min-width: 0;
+  }
+
+  .work-new .dash-row-text small.work-new-text {
+    overflow: hidden;
+    color: var(--text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Accept, Decline and View request: a line of their own on phones (prototype phone). */
+  .dash-row .actions {
+    flex-basis: 100%;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .dash-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 8px 0 0;
+    font-size: var(--fs-base);
+  }
+
+  .dash-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* A title with no breadcrumb above it: the dashboard, and since F02 BD29 the Clients or My accountants list. F02 BD33
+     (2026-12-18; prototype taxbuddy.css): every desktop page's title stands on the page the same way, above its panel or
+     column; About, For accountants and Help put each section in its own card; the updated-terms card lines up under its
+     title. Phones keep the plain text, with the title in the app bar. */
+  @media (min-width: 47.5rem) {
+    .workspace > .work-page-title:first-child,
+    :is(.narrow, .single-inner) > .work-page-title:first-child {
+      margin-top: 28px;
+    }
+
+    .single-inner > .work-page-title:first-child {
+      margin-bottom: 16px;
+    }
+
+    .info > .lead {
+      margin: 8px 0 4px;
+      color: var(--muted);
+    }
+
+    .info > :is(.section, .benefits, .faq) {
+      margin: 16px 0 0;
+      padding: 22px 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      box-shadow: var(--elev);
+    }
+
+    .info > .faq > dt:first-child {
+      margin-top: 0;
+    }
+
+    .info > :is(.actions, .note) {
+      margin-top: 20px;
+    }
+
+    .single-inner > .work-page-title + .center-col {
+      margin-left: 0;
+    }
+
+    .dash-sub {
+      margin-top: 6px;
+    }
+
+    .dash-section h2 {
+      font-size: var(--fs-3xl);
+    }
+
+    .dash-row-text {
+      min-width: 160px;
+    }
+
+    .dash-row .actions {
+      flex-basis: auto;
+    }
+  }
+
+  @media (min-width: 53.75rem) {
+    .dash-tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+@layer components {
+  /*
+    F02 BD24 motion (prototype taxbuddy.css "Motion (BD24)"; the owner's choice of 2026-12-17, an exception to unslop
+    KR-15): the page's content rises in on every page load, and the page script replays it after an enhanced move to
+    another page. Cards and tiles follow 60 ms apart, all in by 300 ms. The navigation, the bars and the footer don't
+    move. backwards, not both: once played, no transform is left behind to trap fixed overlays inside the page.
+  */
+  @keyframes tb-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #main.enter > *,
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > * {
+      animation: tb-rise .6s var(--ease) backwards;
+    }
+
+    #main.enter > :nth-child(2),
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+
+    #main.enter > :nth-child(3),
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(3) {
+      animation-delay: 120ms;
+    }
+
+    #main.enter > :nth-child(4),
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(4) {
+      animation-delay: 180ms;
+    }
+
+    #main.enter > :nth-child(5),
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(5) {
+      animation-delay: 240ms;
+    }
+
+    #main.enter > :nth-child(n+6),
+    #main.enter :is(.panes, .single-inner, .workspace, .narrow, .cards, .work-stats, .work-grid, .profile-grid) > :nth-child(n+6) {
+      animation-delay: 300ms;
+    }
+
+    /* The theme switch reveals the new theme as a circle from the switch (page script); the browser's own cross-fade
+       is turned off so only the circle shows. */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
   }
 }

@@ -31,7 +31,7 @@ public sealed class MicrosoftSignInTests(EmptyAppFixture app) : IClassFixture<Em
         var fields = HiddenFields(register, "How will you use Tax Buddy?");
         fields["Form.Role"] = AccountRoles.ValueOf(AccountRole.Client);
         fields["Form.Agree"] = "true";
-        Assert.Equal("/", Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
+        Assert.Equal("/?notice=signed-in", Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
 
         Assert.Contains("Client · Signed in with Microsoft", await client.GetHtmlAsync("/account"));
         Assert.Contains("Your Tax Buddy sign-in. Your Microsoft account itself is not affected.", await client.GetHtmlAsync("/account/delete"));

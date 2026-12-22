@@ -33,7 +33,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var person = await RegisterAsync(AccountRole.Client, "Fe Santos");
         var tab = await OpenAsync(person.Session, "/account");
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, AccountEndpoints.SignOutPath, () => Form(Token(tab.Html))), "/");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, AccountEndpoints.SignOutPath, () => Form(Token(tab.Html))), "/?notice=signed-out");
     }
 
     [DatabaseFact]
@@ -50,7 +50,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         fields["Form.Role"] = AccountRoles.ValueOf(AccountRole.Client);
         fields["Form.Agree"] = "true";
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, AccountEndpoints.RegisterPath, () => new FormUrlEncodedContent(fields)), "/terms");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, AccountEndpoints.RegisterPath, () => new FormUrlEncodedContent(fields)), "/terms?notice=signed-in");
         await using var db = app.Schema.CreateContext();
         Assert.Equal(1, await db.Users.CountAsync(u => u.Email == email));
     }
@@ -69,7 +69,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var fields = HiddenFields(tab.Html, "We've updated our terms");
         fields["Form.Agree"] = "true";
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, TermsAgreement.AgreePath, () => new FormUrlEncodedContent(fields)), "/chats");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, TermsAgreement.AgreePath, () => new FormUrlEncodedContent(fields)), "/chats?notice=agreed");
         await using var after = app.Schema.CreateContext();
         Assert.Equal(LegalText.CurrentVersion, (await after.Users.SingleAsync(u => u.Id == person.Id)).AgreedTermsVersion);
     }
@@ -110,7 +110,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         const string editor = "/account/profile";
         var person = await RegisterAsync(AccountRole.Accountant, "Andrea Lim");
         var tab = await OpenAsync(person.Session, editor);
-        var fields = HiddenFields(tab.Html, """<div class="checklist">""");
+        var fields = HiddenFields(tab.Html, """<div class="checklist" data-checklist""");
         fields["Form.DisplayName"] = "Andrea Lim";
         fields["Form.Title"] = "Certified Public Accountant";
         fields["Form.City"] = "Makati City";
@@ -191,7 +191,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var values = HiddenFields(tab.Html, "Reports go to the Tax Buddy team");
         values["Form.Reason"] = "FakeOrMisleading";
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, address, () => new FormUrlEncodedContent(values)), $"/accountants/{profile}?reported=profile");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, address, () => new FormUrlEncodedContent(values)), $"/accountants/{profile}?notice=report-sent");
         await using var db = app.Schema.CreateContext();
         Assert.Equal(1, await db.Reports.CountAsync(r => r.ReporterAccountId == client.Id && r.ProfileId == profile));
     }
@@ -206,7 +206,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var tab = await OpenAsync(client.Session, address);
         var values = HiddenFields(tab.Html, "Reports go to the Tax Buddy team");
         values["Form.Reason"] = "FakeOrMisleading";
-        await AssertBothGoAsync([await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values))], $"/accountants/{profile}?reported=profile");
+        await AssertBothGoAsync([await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values))], $"/accountants/{profile}?notice=report-sent");
 
         values["Form.Reason"] = "SpamOrScam";
         var other = await SendAsync(tab.Cookies, HttpMethod.Post, address, new FormUrlEncodedContent(values));
@@ -225,7 +225,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var tab = await OpenAsync(client.Session, $"/accountants/{profile}");
 
         await AssertBothGoAsync(await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "work-profile-actions"))),
-            $"/accountants/{profile}?saved=added");
+            $"/accountants/{profile}?notice=added");
         await using var db = app.Schema.CreateContext();
         Assert.Equal(1, await db.SavedAccountants.CountAsync(s => s.ClientAccountId == client.Id));
     }
@@ -237,10 +237,10 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var client = await RegisterAsync(AccountRole.Client, "Olive Reyes");
         var added = await OpenAsync(client.Session, $"/accountants/{profile}");
         await AssertBothGoAsync([await SendAsync(added.Cookies, HttpMethod.Post, WorkEndpoints.SavedPath, new FormUrlEncodedContent(HiddenFields(added.Html, "work-profile-actions")))],
-            $"/accountants/{profile}?saved=added");
+            $"/accountants/{profile}?notice=added");
         var tab = await OpenAsync(client.Session, "/workspace");
 
-        var answers = await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "No services requested yet.")));
+        var answers = await PostTwiceAsync(tab, WorkEndpoints.SavedPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "work-accountants")));
 
         var first = await AnswerAsync(answers[0]);
         Assert.StartsWith("/workspace", first);
@@ -292,7 +292,7 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
         var (accountant, _) = await ListedAccountantAsync();
         var tab = await OpenAsync(accountant.Session, "/account");
 
-        await AssertBothGoAsync(await PostTwiceAsync(tab, EmailPreferences.EndpointPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "Email notifications: On"))), "/account");
+        await AssertBothGoAsync(await PostTwiceAsync(tab, EmailPreferences.EndpointPath, () => new FormUrlEncodedContent(HiddenFields(tab.Html, "Email notifications: On"))), "/account?notice=emails-off");
         await using var db = app.Schema.CreateContext();
         Assert.False((await db.Users.SingleAsync(u => u.Id == accountant.Id)).EmailNotifications);
     }
@@ -454,20 +454,11 @@ public sealed class RepeatedPostTests(EmptyAppFixture app) : IClassFixture<Empty
 
     private async Task<Person> RegisterAsync(AccountRole role, string name)
     {
-        var client = app.Factory.CreateHttpsClient();
         var key = Guid.NewGuid().ToString("N");
         var email = $"{key}@example.test";
-        Assert.Equal(HttpStatusCode.NoContent, (await client.GetAsync(TestExternalSignIn.Address(key, email, name))).StatusCode);
-        await client.GetAsync(AccountEndpoints.CallbackPath + "?returnUrl=%2Fterms");
-        var page = await client.GetHtmlAsync(AccountEndpoints.RegisterPageAddress("/terms"));
-        var fields = HiddenFields(page, "How will you use Tax Buddy?");
-        fields["Form.Role"] = AccountRoles.ValueOf(role);
-        fields["Form.Agree"] = "true";
-        var registered = await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields));
-        Assert.Equal("/terms", Target(registered));
+        var session = await TestAccounts.RegisterAsync(app.Factory.CreateHttpsClient(), role, name, email, key: key);
         await using var db = app.Schema.CreateContext();
-        var id = (await db.Users.SingleAsync(u => u.Email == email)).Id;
-        return new Person(id, Cookies(registered).Single(c => c.StartsWith(SessionCookie, StringComparison.Ordinal)), key, email, name);
+        return new Person((await db.Users.SingleAsync(u => u.Email == email)).Id, session, key, email, name);
     }
 
     /// <summary>A returning sign-in, whose session carries the version the database holds; returns the new session cookie.</summary>

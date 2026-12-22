@@ -10,7 +10,7 @@
    neither has blocked the other, opens too, with no services yet. Anyone else gets "not available". *@
 
 <SeoHead Title="Client services · Tax Buddy" Description="A client's services on Tax Buddy." CanonicalPath="@($"/clients/{ClientId}")" />
-<PhoneBar Title="Client services" Back="/workspace" />
+<PhoneBar Title="Client services" Back="@(viewer is null ? "/" : "/workspace")" />
 <WorkFrame Title="Client services" Accountant="@WorkService.IsAccountant(viewer)">
     @if (viewer is null)
     {
@@ -20,7 +20,9 @@
     }
     else if (failed)
     {
-        <StateMessage IconName="alert" Title="Could not load your workspace" Text="Try again. Your work has not been changed." />
+        <StateMessage IconName="alert" Title="Could not load your workspace" Text="Try again. Your work has not been changed.">
+            <a class="btn btn-primary" href="@($"/clients/{ClientId}")">Try again</a>
+        </StateMessage>
     }
     else if (view is null)
     {
@@ -117,6 +119,7 @@
         catch (DataUnavailableException)
         {
             failed = true;
+            HttpContext!.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
         }
     }
 

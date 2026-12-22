@@ -66,7 +66,7 @@ public static class EmailPreferenceEndpoints
             }
 
             await preferences.SetAsync(account, on == "true");
-            return Results.LocalRedirect(LocalAddress.OrHome(returnUrl));
+            return Results.LocalRedirect(Notice.Add(LocalAddress.OrHome(returnUrl), on == "true" ? Notice.EmailsOn : Notice.EmailsOff));
         });
         return endpoints;
     }

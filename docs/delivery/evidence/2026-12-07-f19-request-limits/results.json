@@ -1,0 +1,478 @@
+{
+ "browser": "Edg/158.0.4370.61",
+ "base": "http://localhost:5290",
+ "checks": [
+  {
+   "name": "directory",
+   "width": 390,
+   "scheme": "light",
+   "status": 429,
+   "file": "directory-390-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": null,
+   "state": {
+    "title": "You're searching quickly",
+    "text": "Wait a moment and try again.",
+    "box": {
+     "x": 16,
+     "y": 763,
+     "w": 343,
+     "h": 267
+    },
+    "again": {
+     "text": "Try again",
+     "href": "/?q=tax",
+     "box": {
+      "x": 139,
+      "y": 946,
+      "w": 97,
+      "h": 44
+     }
+    }
+   },
+   "search": "tax",
+   "button": null
+  },
+  {
+   "name": "directory",
+   "width": 390,
+   "scheme": "dark",
+   "status": 429,
+   "file": "directory-390-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": null,
+   "state": {
+    "title": "You're searching quickly",
+    "text": "Wait a moment and try again.",
+    "box": {
+     "x": 16,
+     "y": 763,
+     "w": 343,
+     "h": 267
+    },
+    "again": {
+     "text": "Try again",
+     "href": "/?q=tax",
+     "box": {
+      "x": 139,
+      "y": 946,
+      "w": 97,
+      "h": 44
+     }
+    }
+   },
+   "search": "tax",
+   "button": null
+  },
+  {
+   "name": "directory",
+   "width": 1440,
+   "scheme": "light",
+   "status": 429,
+   "file": "directory-1440-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": null,
+   "state": {
+    "title": "You're searching quickly",
+    "text": "Wait a moment and try again.",
+    "box": {
+     "x": 225,
+     "y": 689,
+     "w": 976,
+     "h": 267
+    },
+    "again": {
+     "text": "Try again",
+     "href": "/?q=tax",
+     "box": {
+      "x": 664,
+      "y": 871,
+      "w": 97,
+      "h": 44
+     }
+    }
+   },
+   "search": "tax",
+   "button": null
+  },
+  {
+   "name": "directory",
+   "width": 1440,
+   "scheme": "dark",
+   "status": 429,
+   "file": "directory-1440-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": null,
+   "state": {
+    "title": "You're searching quickly",
+    "text": "Wait a moment and try again.",
+    "box": {
+     "x": 225,
+     "y": 689,
+     "w": 976,
+     "h": 267
+    },
+    "again": {
+     "text": "Try again",
+     "href": "/?q=tax",
+     "box": {
+      "x": 664,
+      "y": 871,
+      "w": 97,
+      "h": 44
+     }
+    }
+   },
+   "search": "tax",
+   "button": null
+  },
+  {
+   "name": "signin-wait",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "file": "signin-wait-390-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": {
+    "cls": "banner warn inline",
+    "role": "alert",
+    "text": "Too many sign-in attempts. Wait a moment and try again.",
+    "box": {
+     "x": 16,
+     "y": 262,
+     "w": 358,
+     "h": 64
+    },
+    "icon": {
+     "x": 31,
+     "y": 274,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 59,
+     "y": 273,
+     "w": 300,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(116, 80, 16)",
+    "background": "rgb(250, 238, 212)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 16,
+    "y": 341,
+    "w": 358,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-wait",
+   "width": 390,
+   "scheme": "dark",
+   "status": 200,
+   "file": "signin-wait-390-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": {
+    "cls": "banner warn inline",
+    "role": "alert",
+    "text": "Too many sign-in attempts. Wait a moment and try again.",
+    "box": {
+     "x": 16,
+     "y": 262,
+     "w": 358,
+     "h": 64
+    },
+    "icon": {
+     "x": 31,
+     "y": 274,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 59,
+     "y": 273,
+     "w": 300,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(236, 204, 141)",
+    "background": "rgb(61, 50, 28)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 16,
+    "y": 341,
+    "w": 358,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-wait",
+   "width": 1440,
+   "scheme": "light",
+   "status": 200,
+   "file": "signin-wait-1440-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": {
+    "cls": "banner warn inline",
+    "role": "alert",
+    "text": "Too many sign-in attempts. Wait a moment and try again.",
+    "box": {
+     "x": 543,
+     "y": 339,
+     "w": 354,
+     "h": 64
+    },
+    "icon": {
+     "x": 558,
+     "y": 351,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 586,
+     "y": 350,
+     "w": 296,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(116, 80, 16)",
+    "background": "rgb(250, 238, 212)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 543,
+    "y": 418,
+    "w": 354,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-wait",
+   "width": 1440,
+   "scheme": "dark",
+   "status": 200,
+   "file": "signin-wait-1440-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": {
+    "cls": "banner warn inline",
+    "role": "alert",
+    "text": "Too many sign-in attempts. Wait a moment and try again.",
+    "box": {
+     "x": 543,
+     "y": 339,
+     "w": 354,
+     "h": 64
+    },
+    "icon": {
+     "x": 558,
+     "y": 351,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 586,
+     "y": 350,
+     "w": 296,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(236, 204, 141)",
+    "background": "rgb(61, 50, 28)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 543,
+    "y": 418,
+    "w": 354,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-failed",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "file": "signin-failed-390-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": {
+    "cls": "banner danger inline",
+    "role": "alert",
+    "text": "We couldn't sign you in with Google. Please try again.",
+    "box": {
+     "x": 16,
+     "y": 262,
+     "w": 358,
+     "h": 64
+    },
+    "icon": {
+     "x": 31,
+     "y": 274,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 59,
+     "y": 273,
+     "w": 300,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(30, 51, 44)",
+    "background": "rgb(252, 235, 233)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 16,
+    "y": 341,
+    "w": 358,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-failed",
+   "width": 390,
+   "scheme": "dark",
+   "status": 200,
+   "file": "signin-failed-390-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": {
+    "cls": "banner danger inline",
+    "role": "alert",
+    "text": "We couldn't sign you in with Google. Please try again.",
+    "box": {
+     "x": 16,
+     "y": 262,
+     "w": 358,
+     "h": 64
+    },
+    "icon": {
+     "x": 31,
+     "y": 274,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 59,
+     "y": 273,
+     "w": 300,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(238, 241, 231)",
+    "background": "rgb(64, 37, 31)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 16,
+    "y": 341,
+    "w": 358,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-failed",
+   "width": 1440,
+   "scheme": "light",
+   "status": 200,
+   "file": "signin-failed-1440-light.png",
+   "overflowX": 0,
+   "bg": "rgb(247, 247, 242)",
+   "banner": {
+    "cls": "banner danger inline",
+    "role": "alert",
+    "text": "We couldn't sign you in with Google. Please try again.",
+    "box": {
+     "x": 543,
+     "y": 339,
+     "w": 354,
+     "h": 64
+    },
+    "icon": {
+     "x": 558,
+     "y": 351,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 586,
+     "y": 350,
+     "w": 296,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(30, 51, 44)",
+    "background": "rgb(252, 235, 233)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 543,
+    "y": 418,
+    "w": 354,
+    "h": 44
+   }
+  },
+  {
+   "name": "signin-failed",
+   "width": 1440,
+   "scheme": "dark",
+   "status": 200,
+   "file": "signin-failed-1440-dark.png",
+   "overflowX": 0,
+   "bg": "rgb(17, 28, 24)",
+   "banner": {
+    "cls": "banner danger inline",
+    "role": "alert",
+    "text": "We couldn't sign you in with Google. Please try again.",
+    "box": {
+     "x": 543,
+     "y": 339,
+     "w": 354,
+     "h": 64
+    },
+    "icon": {
+     "x": 558,
+     "y": 351,
+     "w": 18,
+     "h": 18
+    },
+    "words": {
+     "x": 586,
+     "y": 350,
+     "w": 296,
+     "h": 42
+    },
+    "display": "flex",
+    "color": "rgb(238, 241, 231)",
+    "background": "rgb(64, 37, 31)"
+   },
+   "state": null,
+   "search": null,
+   "button": {
+    "x": 543,
+    "y": 418,
+    "w": 354,
+    "h": 44
+   }
+  }
+ ]
+}

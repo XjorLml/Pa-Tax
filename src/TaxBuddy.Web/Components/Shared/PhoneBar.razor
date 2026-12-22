@@ -1,6 +1,6 @@
 @using Microsoft.AspNetCore.Components.Sections
 @* Phone app bar (prototype phoneShell): the logo on the directory, otherwise a back arrow and the screen title.
-   Hidden from 760 px, where the site bar takes over. The page keeps its own h1 for assistive technology. *@
+   Hidden from 760 px, where the rail and the top bar take over. The page keeps its own h1 for assistive technology. *@
 <SectionContent SectionName="@Section">
     <header class="appbar @(Back is null ? "" : "has-back")">
         @if (Back is not null)

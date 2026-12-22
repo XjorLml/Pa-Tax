@@ -52,11 +52,12 @@ public static class TestAccounts
 {
     /// <summary>
     /// Registers a new account with <paramref name="role"/>; the client is signed in afterwards. Returns the session
-    /// cookie as a <c>name=value</c> pair, for tests that reuse the session on another host.
+    /// cookie as a <c>name=value</c> pair, for tests that reuse the session on another host. Pass <paramref name="key"/>
+    /// to sign in again later with the same external account.
     /// </summary>
-    public static async Task<string> RegisterAsync(HttpClient client, AccountRole role, string name, string email, string provider = "Google")
+    public static async Task<string> RegisterAsync(HttpClient client, AccountRole role, string name, string email, string provider = "Google", string? key = null)
     {
-        var key = Guid.NewGuid().ToString("N");
+        key ??= Guid.NewGuid().ToString("N");
         Assert.Equal(HttpStatusCode.NoContent, (await client.GetAsync(TestExternalSignIn.Address(key, email, name, provider))).StatusCode);
         await client.GetAsync(AccountEndpoints.CallbackPath + "?returnUrl=%2Fterms");
         var page = await (await client.GetAsync(AccountEndpoints.RegisterPageAddress("/terms"))).ReadHtmlAsync();
@@ -65,7 +66,8 @@ public static class TestAccounts
         fields["Form.Role"] = AccountRoles.ValueOf(role);
         fields["Form.Agree"] = "true";
         var registered = await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields));
-        Assert.Equal("/terms", FormPosts.Target(registered));
+        // Registration redirects with a notice since CS26 (2026-12-08); this helper only needs it to succeed.
+        Assert.Equal(TaxBuddy.Web.Components.Pages.RegisterPage.AfterRegistration(role, "/terms"), FormPosts.Target(registered));
         return FormPosts.Cookies(registered).Single(c => c.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
     }
 }

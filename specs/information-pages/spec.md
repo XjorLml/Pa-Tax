@@ -9,7 +9,7 @@ The site explains itself: About, Help and contact, and For accountants, reachabl
 **Existing behaviour:** none of the three pages; the footer links only Privacy and Terms.
 
 **Behaviour:**
-- **Pages:** `/about`, `/help` and `/for-accountants` as static pages in the information-page panel.
+- **Pages:** `/about`, `/help` and `/for-accountants` as static pages in the information-page panel. Since 2026-12-18 ([F02 BD33](../brand-design-refresh/spec.md#one-title-and-entrance-on-every-page-2026-12-18-bd33)) they have, on desktop, a large title on the page and one card per section instead.
 - **Links:** About, Help and For accountants join the footer and the Account page's links. Visitors see "For accountants" in the site bar from 900 px, as in the prototype.
 
 **Content:**
@@ -17,7 +17,7 @@ The site explains itself: About, Help and contact, and For accountants, reachabl
 - **About** names the operator and contact email (`LegalText`).
 - **For accountants** offers "Create your profile" (sign in, then the editor) to visitors, "Go to my profile" to accountants, and a one-role note to signed-in clients.
 
-**Exclusions:** the "emails off" page (R08) and Help answers about service work (F03) and emails (R08).
+**Exclusions:** the "emails off" page (R08) and Help answers about service work (F03) and emails (R08). (As of 2026-11-23 these were added: the emails-off page in F14, and the Help answers with F03 and F14. Since 2026-12-08 the emails-off page uses the info-panel layout, "Emails turned off"; For accountants shows its benefits in three columns from 760 px; the error page has a short support code; see [DESIGN, 2026-12-08](../../docs/DESIGN.md#prototype-alignment-2026-12-08).)
 
 ## Acceptance scenarios
 

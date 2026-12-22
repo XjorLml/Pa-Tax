@@ -1,0 +1,2260 @@
+{
+  "browser": "HeadlessChrome/159.0.8154.6",
+  "node": "v24.16.0",
+  "observedAt": "2026-12-18T03:55:54.760Z",
+  "sourceHashes": {
+    "prototypes/index.html": "e712ca95bf8d811403653194c0d3f8115bfd22f25646efaf424158957b2f960c",
+    "prototypes/taxbuddy.css": "8afd3d3be228e1ec2ff76c4c7677af8e7bd833ab048319cc269de10a86a42f49",
+    "prototypes/identity-directions/identity.css": "35e45794a61386299c1b8b445d0bcd6cd66e9271c42751497b73b849ffcad906",
+    "prototypes/service-workspace.js": "688152a0806fc647dce7fb0a6d4c05ca800f354d7401c60ebf7b99dbfd6f7030",
+    "tools/check_prototype.mjs": "9104dc6cb480edc9f9270bb1ed9dcda87213f58cc4e6d6833073fdc291c17ba1",
+    "prototypes/assets/taxbuddy-logo-light.svg": "6e694d2a2c195db7bb7f41cd397f89cfee5e15115cad0a7fffa523562ab951a3",
+    "prototypes/assets/taxbuddy-logo-dark.svg": "591760ab0200b23c824207cd55550a15ad5dd054bb4721285e3e61ad912c7462",
+    "prototypes/assets/taxbuddy-icon.svg": "0a23fcc1b45b2f7cd4bf27a5f1ae410bc026f7e22f32bea13f21504331236b4b",
+    "prototypes/assets/taxbuddy-icon-dark.svg": "669e86d21dc4c3f96f9f02f66201a4ad65d9b1b3cb9b817c6391e28a91776572",
+    "prototypes/assets/favicon.svg": "33dc9753edab1ad10fcba42da7c5997fef88af91ca9fb67419a218df89599f0a"
+  },
+  "results": [
+    {
+      "name": "Desktop default and Tax Buddy name",
+      "pass": true
+    },
+    {
+      "name": "Desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Six initial cards",
+      "pass": true
+    },
+    {
+      "name": "C03 directory is a submitted search form",
+      "pass": true
+    },
+    {
+      "name": "Page link shows the remaining cards",
+      "pass": true
+    },
+    {
+      "name": "Pages never repeat or skip an accountant",
+      "pass": true
+    },
+    {
+      "name": "C03 typing alone does not filter",
+      "pass": true
+    },
+    {
+      "name": "Submitted search is in the address",
+      "pass": true
+    },
+    {
+      "name": "No match has recovery",
+      "pass": true
+    },
+    {
+      "name": "Service filter is selected",
+      "pass": true
+    },
+    {
+      "name": "Sort link keeps the filter and is in the address",
+      "pass": true
+    },
+    {
+      "name": "Empty directory distinct from no-match",
+      "pass": true
+    },
+    {
+      "name": "Load failure distinct from empty",
+      "pass": true
+    },
+    {
+      "name": "Directory retry recovers",
+      "pass": true
+    },
+    {
+      "name": "Desktop profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Desktop profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Profile contains portfolio, reviews and contact action",
+      "pass": true
+    },
+    {
+      "name": "Removed profile state",
+      "pass": true
+    },
+    {
+      "name": "Visitor draft shown at sign-in",
+      "pass": true
+    },
+    {
+      "name": "Agreement required before role choice",
+      "pass": true
+    },
+    {
+      "name": "Draft retained after sign-in",
+      "pass": true
+    },
+    {
+      "name": "Failed send offers retry",
+      "pass": true
+    },
+    {
+      "name": "Retry avoids duplicate message",
+      "pass": true
+    },
+    {
+      "name": "Offline notice and draft",
+      "pass": true
+    },
+    {
+      "name": "Email preference toggles",
+      "pass": true
+    },
+    {
+      "name": "Picture design control starts on the current design",
+      "pass": true
+    },
+    {
+      "name": "Account avatar has a pencil and the picture panel starts closed",
+      "pass": true
+    },
+    {
+      "name": "Pencil opens the picture panel",
+      "pass": true
+    },
+    {
+      "name": "Upload without a file asks for a photo",
+      "pass": true
+    },
+    {
+      "name": "Close hides the picture panel",
+      "pass": true
+    },
+    {
+      "name": "Option C: the pencil opens a small menu",
+      "pass": true
+    },
+    {
+      "name": "Option D: the pencil opens a separate picture page",
+      "pass": true
+    },
+    {
+      "name": "Option E: back on Account, with the hidden picker and no panel",
+      "pass": true
+    },
+    {
+      "name": "Option E: a chosen photo is previewed and waits for Save",
+      "pass": true
+    },
+    {
+      "name": "Option E: Save keeps the picture and offers Remove",
+      "pass": true
+    },
+    {
+      "name": "Option E: Remove brings back the initials",
+      "pass": true
+    },
+    {
+      "name": "Option B: the pencil with the hidden picker",
+      "pass": true
+    },
+    {
+      "name": "Option B: a chosen photo is saved at once",
+      "pass": true
+    },
+    {
+      "name": "Design A, the panel used without script, is still selectable",
+      "pass": true
+    },
+    {
+      "name": "Current design A: upload shows the picture, the result and Remove",
+      "pass": true
+    },
+    {
+      "name": "Picture design returns to the current design E",
+      "pass": true
+    },
+    {
+      "name": "C03 directory cards carry no per-user tag",
+      "pass": true
+    },
+    {
+      "name": "Review requires stars",
+      "pass": true
+    },
+    {
+      "name": "Review shown under abbreviated name",
+      "pass": true
+    },
+    {
+      "name": "Accountant reply is displayed",
+      "pass": true
+    },
+    {
+      "name": "Block requires confirmation",
+      "pass": true
+    },
+    {
+      "name": "Blocked chat hides composer",
+      "pass": true
+    },
+    {
+      "name": "Unblock restores composer",
+      "pass": true
+    },
+    {
+      "name": "Unsaved profile guard",
+      "pass": true
+    },
+    {
+      "name": "Chat header: the name links to the profile; one More icon whose menu names View profile, Report and Block; none above the messages",
+      "pass": true
+    },
+    {
+      "name": "Chat header: Block from the menu asks first",
+      "pass": true
+    },
+    {
+      "name": "Chat header: the menu offers Unblock while blocked; Unblock stays by the composer",
+      "pass": true
+    },
+    {
+      "name": "Chat header on a 320 px phone: Back, the name as a link, More, theme; View profile in the menu",
+      "pass": true
+    },
+    {
+      "name": "Compose: the name links to the profile, with no View profile button",
+      "pass": true
+    },
+    {
+      "name": "Chat header, accountant: the name and \"View client details\" open their page for the client",
+      "pass": true
+    },
+    {
+      "name": "Client page for a client who has only chatted: their details, the chat, no services yet, nothing to add",
+      "pass": true
+    },
+    {
+      "name": "While blocked, the chat-only client's name is plain text and the menu has no page to open",
+      "pass": true
+    },
+    {
+      "name": "While blocked, the chat-only client's page is not available",
+      "pass": true
+    },
+    {
+      "name": "After Unblock, the name links to the client's page again",
+      "pass": true
+    },
+    {
+      "name": "Chat header before: Report and Block icons after the name",
+      "pass": true
+    },
+    {
+      "name": "Chat header before: Block leaves the header while blocked",
+      "pass": true
+    },
+    {
+      "name": "Chat header before, 320 px phone: Back, name, View profile, Report, Block, theme, no overflow",
+      "pass": true
+    },
+    {
+      "name": "Pager, page 1: numbers 1 and 2, 1 current, Previous dimmed and not a link, the range",
+      "pass": true
+    },
+    {
+      "name": "Pager, page 2: Previous and Next in the same places, Next dimmed, the range",
+      "pass": true
+    },
+    {
+      "name": "Pager, 8 pages on page 4, desktop: 1 2 3 4 5 … 8",
+      "pass": true
+    },
+    {
+      "name": "Pager, desktop: pressing 5 opens page 5, with 1 … 4 5 6 7 8 (one hidden page shows as its number)",
+      "pass": true
+    },
+    {
+      "name": "Pager, desktop, page 1 of 8: 1 2 … 8, with Previous and Next where they were on page 4 though fewer numbers show",
+      "pass": true
+    },
+    {
+      "name": "Pager, 320 px phone: arrows, 1 … 4 … 8, 44 px targets, named arrows, no overflow",
+      "pass": true
+    },
+    {
+      "name": "Pager on a 320 px phone: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Pager on a 320 px phone: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Pager, 320 px phone, page 1 of 8: 1 … 8, with the arrows where they were on page 4",
+      "pass": true
+    },
+    {
+      "name": "Pager before (opt=pager-current): Page 1 of 2 and Next, no numbers",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark chat: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-1440-dark chat: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light chat: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-light chat: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark chat: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-390-dark chat: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light chat: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "phone-320-light chat: local image assets",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light profile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light profile: local image assets",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light chat: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop-700-light chat: local image assets",
+      "pass": true
+    },
+    {
+      "name": "taxbuddy comparison direction",
+      "pass": true
+    },
+    {
+      "name": "modern comparison direction",
+      "pass": true
+    },
+    {
+      "name": "ledger comparison direction",
+      "pass": true
+    },
+    {
+      "name": "neighbourly comparison direction",
+      "pass": true
+    },
+    {
+      "name": "clear comparison direction",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion removes transitions",
+      "pass": true
+    },
+    {
+      "name": "#/about renders",
+      "pass": true
+    },
+    {
+      "name": "#/help renders",
+      "pass": true
+    },
+    {
+      "name": "#/for-accountants renders",
+      "pass": true
+    },
+    {
+      "name": "#/privacy renders",
+      "pass": true
+    },
+    {
+      "name": "#/terms renders",
+      "pass": true
+    },
+    {
+      "name": "#/no-such-page renders",
+      "pass": true
+    },
+    {
+      "name": "#/error renders",
+      "pass": true
+    },
+    {
+      "name": "No stale earlier names in visible page",
+      "pass": true
+    },
+    {
+      "name": "light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "Paper & Forest has the forest palette and the token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "ink light: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "ink light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "ink dark: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "ink dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "ink: primary differs from Paper & Forest",
+      "pass": true
+    },
+    {
+      "name": "ink phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "ink phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "ink: phone header uses the token-coloured icon",
+      "pass": true
+    },
+    {
+      "name": "lagoon light: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "lagoon light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "lagoon dark: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "lagoon dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "lagoon: primary differs from Paper & Forest",
+      "pass": true
+    },
+    {
+      "name": "lagoon phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "lagoon phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "lagoon: phone header uses the token-coloured icon",
+      "pass": true
+    },
+    {
+      "name": "plum light: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "plum light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "plum dark: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "plum dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "plum: primary differs from Paper & Forest",
+      "pass": true
+    },
+    {
+      "name": "plum phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "plum phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "plum: phone header uses the token-coloured icon",
+      "pass": true
+    },
+    {
+      "name": "marigold light: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "marigold light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "marigold dark: palette applied with token-coloured logo",
+      "pass": true
+    },
+    {
+      "name": "marigold dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "marigold: primary differs from Paper & Forest",
+      "pass": true
+    },
+    {
+      "name": "marigold phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "marigold phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "marigold: phone header uses the token-coloured icon",
+      "pass": true
+    },
+    {
+      "name": "Palette control switches the palette in place",
+      "pass": true
+    },
+    {
+      "name": "Palette control returns to Paper & Forest",
+      "pass": true
+    },
+    {
+      "name": "Palette options do not affect earlier looks",
+      "pass": true
+    },
+    {
+      "name": "Phone simulation controls start collapsed",
+      "pass": true
+    },
+    {
+      "name": "Keyboard reaches visible skip link",
+      "pass": true
+    },
+    {
+      "name": "Skip link preserves route and focuses prototype",
+      "pass": true
+    },
+    {
+      "name": "Phone controls meet 44px target",
+      "pass": true
+    },
+    {
+      "name": "C03 phone service menu waits for Search",
+      "pass": true
+    },
+    {
+      "name": "Phone Search applies the service menu",
+      "pass": true
+    },
+    {
+      "name": "Default identity is Signal, with the logo files and no mascot",
+      "pass": true
+    },
+    {
+      "name": "quiet light: plain panels with one border, no shadow, highlighter, torn edge, eyebrow or mascot; a plain title without balanced wrapping",
+      "pass": true
+    },
+    {
+      "name": "quiet light: 17 semantic and 18 identity contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "quiet light desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet light desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet light: sign-in shows the app symbol, no mascot, and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "quiet light sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet light sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet light 390 px: phone directory has no mascot, highlighter or eyebrow, and the plain title",
+      "pass": true
+    },
+    {
+      "name": "quiet light 390 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet light 390 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet light 320 px: phone directory has no mascot, highlighter or eyebrow, and the plain title",
+      "pass": true
+    },
+    {
+      "name": "quiet light 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet light 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet dark: plain panels with one border, no shadow, highlighter, torn edge, eyebrow or mascot; a plain title without balanced wrapping",
+      "pass": true
+    },
+    {
+      "name": "quiet dark: 17 semantic and 18 identity contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "quiet dark desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet dark desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet dark: sign-in shows the app symbol, no mascot, and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "quiet dark sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet dark sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 390 px: phone directory has no mascot, highlighter or eyebrow, and the plain title",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 390 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 390 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 320 px: phone directory has no mascot, highlighter or eyebrow, and the plain title",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "quiet dark 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal light: framed panel, 24 px cards, ink pill buttons, the rail and the top bar",
+      "pass": true
+    },
+    {
+      "name": "Signal light: 17 semantic and 18 identity contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "Signal light desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal light desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal light 390 px: the logo file in the app bar, the plain title, no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal light 390 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal light 390 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal light 320 px: the logo file in the app bar, the plain title, no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal light 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal light 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal dark: framed panel, 24 px cards, ink pill buttons, the rail and the top bar",
+      "pass": true
+    },
+    {
+      "name": "Signal dark: 17 semantic and 18 identity contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "Signal dark desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal dark desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 390 px: the logo file in the app bar, the plain title, no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 390 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 390 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 320 px: the logo file in the app bar, the plain title, no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal dark 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, visitor: Accountants and Chats by name; Accountants current under the disc",
+      "pass": true
+    },
+    {
+      "name": "Signal rail: no current item and no disc on an information page",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, client: Accountants, Chats, My accountants; My accountants current",
+      "pass": true
+    },
+    {
+      "name": "BD28 rail: icons only, each label hidden on screen but kept as the link's name; 60 px items",
+      "pass": true
+    },
+    {
+      "name": "BD29: My accountants has its title alone, 28 px under the top bar, with no breadcrumb",
+      "pass": true
+    },
+    {
+      "name": "BD29: a service keeps the breadcrumb back to My accountants",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, accountant: after a move the disc slides and the content rises in",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, accountant: Dashboard first, then Accountants, Chats, Clients; the disc rests on Chats",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, accountant, dark: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Signal rail, accountant, dark: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Signal phone: one floating pill; the ink pill slides to the current tab",
+      "pass": true
+    },
+    {
+      "name": "Signal phone: the pill sits on the current tab after the slide",
+      "pass": true
+    },
+    {
+      "name": "Signal phone: 44 px tabs",
+      "pass": true
+    },
+    {
+      "name": "Signal with reduced motion: nothing slides or rises",
+      "pass": true
+    },
+    {
+      "name": "BD30 with reduced motion: the disc is already a 48 px circle on the new item",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail, Dashboard to Clients: the leading edge goes first; the trailing edge stays on Dashboard",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail: then the disc spans Dashboard to Clients, covering Accountants and Chats, 48 px wide with round ends",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail: at the end it is a 48 px circle on Clients",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail, Clients to Dashboard mirrors it: the top edge leads; the bottom stays on Clients",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail: at the end of the move up it is a 48 px circle on Dashboard",
+      "pass": true
+    },
+    {
+      "name": "BD30 rail: a second move mid-move starts from where the disc is, not from an item (KR-13)",
+      "pass": true
+    },
+    {
+      "name": "BD30 phone, Dashboard to Clients: the pill spans Dashboard to Clients partway, covering Chats",
+      "pass": true
+    },
+    {
+      "name": "BD30 phone: at the end the pill is the Clients tab",
+      "pass": true
+    },
+    {
+      "name": "BD25 desktop: body 14 px, buttons 13.5 px, the page title 28 to 38 px, in Quicksand (rail labels hidden since BD28)",
+      "pass": true
+    },
+    {
+      "name": "BD25 desktop: icons draw 1.7 px lines, 21 px in the rail and 18 px on the theme switch",
+      "pass": true
+    },
+    {
+      "name": "BD25 phone: 14 px body, 11 px tab labels with 20 px icons, a 22 px directory heading, 16 px search input",
+      "pass": true
+    },
+    {
+      "name": "F21 desktop: \"New since your last visit\" lists the one service with a newer change by the accountant, first on My accountants",
+      "pass": true
+    },
+    {
+      "name": "F21 desktop: the rail counts it beside My accountants, as a number with \"new\" for screen readers",
+      "pass": true
+    },
+    {
+      "name": "F21: opening the service clears it from the list and the count",
+      "pass": true
+    },
+    {
+      "name": "F21: accountants get no section and no count on Clients",
+      "pass": true
+    },
+    {
+      "name": "F21 phone 390 px: the section's row fits, at least 44 px tall, and the tab counts it",
+      "pass": true
+    },
+    {
+      "name": "F21 phone 320 px: the section's row fits, at least 44 px tall, and the tab counts it",
+      "pass": true
+    },
+    {
+      "name": "BD26: the pill is a button for the popover; the link to Account is hidden where popover works",
+      "pass": true
+    },
+    {
+      "name": "BD28 top bar: the button shows the avatar and chevron, not the name, which still names it",
+      "pass": true
+    },
+    {
+      "name": "BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 44 px rows",
+      "pass": true
+    },
+    {
+      "name": "BD26: Tab moves into the menu",
+      "pass": true
+    },
+    {
+      "name": "BD26: Escape closes it and focus is back on the button",
+      "pass": true
+    },
+    {
+      "name": "BD26: an accountant also gets My profile and portfolio",
+      "pass": true
+    },
+    {
+      "name": "BD26: Sign out from the menu signs out",
+      "pass": true
+    },
+    {
+      "name": "BD26 with reduced motion: the menu appears without moving",
+      "pass": true
+    },
+    {
+      "name": "BD26 phone: no account menu; the Account tab stays",
+      "pass": true
+    },
+    {
+      "name": "BD27: the top bar has a labelled search form to the directory, 48 px tall with 16 px text",
+      "pass": true
+    },
+    {
+      "name": "BD27: searching shows the directory with the words in its own field, and no top-bar field there",
+      "pass": true
+    },
+    {
+      "name": "BD27: hidden where the top bar would crowd (under 900 px)",
+      "pass": true
+    },
+    {
+      "name": "BD27 phone: no top-bar search",
+      "pass": true
+    },
+    {
+      "name": "Signal (default): the empty directory keeps its icon and words, with no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal (default): the failed directory keeps its icon, words and retry, with no mascot",
+      "pass": true
+    },
+    {
+      "name": "Signal (default): the error page keeps its icon, words and support code, with no mascot",
+      "pass": true
+    },
+    {
+      "name": "unslop light: the chat's More menu is a layer with a shadow",
+      "pass": true
+    },
+    {
+      "name": "unslop dark: the chat's More menu is a layer with a shadow",
+      "pass": true
+    },
+    {
+      "name": "unslop: the phone logo link is at least 44 x 44 px",
+      "pass": true
+    },
+    {
+      "name": "unslop: the phone How it works toggle shows a closed chevron",
+      "pass": true
+    },
+    {
+      "name": "unslop: the chevron turns down when How it works is open",
+      "pass": true
+    },
+    {
+      "name": "unslop: paragraphs wrap pretty, headings do not balance",
+      "pass": true
+    },
+    {
+      "name": "unslop: a pressed button scales to 0.96, and not with reduced motion",
+      "pass": true
+    },
+    {
+      "name": "unslop: the phone report reasons (chips) are at least 44 x 44 px",
+      "pass": true
+    },
+    {
+      "name": "unslop: phone legal contents and footer links are at least 44 x 44 px",
+      "pass": true
+    },
+    {
+      "name": "unslop: the benefits have no box inside the panel, and their titles line up",
+      "pass": true
+    },
+    {
+      "name": "unslop: profile stars are icons, not typed characters",
+      "pass": true
+    },
+    {
+      "name": "unslop: the star picker uses icons",
+      "pass": true
+    },
+    {
+      "name": "unslop: task status uses the check and circle icons",
+      "pass": true
+    },
+    {
+      "name": "unslop: the request's About-client has one rule above it, not a second box",
+      "pass": true
+    },
+    {
+      "name": "The logo files are in Signal green (BD24), with no forest or Resibo indigo left",
+      "pass": true
+    },
+    {
+      "name": "resibo light: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "resibo light: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "resibo light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "resibo light: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "resibo light desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo light desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo light: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "resibo light sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo light sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo light: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "resibo light phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo light phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "resibo dark desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo dark desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "resibo dark sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo dark sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo dark: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "resibo dark phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo dark phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo 700 px desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo 700 px desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo: empty directory shows the empty pose with its words",
+      "pass": true
+    },
+    {
+      "name": "resibo: failed directory shows the apology pose with its words and retry",
+      "pass": true
+    },
+    {
+      "name": "resibo: error page shows the apology pose with its words and support code",
+      "pass": true
+    },
+    {
+      "name": "resibo phone error page: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo phone error page: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the chat thread",
+      "pass": true
+    },
+    {
+      "name": "resibo chat thread: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo chat thread: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the client workspace",
+      "pass": true
+    },
+    {
+      "name": "resibo client workspace: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "resibo client workspace: local image assets",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the accountant workspace",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the profile editor",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the privacy page",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the terms page",
+      "pass": true
+    },
+    {
+      "name": "resibo: no mascot on the accountant profile",
+      "pass": true
+    },
+    {
+      "name": "kaya light: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "kaya light: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "kaya light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "kaya light: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "kaya light desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya light desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya light: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "kaya light sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya light sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya light: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "kaya light phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya light phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "kaya dark desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya dark desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "kaya dark sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya dark sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya dark: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "kaya dark phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya dark phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya 700 px desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya 700 px desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya: empty directory shows the empty pose with its words",
+      "pass": true
+    },
+    {
+      "name": "kaya: failed directory shows the apology pose with its words and retry",
+      "pass": true
+    },
+    {
+      "name": "kaya: error page shows the apology pose with its words and support code",
+      "pass": true
+    },
+    {
+      "name": "kaya phone error page: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya phone error page: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the chat thread",
+      "pass": true
+    },
+    {
+      "name": "kaya chat thread: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya chat thread: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the client workspace",
+      "pass": true
+    },
+    {
+      "name": "kaya client workspace: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kaya client workspace: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the accountant workspace",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the profile editor",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the privacy page",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the terms page",
+      "pass": true
+    },
+    {
+      "name": "kaya: no mascot on the accountant profile",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "kalasag light desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag light desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "kalasag light sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag light sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag light: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "kalasag light phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag light phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: identity applied with its token-coloured logo, Palette off",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: hero mascot is decorative and the hero keeps its words",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: 17 semantic contrast pairs",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: 19 identity contrast pairs (accent, tints, hero, search panel, highlight)",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: sign-in shows the greeting mascot and keeps its heading",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark sign-in: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark sign-in: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark: phone header uses its icon and the hero mascot",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag dark phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag 320 px phone directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag 320 px phone directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag 700 px desktop directory: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag 700 px desktop directory: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag: empty directory shows the empty pose with its words",
+      "pass": true
+    },
+    {
+      "name": "kalasag: failed directory shows the apology pose with its words and retry",
+      "pass": true
+    },
+    {
+      "name": "kalasag: error page shows the apology pose with its words and support code",
+      "pass": true
+    },
+    {
+      "name": "kalasag phone error page: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag phone error page: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the chat thread",
+      "pass": true
+    },
+    {
+      "name": "kalasag chat thread: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag chat thread: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the client workspace",
+      "pass": true
+    },
+    {
+      "name": "kalasag client workspace: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "kalasag client workspace: local image assets",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the accountant workspace",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the profile editor",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the privacy page",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the terms page",
+      "pass": true
+    },
+    {
+      "name": "kalasag: no mascot on the accountant profile",
+      "pass": true
+    },
+    {
+      "name": "Identity control switches the direction in place",
+      "pass": true
+    },
+    {
+      "name": "Identity control returns to Paper & Forest, the design before",
+      "pass": true
+    },
+    {
+      "name": "Identity directions do not affect earlier looks",
+      "pass": true
+    },
+    {
+      "name": "CS05 visitor workspace is private",
+      "pass": true
+    },
+    {
+      "name": "CS01 accountant groups three scoped clients",
+      "pass": true
+    },
+    {
+      "name": "Accountant client list: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Accountant client list: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Workspace loading state",
+      "pass": true
+    },
+    {
+      "name": "Workspace empty state",
+      "pass": true
+    },
+    {
+      "name": "Workspace load error retries",
+      "pass": true
+    },
+    {
+      "name": "Client detail shows only scoped services",
+      "pass": true
+    },
+    {
+      "name": "Accountant assigns service to an accepted client",
+      "pass": true
+    },
+    {
+      "name": "Repeated accountant service assignment reuses workspace",
+      "pass": true
+    },
+    {
+      "name": "Unknown client unavailable",
+      "pass": true
+    },
+    {
+      "name": "CS02 client has two added accountants",
+      "pass": true
+    },
+    {
+      "name": "Adding accountant populates private list",
+      "pass": true
+    },
+    {
+      "name": "Added accountant has no duplicate add control",
+      "pass": true
+    },
+    {
+      "name": "Removing saved entry keeps service work",
+      "pass": true
+    },
+    {
+      "name": "Client cannot open accountant client list",
+      "pass": true
+    },
+    {
+      "name": "Request validates selected offered service",
+      "pass": true
+    },
+    {
+      "name": "CS03 request awaits acceptance without edit controls",
+      "pass": true
+    },
+    {
+      "name": "Repeated service request reuses workspace",
+      "pass": true
+    },
+    {
+      "name": "Acceptance creates starting checklist",
+      "pass": true
+    },
+    {
+      "name": "Client sees accepted read-only checklist",
+      "pass": true
+    },
+    {
+      "name": "Decline distinct from active work",
+      "pass": true
+    },
+    {
+      "name": "CS04 failed progress save preserves draft and saved total",
+      "pass": true
+    },
+    {
+      "name": "Offline progress never queues",
+      "pass": true
+    },
+    {
+      "name": "Saved progress recomputes completed ratio",
+      "pass": true
+    },
+    {
+      "name": "Adding a task updates denominator",
+      "pass": true
+    },
+    {
+      "name": "Failed shared note retains text",
+      "pass": true
+    },
+    {
+      "name": "Shared note has author and timestamp",
+      "pass": true
+    },
+    {
+      "name": "Checklist checkbox can reopen a completed task",
+      "pass": true
+    },
+    {
+      "name": "Checklist checkbox saves completion",
+      "pass": true
+    },
+    {
+      "name": "Client sees saved progress and note without write controls",
+      "pass": true
+    },
+    {
+      "name": "CS07 oversize rejected",
+      "pass": true
+    },
+    {
+      "name": "Unsupported file type rejected",
+      "pass": true
+    },
+    {
+      "name": "Upload exposes busy progress and disables repetition",
+      "pass": true
+    },
+    {
+      "name": "Upload failure keeps sample/task selection",
+      "pass": true
+    },
+    {
+      "name": "CS06 retry adds one task-associated file",
+      "pass": true
+    },
+    {
+      "name": "Counterpart downloads but cannot remove uploaded file",
+      "pass": true
+    },
+    {
+      "name": "Generated PDF download is a synthetic fixture",
+      "pass": true
+    },
+    {
+      "name": "Loss of connection during upload preserves file count",
+      "pass": true
+    },
+    {
+      "name": "Account switch prevents late upload insertion",
+      "pass": true
+    },
+    {
+      "name": "Interrupted uploader gets explicit retry state",
+      "pass": true
+    },
+    {
+      "name": "CS08 document removal requires confirmation",
+      "pass": true
+    },
+    {
+      "name": "Cancel removal preserves file",
+      "pass": true
+    },
+    {
+      "name": "Confirmed own-file removal updates workspace",
+      "pass": true
+    },
+    {
+      "name": "CS05 unrelated accountant cannot inspect service or files",
+      "pass": true
+    },
+    {
+      "name": "Unrelated accountant has empty scoped list",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-1440-light-accountant list: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-1440-light-accountant list: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-1440-light-accountant service: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-1440-light-accountant service: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-390-dark-client list: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-phone-390-dark-client list: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-390-dark-client service: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-phone-390-dark-client service: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-390-dark-client service touch targets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-320-light-accountant list: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-phone-320-light-accountant list: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-320-light-accountant service: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-phone-320-light-accountant service: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-phone-320-light-accountant service touch targets",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-700-dark-client list: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-700-dark-client list: local image assets",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-700-dark-client service: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "work-desktop-700-dark-client service: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Client details: Account shows Your details with Edit details",
+      "pass": true
+    },
+    {
+      "name": "Client details: Edit details opens the form in place and moves focus to it",
+      "pass": true
+    },
+    {
+      "name": "Client details: a phone with letters is refused",
+      "pass": true
+    },
+    {
+      "name": "Client details: Save shows the new phone on the card",
+      "pass": true
+    },
+    {
+      "name": "Client details on Account: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Client details on Account: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Client details form on a phone: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Client details form on a phone: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Client details: form touch targets on a phone",
+      "pass": true
+    },
+    {
+      "name": "Client details: the accountant's page for Maria shows About Maria",
+      "pass": true
+    },
+    {
+      "name": "My profile: the directory card sits beside the form",
+      "pass": true
+    },
+    {
+      "name": "My profile: the card keeps what was last saved while typing",
+      "pass": true
+    },
+    {
+      "name": "My profile: Save shows the new city on the card",
+      "pass": true
+    },
+    {
+      "name": "My profile with the preview: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "My profile with the preview: local image assets",
+      "pass": true
+    },
+    {
+      "name": "My profile: on a narrow desktop page the card is a closed disclosure above the form",
+      "pass": true
+    },
+    {
+      "name": "My profile on a 700 px desktop page: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "My profile on a 700 px desktop page: local image assets",
+      "pass": true
+    },
+    {
+      "name": "My profile: before listing, the phone preview says where the card will appear",
+      "pass": true
+    },
+    {
+      "name": "My profile on a phone, not listed: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "My profile on a phone, not listed: local image assets",
+      "pass": true
+    },
+    {
+      "name": "My profile: opt=editor-current shows the one long form without a preview",
+      "pass": true
+    },
+    {
+      "name": "Dashboard: by default (B) Dashboard is first in the rail, and Clients is current on Clients",
+      "pass": true
+    },
+    {
+      "name": "Dashboard: by default /dashboard shows the tiles",
+      "pass": true
+    },
+    {
+      "name": "Dashboard: with opt=dash-current, /dashboard is not a page",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A: Dashboard is first in the rail and current",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A: Andrea's listing line and four things that need her",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A: an accepted request leaves the list and becomes work in progress",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, desktop: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, desktop: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A: listed with no clients is all caught up",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, listed with no clients, dark: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, listed with no clients, dark: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, phone: Dashboard takes the Accountants tab's place and is current",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, new accountant: creating the profile comes first",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, phone: 44 px touch targets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, new accountant, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard A, new accountant, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy: the tiles count 3 requests, 3 unread, 2 active services and a 4.0 rating",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy: five sections, three requests to answer and two reviews without a reply",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B: a tile moves focus to its section",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, phone: 44 px touch targets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, desktop: four tiles in one row",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy, desktop dark: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard B, busy, desktop dark: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C: Clients stays current, with no Dashboard item",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, busy: eight things need Elaine, beside her listing, services and reviews, then her clients",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, busy, desktop: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, busy, desktop: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, phone: \"Needs you\" comes first and the tabs are unchanged",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, phone: 44 px touch targets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, busy, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C, busy, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Dashboard: a failed load says so, with Try again",
+      "pass": true
+    },
+    {
+      "name": "Dashboard: Try again loads the dashboard",
+      "pass": true
+    },
+    {
+      "name": "Dashboard C: a failed load keeps the Clients page's message",
+      "pass": true
+    },
+    {
+      "name": "Page titles: the default keeps the breadcrumb, \"Client services\" and the eyebrow",
+      "pass": true
+    },
+    {
+      "name": "Page titles A: Clients has one title, no breadcrumb, eyebrow or slogan",
+      "pass": true
+    },
+    {
+      "name": "Page titles A: a client's page is titled with the name, under \"Clients\"",
+      "pass": true
+    },
+    {
+      "name": "Page titles A: a service sits under \"Clients / Maria Santos\", and its sentence says who can see it",
+      "pass": true
+    },
+    {
+      "name": "Page titles A, service, desktop: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Page titles A, service, desktop: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Page titles A: Request a service says its name once",
+      "pass": true
+    },
+    {
+      "name": "Page titles A, phone: the app bar names the service and Back goes to the client",
+      "pass": true
+    },
+    {
+      "name": "Page titles A, service, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Page titles A, service, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Page titles B: Back to Maria Santos, the name and a privacy pill in one bar",
+      "pass": true
+    },
+    {
+      "name": "Page titles B, service, desktop dark: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Page titles B, service, desktop dark: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Page titles B, phone: the pill names the accountant",
+      "pass": true
+    },
+    {
+      "name": "Page titles B, client service, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Page titles B, client service, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Page titles C: \"Clients / Maria Santos / Bookkeeping\" on one line, the name the h1",
+      "pass": true
+    },
+    {
+      "name": "Page titles C, phone: the pages above are 44 px links at the top",
+      "pass": true
+    },
+    {
+      "name": "Page titles C, service, 320 px: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Page titles C, service, 320 px: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Slow: the directory skeleton shows once its 300 ms are up",
+      "pass": true
+    },
+    {
+      "name": "Slow: a sort shows nothing in its first 300 ms",
+      "pass": true
+    },
+    {
+      "name": "Slow: then the page-move bar runs and the old results dim, the address unchanged",
+      "pass": true
+    },
+    {
+      "name": "Slow: the sorted results arrive in place, no longer dimmed",
+      "pass": true
+    },
+    {
+      "name": "Slow: a link keeps the old page and its address under the page-move bar",
+      "pass": true
+    },
+    {
+      "name": "Slow: the page after a page move: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Slow: the page after a page move: local image assets",
+      "pass": true
+    },
+    {
+      "name": "Quick: answers under 300 ms show no bar, dimming or skeleton",
+      "pass": true
+    },
+    {
+      "name": "Slow: while the chat panel connects, Send and Block are disabled",
+      "pass": true
+    },
+    {
+      "name": "Slow: Block shows \"Blocking…\" at once, keeps its width, and both buttons are disabled",
+      "pass": true
+    },
+    {
+      "name": "Slow: Unblock shows \"Unblocking…\" at once and is disabled",
+      "pass": true
+    },
+    {
+      "name": "Slow: an incoming message dims the chat list under a refresh bar while it reloads",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

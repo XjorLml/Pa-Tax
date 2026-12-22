@@ -197,3 +197,20 @@ export function scrollToEnd(root) {
     const scroller = root.querySelector("[data-chat-scroll]");
     if (scroller) scroller.scrollTop = scroller.scrollHeight;
 }
+
+// The Chats count in the rail and the phone tab bar (UnreadBadge), kept up to date while a chat page is open, as the
+// prototype's is. The badge is a number with "unread" for screen readers. In the rail it sits on the icon (SiteRail).
+export function unread(total) {
+    document.querySelectorAll('.railnav a[href="/chats"], .tabbar a[href="/chats"]').forEach(link => {
+        link.querySelector(".badge")?.remove();
+        if (total <= 0) return;
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = total > 99 ? "99+" : String(total);
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = " unread";
+        badge.append(sr);
+        (link.querySelector(".rail-ico") ?? link).append(badge);
+    });
+}

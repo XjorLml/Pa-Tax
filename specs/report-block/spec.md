@@ -47,7 +47,7 @@ A signed-in user reports a profile, a review or a conversation to the site owner
 ## Deviations from the prototype
 
 Recorded in [DESIGN](../../docs/DESIGN.md):
-- **Reporting:** a page rather than a dialog, so it works without script. The reasons are real radio inputs drawn as the prototype's chips. The prototype's toast becomes a "Thanks" line on the page the reporter returns to.
+- **Reporting:** a page rather than a dialog, so it works without script. The reasons are real radio inputs drawn as the prototype's chips. The prototype's toast becomes a "Thanks" line on the page the reporter returns to. Since 2026-12-08 ([DESIGN, 2026-12-08](../../docs/DESIGN.md#prototype-alignment-2026-12-08)) it is the site's toast (`?notice=report-sent`) after a profile or review report; "Report this profile" stays in its row. The chat keeps its line.
 - **The blocked client's review page** (BR19) has no prototype counterpart. It uses the state-message layout.
 - **The chat's Report and Block (2026-12-03, [F02 BD17](../brand-design-refresh/spec.md#chat-header-report-and-block-in-a-more-menu-2026-12-03-bd17)):** they moved from the row of links above the messages into one More menu at the right edge of the conversation's header, as in the prototype. RB06, RB07 and RB09 now apply to that menu. The menu's Unblock is new; the note's Unblock stays. The thanks line and "Blocked…" and "Unblocked." moved from the row to above the message box. On phones the menu is drawn by the static thread page in the app bar, and its Block and Unblock act through the live panel's script ([SDD](../../docs/SDD.md#as-built-in-f10-2026-11-18)). Checked in Edge, 40 of 40 ([evidence](../../docs/delivery/evidence/2026-12-03-f02-chat-header-site.md))
 

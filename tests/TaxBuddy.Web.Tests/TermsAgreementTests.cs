@@ -67,7 +67,7 @@ public sealed class TermsAgreementTests(EmptyAppFixture app) : IClassFixture<Emp
         var agreed = await person.Client.PostAsync(TermsAgreement.AgreePath, new FormUrlEncodedContent(fields));
 
         Assert.Equal(HttpStatusCode.Redirect, agreed.StatusCode);
-        Assert.Equal("/chats", Target(agreed));
+        Assert.Equal("/chats?notice=agreed", Target(agreed));
         Assert.Contains(Cookies(agreed), c => c.StartsWith(".AspNetCore.Identity.Application=", StringComparison.Ordinal));
         Assert.Equal(HttpStatusCode.OK, (await person.Client.GetAsync("/chats")).StatusCode);
         await using var db = app.Schema.CreateContext();
@@ -131,15 +131,7 @@ public sealed class TermsAgreementTests(EmptyAppFixture app) : IClassFixture<Emp
         var client = app.Factory.CreateHttpsClient();
         var key = Guid.NewGuid().ToString("N");
         var email = $"{key}@example.test";
-        Assert.Equal(HttpStatusCode.NoContent, (await client.GetAsync(TestExternalSignIn.Address(key, email, name))).StatusCode);
-        await client.GetAsync(AccountEndpoints.CallbackPath + "?returnUrl=%2Fterms");
-        var page = await client.GetHtmlAsync(AccountEndpoints.RegisterPageAddress("/terms"));
-
-        var fields = HiddenFields(page, "How will you use Tax Buddy?");
-        fields["Form.Role"] = AccountRoles.ValueOf(role);
-        fields["Form.Agree"] = "true";
-        Assert.Equal("/terms", Target(await client.PostAsync(AccountEndpoints.RegisterPath, new FormUrlEncodedContent(fields))));
-
+        await TestAccounts.RegisterAsync(client, role, name, email, key: key);
         await using var db = app.Schema.CreateContext();
         return new Person(client, (await db.Users.SingleAsync(u => u.Email == email)).Id, key, email, name);
     }

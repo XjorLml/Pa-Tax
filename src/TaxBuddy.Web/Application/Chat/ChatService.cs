@@ -204,8 +204,8 @@ public sealed class ChatService(IChatStore store, IChatNotifier notifier, IClock
         }
     }
 
-    public Task<int> UnreadTotalAsync(Guid accountId, CancellationToken cancellationToken = default) =>
-        store.UnreadTotalAsync(accountId, cancellationToken);
+    public Task<int> UnreadTotalAsync(Guid accountId, Guid? exceptConversationId = null, CancellationToken cancellationToken = default) =>
+        store.UnreadTotalAsync(accountId, exceptConversationId, cancellationToken);
 
     private static MessageView View(ChatMessage message, Guid viewerId) =>
         new(message.Id, message.SenderAccountId == viewerId, message.Text, message.SentAt);

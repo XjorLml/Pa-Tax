@@ -174,7 +174,7 @@ public sealed class ReviewPageTests(EmptyAppFixture app) : IClassFixture<EmptyAp
         Assert.Contains("This accountant is no longer available", html);
         // 2026-11-24: inside the "Write a review" panel under "Back to profile", as in the prototype's d-review.
         Assert.Contains($"""<nav class="crumbs" aria-label="Breadcrumb"><a href="/accountants/{id}">Back to profile</a></nav>""", html);
-        Assert.Contains("""<h1 id="page-title" tabindex="-1">Write a review</h1>""", html);
+        Assert.Contains("""<h1 id="page-title" tabindex="-1" class="work-page-title">Write a review</h1>""", html);
     }
 
     [DatabaseFact]

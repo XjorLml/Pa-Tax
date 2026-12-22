@@ -1,0 +1,2135 @@
+[
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Debug/net11.0/HotReload/Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js",
+    "line": 33,
+    "excerpt": "background-color: #faa;"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Debug/net11.0/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.server.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e,t,n;!function(e){const t=[],n=\"__jsObjectId\",o=\"__dotNetObject\",r=\"__internalId\",i=\"__…"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Debug/net11.0/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.web.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e;let t;var n,r;!function(e){const t=[],n=\"__jsObjectId\",r=\"__dotNetObject\",o=\"__interna…"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Release/net11.0/linux-x64/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.server.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e,t,n;!function(e){const t=[],n=\"__jsObjectId\",o=\"__dotNetObject\",r=\"__internalId\",i=\"__…"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Release/net11.0/linux-x64/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.web.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e;let t;var n,r;!function(e){const t=[],n=\"__jsObjectId\",r=\"__dotNetObject\",o=\"__interna…"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Release/net11.0/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.server.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e,t,n;!function(e){const t=[],n=\"__jsObjectId\",o=\"__dotNetObject\",r=\"__internalId\",i=\"__…"
+  },
+  {
+    "rule": "B-1",
+    "severity": "red",
+    "title": "Raw hex colour in styles",
+    "why": "A raw hex freezes a colour outside the palette. Use the semantic token.",
+    "file": "obj/Release/net11.0/staticwebassets/fx/Microsoft.AspNetCore.App.Internal.Assets/_framework/blazor.web.js",
+    "line": 1,
+    "excerpt": "!function(){\"use strict\";var e;let t;var n,r;!function(e){const t=[],n=\"__jsObjectId\",r=\"__dotNetObject\",o=\"__interna…"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 25,
+    "excerpt": "--app-bg: #F3EDE1;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 26,
+    "excerpt": "--surface: #FFFDF8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 27,
+    "excerpt": "--surface-2: #EFE8DA;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 28,
+    "excerpt": "--text: #1E1B3A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 29,
+    "excerpt": "--muted: #5B5772;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 30,
+    "excerpt": "--primary: #3B3486;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 31,
+    "excerpt": "--on-primary: #FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 32,
+    "excerpt": "--primary-soft: #ECE9F8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 33,
+    "excerpt": "--on-soft: #2C2668;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 34,
+    "excerpt": "--border: #E2DACB;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 35,
+    "excerpt": "--ctl: #8A8499;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 36,
+    "excerpt": "--danger: #B3261E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 37,
+    "excerpt": "--danger-soft: #FCEAE8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 38,
+    "excerpt": "--on-danger: #FFFFFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 40,
+    "excerpt": "--warn: #8A4A12;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 41,
+    "excerpt": "--warn-soft: #FCEBD9;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 42,
+    "excerpt": "--hero: #FFFDF8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 43,
+    "excerpt": "--hero-art: #F2ECDF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 45,
+    "excerpt": "--primary-strong: #2C2668;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 46,
+    "excerpt": "--ok: #2D6A3E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 47,
+    "excerpt": "--ok-soft: #E3F1E5;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 48,
+    "excerpt": "--t1: #ECE9F8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 49,
+    "excerpt": "--t2: #FCE3EC;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 50,
+    "excerpt": "--t3: #F3EAD6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 59,
+    "excerpt": "--carbon: #D9D4F2;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 60,
+    "excerpt": "--carbon-strong: #B4ACE6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 61,
+    "excerpt": "--hl: #FFB3CF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 62,
+    "excerpt": "--on-hl: #1E1B3A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 63,
+    "excerpt": "--rule: #B9B6D8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 70,
+    "excerpt": "--app-bg: #14122A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 71,
+    "excerpt": "--surface: #1C1A36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 72,
+    "excerpt": "--surface-2: #27244A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 73,
+    "excerpt": "--text: #EEEBFA;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 74,
+    "excerpt": "--muted: #B5B0CF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 75,
+    "excerpt": "--primary: #BDB5FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 76,
+    "excerpt": "--on-primary: #1A1640;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 77,
+    "excerpt": "--primary-soft: #2E2A5A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 78,
+    "excerpt": "--on-soft: #DCD8FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 79,
+    "excerpt": "--border: #38345E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 80,
+    "excerpt": "--ctl: #807AA6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 81,
+    "excerpt": "--danger: #FFB4A9;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 82,
+    "excerpt": "--danger-soft: #40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 83,
+    "excerpt": "--on-danger: #3A0D09;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 85,
+    "excerpt": "--warn: #F5BE8A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 86,
+    "excerpt": "--warn-soft: #3F2A18;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 87,
+    "excerpt": "--hero: #1C1A36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 88,
+    "excerpt": "--hero-art: #27244A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 89,
+    "excerpt": "--primary-strong: #D3CDFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 90,
+    "excerpt": "--ok: #A8D8A8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 91,
+    "excerpt": "--ok-soft: #20362A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 92,
+    "excerpt": "--t1: #2E2A5A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 93,
+    "excerpt": "--t2: #47243C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 94,
+    "excerpt": "--t3: #3A3222;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 95,
+    "excerpt": "--carbon: #3A3478;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 96,
+    "excerpt": "--carbon-strong: #5048A8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 97,
+    "excerpt": "--hl: #FF8DB8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 98,
+    "excerpt": "--on-hl: #1E1B3A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 99,
+    "excerpt": "--rule: #4A4680;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 106,
+    "excerpt": "--app-bg: #14122A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 107,
+    "excerpt": "--surface: #1C1A36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 108,
+    "excerpt": "--surface-2: #27244A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 109,
+    "excerpt": "--text: #EEEBFA;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 110,
+    "excerpt": "--muted: #B5B0CF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 111,
+    "excerpt": "--primary: #BDB5FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 112,
+    "excerpt": "--on-primary: #1A1640;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 113,
+    "excerpt": "--primary-soft: #2E2A5A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 114,
+    "excerpt": "--on-soft: #DCD8FF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 115,
+    "excerpt": "--border: #38345E;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 116,
+    "excerpt": "--ctl: #807AA6;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 117,
+    "excerpt": "--danger: #FFB4A9;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 118,
+    "excerpt": "--danger-soft: #40251F;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 119,
+    "excerpt": "--on-danger: #3A0D09;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 121,
+    "excerpt": "--warn: #F5BE8A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 122,
+    "excerpt": "--warn-soft: #3F2A18;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 123,
+    "excerpt": "--hero: #1C1A36;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 124,
+    "excerpt": "--hero-art: #27244A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 125,
+    "excerpt": "--primary-strong: #D3CDFF;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 126,
+    "excerpt": "--ok: #A8D8A8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 127,
+    "excerpt": "--ok-soft: #20362A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 128,
+    "excerpt": "--t1: #2E2A5A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 129,
+    "excerpt": "--t2: #47243C;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 130,
+    "excerpt": "--t3: #3A3222;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 131,
+    "excerpt": "--carbon: #3A3478;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 132,
+    "excerpt": "--carbon-strong: #5048A8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 133,
+    "excerpt": "--hl: #FF8DB8;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 134,
+    "excerpt": "--on-hl: #1E1B3A;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "Styles/app.css",
+    "line": 135,
+    "excerpt": "--rule: #4A4680;",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "DS-2a",
+    "severity": "red",
+    "title": "Hardcoded value in a file that already uses design tokens",
+    "why": "The token system is provably present here (var(--…)/theme()), so the raw value bypasses the DS. Fix at the token, not the instance.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": "@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (n…",
+    "note": "REQUIRES-APPROVAL — fix in the design system, not the instance"
+  },
+  {
+    "rule": "E-8",
+    "severity": "orange",
+    "title": "Ad-hoc shadow outside the surface system",
+    "why": "A hand-written box-shadow forks the elevation scale. Use the surface/elevation token.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 6,
+    "excerpt": "#blazor-error-ui[b-83630u5lss] { box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2) }"
+  },
+  {
+    "rule": "E-8",
+    "severity": "orange",
+    "title": "Ad-hoc shadow outside the surface system",
+    "why": "A hand-written box-shadow forks the elevation scale. Use the surface/elevation token.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/Components/Layout/MainLayout.razor.rz.scp.css",
+    "line": 5,
+    "excerpt": "#blazor-error-ui[b-83630u5lss] { box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2) }"
+  },
+  {
+    "rule": "E-8",
+    "severity": "orange",
+    "title": "Ad-hoc shadow outside the surface system",
+    "why": "A hand-written box-shadow forks the elevation scale. Use the surface/elevation token.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 6,
+    "excerpt": "#blazor-error-ui[b-83630u5lss] { box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2) }"
+  },
+  {
+    "rule": "G-5",
+    "severity": "orange",
+    "title": "UI duration longer than 300ms",
+    "why": "Buttons 100–160ms, dropdowns 150–250ms, modals 200–500ms. Past that the UI feels sluggish.",
+    "file": "Styles/app.css",
+    "line": 4178,
+    "excerpt": ".toast { animation: toast-out 0.3s ease 4s forwards }"
+  },
+  {
+    "rule": "G-5",
+    "severity": "orange",
+    "title": "UI duration longer than 300ms",
+    "why": "Buttons 100–160ms, dropdowns 150–250ms, modals 200–500ms. Past that the UI feels sluggish.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".toast { animation: .3s 4s forwards toast-out }"
+  },
+  {
+    "rule": "J-10",
+    "severity": "orange",
+    "title": "No type scale — font sizes picked per block",
+    "why": "A dozen unique literal font sizes in one stylesheet is not a scale, it is guessing.",
+    "file": "Styles/app.css",
+    "line": 198,
+    "excerpt": "24 distinct literal font-size values in this file (first: 15px)",
+    "note": "15px, 13px, 13.5px, 20px, 11px, 12px, 24px, 21px, 14px, 12.5px, 18px, 28px, 17px, 22px, 30px, 36px, 31px, clamp(34px, 4vw, 46px), 34px, 11.5px, 14.5px, 19px, 25px, 10.5px"
+  },
+  {
+    "rule": "J-10",
+    "severity": "orange",
+    "title": "No type scale — font sizes picked per block",
+    "why": "A dozen unique literal font sizes in one stylesheet is not a scale, it is guessing.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": "16 distinct literal font-size values in this file (first: 75%)",
+    "note": "75%, 15px, 13px, 20px, 11px, 13.5px, 14px, 12.5px, 30px, 12px, 31px, clamp(34px,4vw,46px), 34px, 11.5px, 24px, 10.5px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "Styles/app.css",
+    "line": 1579,
+    "excerpt": ".legal-table td { padding: 2px 0 }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "Styles/app.css",
+    "line": 2376,
+    "excerpt": ".card .tag { padding: 4px 8px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "Styles/app.css",
+    "line": 3048,
+    "excerpt": ".linkbtn { padding: 0 6px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "Styles/app.css",
+    "line": 3165,
+    "excerpt": ".thread-menu-list { padding: 6px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "Styles/app.css",
+    "line": 4336,
+    "excerpt": ".eyebrow { padding: 4px 10px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".legal-table td { padding: 2px 0 }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".card .tag { padding: 4px 8px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".thread-menu-list { padding: 6px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-3a",
+    "severity": "orange",
+    "title": "Padding too tight inside a control or container",
+    "why": "Under 8px inside a control or container the content touches the edge. 12–16px is the working range.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".eyebrow { padding: 4px 10px }",
+    "note": "control/container padding under 8px"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "Components/Layout/MainLayout.razor.css",
+    "line": 29,
+    "excerpt": "#blazor-error-ui .dismiss { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Debug/net11.0/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 30,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Debug/net11.0/scopedcss/Components/Layout/MainLayout.razor.rz.scp.css",
+    "line": 29,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Debug/net11.0/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 30,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Release/net11.0/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 30,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Release/net11.0/scopedcss/Components/Layout/MainLayout.razor.rz.scp.css",
+    "line": 29,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "obj/Release/net11.0/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 30,
+    "excerpt": "#blazor-error-ui .dismiss[b-83630u5lss] { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "Styles/app.css",
+    "line": 430,
+    "excerpt": ".appbar-title { line-height: 1.25 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "Styles/app.css",
+    "line": 3306,
+    "excerpt": ".stars { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "Styles/app.css",
+    "line": 3493,
+    "excerpt": ".starbtn { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".appbar-title { line-height: 1.25 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".stars { line-height: 1 }"
+  },
+  {
+    "rule": "J-4",
+    "severity": "orange",
+    "title": "Line-height below 1.3 on body text",
+    "why": "Tight leading on running text destroys the return sweep. 1.5–1.7 for body.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".starbtn { line-height: 1 }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Components/Layout/ReconnectModal.razor.css",
+    "line": 43,
+    "excerpt": "#components-reconnect-modal { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Debug/net11.0/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 76,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Debug/net11.0/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css",
+    "line": 43,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Debug/net11.0/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 76,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 65,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css",
+    "line": 43,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/linux-x64/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 65,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/scopedcss/bundle/TaxBuddy.Web.styles.css",
+    "line": 76,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css",
+    "line": 43,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "obj/Release/net11.0/scopedcss/projectbundle/TaxBuddy.Web.bundle.scp.css",
+    "line": 76,
+    "excerpt": "#components-reconnect-modal[b-vyw0xcvzie] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 273,
+    "excerpt": ".btn { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 312,
+    "excerpt": ".btn-sm { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 366,
+    "excerpt": ".sitenav a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 469,
+    "excerpt": ".tabbar a { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 525,
+    "excerpt": ".sitefoot-note { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 532,
+    "excerpt": ".infolinks { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 567,
+    "excerpt": ".avatar.sm { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 640,
+    "excerpt": ".choice span { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 672,
+    "excerpt": ".banner { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 693,
+    "excerpt": ".note { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 740,
+    "excerpt": ".pic-inline { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 825,
+    "excerpt": ".picture-form input[type=\"file\"] { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 914,
+    "excerpt": ".details-share { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 949,
+    "excerpt": ".details-card dt, .about-client dt { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1050,
+    "excerpt": ".hero-foot { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1177,
+    "excerpt": ".ferr { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1194,
+    "excerpt": ".row-head { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1322,
+    "excerpt": ".save-status { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1354,
+    "excerpt": ".editor-preview-mini summary { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1656,
+    "excerpt": ".work-stat > span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1715,
+    "excerpt": ".work-person p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1721,
+    "excerpt": ".work-person div > span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1839,
+    "excerpt": ".work-progress span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1884,
+    "excerpt": ".work-field { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1934,
+    "excerpt": ".work-timeline strong { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1941,
+    "excerpt": ".work-timeline time { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1946,
+    "excerpt": ".work-timeline p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1956,
+    "excerpt": ".work-error { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1961,
+    "excerpt": ".work-quiet { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 1995,
+    "excerpt": ".work-files strong { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2042,
+    "excerpt": ".work-confirm p { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2285,
+    "excerpt": ".trustline { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2360,
+    "excerpt": ".card .facts { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2384,
+    "excerpt": ".card .clamp-2 { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2407,
+    "excerpt": ".card-link { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2418,
+    "excerpt": ".crumbs { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2476,
+    "excerpt": ".facts-row li { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2945,
+    "excerpt": ".conv-prev { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2956,
+    "excerpt": ".time { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 2973,
+    "excerpt": ".day { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3132,
+    "excerpt": ".composer-note { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3184,
+    "excerpt": ".thread-menu-list a, .thread-menu-list button { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3299,
+    "excerpt": ".rating { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3324,
+    "excerpt": ".rating-link { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3365,
+    "excerpt": ".sortctl { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3432,
+    "excerpt": ".rev-top .time { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3539,
+    "excerpt": ".pager { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3694,
+    "excerpt": ".report-row { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3705,
+    "excerpt": ".rev-report { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3862,
+    "excerpt": ".directory-heading p { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3922,
+    "excerpt": ".steps strong { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 3928,
+    "excerpt": ".steps span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 4172,
+    "excerpt": ".toast { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "Styles/app.css",
+    "line": 4351,
+    "excerpt": ".work-status { font-size: 10.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".btn { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".sitenav a { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".tabbar a { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".infolinks { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".banner { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".note { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".pic-inline { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".details-share { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".ferr { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".row-head { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".editor-preview-mini summary { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-stat>span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-person div>span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-progress span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-field { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-timeline strong { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-timeline time { font-size: 11px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-files strong { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".trustline { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".card .facts { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".card .clamp-2 { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".card-link { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".crumbs { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".conv-prev { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".composer-note { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".thread-menu-list a,.thread-menu-list button { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".rating { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".rating-link { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".sortctl { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".pager { font-size: 13px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".rev-report { font-size: 12.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".steps span { font-size: 12px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".toast { font-size: 13.5px }"
+  },
+  {
+    "rule": "J-5",
+    "severity": "orange",
+    "title": "Body text below 14px",
+    "why": "Under 14px body copy stops being readable on a phone. 16px is the target.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-status { font-size: 10.5px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "Styles/app.css",
+    "line": 1820,
+    "excerpt": ".work-progress progress { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "Styles/app.css",
+    "line": 1826,
+    "excerpt": ".work-progress progress::-webkit-progress-bar { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "Styles/app.css",
+    "line": 1831,
+    "excerpt": ".work-progress progress::-webkit-progress-value { border-radius: 99px }"
+  },
+  {
+    "rule": "E-5",
+    "severity": "white",
+    "title": "Extreme border-radius on a card",
+    "why": "24px+ on a card is a bubble. Full-pill belongs to tags and buttons only.",
+    "file": "wwwroot/app.css",
+    "line": 2,
+    "excerpt": ".work-progress progress { border-radius: 99px }"
+  }
+]

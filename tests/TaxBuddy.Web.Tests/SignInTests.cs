@@ -35,7 +35,7 @@ public sealed class SignInTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
 
         var registered = await PostRegisterAsync(client, html, role: "client", agree: true);
         Assert.Equal(HttpStatusCode.Redirect, registered.StatusCode);
-        Assert.Equal(StartPage, Target(registered));
+        Assert.Equal(StartPage + "&notice=signed-in", Target(registered));
         var cookies = registered.Headers.GetValues("Set-Cookie").Select(c => c[..c.IndexOf('=')]).ToList();
         Assert.Contains(".AspNetCore.Identity.Application", cookies);
 
@@ -66,7 +66,7 @@ public sealed class SignInTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
 
         var registered = await PostRegisterAsync(client, html, role: "accountant", agree: true);
 
-        Assert.Equal("/account/profile", Target(registered)); // F05: from the home page, straight to the profile editor
+        Assert.Equal("/account/profile?notice=new-accountant", Target(registered)); // F05: from the home page, straight to the profile editor
         await using var db = app.Schema.CreateContext();
         Assert.Equal(AccountRole.Accountant, (await db.Users.SingleAsync(u => u.Email == "ben.cruz@example.test")).Role);
         Assert.Empty(await db.AccountantProfiles.ToListAsync()); // BR01: nothing listed until R05
@@ -129,7 +129,7 @@ public sealed class SignInTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
         var second = await PostRegisterAsync(tab2, page2, "accountant", agree: true);
 
         // The second tab signs in to the account the first one created; its different choice is not applied.
-        Assert.Equal("/", Target(second));
+        Assert.Equal("/?notice=signed-in", Target(second));
         Assert.Contains("Eli Go", await (await tab2.GetAsync("/terms")).ReadHtmlAsync());
         await using var db = app.Schema.CreateContext();
         var user = await db.Users.SingleAsync(u => u.Email == "eli@example.test");
@@ -147,7 +147,7 @@ public sealed class SignInTests(EmptyAppFixture app) : IClassFixture<EmptyAppFix
         var signedOut = await client.PostAsync(AccountEndpoints.SignOutPath, Form(Token(page)));
 
         Assert.Equal(HttpStatusCode.Redirect, signedOut.StatusCode);
-        Assert.Equal("/", Target(signedOut));
+        Assert.Equal("/?notice=signed-out", Target(signedOut));
         var after = await (await client.GetAsync("/terms")).ReadHtmlAsync();
         Assert.DoesNotContain("Fe Santos", after);
         Assert.Contains(">Sign in</a>", after);

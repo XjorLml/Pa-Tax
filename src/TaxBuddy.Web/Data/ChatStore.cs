@@ -149,7 +149,9 @@ public sealed class ChatStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
                 }
 
                 var stored = new ChatMessage(message.Id, conversation.Id, message.SenderAccountId, message.Text, message.SentAt);
-                if (conversation.IsBlocked)
+                // Deletion blocked the account's conversations (D07); a tab it left open can't start a new one either.
+                if (conversation.IsBlocked
+                    || (newPair is not null && await db.Users.AnyAsync(u => u.Id == message.SenderAccountId && u.DeletedAt != null, cancellationToken)))
                 {
                     return new StoredMessage(StoreMessageOutcome.Blocked, stored, conversation);
                 }
@@ -200,7 +202,9 @@ public sealed class ChatStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             var conversation = (await db.Conversations
                 .FromSql($"SELECT * FROM conversations WHERE id = {conversationId} FOR UPDATE")
                 .ToListAsync(cancellationToken)).FirstOrDefault();
-            if (conversation is null || !conversation.Includes(accountId))
+            // A deleted account's open tab can't lift the block its deletion set (D07).
+            if (conversation is null || !conversation.Includes(accountId)
+                || await db.Users.AnyAsync(u => u.Id == accountId && u.DeletedAt != null, cancellationToken))
             {
                 return null;
             }
@@ -235,8 +239,9 @@ public sealed class ChatStore(IDbContextFactory<TaxBuddyDbContext> contextFactor
             return true;
         }, cancellationToken);
 
-    public Task<int> UnreadTotalAsync(Guid accountId, CancellationToken cancellationToken) =>
-        Run(db => db.Messages.CountAsync(m => m.SenderAccountId != accountId && db.Conversations.Any(c => c.Id == m.ConversationId
+    public Task<int> UnreadTotalAsync(Guid accountId, Guid? exceptConversationId, CancellationToken cancellationToken) =>
+        Run(db => db.Messages.CountAsync(m => m.SenderAccountId != accountId && m.ConversationId != exceptConversationId
+            && db.Conversations.Any(c => c.Id == m.ConversationId
             && ((c.ClientAccountId == accountId && (c.ClientReadAt == null || m.SentAt > c.ClientReadAt))
                 || (c.AccountantAccountId == accountId && (c.AccountantReadAt == null || m.SentAt > c.AccountantReadAt)))),
             cancellationToken), cancellationToken);

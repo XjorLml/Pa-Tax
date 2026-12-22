@@ -11,9 +11,9 @@
 <SeoHead Title="Help and contact · Tax Buddy" Description="How to track a service, attach documents, message an accountant, write a review, report or block someone, and delete your account." CanonicalPath="/help" />
 <PhoneBar Title="Help and contact" Back="/" />
 
-<div class="narrow">
-<article class="panel prose" aria-labelledby="page-title">
-    <h1 id="page-title" tabindex="-1">Help and contact</h1>
+@* F02 BD33 (2026-12-18): the title on the page, as on the workspace, then one card per section (app.css .info). *@
+<article class="narrow info prose" aria-labelledby="page-title">
+    <h1 id="page-title" tabindex="-1" class="work-page-title">Help and contact</h1>
     <dl class="faq">
         <dt>How do I track a service?</dt>
         <dd>Add an accountant from their profile, request a service, and open <a href="/workspace">My accountants</a>. Once the accountant accepts, you both see the checklist and shared updates. Fees and bookings are outside this site.</dd>
@@ -34,7 +34,6 @@
     </dl>
     <section class="section"><h3>Contact</h3><p>Email <a href="@("mailto:" + LegalText.ContactEmail)">@LegalText.ContactEmail</a>. Include the support code if an error page showed one.</p></section>
 </article>
-</div>
 
 @code {
     private string providers = "Google";

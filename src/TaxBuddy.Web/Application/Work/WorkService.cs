@@ -26,8 +26,25 @@ public sealed class WorkService(IWorkStore store, IClock clock)
     public async Task<ClientServicesView?> ClientServicesAsync(ChatViewer? viewer, Guid clientId, CancellationToken cancellationToken = default) =>
         IsAccountant(viewer) ? await store.ClientServicesAsync(viewer!.AccountId, clientId, cancellationToken) : null;
 
-    public async Task<EngagementView?> ServiceAsync(ChatViewer? viewer, Guid engagementId, CancellationToken cancellationToken = default) =>
-        viewer is null ? null : await store.ServiceAsync(engagementId, viewer.AccountId, cancellationToken);
+    /// <summary>The service for one of its participants. When its client opens it, it is marked seen (F21, R27).</summary>
+    public async Task<EngagementView?> ServiceAsync(ChatViewer? viewer, Guid engagementId, CancellationToken cancellationToken = default)
+    {
+        var view = viewer is null ? null : await store.ServiceAsync(engagementId, viewer.AccountId, cancellationToken);
+        if (view is not null && view.ClientId == viewer!.AccountId)
+        {
+            await store.MarkSeenByClientAsync(engagementId, viewer.AccountId, clock.UtcNow, cancellationToken);
+        }
+
+        return view;
+    }
+
+    /// <exception cref="DataUnavailableException">The database could not be read.</exception>
+    public Task<IReadOnlyList<ClientUpdate>> ClientUpdatesAsync(ChatViewer viewer, CancellationToken cancellationToken = default) =>
+        IsClient(viewer) ? store.ClientUpdatesAsync(viewer.AccountId, cancellationToken) : Task.FromResult<IReadOnlyList<ClientUpdate>>([]);
+
+    /// <summary>How many of the client's services have news; <paramref name="open"/>, the service being opened, isn't counted.</summary>
+    public Task<int> ClientUpdateCountAsync(ChatViewer viewer, Guid? open, CancellationToken cancellationToken = default) =>
+        IsClient(viewer) ? store.ClientUpdateCountAsync(viewer.AccountId, open, cancellationToken) : Task.FromResult(0);
 
     /// <summary>The request page's accountant, for a signed-in client; null otherwise or when not listed.</summary>
     public async Task<WorkAccountant?> RequestTargetAsync(ChatViewer? viewer, AccountantId profileId, CancellationToken cancellationToken = default) =>
@@ -87,7 +104,7 @@ public sealed class WorkService(IWorkStore store, IClock clock)
 
             if (serviceName is null || !accountant.Services.Contains(serviceName))
             {
-                return new WorkResult(WorkOutcome.Invalid, Problem: "Choose a service this accountant offers.");
+                return new WorkResult(WorkOutcome.Invalid, Problem: "Choose a service offered by this accountant.");
             }
 
             var now = clock.UtcNow;
@@ -200,7 +217,7 @@ public sealed class WorkService(IWorkStore store, IClock clock)
                 }
             }
 
-            return lines.Count == 0 ? [] : [(string.Join("; ", lines), false)];
+            return lines.Count == 0 ? [] : [(WorkRules.StatusNote(lines), false)];
         }, cancellationToken);
 
     /// <summary>

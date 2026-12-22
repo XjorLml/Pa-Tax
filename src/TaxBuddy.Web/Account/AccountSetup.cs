@@ -25,6 +25,14 @@ public static class AccountSetup
     /// </summary>
     public const string MicrosoftScheme = MicrosoftAccountDefaults.AuthenticationScheme;
 
+    /// <summary>
+    /// Where each provider sends the browser back: the handlers' usual addresses, named here so the sign-in limit (F19)
+    /// counts the same addresses the handlers answer.
+    /// </summary>
+    public const string GoogleReturnPath = "/signin-google";
+
+    public const string MicrosoftReturnPath = "/signin-microsoft";
+
     /// <summary>The switch for archived Microsoft sign-in (F15). Off unless set to true, even when its keys are stored.</summary>
     public const string MicrosoftEnabledSetting = "Authentication:Microsoft:Enabled";
 
@@ -108,6 +116,7 @@ public static class AccountSetup
             authentication.AddGoogle(GoogleScheme, options =>
             {
                 options.SignInScheme = IdentityConstants.ExternalScheme;
+                options.CallbackPath = GoogleReturnPath;
                 options.Events.OnAccessDenied = ReturnToStartingPage;
                 options.Events.OnRemoteFailure = ShowSignInFailure;
             });
@@ -125,6 +134,7 @@ public static class AccountSetup
             authentication.AddMicrosoftAccount(MicrosoftScheme, options =>
             {
                 options.SignInScheme = IdentityConstants.ExternalScheme;
+                options.CallbackPath = MicrosoftReturnPath;
                 options.Events.OnAccessDenied = ReturnToStartingPage;
                 options.Events.OnRemoteFailure = ShowSignInFailure;
             });
@@ -153,7 +163,7 @@ public static class AccountSetup
             .CreateLogger("TaxBuddy.Web.Account.SignIn")
             .LogWarning("External sign-in failed: {Category}", context.Failure?.GetType().Name ?? "unknown");
 
-        context.Response.Redirect(AccountEndpoints.SignInPageAddress(ReturnAddress(context.Properties), "failed"));
+        context.Response.Redirect(AccountEndpoints.SignInPageAddress(ReturnAddress(context.Properties), AccountEndpoints.FailedError));
         context.HandleResponse();
         return Task.CompletedTask;
     }

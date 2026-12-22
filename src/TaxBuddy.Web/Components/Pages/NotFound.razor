@@ -54,12 +54,12 @@ else if (kind == Kind.NewChat)
 }
 else if (kind == Kind.Review)
 {
-    @* F09 (prototype d-review and reviewPageHTML): the state sits in the "Write a review" panel, under "Back to profile". *@
+    @* F09 (prototype d-review and reviewPageHTML): the state sits in the panel under the "Write a review" title and "Back to profile". *@
     <SeoHead Title="Accountant not available · Tax Buddy" Description="This accountant is no longer available." CanonicalPath="/" />
     <div class="narrow">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="@ReviewedProfilePath">Back to profile</a></nav>
+        <h1 id="page-title" tabindex="-1" class="work-page-title">Write a review</h1>
         <div class="panel titled">
-            <h1 id="page-title" tabindex="-1">Write a review</h1>
             <StateMessage IconName="alert" Title="This accountant is no longer available">
                 <a class="btn" href="/">Back to directory</a>
             </StateMessage>
@@ -85,11 +85,11 @@ else if (kind == Kind.Profile)
 }
 else
 {
-    @* The prototype's infoPage default case: a narrow panel titled "Page not found" holding the state. *@
+    @* The prototype's infoPage default case: the title "Page not found" above a narrow panel with the state. *@
     <SeoHead Title="Page not found · Tax Buddy" Description="This page does not exist." CanonicalPath="/" />
     <div class="narrow">
+        <h1 id="page-title" tabindex="-1" class="work-page-title">Page not found</h1>
         <article class="panel prose info-state" aria-labelledby="page-title">
-            <h1 id="page-title" tabindex="-1">Page not found</h1>
             <StateMessage IconName="search" Title="We couldn't find that page" Text="The link may be old or mistyped.">
                 <a class="btn btn-primary" href="/">Go to the directory</a>
             </StateMessage>

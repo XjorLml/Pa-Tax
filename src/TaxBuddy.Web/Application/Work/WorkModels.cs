@@ -12,6 +12,12 @@ public sealed record ServiceCard(Guid Id, string ServiceName, string StatusText,
 public sealed record ClientAccountantEntry(
     AccountantId? ProfileId, Guid? AccountId, string Name, string? Title, bool Listed, bool Saved, Guid? ConversationId, IReadOnlyList<ServiceCard> Services);
 
+/// <summary>
+/// F21 (R27): one of the client's services with changes since they last opened it: the accountant, the newest change and
+/// how many changes are new.
+/// </summary>
+public sealed record ClientUpdate(Guid EngagementId, string ServiceName, string AccountantName, string Newest, DateTimeOffset At, int Count);
+
 public sealed record ClientWorkspaceView(IReadOnlyList<ClientAccountantEntry> Accountants)
 {
     public int SavedCount => Accountants.Count(a => a.Saved);
@@ -22,9 +28,16 @@ public sealed record ClientWorkspaceView(IReadOnlyList<ClientAccountantEntry> Ac
 }
 
 /// <summary>A row of the accountant's "Clients": requesting or engaged clients only (R19).</summary>
-public sealed record AccountantClientEntry(Guid ClientId, string Name, int Services, int Requests);
+public sealed record AccountantClientEntry(Guid ClientId, string Name, int Services, int Requests, IReadOnlyList<string> ServiceNames);
 
 public sealed record AccountantWorkspaceView(IReadOnlyList<AccountantClientEntry> Clients, int InProgress, int NewRequests);
+
+/// <summary>
+/// F20 (R26): one of the accountant's requested or accepted services on the dashboard, with its status badge, the time of
+/// its latest history line (prototype lastAt) and its completed and total tasks.
+/// </summary>
+public sealed record AccountantServiceRow(Guid Id, string ClientName, string ServiceName, ServicePhase Phase, string StatusText,
+    DateTimeOffset? LastUpdate, int Done, int Total);
 
 /// <summary>An accountant's view of one client's services, and the services they could add (D24 proposal).</summary>
 /// <summary>F03 client page; <paramref name="Details"/> is what the client shares with accountants they contact (F17, R25).</summary>
@@ -125,7 +138,19 @@ public interface IWorkStore
 
     Task<ClientWorkspaceView> ClientWorkspaceAsync(Guid clientId, CancellationToken cancellationToken);
 
+    /// <summary>F21 (R27): the client's services changed by someone else since the client last opened them, newest first.</summary>
+    Task<IReadOnlyList<ClientUpdate>> ClientUpdatesAsync(Guid clientId, CancellationToken cancellationToken);
+
+    /// <summary>F21: how many of the client's services have such changes, for the navigation.</summary>
+    Task<int> ClientUpdateCountAsync(Guid clientId, Guid? open, CancellationToken cancellationToken);
+
+    /// <summary>F21: the client has opened the service. Only moves forward; changes neither the version nor the update time.</summary>
+    Task MarkSeenByClientAsync(Guid engagementId, Guid clientId, DateTimeOffset at, CancellationToken cancellationToken);
+
     Task<AccountantWorkspaceView> AccountantWorkspaceAsync(Guid accountantId, CancellationToken cancellationToken);
+
+    /// <summary>F20 (R26): the accountant's requested and accepted services, latest update first, in one read. Declined ones are left out.</summary>
+    Task<IReadOnlyList<AccountantServiceRow>> AccountantServicesAsync(Guid accountantId, CancellationToken cancellationToken);
 
     /// <summary>Null when the accountant has no services with this client.</summary>
     Task<ClientServicesView?> ClientServicesAsync(Guid accountantId, Guid clientId, CancellationToken cancellationToken);

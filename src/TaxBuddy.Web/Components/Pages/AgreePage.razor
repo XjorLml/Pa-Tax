@@ -9,8 +9,10 @@
 
 <SeoHead Title="Updated terms · Tax Buddy" Description="The Terms of use and the Privacy policy have changed." CanonicalPath="/account/agree" />
 <PhoneBar Title="Updated terms" />
-<h1 class="sr-only" tabindex="-1">Updated terms</h1>
-
+@* F02 BD33 (2026-12-18): the title in the column, as on the workspace, in place of the heading band; the card lines up
+   under it on desktop. *@
+<div class="single-inner">
+<h1 tabindex="-1" class="work-page-title">Updated terms</h1>
 <div class="center-col">
     <h2>We've updated our terms</h2>
     <p class="muted">The Terms of use and the Privacy policy changed on @LegalText.UpdatedOn. Please read them, then agree to keep using your account.</p>
@@ -44,6 +46,7 @@
         <button type="submit" class="btn btn-ghost">Sign out</button>
     </form>
 </div>
+</div>
 
 @code {
     [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
@@ -72,11 +75,12 @@
             return;
         }
 
-        // Agreed in another browser: renew this session and carry on.
+        // Agreed in another browser, or this form's post sent twice (LP15, D31): renew this session and carry on. A repeat
+        // answers as the first post did, with its notice, since the browser shows only the last answer.
         if (!TermsAgreement.HasAgreedToCurrent(user) && await Accounts.HasAgreedToCurrentAsync())
         {
             await Accounts.AgreeToCurrentAsync();
-            Navigation.NavigateTo(returnUrl);
+            Navigation.NavigateTo(Form.Agree ? TaxBuddy.Web.Services.Notice.Add(returnUrl, TaxBuddy.Web.Services.Notice.Agreed) : returnUrl);
         }
     }
 
@@ -91,7 +95,7 @@
         switch (await Accounts.AgreeToCurrentAsync())
         {
             case AgreementOutcome.Agreed:
-                Navigation.NavigateTo(returnUrl);
+                Navigation.NavigateTo(TaxBuddy.Web.Services.Notice.Add(returnUrl, TaxBuddy.Web.Services.Notice.Agreed));
                 break;
             case AgreementOutcome.NotSignedIn:
                 Navigation.NavigateTo(AccountEndpoints.SignInPageAddress(TermsAgreement.AgreePageAddress(returnUrl)));

@@ -30,6 +30,8 @@ builder.Services.AddDbContextFactory<TaxBuddyDbContext>((services, options) =>
     options.UseNpgsql(services.GetRequiredService<IConfiguration>().GetConnectionString("TaxBuddy")));
 
 builder.Services.AddSingleton<IClock, SystemClock>();
+// PRD R18: the error page's short support code is logged beside the error.
+builder.Services.AddExceptionHandler<TaxBuddy.Web.Services.SupportCodeLogger>();
 builder.Services.AddScoped<IDirectoryStore, DirectoryStore>();
 builder.Services.AddScoped<DirectoryService>();
 builder.Services.AddScoped<IProfileStore, ProfileStore>();
@@ -53,6 +55,7 @@ builder.Services.AddSingleton<IChatNotifier, ChatNotifier>();
 builder.Services.AddScoped<IChatStore, ChatStore>();
 builder.Services.AddScoped<ChatService>();
 builder.Services.AddScoped<UnreadChats>();
+builder.Services.AddScoped<ClientUpdates>();
 builder.Services.AddScoped<IReviewStore, ReviewStore>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<IReportStore, ReportStore>();
@@ -61,6 +64,8 @@ builder.Services.AddScoped<ReportService>();
 // F03: client services (R19–R22): saved accountants, requests, checklists and shared notes.
 builder.Services.AddScoped<IWorkStore, WorkStore>();
 builder.Services.AddScoped<WorkService>();
+// F20 (R26): the accountant dashboard reads work, chats, reviews and the profile.
+builder.Services.AddScoped<DashboardService>();
 
 // F03 stage 2 (R23, D28): service documents in their own private Supabase Storage bucket; switched off when it isn't configured.
 builder.Services.AddScoped<ServiceDocuments>();
@@ -75,6 +80,9 @@ else
 
 // F04: Google sign-in and accounts (ADR 006).
 builder.AddTaxBuddyAccounts();
+
+// F19 (SDD abuse limits): directory requests and sign-in steps, counted per network address in this server's memory.
+builder.Services.AddSingleton<RequestLimits>();
 
 // F14: new-message emails (R08): queued with each message, sent by a background worker through Brevo or, in development,
 // written to artifacts/emails.
@@ -131,6 +139,9 @@ if (!app.Configuration.GetValue<bool>("Seo:AllowIndexing"))
         await next(context);
     });
 }
+
+// F19: before authentication, because the provider's return address is answered there, not by an endpoint.
+app.UseProviderReturnLimit();
 
 app.UseAuthentication();
 app.UseAuthorization();

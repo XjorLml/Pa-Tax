@@ -2,12 +2,14 @@
 @attribute [TermsNotRequired]
 @using TaxBuddy.Web.Account
 @using TaxBuddy.Web.Domain
+@using TaxBuddy.Web.Services
 @inject AccountService Accounts
 @inject NavigationManager Navigation
 @* F04 first sign-in (PRD R04, R16; D03: one role per account). A named form posted to this page (SDD render modes). *@
 
 <SeoHead Title="Create your account · Tax Buddy" Description="Choose how you'll use Tax Buddy." CanonicalPath="/register" />
-<PhoneBar Title="Sign in" Back="@AccountEndpoints.SignInPageAddress(returnUrl)" />
+@* The prototype's role step goes back to the page the visitor started from. *@
+<PhoneBar Title="Sign in" Back="@returnUrl" />
 <h1 class="sr-only" tabindex="-1">Create your account</h1>
 
 @if (pending is not null)
@@ -111,9 +113,10 @@
         switch (result.Outcome)
         {
             case RegistrationOutcome.SignedIn:
-                // F05: an accountant who started from the home page goes straight to their profile. The account's own
-                // role decides, since another tab may already have registered it with the other role.
-                Navigation.NavigateTo(result.Role == AccountRole.Accountant && returnUrl == "/" ? "/account/profile" : returnUrl);
+                // The prototype's choose-role: a new accountant always goes to their profile, and a new client goes back
+                // where they started, or to the directory when that was the editor (which only accountants have). The
+                // account's own role decides, since another tab may already have registered it with the other role.
+                Navigation.NavigateTo(AfterRegistration(result.Role, returnUrl));
                 break;
             case RegistrationOutcome.NoPendingSignIn:
                 Navigation.NavigateTo(AccountEndpoints.SignInPageAddress(returnUrl));
@@ -123,6 +126,12 @@
                 break;
         }
     }
+
+    /// <summary>Where a new account lands (prototype choose-role).</summary>
+    public static string AfterRegistration(AccountRole? role, string returnUrl) =>
+        role == AccountRole.Accountant
+            ? Notice.Add("/account/profile", returnUrl.StartsWith("/chats/new/", StringComparison.OrdinalIgnoreCase) ? Notice.NewAccountantFromChat : Notice.NewAccountant)
+            : Notice.Add(returnUrl.StartsWith("/account/profile", StringComparison.OrdinalIgnoreCase) || returnUrl.StartsWith("/signin", StringComparison.OrdinalIgnoreCase) ? "/" : returnUrl, Notice.SignedInClient);
 
     private sealed class RegisterForm
     {

@@ -19,7 +19,7 @@
 | Schema changes | EF Core migrations in source control; never edit an applied migration | Upgrade tests from the previous schema (TP04) |
 | Error recovery | Separate loading, empty, error and "not available" states; keep the user's input. How each looks: [DESIGN](DESIGN.md#loading-and-busy-feedback) | Controlled read, write and start-up failures |
 | Diagnostics | Log event IDs, categories, duration and correlation IDs. Never log message text, email addresses, contact details or tokens | Review each logged field; test failure paths |
-| Security | HTTPS and HSTS, secure cookies, rate limits, capped input sizes, secrets outside the repository | Inspect production configuration (TP12) |
+| Security | HTTPS and HSTS, secure cookies, rate limits, capped input sizes, secrets outside the repository | Inspect production configuration (TP12). Rate limits: `RequestLimitTests` and TP29 (F19); a new limited address gets its own test there |
 | UI and locale | Follow DESIGN tokens, semantic HTML, labels and focus order. Format times through the one Asia/Manila helper | Browser accessibility and layout checks (TP06) |
 | Verification | Combine unit tests, data tests on the real provider, integration tests and browser checks | Evidence includes revision, environment, date, attribution, result |
 | Documentation | Update the owning contract and link it from specs; preserve attributed history | Link/anchor checks and final diff review |
@@ -45,14 +45,14 @@ Proposed, 2026-11-25. [DESIGN](DESIGN.md#loading-and-busy-feedback) owns what pe
 
 ## CI baseline
 
-No CI exists yet, and there is no remote repository. When one is added:
+[ci-cd.yml](../.github/workflows/ci-cd.yml), written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), covers these rules:
 
-1. On proposed merges and pushes to maintained branches, run both test projects and build the web project with SETUP's pinned SDK.
-2. Check nullable and compiler warnings; document justified exceptions rather than hiding all warnings.
-3. Run the documentation checker for documentation changes.
-4. Keep deployment jobs separate from ordinary contributions, with minimal permissions and protected secrets.
+1. On proposed merges and pushes to maintained branches (`main`, `develop`), run both test projects and build the web project with SETUP's pinned SDK. The tests get a throwaway PostgreSQL 17: without `ConnectionStrings__TaxBuddy` the data tests are skipped, not failed.
+2. Check nullable and compiler warnings; document justified exceptions rather than hiding all warnings. The build treats warnings as errors.
+3. Run the documentation checker.
+4. Keep deployment jobs separate from ordinary contributions, with minimal permissions and protected secrets ([RELEASE](RELEASE.md#deploying-from-github-one-time-set-up)).
 
-Record an actual successful remote run before claiming CI works. Choose runner and action versions at setup time and maintain them.
+Record an actual successful remote run before claiming CI works. The first passed on 2026-12-19 ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#first-run-on-github)); deployment hasn't run yet. Maintain the runner, action and tool versions in the workflow by hand.
 
 ## Optional additions and triggers
 

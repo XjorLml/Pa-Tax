@@ -77,6 +77,13 @@ public sealed class ServiceEngagement
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
+    /// <summary>
+    /// F21 (PRD R27): when the client last opened this service, so changes made since by the accountant show as new. Seeing a
+    /// service is not a change to it: it moves neither <see cref="UpdatedAt"/> nor <see cref="Version"/>, so an accountant's
+    /// open form is never refused because the client looked.
+    /// </summary>
+    public DateTimeOffset? ClientSeenAt { get; private set; }
+
     /// <summary>Optimistic concurrency for checklist saves (SDD: a stale save is refused with the draft kept).</summary>
     public int Version { get; private set; }
 
@@ -144,14 +151,17 @@ public sealed class ServiceEngagement
     public (int Done, int Total) Progress => (tasks.Count(t => t.Status == ServiceTaskStatus.Completed), tasks.Count);
 
     /// <summary>The prototype's one-word summary of a service (status badge).</summary>
-    public string StatusText => Phase switch
+    public string StatusText => StatusOf(Phase, tasks.Select(t => t.Status).ToList());
+
+    /// <summary>The status badge from the phase and the tasks' statuses, also for services read without their tasks (F20).</summary>
+    public static string StatusOf(ServicePhase phase, IReadOnlyCollection<ServiceTaskStatus> tasks) => phase switch
     {
         ServicePhase.Requested => "Awaiting acceptance",
         ServicePhase.Declined => "Declined",
         _ when tasks.Count == 0 => "Not started",
-        _ when tasks.All(t => t.Status == ServiceTaskStatus.Completed) => "Completed",
-        _ when tasks.Any(t => t.Status == ServiceTaskStatus.WaitingForClient) => "Waiting for client",
-        _ when tasks.Any(t => t.Status != ServiceTaskStatus.NotStarted) => "In progress",
+        _ when tasks.All(t => t == ServiceTaskStatus.Completed) => "Completed",
+        _ when tasks.Any(t => t == ServiceTaskStatus.WaitingForClient) => "Waiting for client",
+        _ when tasks.Any(t => t != ServiceTaskStatus.NotStarted) => "In progress",
         _ => "Not started",
     };
 
@@ -389,4 +399,20 @@ public static class WorkRules
         ServiceTaskStatus.WaitingForClient => "Waiting for client",
         _ => "Completed",
     };
+
+    /// <summary>
+    /// One history line for a checklist save (CS32): up to 30 titles of 120 characters don't fit the 1000-character
+    /// column, so whole entries are dropped from the end and counted as "and N more".
+    /// </summary>
+    public static string StatusNote(IReadOnlyList<string> changes)
+    {
+        for (var shown = changes.Count; ; shown--)
+        {
+            var note = string.Join("; ", changes.Take(shown)) + (shown < changes.Count ? $"; and {changes.Count - shown} more" : "");
+            if (note.Length <= Note || shown == 1)
+            {
+                return note;
+            }
+        }
+    }
 }

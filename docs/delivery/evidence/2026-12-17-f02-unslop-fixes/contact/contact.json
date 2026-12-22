@@ -1,0 +1,1009 @@
+{
+  "observedAt": "2026-12-17T06:15:29.143Z",
+  "results": [
+    {
+      "profile": 1,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            172,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            120,
+            44
+          ],
+          "text": "Phone:+63 900 000 0101"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 2,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            201,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0102"
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            186,
+            44
+          ],
+          "text": "Website:benjieramos.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 3,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            215,
+            44
+          ],
+          "text": "Email:\n                       "
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 4,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            186,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0104"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 5,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            212,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0105"
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            175,
+            44
+          ],
+          "text": "Website:navarrotax.example.com"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 6,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            182,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0106"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 7,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            177,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            181,
+            44
+          ],
+          "text": "Website:tanpartners.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 8,
+      "width": 390,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            185,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0108"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 1,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            172,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            120,
+            23
+          ],
+          "text": "Phone:+63 900 000 0101"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 2,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            201,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0102"
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            186,
+            23
+          ],
+          "text": "Website:benjieramos.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 3,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            215,
+            23
+          ],
+          "text": "Email:\n                       "
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 4,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            186,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0104"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 5,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            212,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0105"
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            175,
+            23
+          ],
+          "text": "Website:navarrotax.example.com"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 6,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            182,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0106"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 7,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            177,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            181,
+            23
+          ],
+          "text": "Website:tanpartners.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 8,
+      "width": 1440,
+      "theme": "light",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            185,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0108"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 1,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            172,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            120,
+            44
+          ],
+          "text": "Phone:+63 900 000 0101"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 2,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            201,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0102"
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            186,
+            44
+          ],
+          "text": "Website:benjieramos.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 3,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            215,
+            44
+          ],
+          "text": "Email:\n                       "
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 4,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            186,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0104"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 5,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            212,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0105"
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            175,
+            44
+          ],
+          "text": "Website:navarrotax.example.com"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 6,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            182,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0106"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 7,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            177,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            181,
+            44
+          ],
+          "text": "Website:tanpartners.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 8,
+      "width": 390,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            185,
+            44
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            358,
+            44
+          ],
+          "link": [
+            122,
+            44
+          ],
+          "text": "Phone:+63 900 000 0108"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 1,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            172,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            120,
+            23
+          ],
+          "text": "Phone:+63 900 000 0101"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 2,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            201,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0102"
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            186,
+            23
+          ],
+          "text": "Website:benjieramos.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 3,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            215,
+            23
+          ],
+          "text": "Email:\n                       "
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 4,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            186,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0104"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 5,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            212,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0105"
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            175,
+            23
+          ],
+          "text": "Website:navarrotax.example.com"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 6,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            182,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0106"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 7,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            177,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            181,
+            23
+          ],
+          "text": "Website:tanpartners.example.co"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "profile": 8,
+      "width": 1440,
+      "theme": "dark",
+      "rows": [
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            185,
+            23
+          ],
+          "text": "Email:\n                       "
+        },
+        {
+          "li": [
+            290,
+            23
+          ],
+          "link": [
+            122,
+            23
+          ],
+          "text": "Phone:+63 900 000 0108"
+        }
+      ],
+      "overflow": false
+    }
+  ]
+}

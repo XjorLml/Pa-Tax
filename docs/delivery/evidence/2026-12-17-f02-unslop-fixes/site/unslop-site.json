@@ -1,0 +1,1704 @@
+{
+  "observedAt": "2026-12-17T05:37:14.209Z",
+  "site": "http://127.0.0.1:5310",
+  "chevron": {
+    "closed": "none",
+    "open": "matrix(0, 1, -1, 0, 0, 0)"
+  },
+  "pressFeedback": {
+    "normal": "matrix(0.96, 0, 0, 0.96, 0, 0)",
+    "reducedMotion": "none"
+  },
+  "results": [
+    {
+      "name": "directory",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "for-accountants",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": {
+        "border": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "tops": 3,
+        "gap": "16px 24px"
+      },
+      "about": null
+    },
+    {
+      "name": "privacy",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "signin",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "workspace-tasks",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [
+        "check",
+        "circle",
+        "circle"
+      ],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "request-about-client",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": {
+        "top": "1px",
+        "left": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "review-picker",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "button.sr-only",
+          "x": "Save",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 5,
+      "starFill": "rgb(59, 52, 134)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "profile-stars",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 15,
+      "starbtns": 0,
+      "starFill": "rgb(59, 52, 134)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "thread-menu",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.reload",
+          "x": "Reload the page",
+          "w": 105,
+          "h": 17
+        },
+        {
+          "t": "button.dismiss",
+          "x": "×",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "paraWrap": [
+        "pretty",
+        "nowrap pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "report-reasons",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "toast",
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "directory",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "All services",
+          "w": 87,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Bookkeeping",
+          "w": 97,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Tax filing",
+          "w": 72,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Payroll",
+          "w": 61,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Financial statements",
+          "w": 138,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Audit",
+          "w": 51,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Business registration",
+          "w": 141,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Tax advisory",
+          "w": 92,
+          "h": 36
+        },
+        {
+          "t": "a.sortlink",
+          "x": "Name (A–Z)",
+          "w": 75,
+          "h": 20
+        },
+        {
+          "t": "a.sortlink",
+          "x": "Highest rated",
+          "w": 85,
+          "h": 20
+        },
+        {
+          "t": "a.pager-num",
+          "x": "1",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "t": "a.pager-num",
+          "x": "2",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Next",
+          "w": 81,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "for-accountants",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": {
+        "border": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "tops": 1,
+        "gap": "16px 24px"
+      },
+      "about": null
+    },
+    {
+      "name": "privacy",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "signin",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "workspace-tasks",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Clients",
+          "w": 42,
+          "h": 44
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [
+        "check",
+        "circle",
+        "circle"
+      ],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "request-about-client",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Clients",
+          "w": 42,
+          "h": 44
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": {
+        "top": "1px",
+        "left": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "review-picker",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "button.sr-only",
+          "x": "Save",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 5,
+      "starFill": "rgb(59, 52, 134)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "profile-stars",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.rating-link",
+          "x": "5.0(1 review)",
+          "w": 169,
+          "h": 28
+        },
+        {
+          "t": "a.btn",
+          "x": "Edit your review",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 15,
+      "starbtns": 0,
+      "starFill": "rgb(59, 52, 134)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "thread-menu",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.reload",
+          "x": "Reload the page",
+          "w": 105,
+          "h": 17
+        },
+        {
+          "t": "button.dismiss",
+          "x": "×",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "paraWrap": [
+        "pretty",
+        "nowrap pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "report-reasons",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Back",
+          "w": 31,
+          "h": 44
+        },
+        {
+          "t": "label.chip",
+          "x": "Fake or misleading",
+          "w": 145,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Abusive or harassing",
+          "w": 156,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Spam or a scam",
+          "w": 128,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Shares private informati",
+          "w": 194,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Something else",
+          "w": 123,
+          "h": 40
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "toast",
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.rating-link",
+          "x": "No reviews yet",
+          "w": 94,
+          "h": 28
+        },
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #14181c2e",
+      "sheetShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": "rgba(20, 24, 28, 0.18) 0px 10px 30px 0px",
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "directory",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "for-accountants",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": {
+        "border": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "tops": 3,
+        "gap": "16px 24px"
+      },
+      "about": null
+    },
+    {
+      "name": "privacy",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "signin",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "workspace-tasks",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [
+        "check",
+        "circle",
+        "circle"
+      ],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "request-about-client",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": {
+        "top": "1px",
+        "left": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "review-picker",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "button.sr-only",
+          "x": "Save",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 5,
+      "starFill": "rgb(189, 181, 255)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "profile-stars",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 15,
+      "starbtns": 0,
+      "starFill": "rgb(189, 181, 255)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "thread-menu",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.reload",
+          "x": "Reload the page",
+          "w": 105,
+          "h": 17
+        },
+        {
+          "t": "button.dismiss",
+          "x": "×",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "paraWrap": [
+        "pretty",
+        "nowrap pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "report-reasons",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "toast",
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "directory",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "All services",
+          "w": 87,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Bookkeeping",
+          "w": 97,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Tax filing",
+          "w": 72,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Payroll",
+          "w": 61,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Financial statements",
+          "w": 138,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Audit",
+          "w": 51,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Business registration",
+          "w": 141,
+          "h": 36
+        },
+        {
+          "t": "button.chip",
+          "x": "Tax advisory",
+          "w": 92,
+          "h": 36
+        },
+        {
+          "t": "a.sortlink",
+          "x": "Name (A–Z)",
+          "w": 75,
+          "h": 20
+        },
+        {
+          "t": "a.sortlink",
+          "x": "Highest rated",
+          "w": 85,
+          "h": 20
+        },
+        {
+          "t": "a.pager-num",
+          "x": "1",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "t": "a.pager-num",
+          "x": "2",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Next",
+          "w": 81,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "for-accountants",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": {
+        "border": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "tops": 1,
+        "gap": "16px 24px"
+      },
+      "about": null
+    },
+    {
+      "name": "privacy",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "signin",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.btn",
+          "x": "For accountants",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.btn",
+          "x": "Sign in",
+          "w": 69,
+          "h": 36
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "workspace-tasks",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Clients",
+          "w": 42,
+          "h": 44
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [
+        "check",
+        "circle",
+        "circle"
+      ],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "request-about-client",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Clients",
+          "w": 42,
+          "h": 44
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": {
+        "top": "1px",
+        "left": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "review-picker",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "button.sr-only",
+          "x": "Save",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 5,
+      "starFill": "rgb(189, 181, 255)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "profile-stars",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.rating-link",
+          "x": "5.0(1 review)",
+          "w": 169,
+          "h": 28
+        },
+        {
+          "t": "a.btn",
+          "x": "Edit your review",
+          "w": 130,
+          "h": 36
+        },
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 15,
+      "starbtns": 0,
+      "starFill": "rgb(189, 181, 255)",
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "thread-menu",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.reload",
+          "x": "Reload the page",
+          "w": 105,
+          "h": 17
+        },
+        {
+          "t": "button.dismiss",
+          "x": "×",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "paraWrap": [
+        "pretty",
+        "nowrap pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "report-reasons",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a",
+          "x": "Back",
+          "w": 31,
+          "h": 44
+        },
+        {
+          "t": "label.chip",
+          "x": "Fake or misleading",
+          "w": 145,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Abusive or harassing",
+          "w": 156,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Spam or a scam",
+          "w": 128,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Shares private informati",
+          "w": 194,
+          "h": 40
+        },
+        {
+          "t": "label.chip",
+          "x": "Something else",
+          "w": 123,
+          "h": 40
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": null,
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    },
+    {
+      "name": "toast",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": false,
+      "font": true,
+      "glyphs": false,
+      "small": [
+        {
+          "t": "a",
+          "x": "",
+          "w": 161,
+          "h": 30
+        },
+        {
+          "t": "a.rating-link",
+          "x": "No reviews yet",
+          "w": 94,
+          "h": 28
+        },
+        {
+          "t": "a.text-text",
+          "x": "nina@example.test",
+          "w": 135,
+          "h": 23
+        }
+      ],
+      "paraWrap": [
+        "pretty"
+      ],
+      "shadowToken": "0 10px 30px #00000080",
+      "sheetShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "menuShadow": null,
+      "toastShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+      "stars": 0,
+      "starbtns": 0,
+      "starFill": null,
+      "tasks": [],
+      "benefits": null,
+      "about": null
+    }
+  ]
+}

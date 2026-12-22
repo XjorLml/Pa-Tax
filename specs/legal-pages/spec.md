@@ -44,6 +44,7 @@ There is no lawyer's review; the owner approved the text (D10).
 | LP12 / D22 | The report page | "…who review them by hand within 10 working days." | Web test |
 | LP13 / D22 | An account closed by the [RELEASE steps](../../docs/RELEASE.md#acting-on-a-report-d22) (`lockout_end` in the future) signs in with Google again | They land on the sign-in page with the failure message, not signed in | Web test |
 | LP14 / D10 | The version constant and the legal documents | `LegalText.CurrentVersion` equals the "Version:" line of both documents | Unit test |
+| LP15 / D31, R16 (2026-12-17) | On `/account/agree` they press Continue twice (a double click) | Stored once; both answers go back to the page with "Thanks. You can carry on.". From 2026-12-08, when redirects gained their notices, to 2026-12-17 the repeat went back without it, so a double click lost the toast | Web test (`RepeatedPostTests`) |
 
 ## State, dependencies, and unresolved decisions
 

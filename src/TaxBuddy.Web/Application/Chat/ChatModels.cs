@@ -145,7 +145,8 @@ public interface IChatStore
 
     Task MarkReadAsync(Guid conversationId, Guid readerId, DateTimeOffset upTo, CancellationToken cancellationToken);
 
-    Task<int> UnreadTotalAsync(Guid accountId, CancellationToken cancellationToken);
+    /// <summary>Unread messages for an account, leaving out one conversation (the one being opened), if given.</summary>
+    Task<int> UnreadTotalAsync(Guid accountId, Guid? exceptConversationId, CancellationToken cancellationToken);
 
     /// <summary>
     /// Sets or clears the participant's own block (R15) under a row lock, so a message being stored at the same moment either

@@ -46,7 +46,7 @@ An accountant who has registered (F04) creates and edits their own profile. Once
 
 **Data:** the profile gains its owner account (unique; deleted with the account, which BR06 requires once R09 exists) and a version number for stale-save detection. The seed profiles keep no owner. This is an additive migration.
 
-**Recorded deviation from DESIGN and the SDD:** there's no confirmation when leaving with unsaved changes, and Save isn't disabled while it runs, because both need script. The version check refuses a repeated submit (409). Recorded in DESIGN and the SDD navigation table on 2026-11-16.
+**Recorded deviation from DESIGN and the SDD (until 2026-12-08):** there was no confirmation when leaving with unsaved changes, and Save wasn't disabled while it ran, because both need script. Save has shown "Saving…" and refused a second press since F18 (2026-12-04). Since 2026-12-08 ([DESIGN, 2026-12-08](../../docs/DESIGN.md#prototype-alignment-2026-12-08)) the page script asks "Discard your changes?" before a link leaves the editor (the browser's own prompt on closing the tab), and updates the checklist, meter and count as the accountant types; without script the form works as before. The version check refuses a repeated submit (409). Recorded in DESIGN and the SDD navigation table on 2026-11-16.
 
 **States:** no profile yet; saved but not listed (missing fields named); listed. Saving never auto-lists anything else, and unlisting happens simply by removing a required field or the consent.
 

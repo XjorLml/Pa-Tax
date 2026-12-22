@@ -125,7 +125,7 @@ public sealed class EmailNotificationTests(EmptyAppFixture app) : IClassFixture<
         Assert.Contains($"We email {accountant.Email} when a client messages you and you're not on the site.", account);
 
         var off = await accountant.Client.PostAsync(EmailPreferences.EndpointPath, new FormUrlEncodedContent(HiddenFields(account, "Email notifications: On")));
-        Assert.Equal("/account", Target(off));
+        Assert.Equal("/account?notice=emails-off", Target(off));
         Assert.False(await EmailsOnAsync(accountant.Id));
         var after = await accountant.Client.GetHtmlAsync("/account");
         Assert.Contains("Email notifications: Off", after);
