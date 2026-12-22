@@ -410,8 +410,9 @@
 
   /*
     Site shell (F02 BD24, prototype desktopShell and taxbuddy.css BD24). From 760 px the page sits on one panel with
-    rounded corners inside a frame: the rail (the symbol, then the items, icons only since BD28) beside a column
-    with the top bar, the page and the footer. The rail stays in view while the page scrolls. On phones the panel is
+    rounded corners inside a frame: the rail (the items, icons only since BD28) beside a column with the page and the
+    footer, and since BD36 the top bar across both, with the logo and name at its left. The rail stays in view while
+    the page scrolls. On phones the panel is
     the plain page, with the app bar and the floating tab bar.
   */
   .shell,
@@ -442,6 +443,7 @@
     .shell-panel {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto 1fr; /* BD36: a short page's spare height goes to the page, not the top bar */
       overflow: clip;
       border-radius: var(--r-panel);
       background: var(--app-bg);
@@ -449,7 +451,7 @@
 
     .rail {
       position: sticky;
-      top: 0;
+      top: 76px; /* BD36: under the top bar, which sticks above it */
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -458,22 +460,30 @@
       padding: 20px 4px 20px 16px;
     }
 
+    /* F02 BD36 (2026-12-22): across the panel, above the rail and the page, and always in view: the logo and name
+       stay in the upper left corner while the page scrolls (owner). 30 px puts the logo's symbol over the rail's items
+       (their centre is 52 px in); the rail keeps its 20 px top, so its items stay where they were. Above the page's
+       own layers (the thread menu, 30), below the skip link, the toast and the overlays. */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      grid-column: 1 / -1;
       display: flex;
       flex: none;
       align-items: center;
       justify-content: flex-end;
       min-height: 76px;
-      padding: 16px 28px 4px 12px;
+      padding: 16px 28px 4px 30px;
+      background: var(--app-bg);
     }
   }
 
-  .rail-logo {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 18px;
+  .topbrand {
+    display: flex;
+    flex: none;
+    margin-right: 24px;
+    border-radius: 12px;
   }
 
   /* BD30: the leading edge reaches the new item in 220 ms, the trailing edge follows in 400 ms. */
@@ -579,6 +589,7 @@
 
   .topbar .siteuser {
     gap: 10px;
+    margin-left: auto; /* BD36: the logo comes first, so the account keeps to the right without a search between */
   }
 
   /* F02 BD32 (2026-12-18; prototype taxbuddy.css): the account button is the avatar itself, a 48 px circle, with the

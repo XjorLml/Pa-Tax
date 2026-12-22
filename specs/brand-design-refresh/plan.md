@@ -187,4 +187,10 @@ The owner's asset pack, 2026-12-22 ([BD35](spec.md#the-owners-asset-pack-2026-12
 - **Site:** the same six files in `wwwroot/images`; `BrandLogo`'s height from 266 × 60; `BrandIconTests` expects 161 × 36.
 - **Verification:** the prototype checker; the Release build and the tests; an overlay of the outlines on the pack's live text; the favicon in a dark colour scheme.
 
+The logo and name in the desktop header, 2026-12-22 ([BD36](spec.md#the-logo-and-name-in-the-desktop-header-2026-12-22-bd36)):
+
+- **Prototype first:** `desktopShell` puts the top bar before the rail, with `brandLogoHTML()` in a `.topbrand` link, and drops the rail's logo; `taxbuddy.css` spans the top bar across the panel and removes the `.rail-logo` rules. The checker's logo checks look in the top bar; new BD36 checks at 1440, 1024 and 760 px and after a scroll.
+- **Site:** `MainLayout` moves the top bar out of the column, first in the panel, with `BrandLogo` in a link; `SiteRail` drops its logo; `app.css` makes the top bar span the panel and stick, the rail stick under it, and the page's row take the spare height. `BrandIconTests` expects the logo in the top bar.
+- **Verification:** the prototype checker; the Release build and the tests; the running site at 760 to 1440 px, light and dark, scrolled and not.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

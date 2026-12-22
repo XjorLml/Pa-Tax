@@ -789,11 +789,9 @@ a.dash-row:hover { border-color:var(--link); }
    ===================================================================================================== */
 .device { --ease:cubic-bezier(.22, 1, .36, 1); }
 .shell.has-rail { padding:12px; background:var(--frame, var(--surface-2)); }
-.shell-panel { display:grid; grid-template-columns:auto minmax(0, 1fr); flex:1; min-width:0; min-height:0; overflow:hidden; border-radius:32px; background:var(--app-bg); }
+.shell-panel { display:grid; grid-template-columns:auto minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); flex:1; min-width:0; min-height:0; overflow:hidden; border-radius:32px; background:var(--app-bg); }
 .shell-col { display:flex; flex-direction:column; min-width:0; min-height:0; }
 .rail { display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px 4px 20px 16px; }
-.rail-logo { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; }
-.rail-logo .brand-symbol { width:40px; height:40px; }
 /* The step is an item's height plus the gap: the disc moves by whole steps. F02 BD28 (2026-12-18): icons only, so an
    item is the 48 px circle with 6 px around it; each label stays as the link's name for screen readers. */
 .railnav, .tabbar { --nav-lead:var(--i, 0); --nav-trail:var(--i, 0); }
@@ -811,7 +809,12 @@ a.dash-row:hover { border-color:var(--link); }
   height:calc(48px + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead)) * var(--rail-step)); border-radius:24px;
   background:var(--pill, var(--primary)); opacity:0; pointer-events:none; }
 .railnav[style] .rail-disc { opacity:1; }
-.topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
+/* F02 BD36 (2026-12-22): the top bar spans the panel, above the rail, with the logo and name at its left; 30 px puts the
+   symbol's centre over the rail's (52 px). The rail keeps its 20 px top, so its items stay where they were. Only the
+   page scrolls in the frame, so the logo stays in the upper left corner; the site makes the top bar sticky. */
+.topbar { grid-column:1 / -1; display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 30px; }
+.topbrand { display:flex; flex:none; margin-right:24px; border-radius:12px; }
+.topbar .siteuser { margin-left:auto; } /* the logo comes first, so the account keeps to the right without a search between */
 .topbar .siteuser { gap:10px; }
 /* F02 BD32 (2026-12-18): the account button is the avatar itself, a 48 px circle, with the menu's chevron on a small
    disc over its lower right edge; no pill around it. The current page rings the circle. */

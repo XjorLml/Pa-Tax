@@ -2494,15 +2494,18 @@ function desktopShell(r) {
         '<li><button type="button" data-action="sign-out" data-fkey="menu-signout">' + icon('logout', 18) + 'Sign out</button></li></ul></div>'
     : '<a class="btn ghost sm" href="#/for-accountants">For accountants</a>' +
       '<button class="btn primary sm" data-action="start-signin" data-next="#/directory" data-fkey="nav-signin">Sign in</button>';
-  const rail = '<aside class="rail"><a class="rail-logo" href="#/directory" aria-label="Tax Buddy home">' + brandSymbolHTML() + '</a>' +
+  const rail = '<aside class="rail">' +
     '<nav class="railnav" aria-label="Main"' + (i >= 0 ? ' style="--i:' + i + '"' : '') + '><span class="rail-disc" aria-hidden="true"></span>' +
     items.map(([k, h, ic, l, extra]) => '<a href="' + h + '" data-fkey="rail-' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '><span class="rail-ico">' + icon(ic, 21) + (extra || '') + '</span><span class="rail-label">' + l + '</span></a>').join('') +
     '</nav></aside>';
   /* F02 BD27 (2026-12-18): a plain search form to the directory, on every page but the directory, which has its own. */
   const search = r.name === 'directory' ? '' : '<form class="topsearch" role="search" method="get" action="#/directory" data-top-search>' +
     '<label for="top-q" class="sr-only">Search accountants</label>' + icon('search', 18) + '<input id="top-q" type="search" name="q" placeholder="Name, city or service" autocomplete="off" data-fkey="top-q"></form>';
-  return '<div class="shell has-rail"><div class="shell-panel">' + rail + '<div class="shell-col"><header class="topbar">' + search + '<div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
-    '<div class="main">' + offlineBanner() + main + '</div></div></div></div>';
+  /* F02 BD36 (2026-12-22): the logo and name at the top bar's left, which spans the panel above the rail, in place of
+     the symbol at the top of the rail. */
+  const brand = '<a class="topbrand" href="#/directory" aria-label="Tax Buddy home">' + brandLogoHTML() + '</a>';
+  return '<div class="shell has-rail"><div class="shell-panel"><header class="topbar">' + brand + search + '<div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
+    rail + '<div class="shell-col"><div class="main">' + offlineBanner() + main + '</div></div></div></div>';
 }
 function overlaysHTML() {
   let o = '';

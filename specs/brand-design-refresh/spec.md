@@ -921,6 +921,26 @@ What that means, on desktop (from 760 px):
 
 **Result, 2026-12-22 (agent-observed, committed in the commit after `a2004d0`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd35-asset-pack.md)):** the five logo files and the iOS PNG are the same in the prototype and the site. Laid over the pack's live Quicksand text, the outlines show no visible offset. The favicon takes `#35A879` and `#F8FAFC` with a dark colour scheme, and the iOS PNG is 180 × 180. The prototype checker passes 610 of 610, the web tests 252 of 252 and the unit tests 244 of 244; the Release build has no warnings. The generator still writes directions A to D byte for byte. Not checked: the logo on the running site, an iOS device, print. Owner walkthrough pending.
 
+## The logo and name in the desktop header, 2026-12-22 (BD36)
+
+**Decided 2026-12-22 by the owner.** The owner asked: "would you suggest using logo and app name in the header?" The agent recommended it on desktop and not on phones: the name was only in the footer and the tab, the symbol alone sat above the rail's Chats icon, another chat bubble, and the pack was drawn as a lockup. The owner: "yes, add the logo and name to the desktop header", then, while it was being built: "the icon and app name should always be in the upper left corner".
+
+- **Top bar:** it spans the panel above the rail and the page, and starts with the logo and name, 161 × 36 CSS px (BD35's lockup, light or dark with the theme), a link to the directory named "Tax Buddy home". The search, when the page has one, follows 24 px after it; the account or Sign in and the theme switch stay at the right.
+- **Always in the upper left corner:** at every desktop width from 760 px, with the name, and on every page. On the site the top bar sticks to the top of the window while the page scrolls, on the panel's background, above the page's own layers and below the skip link, toasts and overlays; the rail sticks under it. In the prototype only the page scrolls inside the frame, so the top bar stays.
+- **Rail:** the symbol at its top is gone; the items keep their place, 20 px under the top bar. The logo's symbol is centred over them (30 px left padding).
+- **Order for keyboard and screen readers:** the skip link, the logo, the search, the account or Sign in, the theme switch, then the rail's items and the page. Before, the rail came first.
+- **Short pages:** the page's row takes the spare height, so the top bar stays at the top on sign-in.
+- **Unchanged:** phones, where the directory's app bar shows the symbol and the name and other screens their title; the footer's logo; sign-in's symbol.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD36a / owner | Any page on desktop at 760, 900, 1024 and 1440 px, light and dark | The logo and name at the top left, 161 × 36, a link named "Tax Buddy home"; no logo in the rail; the search and the account clear of it; no horizontal overflow | Prototype checker; running site |
+| BD36b / owner | The page scrolled | The logo and name stay in the upper left corner, uncovered; the rail's items stay below the top bar | Prototype checker; running site |
+| BD36c / BD36 | The rail's items | The logo's symbol is centred over them within 3 px | Prototype checker; running site |
+| BD36d / BD36 | A short page such as sign-in | The top bar stays at the top | Running site |
+
+**Result, 2026-12-22 (agent-observed, committed in the commit after `5af86f5`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd36-header-logo.md)):** built in the prototype, then the site. The prototype checker passes 617 of 617, with 7 BD36 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, the home, About and sign-in pages at 760, 900, 1024 and 1440 px, light and dark, have the logo at the top left, 161 × 36, its symbol 0.5 px from the rail's centre, with no overflow; scrolled, it stays at the top left, uncovered, with the rail under the top bar. Found and fixed while checking: the top bar sat in the middle of short pages, and in the prototype the directory's logo was pushed to the right. Signed-in pages were seen in the prototype only. Owner walkthrough pending.
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.

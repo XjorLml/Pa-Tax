@@ -12,14 +12,14 @@
 <a href="#main" class="skip-link">Skip to main content</a>
 
 @* F02 BD24 (2026-12-17, prototype desktopShell): from 760 px the page sits on one framed panel, with the rail (the
-   symbol and the items; SiteRail) beside a column holding the top bar (the account or Sign in, and the theme switch),
-   the page and the footer. On phones the panel is the plain page, with the app bar and the floating tab bar. *@
+   items; SiteRail) beside a column holding the page and the footer. Since BD36 (2026-12-22) the top bar spans the panel
+   above them: the logo and name, the search, then the account or Sign in, and the theme switch. On phones the panel is
+   the plain page, with the app bar and the floating tab bar. *@
 <div class="shell">
     <div class="shell-panel">
+        <header class="topbar"><a class="topbrand" href="/" aria-label="Tax Buddy home"><BrandLogo /></a>@if (Path != "") { <TopSearch /> }<SiteUser /></header>
         <SiteRail Current="@Section" />
         <div class="shell-col">
-            <header class="topbar">@if (Path != "") { <TopSearch /> }<SiteUser /></header>
-
             <SectionOutlet SectionName="@PhoneBar.Section" />
 
             @* "enter" plays the content's entrance (BD24); the page script replays it after an enhanced navigation. *@

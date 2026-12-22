@@ -229,3 +229,10 @@ The owner's asset pack, decided 2026-12-22 ([BD35](spec.md#the-owners-asset-pack
 - [x] Prototype checker, Release build and tests; overlay and dark favicon.
 - [x] DESIGN, the asset READMEs, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+The logo and name in the desktop header, decided 2026-12-22 ([BD36](spec.md#the-logo-and-name-in-the-desktop-header-2026-12-22-bd36)):
+
+- [x] The owner's choice recorded; prototype, checker, site, web test.
+- [x] Prototype checker, Release build and tests; the running site, scrolled and not.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).
