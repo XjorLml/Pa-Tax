@@ -14,7 +14,9 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
 - [x] 2026-12-05: the shared Caddy, the migrations and the first `docker compose up -d --build` on the VM. DP06 passes apart from live chat ([evidence](../../docs/delivery/evidence/2026-12-05-oci-first-deployment.md)).
 - [x] 2026-12-19: the CI/CD workflow and its scripts written, and checked on the development PC (ADR 014, [evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md)).
 - [x] 2026-12-19: pushed to `develop`; the first run on GitHub passed (DP09, DP10). A pull request hasn't been tried.
-- [ ] The [one-time set-up](../../docs/RELEASE.md#deploying-from-github-one-time-set-up) in Oracle, GitHub and on the VM; then the first approved deployment (DP11–DP14).
+- [x] 2026-12-19: the [one-time set-up](../../docs/RELEASE.md#deploying-from-github-one-time-set-up) in Oracle and GitHub, steps 1 to 3.
+- [x] 2026-12-22: step 4 on the VM, GitHub's restricted key, after the owner updated the SSH rule to their home address.
+- [ ] Step 5 after the merge into `main` (`git pull` on the VM), then the first approved deployment (DP11–DP14).
 - [ ] DP07, the rest:
   - a message between two accounts, live in both;
   - its notification email (check that the VM's IP is on Brevo's authorized IPs);

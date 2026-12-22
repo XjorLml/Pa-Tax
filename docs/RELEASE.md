@@ -181,7 +181,7 @@ Since 2026-12-05 the account is Pay As You Go ([evidence](delivery/evidence/2026
 
 ### Each release, from GitHub
 
-Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet**: it needs the [one-time set-up](#deploying-from-github-one-time-set-up) below.
+Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet**: the server part of the [one-time set-up](#deploying-from-github-one-time-set-up) below is still to do.
 
 1. Merge into `main`. GitHub builds and tests it, then the run waits under the repository's **Actions** tab.
 2. Read what the release changes, its database changes above all: approving applies them, and there is no backup to return to (PRD D11).
@@ -195,28 +195,28 @@ Written 2026-12-19 ([ADR 014](adr/014-github-actions-ci-cd.md)), **not used yet*
 
 ### Deploying from GitHub (one-time set-up)
 
-Not done yet (2026-12-19). Do steps 1 to 3 before merging the workflow into `main`: without the environment's reviewer, the deploy job starts unapproved, and then fails for want of secrets.
+Steps 1 to 3 were done on 2026-12-19 by the agent, at the owner's request ([evidence](delivery/evidence/2026-12-19-f16-ci-cd.md#set-up-in-oracle-and-github)). Step 4 was done on 2026-12-22, after the owner updated the SSH rule. Step 5 waits for the merge. Until it is done, an approved deployment fails at its Deploy step and changes nothing on the site.
 
 1. **Oracle: a group for GitHub's rule.** In the OCI console:
    - Identity → Compartments: create `taxbuddy-deploy`.
    - Networking → `taxbuddy-vcn` → Network Security Groups: create `github-deploy` in that compartment, with no rules.
    - The VM → Attached VNICs → its VNIC: add the group. An empty group changes nothing; the security list still applies.
 2. **Oracle: an account that can change only that group.**
-   - Identity: create the user `taxbuddy-deploy` and a group of the same name, with the user in it.
+   - Identity: create the user `taxbuddy-deploy` and a group of the same name, with the user in it. Oracle requires an email: the user has the placeholder `taxbuddy-deploy@example.invalid`, which can't receive mail. Oracle's "service user" type needs no email but can't hold an API key (tried 2026-12-19).
+   - On the user, switch every capability off except API keys.
    - Policies, in the root compartment: `Allow group taxbuddy-deploy to manage network-security-groups in compartment taxbuddy-deploy`.
-   - On the user, add an API key. Note its fingerprint and keep the private key for step 3.
+   - On the user, add an API key. Its fingerprint and private key go to GitHub in step 3. Keep no copy: to replace the key, add a new one, update the two secrets, and delete the old one.
 3. **GitHub:** Settings → Environments → `test-site`:
    - Required reviewers: the owner. Leave "Prevent self-review" off, or the owner can't approve their own merges.
    - Deployment branches: `main` only.
    - Environment secrets, not repository secrets: `OCI_USER`, `OCI_TENANCY` and `OCI_NSG_ID` (the three OCIDs), `OCI_FINGERPRINT`, `OCI_KEY` (the private key file's text) and `DEPLOY_SSH_KEY` (step 4).
-4. **An SSH key that can only deploy.** On the PC, run `ssh-keygen -t ed25519 -N '' -C github-deploy -f github-deploy`. The private file's text is the secret `DEPLOY_SSH_KEY`. On the VM, add the public one to `~/.ssh/authorized_keys` on one line, after this prefix:
+4. **An SSH key that can only deploy.** The key pair was made on 2026-12-19 with `ssh-keygen -t ed25519 -N '' -C github-deploy`. The private key is only in the secret `DEPLOY_SSH_KEY`; the public one is on the owner's PC, in `~/.ssh/taxbuddy-github-deploy.pub`. On the VM it is in `~/.ssh/authorized_keys` (added 2026-12-22, fingerprint `SHA256:pq+LN4E3…`), on one line after this prefix:
 
    ```
    restrict,command="/home/ubuntu/Pa-Tax/deploy/oci/deploy.sh" ssh-ed25519 …
    ```
 
-   Then delete both private key files from the PC.
-5. **The first time only,** after merging and before approving, run `git pull` in `~/Pa-Tax` on the VM, so that `deploy.sh` is there.
+5. **To do, the first time only:** after merging and before approving, run `git pull` in `~/Pa-Tax` on the VM, so that `deploy.sh` is there.
 
 The VM's public host key is in [known_hosts](../deploy/oci/known_hosts). If the VM is replaced, update it and the address in the [workflow](../.github/workflows/ci-cd.yml).
 

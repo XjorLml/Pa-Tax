@@ -10,7 +10,7 @@ Status:
   - the test site runs from `1ea67ec` behind Caddy, with a Let's Encrypt certificate;
   - DP06 passes apart from live chat, which hasn't been tried; DP07 is partial.
   - **Open:** the test site's Supabase project has its Data API on and row-level security off, against the SDD.
-- **2026-12-19:** tests on every push and deployment from GitHub written (DP09–DP14, ADR 014) and checked on the development PC ([evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md)). Pushed the same day: the first run on GitHub passed. Deployment isn't set up.
+- **2026-12-19:** tests on every push and deployment from GitHub written (DP09–DP14, ADR 014) and checked on the development PC ([evidence](../../docs/delivery/evidence/2026-12-19-f16-ci-cd.md)). Pushed the same day: the first run on GitHub passed. Deployment is set up in Oracle and GitHub, not yet on the server.
 
 ## Shared proxy and subdomain (2026-12-03)
 
@@ -49,7 +49,7 @@ Not in scope:
 | DP10 / ADR 014 | A pull request, or a push to `develop` | No deployment is offered, and the run has no secrets | GitHub, push to `develop`: **pass** 2026-12-19. A pull request: not tried |
 | DP11 / ADR 014 | A push to `main` passes, and the owner approves | Nothing is deployed before the approval. After it, the database changes run, the site is replaced, and `/health` names the commit | GitHub and the VM: not run |
 | DP12 / ADR 014 | GitHub's SSH key sends anything but a commit on `main`; or the database step fails; or a deployment is already running | Refused or stopped, the running site is not replaced, and GitHub's output names only the step | The development PC, over a real SSH server with a stand-in for Docker: pass 2026-12-19. The VM: not run |
-| DP13 / ADR 014 | A deployment succeeds, fails or is cancelled | Port 22 is open to GitHub's one address during it and closed after it; a leftover rule goes at the next start; the owner's rule is unchanged | A stand-in for Oracle: pass 2026-12-19 (open, close, leftover). Oracle: not run |
+| DP13 / ADR 014 | A deployment succeeds, fails or is cancelled | Port 22 is open to GitHub's one address during it and closed after it; a leftover rule goes at the next start; the owner's rule is unchanged | The script against Oracle, as the deploy account: pass 2026-12-19 (open, leftover, close; the owner's rule unchanged). During a real deployment: not run |
 | DP14 / ADR 014 | The owner approves a run after `main` has moved on | It stops before SSH opens and names the newer commit | The step alone, on the development PC: pass 2026-12-19. GitHub: not run |
 
 ## State, dependencies, and unresolved decisions
