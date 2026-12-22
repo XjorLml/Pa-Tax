@@ -19,6 +19,8 @@
      fallback, so the history looks keep their sizes. */
   --fs-2xs:11px; --fs-xs:12px; --fs-sm:12.5px; --fs-md:13.5px; --fs-base:14px; --fs-lg:15px;
   --fs-xl:17px; --fs-2xl:20px; --fs-3xl:22px; --fs-4xl:26px; --fs-title:clamp(28px, 2.6vw, 38px);
+  /* F02 BD34 (2026-12-22): controls are 44 px on phones (KR-3); the desktop frame sets 36 px and a smaller title. */
+  --hit:44px;
   font-size:var(--fs-base);
   --r-sm:6px; --r-md:10px; --r-lg:18px; --r-pill:999px;
   --r-avatar:14px; --r-btn:8px; --bubble-r:16px;
@@ -35,6 +37,10 @@
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
   --space-6:24px; --space-8:32px; --space-12:48px;
 }
+/* F02 BD34 (2026-12-22): the desktop frame is more compact: 36 px controls and a smaller title. The site does this
+   from 760 px with a mouse; a frame narrower than 760 px keeps the phone sizes, as the site does. */
+.device[data-look="taxbuddy"].desktop { --hit:36px; --fs-title:clamp(26px, 2.2vw, 32px); }
+@container website (max-width:759px) { .device[data-look="taxbuddy"].desktop > * { --hit:44px; --fs-title:clamp(28px, 2.6vw, 38px); } }
 :root[data-theme="dark"] .device[data-look="taxbuddy"] {
   --app-bg:#111C18; --surface:#192720; --surface-2:#24352B;
   --text:#EEF1E7; --muted:#B3C0B3; --border:#3A4D3F; --ctl:#7E9383;
@@ -304,9 +310,10 @@
 .work-tasks li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid var(--border); }
 .work-task-name { display:flex; flex:1; align-items:center; gap:10px; min-width:150px; font-size:var(--fs-base, 14px); }
 .work-task-name input { width:22px; height:22px; accent-color:var(--primary); cursor:pointer; }
-.work-task-status select { max-width:100%; min-height:44px; padding:0 8px; border:1px solid var(--ctl); border-radius:var(--r-sm); background:var(--surface); }
+.work-task-status select { max-width:100%; min-height:var(--hit, 44px); padding:0 8px; border:1px solid var(--ctl); border-radius:var(--r-sm); background:var(--surface); }
 .work-field { display:grid; gap:8px; margin:18px 0; font-size:var(--fs-sm, 13px); font-weight:600; }
-.work-field input,.work-field select,.work-field textarea { display:block; width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--ctl); border-radius:var(--r-sm); background:var(--surface); color:var(--text); font-size:14px; font-weight:400; }
+.work-field input,.work-field select,.work-field textarea { display:block; width:100%; min-width:0; min-height:var(--hit, 44px); padding:10px 12px; border:1px solid var(--ctl); border-radius:var(--r-sm); background:var(--surface); color:var(--text); font-size:14px; font-weight:400; }
+.work-field input,.work-field select { padding-block:0; }
 .work-field textarea { resize:vertical; }
 .work-field select { text-overflow:ellipsis; }
 .work-form { max-width:640px; }
@@ -366,7 +373,7 @@
 .work-side-title a { display:inline-flex; align-items:center; min-height:32px; font-size:var(--fs-xs, 12px); letter-spacing:0; text-transform:none; }
 .work-side ul { margin:0; padding:0; list-style:none; }
 .work-side-group { padding:6px 0; border-top:1px solid var(--border); }
-.work-side-person { display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 20px; color:var(--text); text-decoration:none; }
+.work-side-person { display:flex; align-items:center; gap:10px; min-height:var(--hit, 44px); padding:8px 20px; color:var(--text); text-decoration:none; }
 .work-side-person>span:last-child { min-width:0; }
 .work-side-person strong { display:block; overflow:hidden; font-size:var(--fs-base, 14px); white-space:nowrap; text-overflow:ellipsis; }
 .work-side small { display:block; margin-top:2px; color:var(--muted); font-size:var(--fs-2xs, 11px); }
@@ -481,7 +488,7 @@
 .opt-top { flex:none; max-height:50%; overflow:auto; padding:8px 16px 0; background:var(--surface); }
 .pane-detail .opt-top { padding:12px 32px 0; }
 .opt-cd-mini { margin:0 0 8px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--app-bg); }
-.opt-cd-mini summary { min-height:44px; padding:12px 14px; cursor:pointer; font-size:var(--fs-md, 13px); font-weight:600; }
+.opt-cd-mini summary { min-height:var(--hit, 44px); padding:12px 14px; cursor:pointer; font-size:var(--fs-md, 13px); font-weight:600; }
 .opt-cd-mini summary span { color:var(--muted); font-weight:400; }
 .opt-cd-mini[open] { padding-bottom:14px; }
 .opt-cd-mini>:not(summary) { margin:0 14px 10px; }
@@ -504,10 +511,10 @@
 .opt-more-menu button:hover { background:var(--surface-2); }
 /* Chat header A · One More menu (2026-12-03): an icon opens it, and each item has an icon and words. */
 .thread-menu .opt-more-menu { min-width:210px; }
-.thread-menu .opt-more-menu button, .thread-menu .opt-more-menu a { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; border-radius:var(--r-sm); color:var(--text); font-size:var(--fs-md, 13.5px); text-decoration:none; }
+.thread-menu .opt-more-menu button, .thread-menu .opt-more-menu a { display:flex; align-items:center; gap:10px; min-height:var(--hit, 44px); padding:0 12px; border-radius:var(--r-sm); color:var(--text); font-size:var(--fs-md, 13.5px); text-decoration:none; }
 .thread-menu .opt-more-menu a:hover { background:var(--surface-2); }
 /* F02 BD17 (2026-12-03): a conversation's name links to the other person's page; the chevron says it can be pressed. */
-.title-link { display:inline-flex; align-items:center; gap:2px; max-width:100%; min-height:44px; color:inherit; text-decoration:none; vertical-align:middle; }
+.title-link { display:inline-flex; align-items:center; gap:2px; max-width:100%; min-height:var(--hit, 44px); color:inherit; text-decoration:none; vertical-align:middle; }
 .title-link > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .title-link > svg { flex:none; color:var(--muted); }
 .title-link:hover > span { text-decoration:underline; text-underline-offset:3px; }
@@ -532,7 +539,7 @@
 
 /* My accountants B · All services list */
 .opt-tabs { display:flex; gap:4px; margin:8px 0 16px; overflow-x:auto; border-bottom:1px solid var(--border); }
-.opt-tabs a { display:inline-flex; flex:none; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-bottom:3px solid transparent; color:var(--text); font-size:var(--fs-md, 13.5px); text-decoration:none; }
+.opt-tabs a { display:inline-flex; flex:none; align-items:center; gap:8px; min-height:var(--hit, 44px); padding:0 14px; border-bottom:3px solid transparent; color:var(--text); font-size:var(--fs-md, 13.5px); text-decoration:none; }
 .opt-tabs a[aria-current="page"] { border-bottom-color:var(--link); color:var(--link); font-weight:700; }
 .opt-count { min-width:20px; padding:1px 7px; border-radius:var(--r-pill); background:var(--surface-2); color:var(--text); font-size:var(--fs-2xs, 11px); font-weight:700; text-align:center; }
 .opt-svc-rows { display:grid; gap:8px; margin:0 0 28px; padding:0; list-style:none; }
@@ -582,7 +589,7 @@
 .editor-preview .cards { margin:0; }
 .editor-preview-h { margin:4px 0 0; color:var(--muted); font:600 var(--fs-2xs, 11px)/1.4 var(--font-body); letter-spacing:.15em; text-transform:uppercase; }
 .editor-preview-mini { margin:0 0 14px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--app-bg); }
-.editor-preview-mini summary { min-height:44px; padding:12px 14px; cursor:pointer; font-size:var(--fs-md, 13px); font-weight:600; }
+.editor-preview-mini summary { min-height:var(--hit, 44px); padding:12px 14px; cursor:pointer; font-size:var(--fs-md, 13px); font-weight:600; }
 .editor-preview-mini[open] { padding-bottom:14px; }
 .editor-preview-mini>:not(summary) { margin:0 14px 10px; }
 .device.desktop .editor-preview-mini { display:none; }
@@ -611,7 +618,7 @@
 }
 /* My profile C · Compact top, Save in view (not chosen) */
 .opt-check-fold { margin:0 0 18px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); }
-.opt-check-fold summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; min-height:44px; padding:10px 14px; cursor:pointer; font-size:var(--fs-base, 14px); }
+.opt-check-fold summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; min-height:var(--hit, 44px); padding:10px 14px; cursor:pointer; font-size:var(--fs-base, 14px); }
 .opt-check-fold summary span { color:var(--link); font-size:var(--fs-md, 13px); text-decoration:underline; }
 .opt-check-fold .checklist { margin:0; border:0; border-top:1px solid var(--border); border-radius:0 0 var(--r-lg) var(--r-lg); }
 .opt-ed-c .desk-footer { position:sticky; bottom:-24px; max-width:none; margin-top:8px; padding:12px 0 28px; border-top:1px solid var(--border); background:var(--app-bg); }
@@ -709,7 +716,7 @@
 .dash-also { margin:0 0 24px; }
 .dash-also p { margin:0 0 8px; font-size:var(--fs-base, 14px); }
 .dash-links { display:flex; flex-wrap:wrap; gap:4px 18px; margin:8px 0 0; font-size:var(--fs-base, 14px); }
-.dash-links a { display:inline-flex; align-items:center; min-height:44px; }
+.dash-links a { display:inline-flex; align-items:center; min-height:var(--hit, 44px); }
 /* B · Tiles and sections */
 .dash-tiles { grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 0 20px; }
 a.dash-tile { border:1px solid transparent; text-decoration:none; }
@@ -762,7 +769,7 @@ a.dash-row:hover { border-color:var(--link); }
 /* B · Header bar */
 .heads-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:20px 0 18px; padding-bottom:14px; border-bottom:1px solid var(--border); }
 .heads-bar .heads-title { flex:1; min-width:0; margin:0; font-size:var(--fs-title, 26px); }
-.heads-back { display:inline-flex; flex-basis:100%; align-items:center; gap:4px; min-height:44px; font-size:var(--fs-md, 13.5px); }
+.heads-back { display:inline-flex; flex-basis:100%; align-items:center; gap:4px; min-height:var(--hit, 44px); font-size:var(--fs-md, 13.5px); }
 .heads-private { font-size:var(--fs-sm, 12.5px); font-weight:600; background:var(--surface-2); color:var(--text); }
 .heads-row { margin:0 0 12px; }
 /* C · Trail as the title */
@@ -782,11 +789,9 @@ a.dash-row:hover { border-color:var(--link); }
    ===================================================================================================== */
 .device { --ease:cubic-bezier(.22, 1, .36, 1); }
 .shell.has-rail { padding:12px; background:var(--frame, var(--surface-2)); }
-.shell-panel { display:grid; grid-template-columns:auto minmax(0, 1fr); flex:1; min-width:0; min-height:0; overflow:hidden; border-radius:32px; background:var(--app-bg); }
+.shell-panel { display:grid; grid-template-columns:auto minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); flex:1; min-width:0; min-height:0; overflow:hidden; border-radius:32px; background:var(--app-bg); }
 .shell-col { display:flex; flex-direction:column; min-width:0; min-height:0; }
 .rail { display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px 4px 20px 16px; }
-.rail-logo { display:grid; place-items:center; width:56px; height:56px; border-radius:18px; }
-.rail-logo .brand-symbol { width:40px; height:40px; }
 /* The step is an item's height plus the gap: the disc moves by whole steps. F02 BD28 (2026-12-18): icons only, so an
    item is the 48 px circle with 6 px around it; each label stays as the link's name for screen readers. */
 .railnav, .tabbar { --nav-lead:var(--i, 0); --nav-trail:var(--i, 0); }
@@ -804,7 +809,12 @@ a.dash-row:hover { border-color:var(--link); }
   height:calc(48px + max(var(--nav-lead) - var(--nav-trail), var(--nav-trail) - var(--nav-lead)) * var(--rail-step)); border-radius:24px;
   background:var(--pill, var(--primary)); opacity:0; pointer-events:none; }
 .railnav[style] .rail-disc { opacity:1; }
-.topbar { display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 12px; }
+/* F02 BD36 (2026-12-22): the top bar spans the panel, above the rail, with the logo and name at its left; 30 px puts the
+   symbol's centre over the rail's (52 px). The rail keeps its 20 px top, so its items stay where they were. Only the
+   page scrolls in the frame, so the logo stays in the upper left corner; the site makes the top bar sticky. */
+.topbar { grid-column:1 / -1; display:flex; flex:none; align-items:center; justify-content:flex-end; min-height:76px; padding:16px 28px 4px 30px; }
+.topbrand { display:flex; flex:none; margin-right:24px; border-radius:12px; }
+.topbar .siteuser { margin-left:auto; } /* the logo comes first, so the account keeps to the right without a search between */
 .topbar .siteuser { gap:10px; }
 /* F02 BD32 (2026-12-18): the account button is the avatar itself, a 48 px circle, with the menu's chevron on a small
    disc over its lower right edge; no pill around it. The current page rings the circle. */
@@ -835,7 +845,7 @@ a.dash-row:hover { border-color:var(--link); }
 .acct-who strong, .acct-who small { display:block; }
 .acct-who small { color:var(--muted); font-size:var(--fs-xs, 12px); }
 .acct-menu ul { margin:6px 0 0; padding:0; list-style:none; }
-.acct-menu a, .acct-menu button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; border:0; border-radius:var(--r-md);
+.acct-menu a, .acct-menu button { display:flex; align-items:center; gap:10px; width:100%; min-height:var(--hit, 44px); padding:0 12px; border:0; border-radius:var(--r-md);
   background:none; color:var(--text); font:inherit; font-size:var(--fs-md, 13.5px); font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }
 .acct-menu a:hover, .acct-menu button:hover { background:var(--surface-2); }
 .acct-menu a[aria-current="page"] { color:var(--link); }

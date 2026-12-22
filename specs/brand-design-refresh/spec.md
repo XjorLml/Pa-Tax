@@ -784,6 +784,8 @@ Owner walkthrough pending.
 
 ## The chat + people logo, adopted 2026-12-18 (BD31)
 
+**Replaced on 2026-12-22** by the owner's asset pack ([BD35](#the-owners-asset-pack-2026-12-22-bd35)); this section records the drawing used until then.
+
 **Decided 2026-12-18 by the owner.** The owner supplied a concept sheet titled "Concept 1 — The Chat + People" and asked: "convert this into assets and plan on updating the icons and such". Shown the assets, the plan and the three decisions below, the owner said: "go with your recommendations and apply it".
 
 The sheet says:
@@ -872,6 +874,72 @@ What that means, on desktop (from 760 px):
 | BD33d / owner | The same pages on a phone | Unchanged: the title in the app bar, no cards | Prototype checker; running site |
 
 **Result, 2026-12-19 (agent-observed, committed in the commit after `715cbd9`, [evidence](../../docs/delivery/evidence/2026-12-19-f02-bd33-page-titles-cards.md)):** built in the prototype, then the site. The prototype checker passes 607 of 607, with 43 BD33 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, 15 pages at 1440 light, 1024 dark and 760 light have their title at one height (148 px, or 184 px under a Back link), outside any panel and 8 to 32 px above what follows; the parts rise 60 ms apart on load and after a move within the site, and not at all with reduced motion. Phones at 390 and 320 px are unchanged. Found and fixed while checking: three pages had no gap under the title, and Help's first card had extra space at its top. Owner walkthrough pending.
+
+## Compact desktop, 2026-12-22 (BD34)
+
+**Decided 2026-12-22 by the owner.** The owner asked why the icons, pages and components looked bigger than on typical Next.js sites, and whether Blazor was the cause. It isn't: the sizes come from the stylesheet. The main causes were 44 px controls on every screen and 28 to 38 px page titles. The owner chose: "keep 44px on phones only, make desktop more compact".
+
+- **Controls:** one token, `--hit`, sets their height. It is 44 px on phones and on any touch screen (`pointer: coarse`, unslop KR-3), and 36 px from 760 px otherwise. KR-3d treats 44 px on desktop only as a recommendation for key actions.
+  - It covers buttons, fields and menus, choices, the file button, the chat box, menu rows, breadcrumbs, row links, footer links and the theme and icon buttons.
+  - Small buttons are 4 px less: 32 px on desktop.
+  - Single-line fields drop their vertical padding, so the token alone sets their height. The chat box's padding is computed so that one line is exactly `--hit`, level with Send.
+- **Titles:** from 760 px, `--fs-title` is `clamp(26px, 2.2vw, 32px)`, which is 32 px at 1440 px. It was 28 to 38 px.
+- **Unchanged:** phones and touch screens; the top bar's 48 px avatar, theme switch and search (BD27, BD32); the directory's 50 px search; 56 px list rows; avatars; the rail.
+- **Prototype:** the desktop frame takes 36 px and the smaller title, and a frame under 760 px keeps 44 px. A frame can't be a touch screen, so the touch rule exists only on the site.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD34a / owner | Desktop at 1024 and 1440 px, with a mouse | Buttons and fields 36 px, small buttons 32 px, page titles 26 to 32 px; no horizontal overflow | Prototype checker; running site |
+| BD34b / owner, KR-3 | A phone at 390 px, and a desktop window under 760 px | Controls at least 44 px and titles as before | Prototype checker; running site |
+| BD34c / KR-3 | A touch screen at desktop width, such as a tablet | Controls stay 44 px | Running site with touch emulation |
+| BD34d / BD34 | The chat box with one line | As tall as Send: 36 px on desktop, 44 px on a phone | Prototype |
+
+**Result, 2026-12-22 (agent-observed, committed in `c8ab025`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd34-compact-desktop.md)):** built in the prototype, then the site. The prototype checker passes 610 of 610, with 3 BD34 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, the public pages at 1440, 1024 and 760 px have 36 px buttons, 32 px small buttons and titles of 32 px at 1440 and 26 px below; at 759 and 390 px, controls are 44 px and titles 28 px; at 1440 px with touch emulated, buttons are 44 px. No horizontal overflow. With touch at desktop width, small buttons are 40 px (they were 36 px). The signed-in pages and the chat box were checked in the prototype only. Owner walkthrough pending.
+
+## The owner's asset pack, 2026-12-22 (BD35)
+
+**Decided 2026-12-22 by the owner**, with a zip of logo files, `tax-buddy-chat-people-concept-assets.zip` (SHA-256 prefix `871257063bcbde88`): "update the assets using these". The pack is kept as supplied in [logo-directions/e-chat-people-pack](../../prototypes/logo-directions/e-chat-people-pack/README.md). It replaces [BD31](#the-chat--people-logo-adopted-2026-12-18-bd31)'s drawing, measured from the concept sheet, with the pack's own: the same idea of two overlapping bubbles, redrawn.
+
+- **The pack:** eight SVGs and a README. A green `#245C46` front bubble with three white dots over a charcoal `#1F2937` back bubble; "Tax" charcoal and "Buddy" green in Quicksand Bold; on dark surfaces `#35A879` and `#F8FAFC`, with dots `#0B0F14`. Its README calls the files "editable proposal assets, not approved production branding" and says no trademark clearance was done; the owner's request adopts them for the site, and clearance stays PRD D01.
+- **Taken as supplied:** the light symbol, the shapes, the colours and the app icon's drawing.
+- **Adapted, because the site shows the logo with `<img>`:**
+  - The lockups' text became outlines of Quicksand Bold at the pack's size and positions, laid out by HarfBuzz as a browser would. A logo loaded as an image can't use the page's web font, so live text would show in Arial.
+  - Their white and near-black background boxes were removed, like every logo file on the site.
+  - Their 390 × 76 canvas was cropped to the drawing, 266 × 60 (x 5 to 271, y 9 to 69). The footer logo is now 161 × 36 CSS px (161 × 37 before).
+  - The pack has no dark symbol file: the dark icon is the dark lockup's symbol.
+  - The favicon keeps BD31c's dark-scheme rule, in the dark lockup's colours.
+  - The 180 px iOS icon is the app icon without its rounded corners, which iOS adds.
+- **Colours:** the logo's own, as since BD31; the site's palette is unchanged. On the site's surfaces they reach at least 4.4:1 (`#35A879` on dark `--surface-2`). The pack's README lists further "brand tokens" (near-white `#F8FAF9`, which its files draw as `#F8FAFC`); they are not applied to the site.
+- **Unchanged:** where the logo appears and at what size, apart from the footer's 1 px; the history identities' inline bubble-T; directions A to D, which the generator still writes. The generator no longer writes the adopted files.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD35a / owner | The five logo files and the iOS PNG in the prototype and the site | The pack's shapes and colours; the lockups with no live text and no background; the two folders the same | Prototype checker; file comparison |
+| BD35b / owner | The lockup as an image, beside the pack's lockup with Quicksand loaded | The same letters in the same places | Overlay screenshot |
+| BD35c / BD31c | A browser tab with a light and a dark colour scheme | The favicon is visible on both; in dark the bubbles are `#35A879` and `#F8FAFC` | Headless Chromium with each scheme |
+| BD35d / BD31d | The page's head and the footer | The apple-touch icon is 180 × 180 and served; the footer logo is 161 × 36 | Web test |
+
+**Result, 2026-12-22 (agent-observed, committed in `5af86f5`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd35-asset-pack.md)):** the five logo files and the iOS PNG are the same in the prototype and the site. Laid over the pack's live Quicksand text, the outlines show no visible offset. The favicon takes `#35A879` and `#F8FAFC` with a dark colour scheme, and the iOS PNG is 180 × 180. The prototype checker passes 610 of 610, the web tests 252 of 252 and the unit tests 244 of 244; the Release build has no warnings. The generator still writes directions A to D byte for byte. Not checked: the logo on the running site, an iOS device, print. Owner walkthrough pending.
+
+## The logo and name in the desktop header, 2026-12-22 (BD36)
+
+**Decided 2026-12-22 by the owner.** The owner asked: "would you suggest using logo and app name in the header?" The agent recommended it on desktop and not on phones: the name was only in the footer and the tab, the symbol alone sat above the rail's Chats icon, another chat bubble, and the pack was drawn as a lockup. The owner: "yes, add the logo and name to the desktop header", then, while it was being built: "the icon and app name should always be in the upper left corner".
+
+- **Top bar:** it spans the panel above the rail and the page, and starts with the logo and name, 161 × 36 CSS px (BD35's lockup, light or dark with the theme), a link to the directory named "Tax Buddy home". The search, when the page has one, follows 24 px after it; the account or Sign in and the theme switch stay at the right.
+- **Always in the upper left corner:** at every desktop width from 760 px, with the name, and on every page. On the site the top bar sticks to the top of the window while the page scrolls, on the panel's background, above the page's own layers and below the skip link, toasts and overlays; the rail sticks under it. In the prototype only the page scrolls inside the frame, so the top bar stays.
+- **Rail:** the symbol at its top is gone; the items keep their place, 20 px under the top bar. The logo's symbol is centred over them (30 px left padding).
+- **Order for keyboard and screen readers:** the skip link, the logo, the search, the account or Sign in, the theme switch, then the rail's items and the page. Before, the rail came first.
+- **Short pages:** the page's row takes the spare height, so the top bar stays at the top on sign-in.
+- **Unchanged:** phones, where the directory's app bar shows the symbol and the name and other screens their title; the footer's logo; sign-in's symbol.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD36a / owner | Any page on desktop at 760, 900, 1024 and 1440 px, light and dark | The logo and name at the top left, 161 × 36, a link named "Tax Buddy home"; no logo in the rail; the search and the account clear of it; no horizontal overflow | Prototype checker; running site |
+| BD36b / owner | The page scrolled | The logo and name stay in the upper left corner, uncovered; the rail's items stay below the top bar | Prototype checker; running site |
+| BD36c / BD36 | The rail's items | The logo's symbol is centred over them within 3 px | Prototype checker; running site |
+| BD36d / BD36 | A short page such as sign-in | The top bar stays at the top | Running site |
+
+**Result, 2026-12-22 (agent-observed, committed in `cdd9dba`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd36-header-logo.md)):** built in the prototype, then the site. The prototype checker passes 617 of 617, with 7 BD36 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, the home, About and sign-in pages at 760, 900, 1024 and 1440 px, light and dark, have the logo at the top left, 161 × 36, its symbol 0.5 px from the rail's centre, with no overflow; scrolled, it stays at the top left, uncovered, with the rail under the top bar. Found and fixed while checking: the top bar sat in the middle of short pages, and in the prototype the directory's logo was pushed to the right. Signed-in pages were seen in the prototype only. Owner walkthrough pending.
 
 ## Name availability, 2026-11-16
 

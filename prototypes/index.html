@@ -114,7 +114,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sitenav a:hover{background:var(--surface-2)}
 .sitenav a[aria-current="page"]{color:var(--link);font-weight:700;border-bottom-color:var(--link)}
 .siteuser{display:flex;align-items:center;gap:8px}
-.userlink{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;color:var(--text);text-decoration:none;border-radius:var(--r-md)}
+.userlink{display:flex;align-items:center;gap:8px;min-height:var(--hit, 44px);padding:0 8px;color:var(--text);text-decoration:none;border-radius:var(--r-md)}
 .userlink:hover,.userlink[aria-current="page"]{background:var(--surface-2)}
 .main{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
 .panes{display:flex;flex:1;min-height:0}
@@ -132,9 +132,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:900px){.device.desktop .pane-list{width:300px}.sitebar{gap:12px;padding:0 12px}.siteuser .ghost{display:none}}
 
 /* Controls */
-.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.icon-btn{display:inline-grid;place-items:center;width:var(--hit, 44px);height:var(--hit, 44px);border:0;border-radius:var(--r-pill);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
 .icon-btn:hover{background:var(--surface-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ctl);border-radius:var(--r-btn);background:var(--surface);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--hit, 44px);padding:0 18px;border:1px solid var(--ctl);border-radius:var(--r-btn);background:var(--surface);color:var(--text);font-weight:600;text-decoration:none;cursor:pointer}
 .btn:hover{border-color:var(--link);background:var(--surface-2)}
 /* Press feedback (unslop KR-10, 2026-12-17; DESIGN Motion: pressed feedback). */
 .btn:not(:disabled):active,.icon-btn:active,.chip:not(:disabled):active{transform:scale(.96)}
@@ -147,7 +147,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--link)}
 .btn.ghost:hover{background:var(--surface-2)}
 .btn.block{width:100%}
-.btn.sm{min-height:36px;padding:0 12px;font-size:var(--fs-sm, 13.5px)}
+.btn.sm{min-height:calc(var(--hit, 40px) - 4px);padding:0 12px;font-size:var(--fs-sm, 13.5px)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .linkbtn{min-height:24px;padding:0;border:0;background:none;color:var(--link);font-size:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .device.phone .btn.sm,.device.phone .chip{min-height:44px}
@@ -158,7 +158,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .search .clear{position:absolute;top:1px;right:1px}
 .filter{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .filter label{font-size:var(--fs-md, 13.5px);font-weight:600}
-.filter select{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--ctl);border-radius:var(--r-md);background:var(--surface)}
+.filter select{flex:1;min-height:var(--hit, 44px);padding:0 10px;border:1px solid var(--ctl);border-radius:var(--r-md);background:var(--surface)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .chip{flex:none;min-height:36px;padding:0 14px;border:1px solid var(--ctl);border-radius:var(--r-pill);background:var(--surface);font-size:var(--fs-sm, 13.5px);cursor:pointer}
 .chip:hover{border-color:var(--link)}
@@ -249,7 +249,7 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .stack{display:grid;gap:10px;margin:16px 0 10px}
 .quote{margin:14px 0 0;padding:10px 14px;text-align:left;background:var(--surface-2);border-left:4px solid var(--link);border-radius:var(--r-sm);white-space:pre-wrap;overflow-wrap:anywhere}
 .choices{display:grid;gap:10px;margin-top:14px;text-align:left}
-.choice{display:grid;gap:4px;min-height:44px;padding:16px;text-align:left;background:var(--surface);border:1px solid var(--ctl);border-radius:var(--r-lg);cursor:pointer}
+.choice{display:grid;gap:4px;min-height:var(--hit, 44px);padding:16px;text-align:left;background:var(--surface);border:1px solid var(--ctl);border-radius:var(--r-lg);cursor:pointer}
 .choice:hover{border-color:var(--link);background:var(--surface-2)}
 .choice span{font-size:var(--fs-md, 13.5px);color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -305,7 +305,7 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .starters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .starters .chip{height:auto;padding:8px 14px;color:var(--text);text-align:left;white-space:normal}
 .composer{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
-.composer textarea{min-height:44px;max-height:120px;padding:11px 12px;line-height:1.35;resize:none;background:var(--app-bg);border:1px solid var(--ctl);border-radius:var(--r-md)}
+.composer textarea{min-height:var(--hit, 44px);max-height:120px;padding:calc((var(--hit, 44px) - 1lh) / 2 - 1px) 12px;line-height:1.35;resize:none;background:var(--app-bg);border:1px solid var(--ctl);border-radius:var(--r-md)}
 .composer .btn{padding:0 14px}
 .composer-meta{display:flex;grid-column:1/-1;justify-content:space-between;gap:8px;font-size:var(--fs-xs, 12px);color:var(--muted)}
 .over{color:var(--danger);font-weight:700}
@@ -315,7 +315,8 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .field{display:grid;gap:4px;margin-bottom:12px}
 .field label{font-size:var(--fs-md, 13.5px);font-weight:600}
 .req{font-weight:400;color:var(--muted)}
-.field input,.field textarea,.field select{width:100%;min-height:44px;padding:9px 12px;background:var(--surface);border:1px solid var(--ctl);border-radius:var(--r-md)}
+.field input,.field textarea,.field select{width:100%;min-height:var(--hit, 44px);padding:9px 12px;background:var(--surface);border:1px solid var(--ctl);border-radius:var(--r-md)}
+.field input,.field select{padding-block:0} /* BD34: single-line fields centre their text, so --hit alone sets the height */
 .field input:disabled{opacity:.55}
 .field textarea{min-height:110px;resize:vertical}
 .hint{font-size:var(--fs-sm, 12.5px);font-weight:400;color:var(--muted)}
@@ -362,7 +363,7 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .picture-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .picture-form label{flex-basis:100%;font-size:var(--fs-md, 13.5px);font-weight:600}
 .picture-form input[type="file"]{flex:1 1 200px;min-width:0;max-width:100%;font:inherit;font-size:var(--fs-md, 13.5px);color:var(--text)}
-.picture-form input[type="file"]::file-selector-button{min-height:44px;margin-right:10px;padding:0 14px;border:1px solid var(--ctl);border-radius:8px;background:var(--surface);color:var(--text);font:600 var(--fs-md, 13px)/1 var(--font-body);cursor:pointer}
+.picture-form input[type="file"]::file-selector-button{min-height:var(--hit, 44px);margin-right:10px;padding:0 14px;border:1px solid var(--ctl);border-radius:8px;background:var(--surface);color:var(--text);font:600 var(--fs-md, 13px)/1 var(--font-body);cursor:pointer}
 .picture-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .picture-row{display:flex;align-items:center;gap:20px;margin-bottom:14px}
 .picture-row-title{margin:0;font-weight:600}
@@ -372,7 +373,7 @@ a.card[aria-current="true"]{border-color:var(--link);box-shadow:inset 4px 0 0 va
 .pic-pending{margin-top:2px;color:var(--text);font-weight:600}
 .pic-confirm{display:flex;gap:8px;margin-top:8px}
 .pic-menu{position:absolute;z-index:5;top:92px;left:16px;display:grid;min-width:200px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.pic-menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-sm);background:none;color:var(--text);font:600 var(--fs-base, 14px)/1 var(--font-body);text-align:left;cursor:pointer}
+.pic-menu button{display:flex;align-items:center;gap:10px;min-height:var(--hit, 44px);padding:0 12px;border:0;border-radius:var(--r-sm);background:none;color:var(--text);font:600 var(--fs-base, 14px)/1 var(--font-body);text-align:left;cursor:pointer}
 .pic-menu button:hover,.pic-menu button:focus-visible{background:var(--surface-2)}
 .picture-page{display:grid;gap:12px;padding:20px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--elev)}
 .picture-preview{display:grid;justify-items:center;gap:10px;padding:8px 0 4px;text-align:center}
@@ -1146,8 +1147,8 @@ function statusbarHTML() {
 const identityOn = () => S.look === 'taxbuddy' && S.identity !== 'forest';
 /* The quiet identity (F02 BD22) has no mascot; the BD20 directions keep theirs for comparison. */
 const mascotOn = () => identityOn() && S.identity !== 'quiet' && S.identity !== 'signal';
-/* The logo files are the owner's two speech bubbles, in the colours of their sheet, since 2026-12-18 (F02 BD31); every
-   other identity and palette uses the inline bubble-T, coloured by its tokens. */
+/* The logo files are the owner's two speech bubbles since 2026-12-18 (F02 BD31), from their asset pack since 2026-12-22
+   (BD35); every other identity and palette uses the inline bubble-T, coloured by its tokens. */
 const altPalette = () => S.look === 'taxbuddy' && S.identity !== 'signal';
 /* An identity with its own typeface sets the wordmark in that face, as a proposal only; if one is chosen, the
    wordmark is drawn as outlines like the current one (F02 BD20). */
@@ -1165,7 +1166,7 @@ const brandSymbolHTML = () => altPalette()
   : '<img class="brand-symbol symbol-light" src="assets/taxbuddy-icon.svg" alt=""><img class="brand-symbol symbol-dark" src="assets/taxbuddy-icon-dark.svg" alt="">';
 const brandLogoHTML = () => altPalette()
   ? '<svg class="brand-logo brand-inline" viewBox="0 0 258 48" width="161" height="30" role="img" aria-label="Tax Buddy"><g transform="translate(0 -2)">' + MARK_SVG + '</g>' + wordmarkSVG() + '</svg>'
-  : '<img class="brand-logo symbol-light" src="assets/taxbuddy-logo-light.svg" width="161" height="37" alt="Tax Buddy"><img class="brand-logo symbol-dark" src="assets/taxbuddy-logo-dark.svg" width="161" height="37" alt="Tax Buddy">';
+  : '<img class="brand-logo symbol-light" src="assets/taxbuddy-logo-light.svg" width="161" height="36" alt="Tax Buddy"><img class="brand-logo symbol-dark" src="assets/taxbuddy-logo-dark.svg" width="161" height="36" alt="Tax Buddy">';
 const brandIconHTML = () => altPalette()
   ? '<svg class="brand-inline" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">' + MARK_SVG + '</svg>'
   : '<img class="symbol-light" width="30" height="30" src="assets/taxbuddy-icon.svg" alt=""><img class="symbol-dark" width="30" height="30" src="assets/taxbuddy-icon-dark.svg" alt="">';
@@ -2493,15 +2494,18 @@ function desktopShell(r) {
         '<li><button type="button" data-action="sign-out" data-fkey="menu-signout">' + icon('logout', 18) + 'Sign out</button></li></ul></div>'
     : '<a class="btn ghost sm" href="#/for-accountants">For accountants</a>' +
       '<button class="btn primary sm" data-action="start-signin" data-next="#/directory" data-fkey="nav-signin">Sign in</button>';
-  const rail = '<aside class="rail"><a class="rail-logo" href="#/directory" aria-label="Tax Buddy home">' + brandSymbolHTML() + '</a>' +
+  const rail = '<aside class="rail">' +
     '<nav class="railnav" aria-label="Main"' + (i >= 0 ? ' style="--i:' + i + '"' : '') + '><span class="rail-disc" aria-hidden="true"></span>' +
     items.map(([k, h, ic, l, extra]) => '<a href="' + h + '" data-fkey="rail-' + k + '"' + (cur === k ? ' aria-current="page"' : '') + '><span class="rail-ico">' + icon(ic, 21) + (extra || '') + '</span><span class="rail-label">' + l + '</span></a>').join('') +
     '</nav></aside>';
   /* F02 BD27 (2026-12-18): a plain search form to the directory, on every page but the directory, which has its own. */
   const search = r.name === 'directory' ? '' : '<form class="topsearch" role="search" method="get" action="#/directory" data-top-search>' +
     '<label for="top-q" class="sr-only">Search accountants</label>' + icon('search', 18) + '<input id="top-q" type="search" name="q" placeholder="Name, city or service" autocomplete="off" data-fkey="top-q"></form>';
-  return '<div class="shell has-rail"><div class="shell-panel">' + rail + '<div class="shell-col"><header class="topbar">' + search + '<div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
-    '<div class="main">' + offlineBanner() + main + '</div></div></div></div>';
+  /* F02 BD36 (2026-12-22): the logo and name at the top bar's left, which spans the panel above the rail, in place of
+     the symbol at the top of the rail. */
+  const brand = '<a class="topbrand" href="#/directory" aria-label="Tax Buddy home">' + brandLogoHTML() + '</a>';
+  return '<div class="shell has-rail"><div class="shell-panel"><header class="topbar">' + brand + search + '<div class="siteuser">' + user + themeToggleHTML() + '</div></header>' +
+    rail + '<div class="shell-col"><div class="main">' + offlineBanner() + main + '</div></div></div></div>';
 }
 function overlaysHTML() {
   let o = '';

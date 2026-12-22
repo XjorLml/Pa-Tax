@@ -9,7 +9,7 @@ The [template](TEMPLATE.md) is not an accepted ADR.
 | ID / title | Status | Decision date | Supersedes / superseded by |
 |---|---|---|---|
 | [010 One web project, with render modes chosen per page](010-single-project-per-page-render-modes.md) | Accepted (decisions 5 and 6 approved by the user the same day) | 2026-11-13 | Supersedes ADR 005 decision 5 |
-| [014 GitHub Actions tests every push and deploys main over SSH after approval](014-github-actions-ci-cd.md) | Accepted (the user's choices on the day); tests run on GitHub, deployment partly set up | 2026-12-19 | None; adds to 012 and 013 |
+| [014 GitHub Actions tests every push and deploys main over SSH after approval](014-github-actions-ci-cd.md) | Accepted (the user's choices on the day); in use since 2026-12-22 | 2026-12-19 | None; adds to 012 and 013 |
 | [013 One shared Caddy on the VM, and the test site at taxbuddy.xjor.dev](013-shared-proxy-xjordev-subdomains.md) | Accepted (the user's choices on the day) | 2026-12-03 | Amends ADR 012 decisions 2 and 5 |
 | [012 Docker on an Oracle Cloud Infrastructure Compute VM](012-oci-compute-docker-host.md) | Accepted (the user's instruction and choices on the day); decisions 2 and 5 amended by 013 | 2026-11-24 | Supersedes ADR 007's host (Render); amended by 013 |
 | [011 Profile pictures in a private Supabase Storage bucket, re-encoded with SkiaSharp](011-profile-pictures-supabase-storage.md) | Accepted (owner's choices on the day) | 2026-11-16 | Amends ADR 007 and the SDD's "Supabase Storage not used" |

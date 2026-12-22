@@ -328,13 +328,13 @@ try {
   // colours (Resibo's, then Signal's since BD24). Since BD24 the desktop logo is the symbol at the top of the rail.
   const token = name => `getComputedStyle(document.querySelector('#device')).getPropertyValue('--${name}').trim()`;
   await open('device=desktop&theme=light&notes=0&identity=forest&palette=not-a-palette');
-  await check('Paper & Forest has the forest palette and the token-coloured logo', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !document.querySelector('#sel-palette').disabled && !!document.querySelector('.rail svg.brand-symbol.brand-inline') && !document.querySelector('.rail img.brand-symbol')`);
+  await check('Paper & Forest has the forest palette and the token-coloured logo', `document.querySelector('#device').dataset.palette==='forest' && document.querySelector('#sel-palette').value==='forest' && !document.querySelector('#sel-palette').disabled && !!document.querySelector('.topbar svg.brand-logo.brand-inline') && !document.querySelector('.topbar img.brand-logo')`);
   const forestPrimary = await js(token('primary'));
   const paletteContrast = {};
   for (const palette of ['ink','lagoon','plum','marigold']) {
     for (const theme of ['light','dark']) {
       await open(`device=desktop&theme=${theme}&notes=0&identity=forest&palette=${palette}`);
-      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.rail svg.brand-symbol.brand-inline') && !document.querySelector('.rail img.brand-symbol') && getComputedStyle(document.querySelector('.rail .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
+      await check(`${palette} ${theme}: palette applied with token-coloured logo`, `document.querySelector('#device').dataset.palette==='${palette}' && document.querySelector('#sel-palette').value==='${palette}' && !!document.querySelector('.topbar svg.brand-logo.brand-inline') && !document.querySelector('.topbar img.brand-logo') && getComputedStyle(document.querySelector('.topbar .lg-bg')).fill!=='none' && document.querySelectorAll('.results .card').length===6`);
       const contrast = await js(contrastJS);
       paletteContrast[`${palette}-${theme}`] = contrast;
       results.push({name:`${palette} ${theme}: 17 semantic contrast pairs`,pass:contrast.every(r=>r.pass)});
@@ -350,9 +350,9 @@ try {
   await writeFile(join(out, 'contrast-palettes.json'), JSON.stringify(paletteContrast,null,2));
   await open('device=desktop&theme=light&notes=0&identity=forest&palette=ink');
   await set('#sel-palette', 'plum');
-  await check('Palette control switches the palette in place', `document.querySelector('#device').dataset.palette==='plum' && !!document.querySelector('.rail svg.brand-inline')`);
+  await check('Palette control switches the palette in place', `document.querySelector('#device').dataset.palette==='plum' && !!document.querySelector('.topbar svg.brand-inline')`);
   await set('#sel-palette', 'forest');
-  await check('Palette control returns to Paper & Forest', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.rail svg.brand-inline')`);
+  await check('Palette control returns to Paper & Forest', `${token('primary')}===${JSON.stringify(forestPrimary)} && !!document.querySelector('.topbar svg.brand-inline')`);
   await open('device=desktop&theme=light&notes=0&look=modern&palette=ink');
   await check('Palette options do not affect earlier looks', `document.querySelector('#sel-palette').disabled && !document.querySelector('#app .brand-inline') && document.querySelectorAll('.results .card').length===6`);
   await open('device=phone&theme=light&notes=0', '#/directory', 390, 1100);
@@ -393,7 +393,7 @@ try {
   // dropped the eyebrow and chose the title "Find an independent accountant.", with no balanced wrapping. BD21's Resibo stays
   // below as identity=resibo, for comparison with B and C.
   // F02 BD24 (2026-12-17): Signal is the default and uses the logo files; Quiet (below) now draws the inline logo.
-  await check('Default identity is Signal, with the logo files and no mascot', `document.querySelector('#device').dataset.identity==='signal' && document.querySelector('#sel-identity').value==='signal' && document.querySelector('#sel-palette').disabled && !!document.querySelector('.rail img.brand-symbol') && !document.querySelector('#app .brand-inline') && !document.querySelector('.hero-art') && ${noMascot}`);
+  await check('Default identity is Signal, with the logo files and no mascot', `document.querySelector('#device').dataset.identity==='signal' && document.querySelector('#sel-identity').value==='signal' && document.querySelector('#sel-palette').disabled && !!document.querySelector('.topbar img.brand-logo') && !document.querySelector('#app .brand-inline') && !document.querySelector('.hero-art') && ${noMascot}`);
   const quietPlainJS = `(() => { const el=s=>document.querySelector(s), cs=s=>getComputedStyle(el(s)), hero=cs('#app .hero'), after=getComputedStyle(el('#app .hero'),'::after'), h1=el('#app .hero h1'), h1s=getComputedStyle(h1), panel=cs('#app .hero .hero-search');
       const flat=s=>[...document.querySelectorAll(s)].every(e=>getComputedStyle(e).boxShadow==='none');
       return !document.querySelector('#app .hl') && hero.boxShadow==='none' && hero.filter==='none' && (after.content==='none'||after.content==='normal') && hero.borderTopWidth==='1px' && hero.borderTopStyle==='solid'
@@ -456,6 +456,24 @@ try {
   // F02 BD28: icons only. The label stays in each link as its name for screen readers, hidden on screen.
   await check('BD28 rail: icons only, each label hidden on screen but kept as the link\'s name; 60 px items', `[...document.querySelectorAll('.railnav a')].every(a=>{ const l=a.querySelector('.rail-label'), lr=l.getBoundingClientRect(), r=a.getBoundingClientRect();
       return lr.width<=1 && lr.height<=1 && l.textContent.trim().length>0 && Math.round(r.width)===60 && Math.round(r.height)===60; })`);
+  // F02 BD36 (2026-12-22): the logo and name at the top bar's left; the top bar spans the panel above the rail, which has no logo.
+  const bd36 = `(() => { const t=document.querySelector('.topbar'), b=t.firstElementChild, tr=t.getBoundingClientRect(), p=document.querySelector('.shell-panel').getBoundingClientRect();
+      const img=[...b.querySelectorAll('.brand-logo')].find(i=>i.getClientRects().length), ir=img.getBoundingClientRect(), rn=document.querySelector('.railnav').getBoundingClientRect();
+      const s=document.querySelector('.topsearch'), sr=s && s.getClientRects().length ? s.getBoundingClientRect() : null, u=document.querySelector('.topbar .siteuser').getBoundingClientRect();
+      return { link: b.matches('a.topbrand[href="#/directory"][aria-label="Tax Buddy home"]'), src: img.getAttribute('src'), w: Math.round(ir.width), h: Math.round(ir.height),
+        spans: Math.abs(tr.left-p.left)<1 && Math.abs(tr.right-p.right)<1, left: ir.left-p.left<40 && ir.top-p.top<40, railLinks: document.querySelectorAll('.rail a').length===document.querySelectorAll('.railnav a').length,
+        centre: Math.abs(ir.left+ir.width*35.45/266-(rn.left+rn.width/2)), below: rn.top>=tr.bottom,
+        clear: sr ? sr.left>=ir.right+20 && sr.right<=u.left : ir.right+20<=u.left, search: !!sr, fits: t.scrollWidth<=t.clientWidth }; })()`;
+  await check('BD36: the top bar spans the panel and starts with the logo and name, 161 × 36, linking to the directory; the rail has no logo', `(r=>r.link && r.src==='assets/taxbuddy-logo-light.svg' && r.w===161 && r.h===36 && r.left && r.spans && r.railLinks)(${bd36})`);
+  await check('BD36: the symbol sits over the rail\'s items, centred within 3 px, and the items start below the top bar', `(r=>r.centre<=3 && r.below)(${bd36})`);
+  for (const [w, search] of [[1440, true], [1024, true], [760, false]]) {
+    await open('device=desktop&role=client&theme=' + (w === 1024 ? 'dark' : 'light') + '&notes=0', '#/workspace', w);
+    await check(`BD36 at ${w} px${w === 1024 ? ', dark' : ''}: the logo${search ? ', the search' : ''} and the account don't overlap, and the top bar fits`, `(r=>r.left && r.clear && r.fits && r.search===${search} && r.src==='assets/taxbuddy-logo-${w === 1024 ? 'dark' : 'light'}.svg')(${bd36})`);
+  }
+  await open('device=desktop&theme=light&notes=0', '#/directory');
+  await check('BD36 directory, visitor: the logo at the left and Sign in at the right, with no search between', `(r=>r.left && r.clear && r.fits && !r.search && r.w===161)(${bd36})`);
+  await check('BD36: when the page scrolls, the logo and name stay in the upper left corner', `(() => { const pg=document.querySelector('#app .page'), t0=document.querySelector('.topbrand').getBoundingClientRect().top; pg.scrollTop=600; const t1=document.querySelector('.topbrand').getBoundingClientRect().top; const ok=pg.scrollTop>0 && Math.abs(t1-t0)<1 && t1-document.querySelector('.shell-panel').getBoundingClientRect().top<40; pg.scrollTop=0; return ok; })()`);
+  await open('device=desktop&role=client&theme=light&notes=0', '#/workspace');
   // F02 BD29: the list has no breadcrumb, which only repeated its title; a service keeps "My accountants / Service progress".
   await check('BD29: My accountants has its title alone, 28 px under the top bar, with no breadcrumb', `!document.querySelector('#app .crumbs') && document.querySelector('.workspace > .work-page-title:first-child')?.textContent==='My accountants' && getComputedStyle(document.querySelector('.work-page-title')).marginTop==='28px'`);
   await route('#/work/e1');
@@ -506,9 +524,17 @@ try {
   // F02 BD25: the reference's text sizes in Quicksand, and its icon look (1.7 px lines, sizes by place).
   const fsPx = sel => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontSize)`;
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory', 1440, 1100);
-  await check('BD25 desktop: body 14 px, buttons 13.5 px, the page title 28 to 38 px, in Quicksand (rail labels hidden since BD28)', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('#app h1')}>=28 && ${fsPx('#app h1')}<=38 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
+  await check('BD25 desktop: body 14 px, buttons 13.5 px, the page title 26 to 32 px since BD34, in Quicksand (rail labels hidden since BD28)', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('#app h1')}>=26 && ${fsPx('#app h1')}<=32 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
   await check('BD25 desktop: icons draw 1.7 px lines, 21 px in the rail and 18 px on the theme switch', `[...document.querySelectorAll('#device svg.ic')].every(i=>getComputedStyle(i).strokeWidth==='1.7px') && [...document.querySelectorAll('.rail-ico svg')].every(i=>i.getAttribute('width')==='21') && document.querySelector('.topbar .theme-toggle svg').getAttribute('width')==='18'`);
+  // F02 BD34 (2026-12-22): controls are 36 px in the desktop frame and 44 px on phones and below 760 px; small buttons 4 px less.
+    const bd34 = `(() => { const v=e=>e.getClientRects().length, h=s=>[...document.querySelectorAll(s)].filter(v).map(e=>Math.round(e.getBoundingClientRect().height));
+      return { btn:h('#app .btn:not(.sm)'), sm:h('#app .btn.sm'), field:h('#app .field input, #app .field select') }; })()`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/me/profile', 1440, 1100);
+  await check('BD34 desktop, profile editor: buttons and fields are 36 px tall, small buttons 32 px', `(() => { const r=${bd34}; return r.btn.length>0 && r.sm.length>0 && r.field.length>10 && r.btn.every(x=>x===36) && r.sm.every(x=>x===32) && r.field.every(x=>x===36); })()`);
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/me/profile', 700, 1100);
+  await check('BD34 desktop frame under 760 px: buttons and fields stay 44 px', `(() => { const r=${bd34}; return r.btn.length>0 && r.field.length>10 && r.btn.every(x=>x===44) && r.field.every(x=>x===44); })()`);
   await open('device=phone&role=client&theme=light&notes=0', '#/directory', 390, 900);
+  await check('BD34 phone: buttons and small buttons stay at least 44 px', `(() => { const b=[...document.querySelectorAll('#app .btn')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.getBoundingClientRect().height)); return b.length>0 && b.every(x=>x>=44); })()`);
   await check('BD25 phone: 14 px body, 11 px tab labels with 20 px icons, a 22 px directory heading, 16 px search input', `${fsPx('#device')}===14 && [...document.querySelectorAll('.tabbar a, .tabbar button')].every(a=>parseFloat(getComputedStyle(a).fontSize)===11 && a.querySelector('svg').getAttribute('width')==='20') && ${fsPx('.directory-heading h2')}===22 && ${fsPx('#app input[type=search], #app .search input')}===16`);
   // F21 (PRD R27, D39; 2026-12-18): what changed in a client's services since they last opened each one.
   const key = async (k, code, vk) => { for (const type of ['rawKeyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: k, code, windowsVirtualKeyCode: vk }); };
@@ -535,7 +561,7 @@ try {
         && Math.round(dr.width)===20 && getComputedStyle(d).borderRadius==='50%' && dr.left<ar.right && dr.right>ar.right && dr.top<ar.bottom && dr.bottom>ar.bottom && !!d.querySelector('.ic'); })()`);
   await js(`document.querySelector('.userbtn').focus(); document.querySelector('.userbtn').click()`); await delay(250);
   await check('BD32: the open menu turns the chevron up', `getComputedStyle(document.querySelector('.userchev > .ic')).transform==='matrix(0, -1, 1, 0, 0, 0)'`);
-  await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 44 px rows', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>i.getBoundingClientRect().height>=44); })()`);
+  await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 36 px rows since BD34', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>Math.round(i.getBoundingClientRect().height)===36); })()`);
   await key('Tab', 'Tab', 9);
   await check('BD26: Tab moves into the menu', `document.activeElement.closest('#account-menu')!==null`);
   await key('Escape', 'Escape', 27); await delay(250);
@@ -564,7 +590,7 @@ try {
   // F02 BD33 (2026-12-18): every desktop page has the dashboard's title on the page itself, outside any panel, with no
   // heading band; About, For accountants and Help put each section in a card; the parts rise one after another.
   const bd33Title = text => `(() => { const h=document.querySelector('#screen-title'), s=getComputedStyle(h), z=parseFloat(s.fontSize), r=h.getBoundingClientRect();
-      return h.tagName==='H1' && h.textContent===${JSON.stringify(text)} && h.matches('.work-page-title') && z>=28 && z<=38 && r.width>1 && !h.closest('.panel') && ![...document.querySelectorAll('.main .pane-head')].some(e=>e.getBoundingClientRect().width>1); })()`;
+      return h.tagName==='H1' && h.textContent===${JSON.stringify(text)} && h.matches('.work-page-title') && z>=26 && z<=32 && r.width>1 && !h.closest('.panel') && ![...document.querySelectorAll('.main .pane-head')].some(e=>e.getBoundingClientRect().width>1); })()`;
   const bd33Delays = sel => `[...document.querySelectorAll(${JSON.stringify(sel + ' > *')})].map(e=>getComputedStyle(e)).every((s,i)=>s.animationName==='tb-rise' && Math.abs(parseFloat(s.animationDelay)-Math.min(i,5)*.06)<.001)`;
   for (const [query, hash, text, column] of [['', '#/about', 'About Tax Buddy', '.narrow'], ['', '#/for-accountants', 'For accountants', '.narrow'], ['', '#/help', 'Help and contact', '.narrow'],
     ['', '#/privacy', 'Privacy', '.narrow'], ['', '#/terms', 'Terms of use', '.narrow'], ['', '#/error', 'Something went wrong', '.narrow'], ['', '#/no-such-page', 'Page not found', '.narrow'],
@@ -572,7 +598,7 @@ try {
     ['role=accountant', '#/me/profile', 'My profile', '.single-inner']]) {
     await open(`device=desktop&${query}&theme=light&notes=0`, '#/directory', 1440, 1100);
     await route(hash);
-    await check(`BD33 desktop ${hash}: the title is on the page, 28 to 38 px, with no heading band`, bd33Title(text));
+    await check(`BD33 desktop ${hash}: the title is on the page, 26 to 32 px since BD34, with no heading band`, bd33Title(text));
     await check(`BD33 desktop ${hash}: at least 8 px between the title and what follows it`, `(() => { const h=document.querySelector('#screen-title'), n=[...h.parentElement.children].find(e=>e!==h && e.offsetHeight && e.offsetTop>h.offsetTop); return n.offsetTop-(h.offsetTop+h.offsetHeight)>=8; })()`);
     await check(`BD33 desktop ${hash}: after a move its parts rise one after another, 60 ms apart`, `document.querySelectorAll('${column} > *').length>1 && ${bd33Delays(column)}`);
   }
@@ -642,21 +668,21 @@ try {
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/work/e2');
   await check('unslop: the request\'s About-client has one rule above it, not a second box', `(s=>s.borderLeftWidth==='0px' && s.borderTopWidth==='1px' && s.backgroundColor==='rgba(0, 0, 0, 0)')(getComputedStyle(document.querySelector('.work-request .opt-about-client.compact')))`);
   { const files = await Promise.all(['taxbuddy-logo-light.svg','taxbuddy-logo-dark.svg','taxbuddy-icon.svg','taxbuddy-icon-dark.svg','favicon.svg'].map(f => readFile(join(root, 'prototypes/assets', f), 'utf8')));
-    // BD31: the colours of the owner's sheet (green #166D52; mint #A1F4D0 on dark), no earlier identity's green or indigo.
-    const ok = files.every(t => /#166D52|#A1F4D0/.test(t) && !/#245C46|#B7D8A4|#3B3486|#BDB5FF|#157A3B|#2BC864/.test(t));
-    results.push({ name: 'The logo files are in the colours of the owner\'s sheet (BD31), with no forest, Resibo indigo or Signal green left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours');
-    // BD31: the two-bubble symbol, each icon's drawing inside its lockup, the sheet's 207 x 48 lockup, and a favicon that follows the colour scheme.
+    // BD35: the colours of the owner's pack (green #245C46; #35A879 on dark), none of BD31's sheet, Resibo indigo or Signal green.
+    const ok = files.every(t => /#245C46|#35A879/.test(t) && !/#166D52|#A1F4D0|#3A4F60|#B7D8A4|#3B3486|#BDB5FF|#157A3B|#2BC864/.test(t));
+    results.push({ name: 'The logo files are in the colours of the owner\'s pack (BD35), with no BD31 sheet colour, sage, Resibo indigo or Signal green left', pass: ok }); if (!ok) throw new Error('Check failed: logo colours');
+    // BD31 and BD35: the two-bubble symbol, each icon's drawing inside its lockup, the pack's 266 x 60 lockup with no live text, and a favicon that follows the colour scheme.
     const paths = t => [...t.matchAll(/ d="([^"]+)"/g)].map(m => m[1]);
-    const d = files[2].includes('two speech bubbles') && files[3].includes('two speech bubbles')
+    const d = files[2].includes('overlapping chat bubbles') && files[3].includes('overlapping chat bubbles')
       && paths(files[2]).every(p => files[0].includes(p)) && paths(files[3]).every(p => files[1].includes(p))
-      && files[0].includes('viewBox="0 0 207 48"') && /prefers-color-scheme: dark/.test(files[4]);
-    results.push({ name: 'BD31: the logo files carry the two-bubble symbol, and the favicon has a dark-scheme rule', pass: d }); if (!d) throw new Error('Check failed: BD31 logo files'); }
+      && files[0].includes('viewBox="5 9 266 60"') && files.every(t => !t.includes('<text')) && /prefers-color-scheme: dark/.test(files[4]);
+    results.push({ name: 'BD31/BD35: the logo files carry the two-bubble symbol and no live text, and the favicon has a dark-scheme rule', pass: d }); if (!d) throw new Error('Check failed: BD31 logo files'); }
   await check('BD31: the apple-touch icon is linked and loads at 180 px', `new Promise(r=>{const l=document.querySelector('link[rel="apple-touch-icon"]'); if(!l) return r(false); const i=new Image(); i.onload=()=>r(i.naturalWidth===180&&i.naturalHeight===180); i.onerror=()=>r(false); i.src=l.href;})`);
   const identityContrast = {};
   for (const id of ['resibo','kaya','kalasag']) {
     for (const theme of ['light','dark']) {
       await open(`device=desktop&theme=${theme}&notes=0&identity=${id}`);
-      const logoOK = `!!document.querySelector('.rail svg.brand-symbol.brand-inline') && getComputedStyle(document.querySelector('.rail .lg-bg')).fill!=='none'`;
+      const logoOK = `!!document.querySelector('.topbar svg.brand-logo.brand-inline') && getComputedStyle(document.querySelector('.topbar .lg-bg')).fill!=='none'`;
       await check(`${id} ${theme}: identity applied with its token-coloured logo, Palette off`, `document.querySelector('#device').dataset.identity==='${id}' && document.querySelector('#sel-identity').value==='${id}' && document.querySelector('#sel-palette').disabled && ${logoOK} && document.querySelectorAll('.results .card').length===6`);
       await check(`${id} ${theme}: hero mascot is decorative and the hero keeps its words`, `!!document.querySelector('.hero-mascot img.mascot') && ${mascotOK} && !document.querySelector('.hero-art') && !!document.querySelector('.hero h1 span.hl') && document.querySelector('.hero h1').innerText.trim().length>10`);
       const contrast = await js(contrastJS), extra = await js(identityContrastJS(id));
@@ -700,7 +726,7 @@ try {
   await set('#sel-identity', 'kalasag');
   await check('Identity control switches the direction in place', `document.querySelector('#device').dataset.identity==='kalasag' && !!document.querySelector('.hero-mascot img[src*="kalasag/"]')`);
   await set('#sel-identity', 'forest');
-  await check('Identity control returns to Paper & Forest, the design before', `document.querySelector('#device').dataset.identity==='forest' && ${noMascot} && !!document.querySelector('.rail svg.brand-inline') && !!document.querySelector('.hero-art') && !document.querySelector('#sel-palette').disabled`);
+  await check('Identity control returns to Paper & Forest, the design before', `document.querySelector('#device').dataset.identity==='forest' && ${noMascot} && !!document.querySelector('.topbar svg.brand-inline') && !!document.querySelector('.hero-art') && !document.querySelector('#sel-palette').disabled`);
   await open('device=desktop&theme=light&notes=0&look=modern&identity=resibo');
   await check('Identity directions do not affect earlier looks', `document.querySelector('#sel-identity').disabled && document.querySelector('#device').dataset.identity==='forest' && ${noMascot}`);
 

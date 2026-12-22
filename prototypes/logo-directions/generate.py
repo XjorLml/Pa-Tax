@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Generate the Tax Buddy logo SVGs.
 
-Usage: generate.py <directions_dir> [<adopted_assets_dir>]
+Usage: generate.py <directions_dir>
 
-The first folder receives the four directions. The second, when given, receives
-the adopted identity (direction D) under the file names the prototype and the
-site use: prototypes/assets, then copied to src/TaxBuddy.Web/wwwroot/images.
+The folder receives directions A to D. Since F02 BD35 (2026-12-22) the adopted files in prototypes/assets come
+from the owner's pack in e-chat-people-pack, not from this script (see README.md).
 """
 import math
 import os
@@ -349,18 +348,4 @@ D_FAVICON = svg((16, 16), "Tax Buddy",
                 + place(D_FAV_B.replace("<path ", '<path class="b" ', 1) + D_FAV_F.replace("<path ", '<path class="f" ', 1), (16, 16), 16))
 write(D_FOLDER, "favicon.svg", D_FAVICON)
 
-# ---- Adopted identity: direction D since 2026-12-18 (F02 BD31; C before), in the sheet's colours, in the files the
-# prototype and the site load. The lockup is 207 x 48, shown at 161 x 37 CSS px. The iOS icon is a PNG: copy
-# d-chat-people/apple-touch-icon.png beside these.
-if len(sys.argv) > 2:
-    def adopted(name, text):
-        os.makedirs(sys.argv[2], exist_ok=True)
-        with open(os.path.join(sys.argv[2], name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-
-    for name, (suf, front, back, w) in (("light", D_VERSIONS[0]), ("dark", D_VERSIONS[1])):
-        adopted(f"taxbuddy-logo-{name}.svg", svg(D_LOCKUP, "Tax Buddy", d_lockup(front, back, w)))
-    adopted("taxbuddy-icon.svg", svg((48, 48), f"Tax Buddy symbol: {D_DESC}", place(d_symbol(D_GREEN, D_SLATE), (48, 48), 48)))
-    adopted("taxbuddy-icon-dark.svg", svg((48, 48), f"Tax Buddy symbol: {D_DESC}", place(d_symbol(D_MINT, D_MINT_BACK), (48, 48), 48)))
-    adopted("favicon.svg", D_FAVICON)
 print("ok")

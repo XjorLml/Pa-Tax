@@ -215,3 +215,24 @@ One title and entrance on every page, decided 2026-12-18 ([BD33](spec.md#one-tit
 - [x] Release build and the tests; the running site on desktop and phones, with reduced motion and after a move.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+Compact desktop, decided 2026-12-22 ([BD34](spec.md#compact-desktop-2026-12-22-bd34)):
+
+- [x] The owner's choice recorded; prototype, checker, site (`app.css`).
+- [x] Prototype checker, Release build and web tests; the running site.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).
+
+The owner's asset pack, decided 2026-12-22 ([BD35](spec.md#the-owners-asset-pack-2026-12-22-bd35)):
+
+- [x] The pack kept as supplied; the adapted files in the prototype and the site; the generator, the checker and the web test.
+- [x] Prototype checker, Release build and tests; overlay and dark favicon.
+- [x] DESIGN, the asset READMEs, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).
+
+The logo and name in the desktop header, decided 2026-12-22 ([BD36](spec.md#the-logo-and-name-in-the-desktop-header-2026-12-22-bd36)):
+
+- [x] The owner's choice recorded; prototype, checker, site, web test.
+- [x] Prototype checker, Release build and tests; the running site, scrolled and not.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

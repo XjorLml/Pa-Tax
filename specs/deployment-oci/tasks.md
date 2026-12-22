@@ -16,7 +16,9 @@ Scope: [spec](spec.md). Approach: [plan](plan.md).
 - [x] 2026-12-19: pushed to `develop`; the first run on GitHub passed (DP09, DP10). A pull request hasn't been tried.
 - [x] 2026-12-19: the [one-time set-up](../../docs/RELEASE.md#deploying-from-github-one-time-set-up) in Oracle and GitHub, steps 1 to 3.
 - [x] 2026-12-22: step 4 on the VM, GitHub's restricted key, after the owner updated the SSH rule to their home address.
-- [ ] Step 5 after the merge into `main` (`git pull` on the VM), then the first approved deployment (DP11–DP14).
+- [x] 2026-12-22: step 5 (`git pull` on the VM) after the owner merged pull request #3, then the first approved deployment, of `84ecd80` (DP11).
+- [ ] DP12's refusals and DP13's failed or cancelled run on the real site, when one happens; DP14.
+- [ ] TP29 for F19's request limits, now deployed.
 - [ ] DP07, the rest:
   - a message between two accounts, live in both;
   - its notification email (check that the VM's IP is on Brevo's authorized IPs);
