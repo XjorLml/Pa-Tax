@@ -27,6 +27,9 @@ main() {
   say "Building and starting ${commit:0:7}"
   VERSION=$(git rev-parse --short HEAD) docker compose up -d --build < /dev/null
   say "Started ${commit:0:7}"
+
+  # The site already runs the new build, so a failed cleanup is only logged; each build then starts from scratch.
+  docker builder prune -af < /dev/null || echo "Build cache not cleared"
 }
 
 main "$@"; exit # on one line: the checkout may replace this file while it runs
