@@ -175,4 +175,10 @@ One title and entrance on every page, 2026-12-18 ([BD33](spec.md#one-title-and-e
 - **Site:** the same markup in the 14 page files and the same rules in `Styles/app.css`. `DeskTitle`, the heading band's component, and its outlet in `MainLayout` go, with the band's rules.
 - **Verification:** the two web tests that read the old markup; the Release build and the suites on a local PostgreSQL; the running site, with signed-in pages saved by the tests, at 390, 760, 1024 and 1440 px, light and dark, with and without reduced motion, and after an enhanced move.
 
+Compact desktop, 2026-12-22 ([BD34](spec.md#compact-desktop-2026-12-22-bd34)):
+
+- **Prototype first:** `--hit` in `taxbuddy.css`, 36 px with the smaller title on `.device.desktop` and back to 44 px under 760 px; the shared rules in `index.html` read `var(--hit, 44px)`, so the older looks keep 44 px. The checker's three old size checks (BD25, BD26, BD33) and three new BD34 checks.
+- **Site:** the same token in `Styles/app.css`: 44 px in `:root`, 36 px from 760 px, and 44 px again for `pointer: coarse`; the desktop title in the same 760 px rule.
+- **Verification:** the prototype checker; the Release build and the web tests; the running site's public pages at 390, 760, 1024 and 1440 px, with and without touch emulation.
+
 No schema migration or application build applies to the 2026-11-11 and 2026-11-12 work. Domain selection, external name clearance, real phones, screen readers and application acceptance remain separate work. Authority for visual tokens stays in [DESIGN](../../docs/DESIGN.md); prototype code is a disposable implementation of that contract.

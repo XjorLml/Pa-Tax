@@ -506,9 +506,17 @@ try {
   // F02 BD25: the reference's text sizes in Quicksand, and its icon look (1.7 px lines, sizes by place).
   const fsPx = sel => `parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontSize)`;
   await open('device=desktop&role=accountant&theme=light&notes=0', '#/directory', 1440, 1100);
-  await check('BD25 desktop: body 14 px, buttons 13.5 px, the page title 28 to 38 px, in Quicksand (rail labels hidden since BD28)', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('#app h1')}>=28 && ${fsPx('#app h1')}<=38 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
+  await check('BD25 desktop: body 14 px, buttons 13.5 px, the page title 26 to 32 px since BD34, in Quicksand (rail labels hidden since BD28)', `${fsPx('#device')}===14 && ${fsPx('#app .btn')}===13.5 && ${fsPx('#app h1')}>=26 && ${fsPx('#app h1')}<=32 && getComputedStyle(document.querySelector('#app h1')).fontFamily.includes('Quicksand')`);
   await check('BD25 desktop: icons draw 1.7 px lines, 21 px in the rail and 18 px on the theme switch', `[...document.querySelectorAll('#device svg.ic')].every(i=>getComputedStyle(i).strokeWidth==='1.7px') && [...document.querySelectorAll('.rail-ico svg')].every(i=>i.getAttribute('width')==='21') && document.querySelector('.topbar .theme-toggle svg').getAttribute('width')==='18'`);
+  // F02 BD34 (2026-12-22): controls are 36 px in the desktop frame and 44 px on phones and below 760 px; small buttons 4 px less.
+    const bd34 = `(() => { const v=e=>e.getClientRects().length, h=s=>[...document.querySelectorAll(s)].filter(v).map(e=>Math.round(e.getBoundingClientRect().height));
+      return { btn:h('#app .btn:not(.sm)'), sm:h('#app .btn.sm'), field:h('#app .field input, #app .field select') }; })()`;
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/me/profile', 1440, 1100);
+  await check('BD34 desktop, profile editor: buttons and fields are 36 px tall, small buttons 32 px', `(() => { const r=${bd34}; return r.btn.length>0 && r.sm.length>0 && r.field.length>10 && r.btn.every(x=>x===36) && r.sm.every(x=>x===32) && r.field.every(x=>x===36); })()`);
+  await open('device=desktop&role=accountant&theme=light&notes=0', '#/me/profile', 700, 1100);
+  await check('BD34 desktop frame under 760 px: buttons and fields stay 44 px', `(() => { const r=${bd34}; return r.btn.length>0 && r.field.length>10 && r.btn.every(x=>x===44) && r.field.every(x=>x===44); })()`);
   await open('device=phone&role=client&theme=light&notes=0', '#/directory', 390, 900);
+  await check('BD34 phone: buttons and small buttons stay at least 44 px', `(() => { const b=[...document.querySelectorAll('#app .btn')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.getBoundingClientRect().height)); return b.length>0 && b.every(x=>x>=44); })()`);
   await check('BD25 phone: 14 px body, 11 px tab labels with 20 px icons, a 22 px directory heading, 16 px search input', `${fsPx('#device')}===14 && [...document.querySelectorAll('.tabbar a, .tabbar button')].every(a=>parseFloat(getComputedStyle(a).fontSize)===11 && a.querySelector('svg').getAttribute('width')==='20') && ${fsPx('.directory-heading h2')}===22 && ${fsPx('#app input[type=search], #app .search input')}===16`);
   // F21 (PRD R27, D39; 2026-12-18): what changed in a client's services since they last opened each one.
   const key = async (k, code, vk) => { for (const type of ['rawKeyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: k, code, windowsVirtualKeyCode: vk }); };
@@ -535,7 +543,7 @@ try {
         && Math.round(dr.width)===20 && getComputedStyle(d).borderRadius==='50%' && dr.left<ar.right && dr.right>ar.right && dr.top<ar.bottom && dr.bottom>ar.bottom && !!d.querySelector('.ic'); })()`);
   await js(`document.querySelector('.userbtn').focus(); document.querySelector('.userbtn').click()`); await delay(250);
   await check('BD32: the open menu turns the chevron up', `getComputedStyle(document.querySelector('.userchev > .ic')).transform==='matrix(0, -1, 1, 0, 0, 0)'`);
-  await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 44 px rows', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>i.getBoundingClientRect().height>=44); })()`);
+  await check('BD26: it opens under the pill with the name, role, Account, Help and Sign out, in 36 px rows since BD34', `(() => { const m=document.getElementById('account-menu'), b=document.querySelector('.userbtn').getBoundingClientRect(), r=m.getBoundingClientRect(); const items=[...m.querySelectorAll('a,button')]; return m.matches(':popover-open') && Math.abs(r.right-b.right)<1 && r.top>=b.bottom && m.querySelector('.acct-who').textContent==='Maria SantosClient' && items.map(i=>i.textContent).join('|')==='Account|Help|Sign out' && items.every(i=>Math.round(i.getBoundingClientRect().height)===36); })()`);
   await key('Tab', 'Tab', 9);
   await check('BD26: Tab moves into the menu', `document.activeElement.closest('#account-menu')!==null`);
   await key('Escape', 'Escape', 27); await delay(250);
@@ -564,7 +572,7 @@ try {
   // F02 BD33 (2026-12-18): every desktop page has the dashboard's title on the page itself, outside any panel, with no
   // heading band; About, For accountants and Help put each section in a card; the parts rise one after another.
   const bd33Title = text => `(() => { const h=document.querySelector('#screen-title'), s=getComputedStyle(h), z=parseFloat(s.fontSize), r=h.getBoundingClientRect();
-      return h.tagName==='H1' && h.textContent===${JSON.stringify(text)} && h.matches('.work-page-title') && z>=28 && z<=38 && r.width>1 && !h.closest('.panel') && ![...document.querySelectorAll('.main .pane-head')].some(e=>e.getBoundingClientRect().width>1); })()`;
+      return h.tagName==='H1' && h.textContent===${JSON.stringify(text)} && h.matches('.work-page-title') && z>=26 && z<=32 && r.width>1 && !h.closest('.panel') && ![...document.querySelectorAll('.main .pane-head')].some(e=>e.getBoundingClientRect().width>1); })()`;
   const bd33Delays = sel => `[...document.querySelectorAll(${JSON.stringify(sel + ' > *')})].map(e=>getComputedStyle(e)).every((s,i)=>s.animationName==='tb-rise' && Math.abs(parseFloat(s.animationDelay)-Math.min(i,5)*.06)<.001)`;
   for (const [query, hash, text, column] of [['', '#/about', 'About Tax Buddy', '.narrow'], ['', '#/for-accountants', 'For accountants', '.narrow'], ['', '#/help', 'Help and contact', '.narrow'],
     ['', '#/privacy', 'Privacy', '.narrow'], ['', '#/terms', 'Terms of use', '.narrow'], ['', '#/error', 'Something went wrong', '.narrow'], ['', '#/no-such-page', 'Page not found', '.narrow'],
@@ -572,7 +580,7 @@ try {
     ['role=accountant', '#/me/profile', 'My profile', '.single-inner']]) {
     await open(`device=desktop&${query}&theme=light&notes=0`, '#/directory', 1440, 1100);
     await route(hash);
-    await check(`BD33 desktop ${hash}: the title is on the page, 28 to 38 px, with no heading band`, bd33Title(text));
+    await check(`BD33 desktop ${hash}: the title is on the page, 26 to 32 px since BD34, with no heading band`, bd33Title(text));
     await check(`BD33 desktop ${hash}: at least 8 px between the title and what follows it`, `(() => { const h=document.querySelector('#screen-title'), n=[...h.parentElement.children].find(e=>e!==h && e.offsetHeight && e.offsetTop>h.offsetTop); return n.offsetTop-(h.offsetTop+h.offsetHeight)>=8; })()`);
     await check(`BD33 desktop ${hash}: after a move its parts rise one after another, 60 ms apart`, `document.querySelectorAll('${column} > *').length>1 && ${bd33Delays(column)}`);
   }

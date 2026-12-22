@@ -215,3 +215,10 @@ One title and entrance on every page, decided 2026-12-18 ([BD33](spec.md#one-tit
 - [x] Release build and the tests; the running site on desktop and phones, with reduced motion and after a move.
 - [x] DESIGN, STATUS and the evidence.
 - [ ] Owner walkthrough (G9).
+
+Compact desktop, decided 2026-12-22 ([BD34](spec.md#compact-desktop-2026-12-22-bd34)):
+
+- [x] The owner's choice recorded; prototype, checker, site (`app.css`).
+- [x] Prototype checker, Release build and web tests; the running site.
+- [x] DESIGN, STATUS and the evidence.
+- [ ] Owner walkthrough (G9).

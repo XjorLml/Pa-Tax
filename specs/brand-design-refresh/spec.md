@@ -873,6 +873,27 @@ What that means, on desktop (from 760 px):
 
 **Result, 2026-12-19 (agent-observed, committed in the commit after `715cbd9`, [evidence](../../docs/delivery/evidence/2026-12-19-f02-bd33-page-titles-cards.md)):** built in the prototype, then the site. The prototype checker passes 607 of 607, with 43 BD33 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, 15 pages at 1440 light, 1024 dark and 760 light have their title at one height (148 px, or 184 px under a Back link), outside any panel and 8 to 32 px above what follows; the parts rise 60 ms apart on load and after a move within the site, and not at all with reduced motion. Phones at 390 and 320 px are unchanged. Found and fixed while checking: three pages had no gap under the title, and Help's first card had extra space at its top. Owner walkthrough pending.
 
+## Compact desktop, 2026-12-22 (BD34)
+
+**Decided 2026-12-22 by the owner.** The owner asked why the icons, pages and components looked bigger than on typical Next.js sites, and whether Blazor was the cause. It isn't: the sizes come from the stylesheet. The main causes were 44 px controls on every screen and 28 to 38 px page titles. The owner chose: "keep 44px on phones only, make desktop more compact".
+
+- **Controls:** one token, `--hit`, sets their height. It is 44 px on phones and on any touch screen (`pointer: coarse`, unslop KR-3), and 36 px from 760 px otherwise. KR-3d treats 44 px on desktop only as a recommendation for key actions.
+  - It covers buttons, fields and menus, choices, the file button, the chat box, menu rows, breadcrumbs, row links, footer links and the theme and icon buttons.
+  - Small buttons are 4 px less: 32 px on desktop.
+  - Single-line fields drop their vertical padding, so the token alone sets their height. The chat box's padding is computed so that one line is exactly `--hit`, level with Send.
+- **Titles:** from 760 px, `--fs-title` is `clamp(26px, 2.2vw, 32px)`, which is 32 px at 1440 px. It was 28 to 38 px.
+- **Unchanged:** phones and touch screens; the top bar's 48 px avatar, theme switch and search (BD27, BD32); the directory's 50 px search; 56 px list rows; avatars; the rail.
+- **Prototype:** the desktop frame takes 36 px and the smaller title, and a frame under 760 px keeps 44 px. A frame can't be a touch screen, so the touch rule exists only on the site.
+
+| ID / basis | Given / when | Observable result | Verification boundary |
+|---|---|---|---|
+| BD34a / owner | Desktop at 1024 and 1440 px, with a mouse | Buttons and fields 36 px, small buttons 32 px, page titles 26 to 32 px; no horizontal overflow | Prototype checker; running site |
+| BD34b / owner, KR-3 | A phone at 390 px, and a desktop window under 760 px | Controls at least 44 px and titles as before | Prototype checker; running site |
+| BD34c / KR-3 | A touch screen at desktop width, such as a tablet | Controls stay 44 px | Running site with touch emulation |
+| BD34d / BD34 | The chat box with one line | As tall as Send: 36 px on desktop, 44 px on a phone | Prototype |
+
+**Result, 2026-12-22 (agent-observed, committed in the commit after `4fed7fe`, [evidence](../../docs/delivery/evidence/2026-12-22-f02-bd34-compact-desktop.md)):** built in the prototype, then the site. The prototype checker passes 610 of 610, with 3 BD34 checks, the web tests 252 of 252 and the unit tests 244 of 244. On the running site, the public pages at 1440, 1024 and 760 px have 36 px buttons, 32 px small buttons and titles of 32 px at 1440 and 26 px below; at 759 and 390 px, controls are 44 px and titles 28 px; at 1440 px with touch emulated, buttons are 44 px. No horizontal overflow. With touch at desktop width, small buttons are 40 px (they were 36 px). The signed-in pages and the chat box were checked in the prototype only. Owner walkthrough pending.
+
 ## Name availability, 2026-11-16
 
 This was a preliminary web survey for D01 and the open rename task ([record](../../docs/delivery/evidence/2026-11-16-name-availability.md)), not clearance. It found active "TaxBuddy" tax products in the Philippines (taxbuddyph.com) and India (taxbuddy.com), and a live US TAXBUDDIES mark for tax services. IPOPHL, WIPO and domain registrars were not searched directly. Nothing was decided; D01 stays with the owner.
